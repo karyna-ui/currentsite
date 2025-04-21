@@ -1,0 +1,9 @@
+@use "tailwindcss";
+@use "config";
+@use "layout";
+@use "utils";
+@use "lenis";
+
+html {
+  @apply bg-secondary text-primary;
+}

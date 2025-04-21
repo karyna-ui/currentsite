@@ -1,0 +1,8 @@
+.layout-block {
+  @apply w-full max-w-[var(--layout-width)] mx-auto;
+}
+
+.layout-grid {
+  @extend .layout-block;
+  @apply grid grid-cols-[repeat(var(--layout-columns-count),1fr)] gap-[var(--layout-columns-gap)];
+}

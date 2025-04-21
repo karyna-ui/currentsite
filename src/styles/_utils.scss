@@ -1,0 +1,16 @@
+@mixin fill($position: absolute) {
+  position: #{$position};
+  @apply w-full h-full top-0 left-0 right-0 bottom-0;
+}
+
+.fill-fixed {
+  @include fill(fixed);
+}
+
+.fill-absolute {
+  @include fill(absolute);
+}
+
+.fill-relative {
+  @include fill(relative);
+}

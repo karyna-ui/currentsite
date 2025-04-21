@@ -1,0 +1,29 @@
+@use "tailwindcss";
+
+.border-dark15 {
+  @apply border border-lightgray/15;
+}
+
+.border-dark25 {
+  @apply border border-lightgray/25;
+}
+
+.border-light {
+  @apply border border-darkgray/15;
+}
+
+.fill-dark10 {
+  @apply border-lightgray/10;
+}
+
+.fill-dark5 {
+  @apply border-lightgray/5;
+}
+
+.fill-light10 {
+  @apply border-darkgray/10;
+}
+
+.fill-light5 {
+  @apply border-darkgray/5;
+}
