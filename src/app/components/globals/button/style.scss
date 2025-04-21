@@ -1,0 +1,19 @@
+@use "tailwindcss";
+
+.button {
+  @apply relative flex items-center justify-center px-[32px];
+  @apply rounded-[6px] h-[40px] md:h-[56px];
+  @apply font-semibold text-[14px] md:text-[16px] select-none;
+
+  &.cyan {
+    @apply bg-[var(--color-cyan)] text-black;
+  }
+
+  .pin {
+    @apply p-[10px];
+  }
+
+  span {
+    @apply inline-block;
+  }
+}

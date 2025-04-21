@@ -3,14 +3,14 @@
   @apply w-full h-full top-0 left-0 right-0 bottom-0;
 }
 
-.fill-fixed {
+.fill-f {
   @include fill(fixed);
 }
 
-.fill-absolute {
+.fill-a {
   @include fill(absolute);
 }
 
-.fill-relative {
+.fill-r {
   @include fill(relative);
 }
