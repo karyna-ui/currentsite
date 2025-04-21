@@ -4,11 +4,10 @@ import { Button } from "./components/globals/button";
 export default function Home() {
   return (
     <main>
-      <Button label="Label" type={ButtonType.CYAN} />
-      <Button label="Label" type={ButtonType.PURPLE} />
-      <Button label="Label" type={ButtonType.WHITE} />
-      <Button label="Label" type={ButtonType.OUTLINE_LIGHT} />
-      <Button label="Label" type={ButtonType.OUTLINE_DARK} />
+      <Button label="Label" type={ButtonType.PRIMARY} />
+      <Button label="Label" type={ButtonType.SECONDARY} />
+      <h2 className="title-h2">Lorem ipsum dolor sit amet</h2>
+      <h3 className="title-h3">Lorem ipsum dolor sit amet</h3>
     </main>
   );
 }

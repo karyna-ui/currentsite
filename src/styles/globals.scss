@@ -1,8 +1,9 @@
 @use "config";
+@use "font-styles";
 @use "layout";
 @use "utils";
 @use "lenis";
 
 html {
-  @apply bg-black text-primary;
+  @apply bg-secondary text-primary;
 }

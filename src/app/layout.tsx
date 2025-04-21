@@ -7,9 +7,9 @@ import StoryblokProvider from "./components/globals/storyblok-provider";
 import { Wrapper } from "./components/globals/wrapper";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "500", "600", "900"],
 });
 
 export const metadata: Metadata = {

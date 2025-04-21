@@ -1,10 +1,26 @@
 @use "tailwindcss";
 
+[data-theme="light"] {
+  .button {
+    &.primary {
+      @apply bg-[var(--color-purple)] text-[var(--color-white)];
+
+      .pin div {
+        @apply bg-[var(--color-lightpurple)];
+      }
+    }
+    &.secondary {
+      @apply bg-transparent text-[var(--color-black)];
+      @apply border border-[var(--color-darkgray)]/15;
+    }
+  }
+}
+
 .button {
   @apply relative flex items-center justify-center px-8 rounded-[6px] h-10 md:h-14;
   @apply font-semibold text-sm md:text-base select-none;
 
-  &.cyan {
+  &.primary {
     @apply bg-[var(--color-cyan)] text-[var(--color-black)];
 
     .pin div {
@@ -12,34 +28,9 @@
     }
   }
 
-  &.purple {
-    @apply bg-[var(--color-purple)] text-[var(--color-white)];
-
-    .pin div {
-      @apply bg-[var(--color-lightpurple)];
-    }
-  }
-
-  &.white {
-    @apply bg-[var(--color-white)] text-[var(--color-black)];
-
-    .pin div {
-      @apply bg-[var(--color-orange)];
-    }
-  }
-
-  &.outline-light {
+  &.secondary {
     @apply bg-transparent text-[var(--color-white)];
     @apply border border-[var(--color-lightgray)]/10;
-
-    .pin div {
-      @apply bg-[var(--color-orange)];
-    }
-  }
-
-  &.outline-dark {
-    @apply bg-transparent text-[var(--color-black)];
-    @apply border border-[var(--color-darkgray)]/15;
 
     .pin div {
       @apply bg-[var(--color-orange)];

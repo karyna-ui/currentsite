@@ -1,0 +1,42 @@
+@use "functions" as *;
+
+@mixin size-font($ms, $ds, $ws) {
+  //  font-size: mobile-vw($ms);
+  font-size: $ms;
+
+  @include desktop {
+    font-size: $ds;
+  }
+
+  @include wide {
+    font-size: $ws;
+  }
+}
+
+@mixin title-h2 {
+  font-family: var(--font-geist);
+  @apply font-medium leading-[96%] tracking-[-3%];
+
+  @include size-font(32px, 56px, 68px);
+  @include desktop {
+    @apply font-black leading-[90%] tracking-normal;
+  }
+}
+
+@mixin title-h3 {
+  font-family: var(--font-geist);
+  @apply font-medium leading-[110%] tracking-[-3%];
+
+  @include size-font(20px, 48px, 60px);
+  @include desktop {
+    @apply font-black leading-[90%] tracking-normal;
+  }
+}
+
+.title-h2 {
+  @include title-h2;
+}
+
+.title-h3 {
+  @include title-h3;
+}

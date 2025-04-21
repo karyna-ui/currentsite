@@ -6,7 +6,7 @@ type ButtonProps = {
   type?: ButtonType;
 };
 
-export function Button({ label, type = ButtonType.CYAN }: ButtonProps) {
+export function Button({ label, type = ButtonType.PRIMARY }: ButtonProps) {
   return (
     <button className={`button ${type}`}>
       <div className="pin fill-a">
