@@ -2,11 +2,19 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "./src/**/*.{scss,sass}", // ✅ Tailwind will parse these files
+    "./src/**/*.{ts,tsx}", // your components
+    "./src/**/*.scss", // your SCSS files
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        cyan: "var(--color-cyan)",
+        lightpurple: "var(--color-lightpurple)",
+        orange: "var(--color-orange)",
+        black: "var(--color-black)",
+        white: "var(--color-white)",
+      },
+    },
   },
   plugins: [],
 };

@@ -9,7 +9,12 @@ type ButtonProps = {
 export function Button({ label, type = ButtonType.CYAN }: ButtonProps) {
   return (
     <button className={`button ${type}`}>
-      <div className="pin fill-a" />
+      <div className="pin fill-a">
+        <div />
+        <div />
+        <div />
+        <div />
+      </div>
       <span>{label}</span>
     </button>
   );

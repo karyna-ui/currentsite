@@ -5,15 +5,17 @@ $desktop: 800px;
 $wide: 1720px;
 
 @theme {
+  --color-black: #000000;
   --color-white: #ffffff;
   --color-lightgray: #eeeeee;
   --color-gray: #bbbbbb;
   --color-mediumgray: #888888;
   --color-darkgray: #1a1a1a;
-  --color-black: #000000;
+
   --color-purple: #5b25d4;
   --color-cyan: #40ffdd;
   --color-orange: #ff8400;
+  --color-lightpurple: #8040ff;
 
   --color-primary: var(--color-black);
   --color-secondary: var(--color-white);
@@ -38,6 +40,11 @@ $wide: 1720px;
   --spacer-small: 64px;
   --spacer-medium: 88px;
   --spacer-large: 120px;
+}
+
+.--config {
+  @apply bg-gray bg-lightgray bg-mediumgray bg-darkgray;
+  @apply bg-purple bg-cyan bg-orange bg-lightpurple;
 }
 
 @media (min-width: $desktop) {

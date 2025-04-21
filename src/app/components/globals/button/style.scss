@@ -1,16 +1,72 @@
 @use "tailwindcss";
 
 .button {
-  @apply relative flex items-center justify-center px-[32px];
-  @apply rounded-[6px] h-[40px] md:h-[56px];
-  @apply font-semibold text-[14px] md:text-[16px] select-none;
+  @apply relative flex items-center justify-center px-8 rounded-[6px] h-10 md:h-14;
+  @apply font-semibold text-sm md:text-base select-none;
 
   &.cyan {
-    @apply bg-[var(--color-cyan)] text-black;
+    @apply bg-[var(--color-cyan)] text-[var(--color-black)];
+
+    .pin div {
+      @apply bg-[var(--color-black)];
+    }
+  }
+
+  &.purple {
+    @apply bg-[var(--color-purple)] text-[var(--color-white)];
+
+    .pin div {
+      @apply bg-[var(--color-lightpurple)];
+    }
+  }
+
+  &.white {
+    @apply bg-[var(--color-white)] text-[var(--color-black)];
+
+    .pin div {
+      @apply bg-[var(--color-orange)];
+    }
+  }
+
+  &.outline-light {
+    @apply bg-transparent text-[var(--color-white)];
+    @apply border border-[var(--color-lightgray)]/10;
+
+    .pin div {
+      @apply bg-[var(--color-orange)];
+    }
+  }
+
+  &.outline-dark {
+    @apply bg-transparent text-[var(--color-black)];
+    @apply border border-[var(--color-darkgray)]/15;
+
+    .pin div {
+      @apply bg-[var(--color-orange)];
+    }
   }
 
   .pin {
-    @apply p-[10px];
+    @apply absolute p-[10px] left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+
+    > div {
+      @apply absolute w-[3px] h-[4.5px];
+
+      &:nth-child(1) {
+        @apply left-0 top-0;
+      }
+      &:nth-child(2) {
+        @apply right-0 top-0;
+      }
+      &:nth-child(3) {
+        @apply left-0 bottom-0;
+      }
+      &:nth-child(4) {
+        @apply right-0 bottom-0;
+      }
+    }
   }
 
   span {
