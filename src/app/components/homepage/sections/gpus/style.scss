@@ -1,0 +1,14 @@
+@use '../../../../../styles/functions' as *;
+
+.gpus-section {
+  row-gap: 24px;
+
+  @include mobile {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feature-card-stack {
+    grid-column: 2 / span 14;
+  }
+}

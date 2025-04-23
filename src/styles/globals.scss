@@ -3,6 +3,7 @@
 @use "layout";
 @use "utils";
 @use "lenis";
+@use "functions";
 
 html {
   @apply bg-secondary text-primary;

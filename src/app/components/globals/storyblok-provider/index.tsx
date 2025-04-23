@@ -1,10 +1,10 @@
 "use client";
 import { storyblokInit, apiPlugin } from "@storyblok/react/rsc";
 
-storyblokInit({
-  accessToken: "your_preview_token",
-  use: [apiPlugin],
-});
+// storyblokInit({
+//   accessToken: process.env.STORYBLOK_ACCESS_TOKEN,
+//   use: [apiPlugin],
+// });
 
 export default function StoryblokProvider({
   children,

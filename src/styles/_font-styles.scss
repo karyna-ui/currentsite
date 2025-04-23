@@ -27,7 +27,7 @@
   font-family: var(--font-geist);
   @apply font-medium leading-[110%] tracking-[-3%];
 
-  @include size-font(20px, 48px, 60px);
+  @include size-font(20px, 28px, 28px);
   @include desktop {
     @apply font-black leading-[90%] tracking-normal;
   }
