@@ -5,6 +5,7 @@ import { Geist } from "next/font/google";
 import GSAP from "@/libs/gsap";
 import StoryblokProvider from "./components/globals/storyblok-provider";
 import { Wrapper } from "./components/globals/wrapper";
+import { Header } from "./components/site/_/header";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -27,6 +28,7 @@ export default function RootLayout({
       <html lang="en" data-theme="dark">
         <GSAP scrollTrigger={true} />
         <body className={`${geistSans.variable} antialiased`}>
+          <Header />
           <Wrapper>{children}</Wrapper>
         </body>
       </html>

@@ -37,6 +37,9 @@
       ) / var(--layout-columns-count)
   );
 
+  --spacer-xxs: 4px;
+  --spacer-xs: 8px;
+
   --spacer-small: 64px;
   --spacer-medium: 88px;
   --spacer-large: 120px;
@@ -70,6 +73,8 @@
 }
 
 .-- {
+  gap: var(--spacer-xxs);
+  gap: var(--spacer-xs);
   @apply bg-gray bg-lightgray bg-mediumgray bg-darkgray;
   @apply bg-purple bg-cyan bg-orange bg-lightpurple;
 }

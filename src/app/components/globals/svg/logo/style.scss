@@ -1,0 +1,9 @@
+@use "tailwindcss";
+
+[data-theme="light"] {
+  .svg-logo {
+    path {
+      @apply fill-black;
+    }
+  }
+}
