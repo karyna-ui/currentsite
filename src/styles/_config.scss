@@ -62,13 +62,13 @@
 // Theme
 [data-theme="light"] {
   --color-primary: var(--color-black);
-  --color-secondary: var(--color-white);
+  --color-secondary: var(--color-lightgray);
   --color-contrast: var(--color-purple);
 }
 
 [data-theme="dark"] {
   --color-primary: var(--color-white);
-  --color-secondary: var(--color-black);
+  --color-secondary: var(--color-darkgray);
   --color-contrast: var(--color-cyan);
 }
 
