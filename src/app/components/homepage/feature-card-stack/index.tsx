@@ -1,3 +1,4 @@
+"use client"
 import './style.scss'
 import Image from "next/image"
 
@@ -10,6 +11,9 @@ export function FeatureCardStack({
   length,
   index,
 }: FeatureCardStackProps) {
+
+  const isDesktop = window.innerWidth > 800
+
   return (
     <div className="feature-card-stack">
       <span>{index + 1}/{length}</span>
@@ -20,8 +24,8 @@ export function FeatureCardStack({
       <div className="image-wrapper">
         <Image
           src={'/'}
-          width={657}
-          height={532}
+          width={isDesktop ? 657 : 343}
+          height={isDesktop ? 532 : 204}
           alt=""
         />
       </div>
