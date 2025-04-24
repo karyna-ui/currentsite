@@ -39,6 +39,11 @@
 
   --spacer-xxs: 4px;
   --spacer-xs: 8px;
+  --spacer-s: 16px;
+  --spacer-m: 24px;
+  --spacer-l: 32px;
+  --spacer-xl: 40px;
+  --spacer-xxl: 48px;
 
   --spacer-small: 64px;
   --spacer-medium: 88px;
@@ -75,6 +80,11 @@
 .-- {
   gap: var(--spacer-xxs);
   gap: var(--spacer-xs);
+  gap: var(--spacer-s);
+  gap: var(--spacer-m);
+  gap: var(--spacer-l);
+  gap: var(--spacer-xl);
+  gap: var(--spacer-xxl);
   @apply bg-gray bg-lightgray bg-mediumgray bg-darkgray;
   @apply bg-purple bg-cyan bg-orange bg-lightpurple;
 }
