@@ -17,8 +17,12 @@
 }
 
 .button {
-  @apply relative flex items-center justify-center px-8 rounded-[6px] h-10 md:h-14;
-  @apply font-semibold text-sm md:text-base select-none;
+  @apply relative flex items-center justify-center px-[var(--spacer-l)] rounded-[6px] h-[40px] md:h-[56px];
+  @apply font-semibold text-sm md:text-base select-none cursor-pointer;
+
+  &.small {
+    @apply md:h-[48px];
+  }
 
   &.primary {
     @apply bg-[var(--color-cyan)] text-[var(--color-black)];
@@ -60,7 +64,19 @@
     }
   }
 
-  span {
-    @apply inline-block;
+  .content {
+    position: relative;
+
+    span {
+      @apply relative inline-block whitespace-nowrap;
+
+      &:nth-child(1) {
+        @apply opacity-0;
+      }
+
+      &:nth-child(2) {
+        @apply absolute left-0 top-0;
+      }
+    }
   }
 }

@@ -1,15 +1,20 @@
 "use client";
 
-const useTheme = () => {
-  const toggleTheme = () => {
-    const current =
-      document.documentElement.getAttribute("data-theme") || "light";
-    const next = current === "light" ? "dark" : "light";
+import { useEffect, useState } from "react";
 
-    document.documentElement.setAttribute("data-theme", next);
+const useTheme = () => {
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
   };
 
-  return { toggleTheme };
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  return { theme, toggleTheme };
 };
 
 export default useTheme;

@@ -37,6 +37,14 @@
       ) / var(--layout-columns-count)
   );
 
+  --spacer-xxs: 4px;
+  --spacer-xs: 8px;
+  --spacer-s: 16px;
+  --spacer-m: 24px;
+  --spacer-l: 32px;
+  --spacer-xl: 40px;
+  --spacer-xxl: 48px;
+
   --spacer-small: 64px;
   --spacer-medium: 88px;
   --spacer-large: 120px;
@@ -59,17 +67,24 @@
 // Theme
 [data-theme="light"] {
   --color-primary: var(--color-black);
-  --color-secondary: var(--color-white);
+  --color-secondary: var(--color-lightgray);
   --color-contrast: var(--color-purple);
 }
 
 [data-theme="dark"] {
   --color-primary: var(--color-white);
-  --color-secondary: var(--color-black);
+  --color-secondary: var(--color-darkgray);
   --color-contrast: var(--color-cyan);
 }
 
 .-- {
+  gap: var(--spacer-xxs);
+  gap: var(--spacer-xs);
+  gap: var(--spacer-s);
+  gap: var(--spacer-m);
+  gap: var(--spacer-l);
+  gap: var(--spacer-xl);
+  gap: var(--spacer-xxl);
   @apply bg-gray bg-lightgray bg-mediumgray bg-darkgray;
   @apply bg-purple bg-cyan bg-orange bg-lightpurple;
 }

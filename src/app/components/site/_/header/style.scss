@@ -1,0 +1,45 @@
+@use "tailwindcss";
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.header {
+  @apply relative top-0 left-0 w-full h-[56px] md:h-[62px];
+  @apply flex items-center justify-between;
+
+  &__gradient {
+    @apply absolute top-0 left-0 w-full h-[2px];
+
+    background: linear-gradient(
+      90deg,
+      #35de9c 0%,
+      #5527de 16.67%,
+      #ed3234 33.33%,
+      #e7b044 50%,
+      #fff727 66.67%,
+      #ffffff 83.33%,
+      #35de9c 100%
+    );
+    background-size: 200% 100%;
+    animation: gradient 20s linear infinite;
+  }
+
+  .layout-block {
+    @apply flex items-center justify-between pt-[2px];
+  }
+
+  .actions {
+    @apply flex items-center gap-[var(--spacer-xxs)];
+  }
+
+  .svg-logo {
+    @apply w-[116px] md:w-[160px];
+  }
+}
+/* gradient bar */
