@@ -1,5 +1,5 @@
 "use client";
-import { storyblokInit, apiPlugin } from "@storyblok/react/rsc";
+// import { storyblokInit, apiPlugin } from "@storyblok/react/rsc";
 
 // storyblokInit({
 //   accessToken: process.env.STORYBLOK_ACCESS_TOKEN,

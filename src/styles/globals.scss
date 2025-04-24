@@ -8,3 +8,15 @@
 html {
   @apply bg-secondary text-primary;
 }
+
+::selection {
+  @apply bg-contrast text-secondary;
+}
+
+::-moz-selection {
+  @apply bg-contrast text-secondary;
+}
+
+h1 {
+  @include font-styles.h1;
+}

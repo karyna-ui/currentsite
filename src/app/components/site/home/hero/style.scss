@@ -1,4 +1,6 @@
-@use "tailwindcss";
+@reference "tailwindcss";
 
 .home-hero {
+  @apply py-[var(--spacer-small)];
+  //padding: var(--spacer-small) 0;
 }

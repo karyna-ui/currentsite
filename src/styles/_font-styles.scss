@@ -13,30 +13,11 @@
   }
 }
 
-@mixin title-h2 {
-  font-family: var(--font-geist);
-  @apply font-medium leading-[96%] tracking-[-3%];
-
-  @include size-font(32px, 56px, 68px);
-  @include desktop {
-    @apply font-black leading-[90%] tracking-normal;
-  }
-}
-
-@mixin title-h3 {
-  font-family: var(--font-geist);
-  @apply font-medium leading-[110%] tracking-[-3%];
-
-  @include size-font(20px, 28px, 28px);
-  @include desktop {
-    @apply font-black leading-[90%] tracking-normal;
-  }
-}
-
-.title-h2 {
-  @include title-h2;
-}
-
-.title-h3 {
-  @include title-h3;
+@mixin h1 {
+  font-family: var(--font-kh);
+  line-height: 0.8;
+  letter-spacing: -2%;
+  text-transform: uppercase;
+  font-weight: 400;
+  @include size-font(44px, 128px, 128px);
 }

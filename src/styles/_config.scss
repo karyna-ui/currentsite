@@ -2,8 +2,8 @@
 @use "variables" as *;
 
 @theme {
-  --desktop: 800px;
-  --wide: 1720px;
+  --desktop: variables.$desktop;
+  --wide: variables.$wide;
 
   --color-black: #000000;
   --color-white: #ffffff;
@@ -23,20 +23,10 @@
 
   --breakpoint-md: $desktop;
   --breakpoint-xl: $wide;
+  --spacing: 8px;
+}
 
-  --spacing: 0px;
-  --layout-columns-count: 8;
-  --layout-columns-gap: 8px;
-  --layout-margin: 16px;
-
-  --layout-width: calc(100vw - (2 * var(--layout-margin)));
-  --layout-column-width: calc(
-    (
-        var(--layout-width) -
-          ((var(--layout-columns-count) - 1) * var(--layout-columns-gap))
-      ) / var(--layout-columns-count)
-  );
-
+:root {
   --spacer-xxs: 4px;
   --spacer-xs: 8px;
   --spacer-s: 16px;
@@ -45,11 +35,25 @@
   --spacer-xl: 40px;
   --spacer-xxl: 48px;
 
-  --spacer-small: 64px;
-  --spacer-medium: 88px;
-  --spacer-large: 120px;
+  --layout-width: calc(100vw - (2 * var(--layout-margin)));
+  --layout-column-width: calc(
+    (
+        var(--layout-width) -
+          ((var(--layout-columns-count) - 1) * var(--layout-columns-gap))
+      ) / var(--layout-columns-count)
+  );
+}
 
-  --font-sans: var(--font-geist);
+@media (max-width: calc($desktop - 1px)) {
+  :root {
+    --layout-columns-count: 8;
+    --layout-columns-gap: 8px;
+    --layout-margin: 16px;
+
+    --spacer-small: 64px;
+    --spacer-medium: 88px;
+    --spacer-large: 120px;
+  }
 }
 
 @media (min-width: $desktop) {
