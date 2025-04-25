@@ -1,0 +1,15 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_10981_13005)">
+<circle cx="12" cy="3.75" r="2.5" stroke="#EEEEEE"/>
+<circle cx="3" cy="20.25" r="2.5" stroke="#EEEEEE"/>
+<circle cx="3" cy="3" r="2.5" transform="matrix(1 0 0 -1 18 23.25)" stroke="#EEEEEE"/>
+<line x1="7.64734" y1="20.4716" x2="16.354" y2="20.4716" stroke="#EEEEEE"/>
+<line x1="4.73996" y1="15.8298" x2="9.09329" y2="8.28964" stroke="#EEEEEE"/>
+<line y1="-0.5" x2="8.70667" y2="-0.5" transform="matrix(-0.5 -0.866025 -0.866025 0.5 18.827 16.0798)" stroke="#EEEEEE"/>
+</g>
+<defs>
+<clipPath id="clip0_10981_13005">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -5,11 +5,6 @@
 
   &__marquee {
     @apply relative flex flex-col gap-2;
-    &::before,
-    &::after {
-      @apply absolute top-0 z-10 h-full w-[200px] pointer-events-none;
-      content: "";
-    }
 
     &--item {
       @apply relative h-[82px] md:h-[120px];
@@ -28,6 +23,21 @@
       .inner {
         @apply gap-2;
       }
+    }
+  }
+
+  &__content {
+    @apply relative py-[var(--spacer-small)] md:py-[var(--spacer-medium)];
+
+    h2 {
+      @apply col-span-full md:col-span-10 md:col-start-4 text-center;
+      @apply max-w-[820px] mx-auto;
+    }
+  }
+
+  &__links {
+    > * {
+      @apply col-span-full md:col-span-4;
     }
   }
 }

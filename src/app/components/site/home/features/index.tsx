@@ -1,4 +1,5 @@
 "use client";
+import { IconLink } from "@/app/components/common/icon-link";
 import { Marquee } from "@/app/components/globals/marquee";
 import Image from "next/image";
 import "./style.scss";
@@ -50,6 +51,19 @@ export function HomeFeatures() {
               </span>
             ))}
           </Marquee>
+        ))}
+      </div>
+      <div className="home-features__content">
+        <div className="layout-grid">
+          <h2 className="t-h2">
+            Hyperbolic is the <span className="hl">infrastructure</span>{" "}
+            powering the world&apos;s leading AI projects
+          </h2>
+        </div>
+      </div>
+      <div className="home-features__links layout-grid">
+        {[...Array(2)].map((_, i) => (
+          <IconLink key={i} href="#" />
         ))}
       </div>
     </section>

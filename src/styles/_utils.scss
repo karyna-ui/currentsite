@@ -14,3 +14,17 @@
 .fill-r {
   @include fill(relative);
 }
+
+// Project Specific
+
+.bg-fill-dark-5 {
+  @apply bg-lightgray/5;
+}
+
+.border-dark-15 {
+  @apply border-1 border-lightgray/15;
+}
+
+.border-light-15 {
+  @apply border-1 border-darkgray/15;
+}

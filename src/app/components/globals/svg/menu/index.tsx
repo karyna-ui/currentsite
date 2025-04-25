@@ -1,12 +1,13 @@
 "use client";
-import useTheme from "@/hooks/useTheme";
+import { ThemeContext } from "@/hooks/ThemeProvider";
 import { TDuration, TEase } from "@/libs/types/gsap";
 import gsap from "gsap/all";
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import "./style.scss";
 
 export function Menu() {
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme, theme } = useContext(ThemeContext);
+
   const r1 = useRef<SVGRectElement>(null);
   const r2 = useRef<SVGRectElement>(null);
   const c1 = useRef<SVGRectElement>(null);

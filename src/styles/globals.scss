@@ -34,3 +34,11 @@ h1 {
 .p-m {
   @include font-styles.p-m;
 }
+
+.t-h2 {
+  @include font-styles.tH2;
+}
+
+.hl {
+  @apply text-contrast;
+}

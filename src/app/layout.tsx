@@ -3,6 +3,7 @@ import GSAP from "@/libs/gsap";
 import "@/styles/globals.scss";
 import type { Metadata } from "next";
 
+import { ThemeProvider } from "@/hooks/ThemeProvider";
 import StoryblokProvider from "./components/globals/storyblok-provider";
 import { Wrapper } from "./components/globals/wrapper";
 import { Header } from "./components/site/_/header";
@@ -19,13 +20,15 @@ export default function RootLayout({
 }>) {
   return (
     <StoryblokProvider>
-      <html lang="en" data-theme="dark">
-        <GSAP scrollTrigger={true} />
-        <body className={`antialiased ${geist.variable} ${kh.variable}`}>
-          <Header />
-          <Wrapper>{children}</Wrapper>
-        </body>
-      </html>
+      <ThemeProvider>
+        <html lang="en" data-theme="dark">
+          <GSAP scrollTrigger={true} />
+          <body className={`antialiased ${geist.variable} ${kh.variable}`}>
+            <Header />
+            <Wrapper>{children}</Wrapper>
+          </body>
+        </html>
+      </ThemeProvider>
     </StoryblokProvider>
   );
 }

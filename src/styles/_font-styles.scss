@@ -39,3 +39,10 @@
   letter-spacing: -1%;
   @include size-font(16px, 20px, 20px);
 }
+
+@mixin tH2 {
+  font-family: var(--font-geist);
+  font-weight: 900;
+  line-height: 0.9;
+  @include size-font(32px, 56px, 56px);
+}

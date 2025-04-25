@@ -1,0 +1,14 @@
+@reference "tailwindcss";
+@source "@/styles/_config.scss";
+
+.icon-link {
+  @apply flex items-start gap-2;
+
+  &__icon {
+    @apply w-[36px] md:w-[48px] rounded-[4px] aspect-square flex justify-center items-center;
+
+    .vector-graphic {
+      @apply w-[16px] md:w-[24px] aspect-square bg-[var(--purple)] dark:bg-[var(--white)];
+    }
+  }
+}

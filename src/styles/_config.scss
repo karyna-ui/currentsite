@@ -1,8 +1,5 @@
 @use "tailwindcss";
 @use "variables";
-// Tailwind Variables
-
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
   --color-black: var(--black);
