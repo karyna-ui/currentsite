@@ -1,3 +1,4 @@
+@use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
 @keyframes gradient {
@@ -10,8 +11,12 @@
 }
 
 .header {
-  @apply fixed top-0 left-0 w-full h-[56px] md:h-[62px];
+  @apply fixed top-0 left-0 w-full h-[56px];
   @apply flex items-center justify-between z-50;
+
+  @include desktop {
+    @apply h-[62px];
+  }
 
   &__gradient {
     @apply absolute top-0 left-0 w-full h-[2px];
@@ -39,7 +44,11 @@
   }
 
   .svg-logo {
-    @apply w-[116px] md:w-[160px];
+    @apply w-[116px];
+
+    @include desktop {
+      @apply w-[160px];
+    }
   }
 }
 /* gradient bar */

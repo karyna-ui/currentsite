@@ -26,7 +26,7 @@ export function Button({
     if (textRef.current) {
       tl.current?.progress(0).play();
       gsap.to(textRef.current, {
-        duration: TDuration.SHORT,
+        duration: TDuration.MEDIUM,
         scrambleText: {
           text: label,
           chars: SYMBOLS,

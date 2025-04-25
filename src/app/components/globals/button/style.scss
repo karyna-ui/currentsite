@@ -1,3 +1,4 @@
+@use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
 [data-theme="light"] {
@@ -6,7 +7,7 @@
       @apply bg-[var(--color-purple)] text-[var(--color-white)];
 
       .pin div {
-        @apply bg-[var(--color-lightpurple)];
+        @apply bg-[var(--lightpurple)];
       }
     }
     &.secondary {
@@ -17,11 +18,17 @@
 }
 
 .button {
-  @apply relative flex items-center justify-center px-4 md:px-8 rounded-[6px] h-[40px] md:h-[56px];
-  @apply font-semibold text-sm md:text-base select-none cursor-pointer;
+  @apply relative flex items-center justify-center px-4 rounded-[6px] h-[40px];
+  @apply font-semibold text-sm select-none cursor-pointer;
+
+  @include desktop {
+    @apply h-[56px] text-base;
+  }
 
   &.small {
-    @apply md:h-[48px];
+    @include desktop {
+      @apply h-[48px];
+    }
   }
 
   &.primary {

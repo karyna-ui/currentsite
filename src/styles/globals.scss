@@ -35,6 +35,10 @@ h1 {
   @include font-styles.p-m;
 }
 
+.p-s {
+  @include font-styles.p-s;
+}
+
 .t-h2 {
   @include font-styles.tH2;
 }

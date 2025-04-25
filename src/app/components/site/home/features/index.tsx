@@ -62,7 +62,7 @@ export function HomeFeatures() {
         </div>
       </div>
       <div className="home-features__links layout-grid">
-        {[...Array(2)].map((_, i) => (
+        {[...Array(4)].map((_, i) => (
           <IconLink key={i} href="#" />
         ))}
       </div>

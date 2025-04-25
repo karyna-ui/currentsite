@@ -1,7 +1,11 @@
 @use "tailwindcss";
-@use "variables";
+// @use "variables";
 
 @theme {
+  --breakpoint-sm: 520px;
+  --breakpoint-md: 800px;
+  --breakpoint-xl: 1720px;
+
   --color-black: var(--black);
   --color-white: var(--white);
   --color-lightgray: var(--lightgray);
@@ -25,10 +29,6 @@
   --spacing-16: var(--spacing-16);
   --spacing-24: var(--spacing-24);
   --spacing-32: var(--spacing-32);
-
-  --breakpoint-sm: 520px;
-  --breakpoint-md: 800px;
-  --breakpoint-xl: 1720px;
 }
 
 .-- {

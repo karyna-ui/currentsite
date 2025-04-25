@@ -1,5 +1,10 @@
+@use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
 .svg-menu {
-  @apply w-[40px] md:w-[48px] cursor-pointer;
+  @apply w-[40px] cursor-pointer;
+
+  @include desktop {
+    @apply w-[48px];
+  }
 }

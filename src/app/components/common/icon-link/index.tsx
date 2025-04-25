@@ -24,7 +24,10 @@ export function IconLink({ href }: IconLinkProps) {
         <VectorGraphic svg="/images/svgs/placeholder-icon.svg" />
       </div>
       <div className="icon-link__text">
-        <p className="p-m hl">Link Text</p>
+        <p className="p-m hl">Serverless Inference</p>
+        <p className="p-s">
+          Access latest state-of-the-art AI models in one click
+        </p>
       </div>
     </A>
   );

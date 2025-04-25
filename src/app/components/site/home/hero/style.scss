@@ -1,3 +1,4 @@
+@use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
 .home-hero {
@@ -24,26 +25,48 @@
     @apply col-span-full;
 
     span {
-      @apply w-full whitespace-nowrap col-span-full md:last:col-start-2;
+      @apply w-full whitespace-nowrap col-span-full;
+
+      @include desktop {
+        &:last-child {
+          @apply col-start-2;
+        }
+      }
 
       &:nth-child(2) {
-        @apply text-center md:text-left;
+        @apply text-center;
+
+        @include desktop {
+          @apply text-left;
+        }
       }
 
       &:nth-child(3) {
-        @apply text-right md:text-left;
+        @apply text-right;
+
+        @include desktop {
+          @apply text-left;
+        }
       }
     }
   }
 
   &__content {
-    @apply relative md:col-start-2 col-span-full md:w-[400px] mt-[24px];
+    @apply relative col-span-full mt-[24px];
+
+    @include desktop {
+      @apply w-[400px] col-start-2;
+    }
 
     > div {
       @apply flex flex-col gap-[24px];
 
       p {
-        @apply text-[var(--color-darkgray-65)] dark:text-[var(--color-gray)];
+        @apply text-[var(--darkgray-65)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
       }
     }
   }

@@ -14,7 +14,7 @@ export function Header() {
         </div>
         <div>
           <div className="actions">
-            <Button label="Label" type={ButtonType.PRIMARY} small />
+            <Button label="Label" type={ButtonType.PURPLE} small />
             <Menu />
           </div>
         </div>

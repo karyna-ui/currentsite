@@ -1,14 +1,30 @@
+@use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
-@source "@/styles/_config.scss";
 
 .icon-link {
-  @apply flex items-start gap-2;
+  @apply flex items-start gap-2 mb-2;
+
+  @include desktop {
+    @apply mb-0;
+  }
 
   &__icon {
-    @apply w-[36px] md:w-[48px] rounded-[4px] aspect-square flex justify-center items-center;
+    @apply w-[36px] rounded-[4px] shrink-0 aspect-square flex justify-center items-center;
+
+    @include desktop {
+      @apply w-[48px];
+    }
 
     .vector-graphic {
-      @apply w-[16px] md:w-[24px] aspect-square bg-[var(--purple)] dark:bg-[var(--white)];
+      @apply w-[16px] aspect-square bg-[var(--purple)];
+
+      @include desktop {
+        @apply w-[24px];
+      }
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-[var(--white)];
+      }
     }
   }
 }
