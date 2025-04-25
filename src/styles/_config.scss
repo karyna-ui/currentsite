@@ -1,94 +1,35 @@
 @use "tailwindcss";
-@use "variables" as *;
-
+@use "variables";
+// Tailwind Variables
 @theme {
-  --desktop: variables.$desktop;
-  --wide: variables.$wide;
+  --color-black: var(--color-black);
+  --color-white: var(--color-white);
+  --color-lightgray: var(--color-lightgray);
+  --color-gray: var(--color-gray);
+  --color-mediumgray: var(--color-mediumgray);
+  --color-darkgray: var(--color-darkgray);
 
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-lightgray: #eeeeee;
-  --color-gray: #bbbbbb;
-  --color-mediumgray: #888888;
-  --color-darkgray: #1a1a1a;
+  --color-purple: var(--color-purple);
+  --color-cyan: var(--color-cyan);
+  --color-orange: var(--color-orange);
+  --color-lightpurple: var(--color-lightpurple);
 
-  --color-purple: #5b25d4;
-  --color-cyan: #40ffdd;
-  --color-orange: #ff8400;
-  --color-lightpurple: #8040ff;
-
-  --color-primary: var(--color-black);
-  --color-secondary: var(--color-white);
-  --color-contrast: var(--color-purple);
-
-  --breakpoint-md: $desktop;
-  --breakpoint-xl: $wide;
-  --spacing: 8px;
-}
-
-:root {
-  --spacer-xxs: 4px;
-  --spacer-xs: 8px;
-  --spacer-s: 16px;
-  --spacer-m: 24px;
-  --spacer-l: 32px;
-  --spacer-xl: 40px;
-  --spacer-xxl: 48px;
-
-  --layout-width: calc(100vw - (2 * var(--layout-margin)));
-  --layout-column-width: calc(
-    (
-        var(--layout-width) -
-          ((var(--layout-columns-count) - 1) * var(--layout-columns-gap))
-      ) / var(--layout-columns-count)
-  );
-}
-
-@media (max-width: calc($desktop - 1px)) {
-  :root {
-    --layout-columns-count: 8;
-    --layout-columns-gap: 8px;
-    --layout-margin: 16px;
-
-    --spacer-small: 64px;
-    --spacer-medium: 88px;
-    --spacer-large: 120px;
-  }
-}
-
-@media (min-width: $desktop) {
-  :root {
-    --layout-columns-count: 16;
-    --layout-columns-gap: 16px;
-    --layout-margin: 24px;
-
-    --spacer-small: 88px;
-    --spacer-medium: 120px;
-    --spacer-large: 160px;
-  }
-}
-
-// Theme
-[data-theme="light"] {
   --color-primary: var(--color-black);
   --color-secondary: var(--color-lightgray);
   --color-contrast: var(--color-purple);
-}
 
-[data-theme="dark"] {
-  --color-primary: var(--color-white);
-  --color-secondary: var(--color-darkgray);
-  --color-contrast: var(--color-cyan);
+  --spacing-2: var(--spacing-2);
+  --spacing-4: var(--spacing-4);
+  --spacing-8: var(--spacing-8);
+  --spacing-16: var(--spacing-16);
+  --spacing-24: var(--spacing-24);
+  --spacing-32: var(--spacing-32);
+
+  --breakpoint-md: 800px;
+  --breakpoint-xl: 1720px;
 }
 
 .-- {
-  gap: var(--spacer-xxs);
-  gap: var(--spacer-xs);
-  gap: var(--spacer-s);
-  gap: var(--spacer-m);
-  gap: var(--spacer-l);
-  gap: var(--spacer-xl);
-  gap: var(--spacer-xxl);
   @apply bg-gray bg-lightgray bg-mediumgray bg-darkgray;
   @apply bg-purple bg-cyan bg-orange bg-lightpurple;
 }

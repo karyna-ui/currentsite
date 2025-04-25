@@ -1,3 +1,4 @@
+@use "root";
 @use "config";
 @use "font-styles";
 @use "layout";
@@ -19,4 +20,8 @@ html {
 
 h1 {
   @include font-styles.h1;
+}
+
+.p-m {
+  @include font-styles.p-m;
 }

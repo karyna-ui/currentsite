@@ -27,7 +27,7 @@ export function Orchestra() {
   if (!visible) return null;
 
   return (
-    <div className="fill-fixed">
+    <div className="fill-f pointer-events-none">
       <div className="layout-grid h-svh">
         {Array.from({ length: getColumnsCount() }).map((_, i) => (
           <div key={i} className="h-full bg-contrast/20"></div>

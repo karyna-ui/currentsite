@@ -1,6 +1,22 @@
+@use "@/styles/_config.scss";
 @reference "tailwindcss";
 
 .home-hero {
-  @apply py-[var(--spacer-small)];
-  //padding: var(--spacer-small) 0;
+  @apply relative py-[var(--spacer-small)];
+
+  &__title {
+    @apply col-span-full;
+
+    span {
+      @apply whitespace-nowrap col-span-full md:last:col-start-2;
+    }
+  }
+
+  &__content {
+    @apply relative md:col-start-2 col-span-full md:w-[400px] mt-[24px];
+
+    > div {
+      @apply flex flex-col gap-[24px];
+    }
+  }
 }

@@ -17,7 +17,7 @@
 }
 
 .button {
-  @apply relative flex items-center justify-center px-[var(--spacer-l)] rounded-[6px] h-[40px] md:h-[56px];
+  @apply relative flex items-center justify-center px-8 rounded-[6px] h-[40px] md:h-[56px];
   @apply font-semibold text-sm md:text-base select-none cursor-pointer;
 
   &.small {
@@ -29,6 +29,14 @@
 
     .pin div {
       @apply bg-[var(--color-black)];
+    }
+  }
+
+  &.purple {
+    @apply bg-[var(--color-purple)] text-[var(--color-white)];
+
+    .pin div {
+      @apply bg-[var(--color-lightpurple)];
     }
   }
 
