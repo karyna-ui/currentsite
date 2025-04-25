@@ -1,5 +1,5 @@
 @reference "tailwindcss";
 
 .svg-menu {
-  @apply cursor-pointer;
+  @apply w-[40px] md:w-[48px] cursor-pointer;
 }

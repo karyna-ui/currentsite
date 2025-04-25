@@ -1,7 +1,7 @@
 "use client";
-import { useWindowSize } from "@uidotdev/usehooks";
-import { useEffect, useState } from "react";
 
+import { useWindowSize } from "@reactuses/core";
+import { useEffect, useState } from "react";
 import "./style.scss";
 
 export function Orchestra() {

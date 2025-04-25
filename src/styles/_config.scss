@@ -1,6 +1,9 @@
 @use "tailwindcss";
 @use "variables";
 // Tailwind Variables
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
 @theme {
   --color-black: var(--color-black);
   --color-white: var(--color-white);
@@ -25,6 +28,7 @@
   --spacing-24: var(--spacing-24);
   --spacing-32: var(--spacing-32);
 
+  --breakpoint-sm: 520px;
   --breakpoint-md: 800px;
   --breakpoint-xl: 1720px;
 }

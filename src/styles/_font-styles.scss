@@ -1,8 +1,18 @@
+@use "sass:math";
 @use "functions" as *;
 
-@mixin size-font($ms, $ds, $ws) {
-  //  font-size: mobile-vw($ms);
-  font-size: $ms;
+@function mobile-vw($pixels, $base-vw: 400) {
+  $px: math.div($pixels, $base-vw);
+  $perc: math.div($px, 1px);
+  @return calc($perc * 100vw);
+}
+
+@mixin size-font($ms, $ds, $ws, $scalable: false) {
+  @if $scalable {
+    font-size: mobile-vw($ms);
+  } @else {
+    font-size: $ms;
+  }
 
   @include desktop {
     font-size: $ds;
@@ -15,11 +25,11 @@
 
 @mixin h1 {
   font-family: var(--font-kh);
-  line-height: 0.75;
+  line-height: 0.8;
   letter-spacing: -2%;
   text-transform: uppercase;
   font-weight: 400;
-  @include size-font(44px, 128px, 128px);
+  @include size-font(44px, 128px, 128px, true);
 }
 
 @mixin p-m {

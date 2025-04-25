@@ -1,4 +1,6 @@
+"use client";
 import { Button } from "@/app/components/globals/button";
+import { Marquee } from "@/app/components/globals/marquee";
 import { ButtonType } from "@/libs/types/const";
 import "./style.scss";
 
@@ -24,6 +26,14 @@ export function HomeHero() {
           </div>
         </div>
       </div>
+      <Marquee>
+        <h1>Lorem</h1>
+        <h1>ipsum</h1>
+        <h1>dolor</h1>
+        <h1>sit</h1>
+        <h1>amet</h1>
+        <h1>consectetur</h1>
+      </Marquee>
     </section>
   );
 }

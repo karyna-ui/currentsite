@@ -10,14 +10,14 @@
   },
   "dependencies": {
     "@storyblok/react": "^4.6.0",
-    "@uidotdev/usehooks": "^2.4.1-experimental.1",
     "gsap": "file:vendors/gsap-bonus.tgz",
     "hamo": "^1.0.0-dev.6",
     "lenis": "^1.2.3",
     "next": "15.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tempus": "^1.0.0-dev.10"
+    "tempus": "^1.0.0-dev.10",
+    "usehooks-ts": "^3.1.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

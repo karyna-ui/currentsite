@@ -2,13 +2,38 @@
 @reference "tailwindcss";
 
 .home-hero {
-  @apply relative py-[var(--spacer-small)];
+  @apply relative;
+
+  > .layout-grid {
+    @apply relative py-[var(--spacer-small)];
+    &::before,
+    &::after {
+      content: "";
+      @apply absolute w-[3px] h-[4.5px] bg-[var(--color-primary)];
+    }
+
+    &::before {
+      @apply left-0 bottom-0;
+    }
+
+    &::after {
+      @apply right-0 bottom-0;
+    }
+  }
 
   &__title {
     @apply col-span-full;
 
     span {
-      @apply whitespace-nowrap col-span-full md:last:col-start-2;
+      @apply w-full whitespace-nowrap col-span-full md:last:col-start-2;
+
+      &:nth-child(2) {
+        @apply text-center md:text-left;
+      }
+
+      &:nth-child(3) {
+        @apply text-right md:text-left;
+      }
     }
   }
 
@@ -17,6 +42,10 @@
 
     > div {
       @apply flex flex-col gap-[24px];
+
+      p {
+        @apply text-[var(--color-darkgray-65)] dark:text-[var(--color-gray)];
+      }
     }
   }
 }
