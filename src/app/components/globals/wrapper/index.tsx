@@ -1,6 +1,7 @@
 import { LenisOptions } from "lenis";
 import { Lenis } from "../lenis";
 import { Orchestra } from "../orchestra";
+import "./style.scss";
 
 export function Wrapper({
   children,

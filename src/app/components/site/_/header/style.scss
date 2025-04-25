@@ -10,8 +10,8 @@
 }
 
 .header {
-  @apply relative top-0 left-0 w-full h-[56px] md:h-[62px];
-  @apply flex items-center justify-between;
+  @apply fixed top-0 left-0 w-full h-[56px] md:h-[62px];
+  @apply flex items-center justify-between z-50;
 
   &__gradient {
     @apply absolute top-0 left-0 w-full h-[2px];

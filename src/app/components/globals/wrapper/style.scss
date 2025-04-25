@@ -1,0 +1,4 @@
+@reference "tailwindcss";
+.root {
+  @apply relative isolate mt-[var(--header-height)];
+}

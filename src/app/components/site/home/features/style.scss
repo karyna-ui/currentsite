@@ -5,6 +5,11 @@
 
   &__marquee {
     @apply relative flex flex-col gap-2;
+    &::before,
+    &::after {
+      @apply absolute top-0 z-10 h-full w-[200px] pointer-events-none;
+      content: "";
+    }
 
     &--item {
       @apply relative h-[82px] md:h-[120px];
@@ -18,6 +23,7 @@
 
     .marquee {
       @apply gap-2 mix-blend-exclusion;
+      mask-image: linear-gradient(to right, transparent, black, transparent);
 
       .inner {
         @apply gap-2;
