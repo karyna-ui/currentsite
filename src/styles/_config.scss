@@ -5,22 +5,23 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
-  --color-black: var(--color-black);
-  --color-white: var(--color-white);
-  --color-lightgray: var(--color-lightgray);
-  --color-gray: var(--color-gray);
-  --color-mediumgray: var(--color-mediumgray);
-  --color-darkgray: var(--color-darkgray);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-lightgray: var(--lightgray);
+  --color-gray: var(--gray);
+  --color-mediumgray: var(--mediumgray);
+  --color-darkgray: var(--darkgray);
 
-  --color-purple: var(--color-purple);
-  --color-cyan: var(--color-cyan);
-  --color-orange: var(--color-orange);
-  --color-lightpurple: var(--color-lightpurple);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+  --color-orange: var(--orange);
+  --color-lightpurple: var(--lightpurple);
 
-  --color-primary: var(--color-black);
-  --color-secondary: var(--color-lightgray);
-  --color-contrast: var(--color-purple);
+  --color-primary: var(--black);
+  --color-secondary: var(--lightgray);
+  --color-contrast: var(--purple);
 
+  --spacing: 8px;
   --spacing-2: var(--spacing-2);
   --spacing-4: var(--spacing-4);
   --spacing-8: var(--spacing-8);

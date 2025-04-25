@@ -17,7 +17,7 @@
 }
 
 .button {
-  @apply relative flex items-center justify-center px-8 rounded-[6px] h-[40px] md:h-[56px];
+  @apply relative flex items-center justify-center px-4 md:px-8 rounded-[6px] h-[40px] md:h-[56px];
   @apply font-semibold text-sm md:text-base select-none cursor-pointer;
 
   &.small {

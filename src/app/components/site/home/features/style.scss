@@ -1,0 +1,27 @@
+@reference "tailwindcss";
+
+.home-features {
+  @apply relative mt-[var(--spacer-min)];
+
+  &__marquee {
+    @apply relative flex flex-col gap-2;
+
+    &--item {
+      @apply relative h-[82px] md:h-[120px];
+      @apply flex justify-center items-center;
+      @apply border-1 border-[var(--lightgray)]/15 rounded-[8px];
+
+      img {
+        @apply mx-4 not-last-of-type:md:mx-8 w-auto max-h-[18px] md:max-h-[32px] flex-shrink-0 max-w-[none];
+      }
+    }
+
+    .marquee {
+      @apply gap-2 mix-blend-exclusion;
+
+      .inner {
+        @apply gap-2;
+      }
+    }
+  }
+}

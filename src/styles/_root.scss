@@ -1,17 +1,17 @@
 @use "variables";
 
 :root {
-  --color-cyan: #40ffdd;
-  --color-purple: #5b25d4;
-  --color-orange: #ff8400;
-  --color-lightpurple: #8040ff;
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-lightgray: #eeeeee;
-  --color-gray: #bbbbbb;
-  --color-mediumgray: #888888;
-  --color-darkgray: #1a1a1a;
-  --color-darkgray-65: rgba(26, 26, 26, 0.65);
+  --cyan: #40ffdd;
+  --purple: #5b25d4;
+  --orange: #ff8400;
+  --lightpurple: #8040ff;
+  --black: #000000;
+  --white: #ffffff;
+  --lightgray: #eeeeee;
+  --gray: #bbbbbb;
+  --mediumgray: #888888;
+  --darkgray: #1a1a1a;
+  --darkgray-65: rgba(26, 26, 26, 0.65);
 }
 
 :root {
@@ -19,6 +19,7 @@
   --layout-columns-gap: 8px;
   --layout-margin: 16px;
 
+  --spacer-min: 48px;
   --spacer-small: 64px;
   --spacer-medium: 88px;
   --spacer-large: 120px;

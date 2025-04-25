@@ -58,7 +58,7 @@ export function Marquee({
   useFrame(() => update(undefined, 16.67), 1); // 16.67ms is roughly one frame at 60fps
 
   return (
-    <div ref={ref} className="marquee">
+    <div ref={ref} className={`marquee ${reverse ? "reverse" : ""}`}>
       {[...Array(repeat)].map((_, i) => (
         <div
           ref={(el) => {
