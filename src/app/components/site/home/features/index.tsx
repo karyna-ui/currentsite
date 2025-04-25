@@ -47,7 +47,13 @@ export function HomeFeatures() {
           <Marquee key={i} repeat={4} reverse={i === 1}>
             {logos.map((logo, index) => (
               <span key={index} className="home-features__marquee--item">
-                <Image src={logo.src} alt={logo.alt} width={200} height={100} />
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={200}
+                  height={100}
+                  priority
+                />
               </span>
             ))}
           </Marquee>

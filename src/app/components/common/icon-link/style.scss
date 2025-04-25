@@ -8,6 +8,12 @@
     @apply mb-0;
   }
 
+  &:hover {
+    .hl {
+      @apply underline;
+    }
+  }
+
   &__icon {
     @apply w-[36px] rounded-[4px] shrink-0 aspect-square flex justify-center items-center;
 
@@ -24,6 +30,18 @@
 
       &:where([data-theme="dark"] *) {
         @apply bg-[var(--white)];
+      }
+    }
+  }
+
+  &__text {
+    @apply relative flex flex-col gap-1;
+
+    .p-s {
+      @apply text-[var(--darkgray)];
+
+      &:where([data-theme="dark"] *) {
+        @apply text-[var(--gray)];
       }
     }
   }
