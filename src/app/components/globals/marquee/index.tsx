@@ -1,7 +1,8 @@
 "use client";
 
-// import useBreakpoints from "@/hooks/useBreakpoints";
+import useBreakpoints from "@/hooks/useBreakpoints";
 import { useFrame } from "@/hooks/useFrame";
+import { useLenis } from "@/libs/lenis";
 import { ReactNode, useRef } from "react";
 import { useIntersectionObserver } from "usehooks-ts";
 import "./style.scss";
@@ -19,24 +20,31 @@ export function Marquee({
   speed = 0.02,
   reverse = false,
 }: MarqueeProps) {
-  // const { isDesktop } = useBreakpoints();
-
+  const isDesktop = useBreakpoints();
   const elementRef = useRef<HTMLDivElement[]>([]);
   const { isIntersecting, ref } = useIntersectionObserver({
     threshold: 0.5,
   });
 
+  const lenis = useLenis();
   const transform = useRef(0);
 
   const update = (_: unknown, delta: number) => {
     if (!isIntersecting) return;
     if (isNaN(transform.current)) transform.current = 0;
 
+    let adjSpeed = speed;
+    const velocity = lenis?.velocity || 0;
+
+    if (isDesktop) {
+      adjSpeed *= 1 + Math.abs(velocity / 10);
+    }
+
     let newTransform = transform.current;
     if (reverse) {
-      newTransform -= delta * speed;
+      newTransform -= delta * adjSpeed;
     } else {
-      newTransform += delta * speed;
+      newTransform += delta * adjSpeed;
     }
 
     const { width } = elementRef.current[0].getBoundingClientRect();
