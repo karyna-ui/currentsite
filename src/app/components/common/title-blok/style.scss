@@ -1,0 +1,45 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.title-blok {
+  @apply flex flex-col items-start align-bottom gap-2 max-w-[600px];
+
+  label {
+    @apply relative flex items-end gap-1 text-[var(--darkgray-65)];
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+
+      &::before {
+        @apply bg-[var(--gray)!important];
+      }
+    }
+
+    &::before {
+      content: "";
+      @apply relative w-[5px] h-[7px] bg-[var(--darkgray-65)];
+      @apply animate-pulse;
+    }
+  }
+
+  .t-h2 {
+    @apply text-balance;
+  }
+
+  .p-n {
+    @apply text-[var(--dark)];
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+    }
+
+    @include desktop {
+      @apply text-balance;
+    }
+  }
+
+  &__actions {
+    @apply flex items-center gap-3;
+  }
+}
+

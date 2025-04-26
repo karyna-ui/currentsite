@@ -2,5 +2,20 @@
 @reference "tailwindcss";
 
 .home-cards {
+  .title-blok {
+    @apply col-span-full col-start-1 py-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-span-8 col-start-9;
+    }
+  }
+
+  &__content {
+    .card {
+      @include desktop {
+        @apply col-span-14 col-start-2;
+      }
+    }
+  }
 }
 

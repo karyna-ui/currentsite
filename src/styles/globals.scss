@@ -3,6 +3,7 @@
 @use "font-styles";
 @use "layout";
 @use "utils";
+@use "animations";
 @use "lenis";
 @use "functions";
 
@@ -27,8 +28,18 @@ body {
   @apply bg-contrast text-secondary;
 }
 
-h1 {
+label,
+.label {
+  @include font-styles.label;
+}
+
+h1,
+.h1 {
   @include font-styles.h1;
+}
+
+.p-n {
+  @include font-styles.p-n;
 }
 
 .p-m {
@@ -43,6 +54,13 @@ h1 {
   @include font-styles.tH2;
 }
 
-.hl {
+.t-h3 {
+  @include font-styles.tH3;
+}
+
+.hl,
+u {
+  text-decoration: none !important;
   @apply text-contrast;
 }
+

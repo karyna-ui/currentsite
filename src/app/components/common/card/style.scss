@@ -1,0 +1,32 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.card {
+  @apply relative w-full h-auto rounded-[12px] backdrop-blur-sm;
+  @apply flex gap-2;
+
+  &:where([data-theme="dark"] *) {
+    @apply border-1 border-[var(--lightgray)]/15 bg-[var(--darkgray)]/75;
+  }
+
+  @include desktop {
+    @apply aspect-[16/10];
+  }
+
+  &__content {
+    @apply w-full grid grid-cols-7 flex-1 h-full items-center;
+
+    > div {
+      @apply flex flex-col gap-2;
+
+      @include desktop {
+        @apply col-start-2 col-span-5;
+      }
+    }
+  }
+
+  &__image {
+    @apply flex-1 h-full;
+  }
+}
+

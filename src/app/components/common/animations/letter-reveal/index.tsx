@@ -55,3 +55,4 @@ export function LetterReveal({ children }: { children: React.ReactNode }) {
     </LetterRevealContext.Provider>
   );
 }
+

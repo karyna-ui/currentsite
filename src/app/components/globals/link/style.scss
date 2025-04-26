@@ -1,0 +1,22 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.link {
+  @apply relative flex items-end gap-1 leading-[.8] whitespace-nowrap;
+
+  &::before {
+    content: "";
+    @apply relative w-[5px] h-[7px] bg-[var(--orange)];
+  }
+
+  span {
+    @apply relative inline-block;
+
+    &::after {
+      content: "";
+      @apply absolute w-full left-0 -bottom-1 h-[1px] mix-blend-exclusion;
+      background-image: url("/images/svgs/underline.svg");
+    }
+  }
+}
+

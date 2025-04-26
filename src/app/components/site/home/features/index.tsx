@@ -64,8 +64,8 @@ export function HomeFeatures() {
         <div className="layout-grid">
           <LetterReveal>
             <h2 className="t-h2">
-              Hyperbolic is the <span className="hl">infrastructure</span>{" "}
-              powering the world&apos;s leading AI projects
+              Hyperbolic is the <u>infrastructure</u> powering the world&apos;s
+              leading AI projects
             </h2>
           </LetterReveal>
         </div>

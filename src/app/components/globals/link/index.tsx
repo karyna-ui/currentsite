@@ -1,0 +1,20 @@
+"use client";
+import { HTMLAttributes } from "react";
+import { A } from "../a-div";
+import "./style.scss";
+
+type LinkProps = {
+  href?: string;
+  children?: React.ReactNode;
+} & HTMLAttributes<HTMLElement>;
+
+export function Link({ href, children, ...rest }: LinkProps) {
+  return (
+    <A href={href}>
+      <div className="link p-s">
+        <span>{children}</span>
+      </div>
+    </A>
+  );
+}
+

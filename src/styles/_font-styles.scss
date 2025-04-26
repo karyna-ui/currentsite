@@ -23,6 +23,13 @@
   }
 }
 
+@mixin label {
+  font-family: var(--font-kh);
+  font-weight: 400;
+  line-height: 0.8;
+  @include size-font(12px, 12px, 12px);
+}
+
 @mixin h1 {
   font-family: var(--font-kh);
   line-height: 0.8;
@@ -30,6 +37,13 @@
   text-transform: uppercase;
   font-weight: 400;
   @include size-font(44px, 128px, 128px, true);
+}
+
+@mixin p-n {
+  font-family: var(--font-geist);
+  font-weight: 400;
+  line-height: 1.3;
+  @include size-font(14px, 16px, 16px);
 }
 
 @mixin p-m {
@@ -50,6 +64,14 @@
 @mixin tH2 {
   font-family: var(--font-geist);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 1;
   @include size-font(32px, 56px, 56px);
 }
+
+@mixin tH3 {
+  font-family: var(--font-geist);
+  font-weight: 900;
+  line-height: 0.9;
+  @include size-font(20px, 28px, 28px);
+}
+

@@ -52,7 +52,7 @@
   }
 
   &__content {
-    @apply relative col-span-full mt-[24px];
+    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
 
     @include desktop {
       @apply w-[400px] col-start-2;

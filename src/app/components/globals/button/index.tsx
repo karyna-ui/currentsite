@@ -3,18 +3,21 @@ import { ButtonType } from "@/libs/types/const";
 import { TDuration, TEase } from "@/libs/types/gsap";
 import gsap from "gsap/all";
 import { useEffect, useRef } from "react";
+import { A } from "../a-div";
 import "./style.scss";
 
 type ButtonProps = {
   label: string;
   type?: ButtonType;
   small?: boolean;
+  href?: string;
 };
 
 const SYMBOLS = " %&_#{}- 0192837465 ";
 
 export function Button({
   label,
+  href,
   type = ButtonType.PRIMARY,
   small = false,
 }: ButtonProps) {
@@ -53,24 +56,27 @@ export function Button({
   }, []);
 
   return (
-    <button
-      className={`button ${type} ${small ? "small" : ""}`}
-      onMouseEnter={handleMouseEnter}
-    >
-      <div className="pin fill-a">
-        {[...Array(4)].map((_, i) => (
-          <div
-            key={i}
-            ref={(el: HTMLDivElement | null) => {
-              if (el) pinsRef.current.push(el);
-            }}
-          />
-        ))}
-      </div>
-      <div className="content">
-        <span>{label}</span>
-        <span ref={textRef}>{label}</span>
-      </div>
-    </button>
+    <A href={href}>
+      <button
+        className={`button ${type} ${small ? "small" : ""}`}
+        onMouseEnter={handleMouseEnter}
+      >
+        <div className="pin fill-a">
+          {[...Array(4)].map((_, i) => (
+            <div
+              key={i}
+              ref={(el: HTMLDivElement | null) => {
+                if (el) pinsRef.current.push(el);
+              }}
+            />
+          ))}
+        </div>
+        <div className="content">
+          <span>{label}</span>
+          <span ref={textRef}>{label}</span>
+        </div>
+      </button>
+    </A>
   );
 }
+

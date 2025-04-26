@@ -40,9 +40,14 @@
     .p-s {
       @apply text-[var(--darkgray)];
 
+      @include desktop {
+        @apply text-balance;
+      }
+
       &:where([data-theme="dark"] *) {
         @apply text-[var(--gray)];
       }
     }
   }
 }
+
