@@ -5,7 +5,7 @@ import "./style.scss";
 
 export function HomeCards() {
   return (
-    <section className="home-cards bg-black">
+    <section className="home-cards ">
       <div className="home-cards__title layout-grid">
         <TitleBlok />
       </div>

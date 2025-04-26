@@ -12,6 +12,9 @@
 
   &__content {
     .card {
+      @apply relative col-span-full;
+      @apply not-first:absolute not-first:opacity-0;
+
       @include desktop {
         @apply col-span-14 col-start-2;
       }

@@ -2,31 +2,61 @@
 @reference "tailwindcss";
 
 .card {
-  @apply relative w-full h-auto rounded-[12px] backdrop-blur-sm;
-  @apply flex gap-2;
-
-  &:where([data-theme="dark"] *) {
-    @apply border-1 border-[var(--lightgray)]/15 bg-[var(--darkgray)]/75;
-  }
+  @apply relative grid-cols-14 w-full h-auto rounded-[12px] backdrop-blur-sm;
+  @apply pt-8 bg-[var(--white)] border-1  border-[var(--darkgray)]/15;
 
   @include desktop {
-    @apply aspect-[16/10];
+    @apply pt-0 aspect-[16/9];
+  }
+
+  &:where([data-theme="dark"] *) {
+    @apply border-[var(--lightgray)]/15 bg-[var(--darkgray)]/75;
   }
 
   &__content {
-    @apply w-full grid grid-cols-7 flex-1 h-full items-center;
+    @apply col-span-full w-full flex-1 h-full flex items-center px-4;
 
-    > div {
-      @apply flex flex-col gap-2;
+    @include desktop {
+      @apply col-start-2 col-span-5 grid-cols-7 align-middle px-0;
+    }
+
+    &__text {
+      @apply flex flex-col col-span-full gap-2;
 
       @include desktop {
         @apply col-start-2 col-span-5;
+      }
+
+      .p-n {
+        @apply text-[var(--darkgray)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--gray)];
+        }
+
+        @include desktop {
+          @apply text-balance;
+        }
       }
     }
   }
 
   &__image {
-    @apply flex-1 h-full;
+    @apply col-span-full h-full p-2;
+    @apply aspect-[16/9];
+
+    @include desktop {
+      @apply col-span-8 pl-0 aspect-auto;
+    }
+
+    &__wrapper {
+      @apply relative rounded-[12px] w-full h-full overflow-hidden;
+      @apply bg-[black] border-1  border-[var(--darkgray)]/15;
+
+      &:where([data-theme="dark"] *) {
+        @apply border-[var(--lightgray)]/15;
+      }
+    }
   }
 }
 
