@@ -1,4 +1,5 @@
 "use client";
+import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { IconLink } from "@/app/components/common/icon-link";
 import { Marquee } from "@/app/components/globals/marquee";
 import Image from "next/image";
@@ -61,10 +62,12 @@ export function HomeFeatures() {
       </div>
       <div className="home-features__content">
         <div className="layout-grid">
-          <h2 className="t-h2">
-            Hyperbolic is the <span className="hl">infrastructure</span>{" "}
-            powering the world&apos;s leading AI projects
-          </h2>
+          <LetterReveal>
+            <h2 className="t-h2">
+              Hyperbolic is the <span className="hl">infrastructure</span>{" "}
+              powering the world&apos;s leading AI projects
+            </h2>
+          </LetterReveal>
         </div>
       </div>
       <div className="home-features__links layout-grid">
@@ -75,3 +78,4 @@ export function HomeFeatures() {
     </section>
   );
 }
+

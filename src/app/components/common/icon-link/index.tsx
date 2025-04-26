@@ -10,10 +10,10 @@ interface IconLinkProps {
 }
 
 export function IconLink({ href }: IconLinkProps) {
-  const { toggleTheme, theme } = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
 
   return (
-    <A className="icon-link" href={href} onClick={toggleTheme}>
+    <A className="icon-link" href={href}>
       <div
         className={`icon-link__icon ${
           theme === "dark"
@@ -32,3 +32,4 @@ export function IconLink({ href }: IconLinkProps) {
     </A>
   );
 }
+

@@ -28,3 +28,8 @@
 .border-light-15 {
   @apply border-1 border-darkgray/15;
 }
+
+section {
+  @apply relative my-[var(--spacer-small)];
+}
+

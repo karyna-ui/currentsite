@@ -5,7 +5,7 @@
   @apply relative;
 
   > .layout-grid {
-    @apply relative py-[var(--spacer-small)];
+    @apply relative pt-[var(--spacing-16)];
     &::before,
     &::after {
       content: "";
@@ -71,3 +71,4 @@
     }
   }
 }
+
