@@ -12,7 +12,6 @@ import s from './page.module.scss'
 
 export const dynamicParams = true
 
-export const runtime = 'edge'
 // export const dynamicParams = process.env.NEXT_BLOG_DYNAMIC === 'true' || false
 
 export async function generateStaticParams() {
