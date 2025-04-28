@@ -1,0 +1,9 @@
+@use "@/styles/_functions.scss" as *;
+
+.article {
+  padding-top: desktop-vw(122px);
+
+  @include mobile {
+    padding-top: mobile-vw(182px);
+  }
+}

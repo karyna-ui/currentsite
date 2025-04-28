@@ -10,9 +10,13 @@
   },
   "dependencies": {
     "@storyblok/react": "^4.6.0",
+    "@studio-freight/hamo": "^0.6.33",
+    "clsx": "^2.1.1",
+    "fecha": "^4.2.3",
     "gsap": "file:vendors/gsap-bonus.tgz",
     "hamo": "^1.0.0-dev.6",
     "lenis": "^1.2.3",
+    "lodash": "^4.17.21",
     "next": "15.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
