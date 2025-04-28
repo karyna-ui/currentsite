@@ -1,0 +1,49 @@
+@use "@/styles/_functions.scss" as *;
+
+.allArticles {
+  margin-top: desktop-vw(140px);
+
+  @include mobile {
+    margin-top: mobile-vw(92px);
+  }
+
+  .filterBar {
+    display: flex;
+    gap: desktop-vw(4px);
+    margin-bottom: desktop-vw(24px);
+
+    > span {
+      background: var(--theme-grey-light);
+      padding: 0.462em 0.615em 0.538em 0.615em;
+      border-radius: 100px;
+    }
+
+    @include mobile {
+      gap: mobile-vw(4px);
+      margin-bottom: mobile-vw(24px);
+    }
+  }
+
+  .grid {
+    row-gap: desktop-vw(60px);
+
+    > * {
+      grid-column: span 3;
+    }
+    .noArticles {
+      grid-column: 1/-1;
+    }
+
+    @include mobile {
+      row-gap: mobile-vw(24px);
+
+      > * {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  .loadButton {
+    margin-top: desktop-vw(64px);
+  }
+}

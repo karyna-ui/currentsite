@@ -1,0 +1,32 @@
+@use "@/styles/_functions.scss" as *;
+
+.blog {
+  padding-top: desktop-vw(171px);
+
+  @include mobile {
+    padding-top: mobile-vw(152px);
+  }
+
+  .featured {
+    margin-top: desktop-vw(24px);
+    grid-template-rows: auto 1fr;
+
+    > :first-child {
+      grid-column: 1 / span 6;
+      grid-row: 1 / span 2;
+    }
+    > :not(:first-child) {
+      grid-column: 7 / span 6;
+    }
+
+    @include mobile {
+      margin-top: mobile-vw(16px);
+
+      > :first-child,
+      > :not(:first-child) {
+        grid-column: 1/-1;
+        grid-row: auto;
+      }
+    }
+  }
+}
