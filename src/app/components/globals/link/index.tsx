@@ -10,11 +10,10 @@ type LinkProps = {
 
 export function Link({ href, children, ...rest }: LinkProps) {
   return (
-    <A href={href}>
+    <A href={href} {...rest}>
       <div className="link p-s">
         <span>{children}</span>
       </div>
     </A>
   );
 }
-
