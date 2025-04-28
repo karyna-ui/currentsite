@@ -26,19 +26,12 @@ export function HomeCards() {
       return;
     }
 
-    const section = sectionRef.current;
     const wrapper = wrapperRef.current;
-
-    /*
-    cards.slice(1).forEach((card, _i) => {
-      gsap.set(card, { y: `${(_i + 1) * 110}%` });
-    });
-    */
 
     gsap.set(cards.slice(1), { y: "100%" });
     const tl = gsap.timeline({ paused: true, stagger: 0.5 });
 
-    cards.slice(1).forEach((card, _i) => {
+    cards.slice(1).forEach((card) => {
       tl.to(
         card,
         {
@@ -92,4 +85,3 @@ export function HomeCards() {
     </section>
   );
 }
-
