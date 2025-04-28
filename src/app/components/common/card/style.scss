@@ -14,7 +14,7 @@
   }
 
   &__content {
-    @apply col-span-full w-full flex-1 h-full flex items-center px-4;
+    @apply relative col-span-full w-full flex-1 h-full flex items-center px-4;
 
     @include desktop {
       @apply col-start-2 col-span-5 grid-cols-7 align-middle px-0;
@@ -36,6 +36,23 @@
 
         @include desktop {
           @apply text-balance;
+        }
+      }
+    }
+
+    .properties {
+      @apply grid grid-cols-3 gap-1;
+
+      > div {
+        @apply flex flex-col gap-[2px];
+
+        > span {
+          &:nth-child(2) {
+            @apply text-[var(--darkgray)]/65;
+            &:where([data-theme="dark"] *) {
+              @apply text-[var(--gray)];
+            }
+          }
         }
       }
     }

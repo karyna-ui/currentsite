@@ -1,4 +1,4 @@
-import { geist, kh } from "@/app/fonts";
+import { geist, kh, mono } from "@/app/fonts";
 import GSAP from "@/libs/gsap";
 import "@/styles/globals.scss";
 import type { Metadata } from "next";
@@ -23,7 +23,9 @@ export default function RootLayout({
       <ThemeProvider>
         <html lang="en" data-theme="dark">
           <GSAP scrollTrigger={true} />
-          <body className={`antialiased ${geist.variable} ${kh.variable}`}>
+          <body
+            className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
+          >
             <Header />
             <Wrapper>{children}</Wrapper>
           </body>
@@ -32,3 +34,4 @@ export default function RootLayout({
     </StoryblokProvider>
   );
 }
+

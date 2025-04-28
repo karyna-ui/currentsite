@@ -11,12 +11,22 @@
   }
 
   &__content {
-    .card {
-      @apply relative col-span-full;
-      @apply not-first:absolute not-first:opacity-0;
+    &__wrapper {
+      @apply sticky top-0 col-span-full;
+      // @apply not-first:absolute not-first:opacity-0 not-first:pointer-events-none;
 
       @include desktop {
         @apply col-span-14 col-start-2;
+      }
+    }
+
+    .card {
+      @apply relative col-span-full translate-y-0;
+
+      @include desktop {
+        &:not(:first-child) {
+          @apply absolute top-0 left-0 translate-y-full pointer-events-none;
+        }
       }
     }
   }

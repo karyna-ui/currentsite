@@ -9,6 +9,11 @@ export const geist = localFont({
   variable: "--font-geist",
 });
 
+export const mono = localFont({
+  src: [{ path: "./src/GeistMono-Regular.woff2", weight: "400" }],
+  variable: "--font-mono",
+});
+
 export const kh = localFont({
   src: [
     { path: "./src/KHInterference-Regular.woff2", weight: "400" },
@@ -16,3 +21,4 @@ export const kh = localFont({
   ],
   variable: "--font-kh",
 });
+

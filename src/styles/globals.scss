@@ -33,6 +33,10 @@ label,
   @include font-styles.label;
 }
 
+.mono {
+  @include font-styles.mono;
+}
+
 h1,
 .h1 {
   @include font-styles.h1;

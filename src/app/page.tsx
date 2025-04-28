@@ -8,6 +8,7 @@ export default function Home() {
       <HomeHero />
       <HomeFeatures />
       <HomeCards />
+      <section className="layout-grid py-[var(--spacer-large)]"></section>
     </main>
   );
 }
