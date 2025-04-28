@@ -2,7 +2,7 @@
 @reference "tailwindcss";
 
 .card {
-  @apply relative grid-cols-14 w-full h-auto rounded-[12px] backdrop-blur-sm;
+  @apply relative grid-cols-14 w-full h-auto rounded-[12px];
   @apply pt-8 bg-[var(--white)] border-1  border-[var(--darkgray)]/15;
 
   @include desktop {
@@ -10,18 +10,18 @@
   }
 
   &:where([data-theme="dark"] *) {
-    @apply border-[var(--lightgray)]/15 bg-[var(--darkgray)]/75;
+    @apply border-[var(--lightgray)]/15 bg-[var(--darkgray)];
   }
 
   &__content {
-    @apply relative col-span-full w-full flex-1 h-full flex items-center px-4;
+    @apply relative col-span-full w-full h-full flex items-center px-4;
 
     @include desktop {
-      @apply col-start-2 col-span-5 grid-cols-7 align-middle px-0;
+      @apply col-start-2 col-span-5 align-middle px-0;
     }
 
     &__text {
-      @apply flex flex-col col-span-full gap-2;
+      @apply flex flex-col gap-2;
 
       @include desktop {
         @apply col-start-2 col-span-5;
@@ -41,10 +41,18 @@
     }
 
     .properties {
-      @apply grid grid-cols-3 gap-1;
+      //@apply grid grid-cols-3 gap-1;
 
       > div {
-        @apply flex flex-col gap-[2px];
+        @apply flex flex-col col-span-2;
+
+        @include desktop {
+          @apply col-span-6;
+        }
+
+        @media screen and (min-width: 1280px) {
+          @apply col-span-4;
+        }
 
         > span {
           &:nth-child(2) {
@@ -76,4 +84,3 @@
     }
   }
 }
-

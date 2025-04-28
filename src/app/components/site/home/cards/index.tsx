@@ -23,34 +23,34 @@ export function HomeCards() {
         triggerRef.current = null;
       }
 
+      gsap.set(cards.slice(1), { y: "0%", opacity: 1 });
+
       return;
     }
 
-    const wrapper = wrapperRef.current;
+    const section = sectionRef.current;
+    // const wrapper = wrapperRef.current;
 
     gsap.set(cards.slice(1), { y: "100%" });
     const tl = gsap.timeline({ paused: true, stagger: 0.5 });
+    const ol = gsap.timeline({ paused: true, stagger: 0.5 });
 
     cards.slice(1).forEach((card) => {
-      tl.to(
-        card,
-        {
-          y: 0,
-          ease: "none",
-        },
-        "<"
-      );
+      gsap.set(card, { opacity: 0 });
+
+      ol.to(card, { opacity: 1, ease: "power3.out" });
+      tl.to(card, { y: 0 });
     });
 
     triggerRef.current = ScrollTrigger.create({
-      trigger: wrapper,
+      trigger: section,
       start: "50% 50%",
-      end: `+=${cards.length * 2 * 100}%`,
+      end: `+=${cards.length * 1.5 * 100}%`,
       pin: true,
       scrub: true,
-      markers: true,
       onUpdate: ({ progress }) => {
         tl.progress(progress);
+        ol.progress(progress);
       },
     });
 
@@ -58,6 +58,7 @@ export function HomeCards() {
 
     return () => {
       tl.kill();
+      ol.kill();
       if (triggerRef.current) {
         triggerRef.current.kill();
         triggerRef.current = null;
@@ -66,22 +67,28 @@ export function HomeCards() {
   }, [isDesktop]);
 
   return (
-    <section ref={sectionRef} className="home-cards ">
-      <div className="home-cards__title layout-grid">
-        <TitleBlok />
-      </div>
-      <div className="home-cards__content layout-grid">
-        <div ref={wrapperRef} className="home-cards__content__wrapper">
-          {[...Array(4)].map((_, i) => (
-            <Card
-              key={i}
-              ref={(el) => {
-                if (el) cardsRef.current[i] = el;
-              }}
-            />
-          ))}
+    <>
+      <section className="home-cards__title">
+        <div className="home-cards__title layout-grid">
+          <TitleBlok />
         </div>
-      </div>
-    </section>
+      </section>
+      <section ref={sectionRef} className="home-cards">
+        <div className="layout-grid">
+          <div className="home-cards__content layout-grid">
+            <div ref={wrapperRef} className="home-cards__content__wrapper">
+              {[...Array(4)].map((_, i) => (
+                <Card
+                  key={i}
+                  ref={(el) => {
+                    if (el) cardsRef.current[i] = el;
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

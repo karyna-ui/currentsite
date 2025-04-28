@@ -13,7 +13,7 @@ export const Card = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement>>(
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
               quos.
             </p>
-            <div className="properties">
+            <div className="properties layout-grid-inner">
               {[...Array(3)].map((_, i) => (
                 <div key={i}>
                   <span className="p-s">RTX 4090s</span>
@@ -30,4 +30,3 @@ export const Card = forwardRef<HTMLDivElement, React.HTMLProps<HTMLDivElement>>(
     );
   }
 );
-

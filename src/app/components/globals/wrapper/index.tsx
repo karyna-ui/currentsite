@@ -12,14 +12,14 @@ export function Wrapper({
   children: React.ReactNode;
   lenis?: LenisOptions;
 }) {
-  const isDev = process.env.NODE_ENV === "development";
+  // const isDev = process.env.NODE_ENV === "development";
 
   return (
     <>
       {lenis && <Lenis root options={lenis} />}
       <div className="root">
         {children}
-        {isDev && <Orchestra />}
+        <Orchestra />
       </div>
     </>
   );

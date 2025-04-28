@@ -1,7 +1,7 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-.home-cards {
+.home-cards__title {
   .title-blok {
     @apply col-span-full col-start-1 py-[var(--spacer-small)];
 
@@ -9,8 +9,29 @@
       @apply col-span-8 col-start-9;
     }
   }
+}
+
+.home-cards {
+  > .layout-grid {
+    @apply relative;
+    &::before,
+    &::after {
+      content: "";
+      @apply absolute w-[3px] h-[4.5px] bg-[var(--color-primary)];
+    }
+
+    &::before {
+      @apply left-0 bottom-0;
+    }
+
+    &::after {
+      @apply right-0 bottom-0;
+    }
+  }
 
   &__content {
+    @apply col-span-full;
+
     &__wrapper {
       @apply sticky top-0 col-span-full;
       // @apply not-first:absolute not-first:opacity-0 not-first:pointer-events-none;
@@ -21,9 +42,11 @@
     }
 
     .card {
-      @apply relative col-span-full translate-y-0;
+      @apply relative col-span-full translate-y-0 my-2;
 
       @include desktop {
+        @apply my-0;
+
         &:not(:first-child) {
           @apply absolute top-0 left-0 translate-y-full pointer-events-none;
         }
@@ -31,4 +54,3 @@
     }
   }
 }
-
