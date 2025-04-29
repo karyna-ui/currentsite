@@ -1,5 +1,7 @@
 'use client';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { type JSX } from 'react';
+import Image from 'next/image';
 
 interface Props {
   content: any;
@@ -60,7 +62,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
 
     case 'image':
       return (
-        <img
+        <Image
           key={index}
           src={node.attrs.src}
           alt={node.attrs.alt || ''}

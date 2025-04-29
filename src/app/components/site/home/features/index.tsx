@@ -8,41 +8,6 @@ import "./style.scss";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import { StoryblokAsset } from "@/libs/types/const";
 
-const logos = [
-  {
-    src: "/images/logos/google.png",
-    alt: "Google",
-  },
-  {
-    src: "/images/logos/hugging-face.png",
-    alt: "Hugging Face",
-  },
-  {
-    src: "/images/logos/vercel.png",
-    alt: "Vercel",
-  },
-  {
-    src: "/images/logos/quora.png",
-    alt: "Quora",
-  },
-  {
-    src: "/images/logos/coinbase.png",
-    alt: "Coinbase",
-  },
-  {
-    src: "/images/logos/openrouter.png",
-    alt: "OpenRouter",
-  },
-  {
-    src: "/images/logos/berkeley.png",
-    alt: "Berkeley",
-  },
-  {
-    src: "/images/logos/black-forest.png",
-    alt: "Black Forest Labs",
-  },
-];
-
 export function HomeFeatures({ blok } : { blok: Blok }) {
   return (
     <section className="home-features">

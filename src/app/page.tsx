@@ -1,6 +1,6 @@
 "use client"
-import { HomeCards } from "./components/site/home/cards";
-import { HomeList } from "./components/site/home/list";
+// import { HomeCards } from "./components/site/home/cards";
+// import { HomeList } from "./components/site/home/list";
 import { HomeServices } from "./components/site/home/services";
 import { HomeStats } from "./components/site/home/stats";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
@@ -15,10 +15,10 @@ export default function Home() {
   return (
     <main>
       <StoryBlokComponentMap bloks={story?.content?.body ?? []}/>
-      {/* <HomeCards />
-      <HomeList />
+      {/* <HomeCards /> */}
+      {/* <HomeList /> */}
       <HomeServices />
-      <HomeStats /> */}
+      <HomeStats />
     </main>
   );
 }
