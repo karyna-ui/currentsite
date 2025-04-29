@@ -3,3 +3,9 @@ export enum ButtonType {
   SECONDARY = "secondary",
   PURPLE = "purple",
 }
+
+export type Blok = {
+  _uid: string;
+  component: string;
+  [key: string]: any;
+};

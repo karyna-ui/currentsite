@@ -3,25 +3,33 @@ import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { ButtonType } from "@/libs/types/const";
 import "./style.scss";
-export function HomeHero() {
+import type { Blok } from "@/libs/types/const";
+
+interface HomeHeroProps {
+  blok: {
+    buttons: Blok[]
+    title_lines: Blok[]
+    text: string
+  }
+}
+
+export function HomeHero({ blok } : HomeHeroProps) {
   return (
     <section className="home-hero">
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
-          <span>the</span>
-          <span>[Accessible]</span>
-          <span>Ai cloud</span>
+          {blok?.title_lines?.map((item, index) => {
+            return <span key={index}>{item.text}</span>
+          })}
         </h1>
         <div className="home-hero__content">
           <div>
-            <p className="p-m">
-              Join 165,000+ developers and researchers building with on-demand
-              GPUs and running inference on the latest models.
-            </p>
+            <p className="p-m">{blok?.text}</p>
             <div className="flex gap-4">
-              <Button label="Deploy GPUs" type={ButtonType.PURPLE} />
-              <Button label="Run Inference" type={ButtonType.SECONDARY} />
+              {blok?.buttons?.map((item, index) => {
+                return <Button key={index} href={item.link[0].url.url} label={item.link[0].text} type={ButtonType[item.type as keyof typeof ButtonType]}/>
+              })}
             </div>
           </div>
         </div>
