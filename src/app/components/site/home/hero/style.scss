@@ -6,19 +6,6 @@
 
   > .layout-grid {
     @apply relative pt-[var(--spacing-16)];
-    &::before,
-    &::after {
-      content: "";
-      @apply absolute w-[3px] h-[4.5px] bg-[var(--color-primary)];
-    }
-
-    &::before {
-      @apply left-0 bottom-0;
-    }
-
-    &::after {
-      @apply right-0 bottom-0;
-    }
   }
 
   &__title {
@@ -71,4 +58,3 @@
     }
   }
 }
-

@@ -1,0 +1,46 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-list__title {
+  .title-blok {
+    @apply my-[var(--spacer-min)];
+
+    @include desktop {
+      @apply mt-0 mb-[var(--spacer-small)] col-start-2 col-span-6;
+    }
+  }
+}
+
+.home-list {
+  &__content {
+    @apply col-span-full;
+
+    .counter {
+      @apply absolute top-0 left-0;
+      @apply col-start-2 z-10 p-2;
+    }
+
+    &__wrapper {
+      @apply sticky top-0 col-span-full;
+      // @apply not-first:absolute not-first:opacity-0 not-first:pointer-events-none;
+
+      @include desktop {
+        @apply col-span-14 col-start-2;
+      }
+    }
+
+    .feature {
+      @apply relative col-span-full translate-y-0;
+
+      @include mobile {
+        @apply border-t-0;
+      }
+
+      @include desktop {
+        &:not(:first-child) {
+          @apply absolute top-0 left-0 translate-y-full pointer-events-none;
+        }
+      }
+    }
+  }
+}

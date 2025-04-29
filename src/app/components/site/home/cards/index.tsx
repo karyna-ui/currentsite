@@ -1,16 +1,22 @@
 "use client";
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
+import Squares from "@/app/components/common/utils/squares";
+import { Label } from "@/app/components/globals/label";
 import useBreakpoints from "@/hooks/useBreakpoints";
 import gsap, { ScrollTrigger } from "gsap/all";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
 
 export function HomeCards() {
   const isDesktop = useBreakpoints();
   const sectionRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+  const { width } = useWindowSize();
+  const [counter, setCounter] = useState(1);
 
   useEffect(() => {
     const cards = cardsRef.current.slice(0);
@@ -28,11 +34,11 @@ export function HomeCards() {
     }
 
     const section = sectionRef.current;
-    // const wrapper = wrapperRef.current;
+    const wrapper = wrapperRef.current as HTMLElement;
 
     gsap.set(cards.slice(1), { y: "100%" });
-    const tl = gsap.timeline({ paused: true, stagger: 0.5 });
-    const ol = gsap.timeline({ paused: true, stagger: 0.5 });
+    const tl = gsap.timeline({ paused: true, stagger: 0 });
+    const ol = gsap.timeline({ paused: true, stagger: 0 });
 
     cards.slice(1).forEach((card) => {
       gsap.set(card, { opacity: 0 });
@@ -43,13 +49,23 @@ export function HomeCards() {
 
     triggerRef.current = ScrollTrigger.create({
       trigger: section,
-      start: "50% 50%",
+      start: `${wrapper.offsetTop + wrapper.offsetHeight / 2}px 50%`,
       end: `+=${cards.length * 1.5 * 100}%`,
       pin: true,
       scrub: true,
       onUpdate: ({ progress }) => {
         tl.progress(progress);
         ol.progress(progress);
+
+        setCounter(
+          Math.max(
+            1,
+            Math.min(
+              cardsRef.current.length,
+              Math.floor(progress * cardsRef.current.length) + 1
+            )
+          )
+        );
       },
     });
 
@@ -63,22 +79,27 @@ export function HomeCards() {
         triggerRef.current = null;
       }
     };
-  }, [isDesktop]);
+  }, [isDesktop, width]);
 
   return (
-    <>
-      <section className="home-cards__title">
+    <section ref={sectionRef}>
+      <div className="home-cards__title">
         <div className="home-cards__title layout-grid">
           <TitleBlok />
         </div>
-      </section>
-      <section ref={sectionRef} className="home-cards">
+      </div>
+      <div ref={wrapperRef} className="home-cards">
         <div className="layout-grid">
+          <Squares top bottom />
           <div className="home-cards__content layout-grid">
+            <Label className="counter desktop-only">
+              {counter}/{cardsRef.current.length}
+            </Label>
             <div className="home-cards__content__wrapper">
               {[...Array(4)].map((_, i) => (
                 <Card
                   key={i}
+                  index={`${i + 1}/${cardsRef.current.length}`}
                   ref={(el) => {
                     if (el) cardsRef.current[i] = el;
                   }}
@@ -87,8 +108,7 @@ export function HomeCards() {
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
-

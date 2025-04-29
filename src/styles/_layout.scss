@@ -1,5 +1,5 @@
 .layout-block {
-  @apply w-full max-w-[var(--layout-width)] mx-auto;
+  @apply relative w-full max-w-[var(--layout-width)] mx-auto;
 }
 .layout-block-inner {
   @apply w-full mx-[var(--layout-margin)];

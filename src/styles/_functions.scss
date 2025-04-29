@@ -17,3 +17,15 @@
     @content;
   }
 }
+
+.mobile-only {
+  @include desktop {
+    display: none !important;
+  }
+}
+
+.desktop-only {
+  @include mobile {
+    display: none !important;
+  }
+}

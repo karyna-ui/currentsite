@@ -3,34 +3,22 @@
 
 .home-cards__title {
   .title-blok {
-    @apply col-span-full col-start-1 py-[var(--spacer-small)];
+    @apply my-[var(--spacer-min)] col-span-full col-start-1;
 
     @include desktop {
-      @apply col-span-8 col-start-9;
+      @apply mt-0 mb-[var(--spacer-small)] col-span-8 col-start-9;
     }
   }
 }
 
 .home-cards {
-  > .layout-grid {
-    @apply relative;
-    &::before,
-    &::after {
-      content: "";
-      @apply absolute w-[3px] h-[4.5px] bg-[var(--color-primary)];
-    }
-
-    &::before {
-      @apply left-0 bottom-0;
-    }
-
-    &::after {
-      @apply right-0 bottom-0;
-    }
-  }
-
   &__content {
     @apply col-span-full;
+
+    .counter {
+      @apply absolute top-0 left-0;
+      @apply col-start-2 z-10 p-2;
+    }
 
     &__wrapper {
       @apply sticky top-0 col-span-full;

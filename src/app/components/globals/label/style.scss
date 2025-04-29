@@ -1,0 +1,32 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.label {
+  @apply relative flex items-end gap-1 text-[var(--darkgray-65)];
+
+  &.contrast {
+    &::before {
+      background-color: var(--orange) !important;
+    }
+
+    &:where([data-theme="dark"] *) {
+      &::before {
+        background-color: var(--purple) !important;
+      }
+    }
+  }
+
+  &:where([data-theme="dark"] *) {
+    @apply text-[var(--gray)];
+
+    &::before {
+      @apply bg-[var(--gray)!important];
+    }
+  }
+
+  &::before {
+    content: "";
+    @apply relative w-[5px] h-[7px] bg-[var(--darkgray-65)];
+    @apply animate-pulse;
+  }
+}

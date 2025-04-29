@@ -1,12 +1,13 @@
 "use client";
+import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { ButtonType } from "@/libs/types/const";
 import "./style.scss";
-
 export function HomeHero() {
   return (
     <section className="home-hero">
       <div className="layout-grid">
+        <Squares bottom />
         <h1 className="home-hero__title layout-grid-inner">
           <span>the</span>
           <span>[Accessible]</span>

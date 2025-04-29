@@ -1,12 +1,12 @@
 "use client";
-import { storyblokInit, apiPlugin } from "@storyblok/react";
+import { apiPlugin, storyblokInit } from "@storyblok/react";
 
 storyblokInit({
-  accessToken: process.env.NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN,
+  accessToken: process.env.NEXT_PUBLIC_STORYBLOK_KEY,
   use: [apiPlugin],
   apiOptions: {
-    region: "us"
-  }
+    region: "us",
+  },
 });
 
 export default function StoryblokProvider({
