@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // <StoryblokProvider>
+    <StoryblokProvider>
       <ThemeProvider>
         <html lang="en" data-theme="dark">
           <GSAP scrollTrigger={true} />
@@ -31,7 +31,6 @@ export default function RootLayout({
           </body>
         </html>
       </ThemeProvider>
-    // </StoryblokProvider>
+    </StoryblokProvider>
   );
 }
-
