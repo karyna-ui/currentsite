@@ -9,9 +9,8 @@ import "./style.scss";
 export function HomeCards() {
   const isDesktop = useBreakpoints();
   const sectionRef = useRef<HTMLDivElement>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
-  const triggerRef = useRef<ScrollTrigger | null>(null); // <-- save ScrollTrigger
+  const triggerRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
     const cards = cardsRef.current.slice(0);
@@ -76,7 +75,7 @@ export function HomeCards() {
       <section ref={sectionRef} className="home-cards">
         <div className="layout-grid">
           <div className="home-cards__content layout-grid">
-            <div ref={wrapperRef} className="home-cards__content__wrapper">
+            <div className="home-cards__content__wrapper">
               {[...Array(4)].map((_, i) => (
                 <Card
                   key={i}
@@ -92,3 +91,4 @@ export function HomeCards() {
     </>
   );
 }
+
