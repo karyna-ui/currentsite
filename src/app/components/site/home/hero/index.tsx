@@ -8,7 +8,7 @@ export function HomeHero() {
     <section className="home-hero">
       <div className="layout-grid">
         <Squares bottom />
-        <h1 className="home-hero__title layout-grid-inner">
+        <h1 className="display home-hero__title layout-grid-inner">
           <span>the</span>
           <span>[Accessible]</span>
           <span>Ai cloud</span>

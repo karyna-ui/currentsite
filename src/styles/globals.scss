@@ -37,6 +37,10 @@ label,
   @include font-styles.mono;
 }
 
+.display {
+  @include font-styles.display;
+}
+
 h1,
 .h1 {
   @include font-styles.h1;
@@ -67,4 +71,3 @@ u {
   text-decoration: none !important;
   @apply text-contrast;
 }
-

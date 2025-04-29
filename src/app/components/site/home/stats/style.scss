@@ -1,0 +1,22 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-stats {
+  @apply col-span-full;
+
+  &__media {
+    @apply relative col-span-full aspect-[3/2] bg-black rounded-[12px];
+    @apply flex items-end p-2;
+
+    @include desktop {
+      @apply col-span-8 aspect-[4/5] p-4;
+    }
+  }
+
+  &__list {
+    @apply col-span-full;
+    @include desktop {
+      @apply col-span-8;
+    }
+  }
+}

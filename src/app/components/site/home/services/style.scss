@@ -3,6 +3,52 @@
 
 .home-services {
   .title-blok {
-    @apply mx-auto;
+    @apply mx-auto mb-[var(--spacer-min)];
+
+    @include desktop {
+      @apply mb-[var(--spacer-small)];
+    }
+  }
+
+  &__content {
+    @apply border-t-1 border-[var(--darkgray)]/15 pt-2;
+
+    &:where([data-theme="dark"] *) {
+      @apply border-[var(--lightgray)]/15;
+    }
+
+    .service-card {
+      @apply col-span-full flex-1;
+
+      @include large {
+        @apply col-span-8;
+      }
+
+      &__content {
+        &--image {
+          @apply col-span-3 aspect-[9/16] bg-black rounded-[6px];
+
+          @include large {
+            @apply col-span-6;
+          }
+        }
+
+        &--text {
+          @apply flex flex-col justify-end gap-2 col-span-5 px-1;
+
+          @include large {
+            @apply h-full px-2 pb-2 col-span-9;
+          }
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--gray)];
+          }
+        }
+      }
+    }
   }
 }

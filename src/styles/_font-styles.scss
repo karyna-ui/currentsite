@@ -37,13 +37,22 @@
   @include size-font(12px, 12px, 12px);
 }
 
-@mixin h1 {
+@mixin display {
   font-family: var(--font-kh);
   line-height: 0.8;
   letter-spacing: -2%;
   text-transform: uppercase;
   font-weight: 400;
   @include size-font(44px, 128px, 128px, true);
+}
+
+@mixin h1 {
+  font-family: var(--font-kh);
+  line-height: 0.8;
+  letter-spacing: 1%;
+  text-transform: uppercase;
+  font-weight: 400;
+  @include size-font(32px, 56px, 56px, true);
 }
 
 @mixin p-n {
@@ -81,4 +90,3 @@
   line-height: 0.9;
   @include size-font(20px, 28px, 28px);
 }
-

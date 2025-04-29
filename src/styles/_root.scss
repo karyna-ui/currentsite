@@ -18,6 +18,7 @@
   --layout-columns-count: 8;
   --layout-columns-gap: 8px;
   --layout-margin: 16px;
+  --layout-margin-large: 16px;
 
   --spacer-min: 32px;
   --spacer-small: 64px;
@@ -32,6 +33,8 @@
   --spacing-32: 40px;
 
   --layout-width: calc(100vw - (2 * var(--layout-margin)));
+  --layout-width-large: calc(100vw - (2 * var(--layout-margin-large)));
+
   --layout-column-width: calc(
     (
         var(--layout-width) -
@@ -52,6 +55,7 @@
     --layout-columns-count: 16;
     --layout-columns-gap: 16px;
     --layout-margin: 24px;
+    --layout-margin-large: 12px;
 
     --spacer-small: 88px;
     --spacer-medium: 120px;

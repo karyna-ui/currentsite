@@ -10,6 +10,11 @@
   @apply grid grid-cols-[repeat(var(--layout-columns-count),1fr)] gap-[var(--layout-columns-gap)];
 }
 
+.layout-grid-large {
+  @apply relative w-full max-w-[var(--layout-width-large)] mx-auto;
+  @apply grid grid-cols-[repeat(var(--layout-columns-count),1fr)] gap-[var(--layout-columns-gap)];
+}
+
 .layout-grid-inner {
   @apply grid grid-cols-[repeat(var(--layout-columns-count),1fr)] gap-[var(--layout-columns-gap)];
 }
