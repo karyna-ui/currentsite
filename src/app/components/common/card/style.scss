@@ -16,6 +16,10 @@
 
   &__index {
     @apply absolute top-0 left-0 p-2;
+
+    @include desktop {
+      @apply hidden;
+    }
   }
 
   &__content {
@@ -92,7 +96,7 @@
 
 .feature {
   @apply relative grid-cols-14 w-full h-auto;
-  @apply pt-2 bg-[var(--white)] border-t-1 border-b-1 border-[var(--darkgray)]/15;
+  @apply pt-2 bg-[var(--lightgray)] border-t-1 border-b-1 border-[var(--darkgray)]/15;
 
   &[data-feature="true"] {
     @apply pt-0 rounded-[12px] border-1 border-[var(--darkgray)]/15;

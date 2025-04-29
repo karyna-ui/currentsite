@@ -1,12 +1,31 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-.home-list__title {
-  .title-blok {
-    @apply my-[var(--spacer-min)];
+@keyframes v-gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.home-list-section {
+  > .layout-block {
+    @apply py-[var(--spacer-min)];
 
     @include desktop {
-      @apply mt-0 mb-[var(--spacer-small)] col-start-2 col-span-6;
+      @apply pt-0 pb-[var(--spacer-small)];
+    }
+  }
+}
+
+.home-list__title {
+  .title-blok {
+    @apply mb-[var(--spacer-min)];
+
+    @include desktop {
+      @apply col-start-2 col-span-6 mb-[var(--spacer-small)];
     }
   }
 }
@@ -40,6 +59,41 @@
         &:not(:first-child) {
           @apply absolute top-0 left-0 translate-y-full pointer-events-none;
         }
+      }
+    }
+  }
+
+  &--scrollbar {
+    @apply hidden;
+
+    @include desktop {
+      @apply relative flex justify-end top-0 right-0 w-full h-full py-4;
+    }
+
+    &__wrapper {
+      @apply relative w-[2px] h-full;
+      @apply bg-[var(--darkgray)]/15;
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-[var(--lightgray)]/15;
+      }
+
+      &--scroller {
+        @apply absolute top-0 left-0 w-full h-1/2;
+
+        background: linear-gradient(
+          180deg,
+          #35de9c 0%,
+          #5527de 16.67%,
+          #ed3234 33.33%,
+          #e7b044 50%,
+          #fff727 66.67%,
+          #ffffff 83.33%,
+          #35de9c 100%
+        );
+
+        background-size: 100% 200%;
+        animation: v-gradient 20s linear infinite;
       }
     }
   }

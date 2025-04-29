@@ -14,6 +14,7 @@ export function HomeList() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const { width } = useWindowSize();
 
@@ -34,6 +35,7 @@ export function HomeList() {
 
     const section = sectionRef.current;
     const wrapper = wrapperRef.current as HTMLElement;
+    const scroller = scrollerRef.current as HTMLElement;
 
     gsap.set(cards.slice(1), { y: "100%" });
     const tl = gsap.timeline({ paused: true, stagger: 0 });
@@ -55,6 +57,7 @@ export function HomeList() {
       onUpdate: ({ progress }) => {
         tl.progress(progress);
         ol.progress(progress);
+        gsap.set(scroller, { y: `${progress * 100}%` });
       },
     });
 
@@ -71,30 +74,38 @@ export function HomeList() {
   }, [isDesktop, width]);
 
   return (
-    <section ref={sectionRef}>
-      <div className="home-list__title">
-        <div className="layout-grid">
-          <Squares top />
-          <TitleBlok />
+    <section ref={sectionRef} className="home-list-section">
+      <div className="layout-block">
+        <Squares top bottom />
+        <div className="home-list__title">
+          <div className="layout-grid">
+            <TitleBlok />
+          </div>
         </div>
-      </div>
-      <div ref={wrapperRef} className="home-list">
-        <div className="layout-grid">
-          <Squares bottom />
-          <div className="home-list__content layout-grid">
-            <div className="home-list__content__wrapper">
-              {[...Array(4)].map((_, i) => (
-                <Card
-                  key={i}
-                  feature
-                  index={`${i + 1}`.toString().padStart(2, "0")}
-                  ref={(el) => {
-                    if (el) cardsRef.current[i] = el;
-                  }}
-                />
-              ))}
+        <div ref={wrapperRef} className="home-list">
+          <div className="layout-grid">
+            <div className="home-list__content layout-grid">
+              <div className="home-list__content__wrapper">
+                {[...Array(4)].map((_, i) => (
+                  <Card
+                    key={i}
+                    feature
+                    index={`${i + 1}`.toString().padStart(2, "0")}
+                    ref={(el) => {
+                      if (el) cardsRef.current[i] = el;
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="home-list--scrollbar">
+                <div className="home-list--scrollbar__wrapper">
+                  <div
+                    ref={scrollerRef}
+                    className="home-list--scrollbar__wrapper--scroller"
+                  />
+                </div>
+              </div>
             </div>
-            <div className="home-list--scrollbar">1</div>
           </div>
         </div>
       </div>

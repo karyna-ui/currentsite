@@ -1,12 +1,22 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-.home-cards__title {
-  .title-blok {
-    @apply my-[var(--spacer-min)] col-span-full col-start-1;
+.home-cards-section {
+  > .layout-block {
+    @apply py-[var(--spacer-min)];
 
     @include desktop {
-      @apply mt-0 mb-[var(--spacer-small)] col-span-8 col-start-9;
+      @apply pt-0 pb-[var(--spacer-small)];
+    }
+  }
+}
+
+.home-cards__title {
+  .title-blok {
+    @apply col-span-full col-start-1 mb-[var(--spacer-min)];
+
+    @include desktop {
+      @apply col-span-8 col-start-9 mb-[var(--spacer-small)];
     }
   }
 }

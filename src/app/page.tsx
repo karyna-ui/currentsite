@@ -2,6 +2,8 @@ import { HomeCards } from "./components/site/home/cards";
 import { HomeFeatures } from "./components/site/home/features";
 import { HomeHero } from "./components/site/home/hero";
 import { HomeList } from "./components/site/home/list";
+import { HomeServices } from "./components/site/home/services";
+
 export default function Home() {
   return (
     <main>
@@ -9,6 +11,7 @@ export default function Home() {
       <HomeFeatures />
       <HomeCards />
       <HomeList />
+      <HomeServices />
     </main>
   );
 }

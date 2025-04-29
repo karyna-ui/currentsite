@@ -4,6 +4,21 @@
 .title-blok {
   @apply flex flex-col items-start align-bottom gap-2 max-w-[600px];
 
+  &--centered {
+    label {
+      @apply flex justify-center w-full;
+    }
+
+    .t-h2,
+    .p-n {
+      @apply text-center;
+    }
+
+    .title-blok__actions {
+      @apply flex justify-center w-full;
+    }
+  }
+
   label {
     @apply relative flex items-end gap-1 text-[var(--darkgray-65)];
 
@@ -42,4 +57,3 @@
     @apply flex items-center gap-3;
   }
 }
-

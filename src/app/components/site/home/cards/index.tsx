@@ -82,29 +82,31 @@ export function HomeCards() {
   }, [isDesktop, width]);
 
   return (
-    <section ref={sectionRef}>
-      <div className="home-cards__title">
-        <div className="home-cards__title layout-grid">
-          <TitleBlok />
+    <section ref={sectionRef} className="home-cards-section">
+      <div className="layout-block">
+        <Squares top bottom />
+        <div className="home-cards__title">
+          <div className="home-cards__title layout-grid">
+            <TitleBlok />
+          </div>
         </div>
-      </div>
-      <div ref={wrapperRef} className="home-cards">
-        <div className="layout-grid">
-          <Squares top bottom />
-          <div className="home-cards__content layout-grid">
-            <Label className="counter desktop-only">
-              {counter}/{cardsRef.current.length}
-            </Label>
-            <div className="home-cards__content__wrapper">
-              {[...Array(4)].map((_, i) => (
-                <Card
-                  key={i}
-                  index={`${i + 1}/${cardsRef.current.length}`}
-                  ref={(el) => {
-                    if (el) cardsRef.current[i] = el;
-                  }}
-                />
-              ))}
+        <div ref={wrapperRef} className="home-cards">
+          <div className="layout-grid">
+            <div className="home-cards__content layout-grid">
+              <Label className="counter desktop-only">
+                {counter}/{cardsRef.current.length}
+              </Label>
+              <div className="home-cards__content__wrapper">
+                {[...Array(4)].map((_, i) => (
+                  <Card
+                    key={i}
+                    index={`${i + 1}/${cardsRef.current.length}`}
+                    ref={(el) => {
+                      if (el) cardsRef.current[i] = el;
+                    }}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>

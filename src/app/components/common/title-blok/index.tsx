@@ -1,19 +1,17 @@
 "use client";
 import { ButtonType } from "@/libs/types/const";
+import clsx from "clsx";
 import { Button } from "../../globals/button";
 import { Link } from "../../globals/link";
 import "./style.scss";
 
-/*
 interface TitleBlokProps {
-  title: string;
-  subtitle?: string;
-  className?: string;
-}*/
+  centered?: boolean;
+}
 
-export function TitleBlok() {
+export function TitleBlok({ centered }: TitleBlokProps) {
   return (
-    <div className="title-blok">
+    <div className={clsx("title-blok", { "title-blok--centered": centered })}>
       <label>GPU MARKETPLACE</label>
       <p className="t-h2">
         Spin Up Affordable <u>GPUs On-Demand</u>
@@ -29,4 +27,3 @@ export function TitleBlok() {
     </div>
   );
 }
-

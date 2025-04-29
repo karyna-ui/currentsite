@@ -1,0 +1,8 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-services {
+  .title-blok {
+    @apply mx-auto;
+  }
+}
