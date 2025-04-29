@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { HomeHero } from "@/app/components/site/home/hero";
 import type { FC } from 'react';
 import type { Blok } from "@/libs/types/const";

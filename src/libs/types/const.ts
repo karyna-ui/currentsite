@@ -4,6 +4,7 @@ export enum ButtonType {
   PURPLE = "purple",
 }
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export type Blok = {
   _uid: string;
   component: string;
