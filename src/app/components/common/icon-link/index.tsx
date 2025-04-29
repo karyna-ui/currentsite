@@ -4,16 +4,19 @@ import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { ThemeContext } from "@/hooks/ThemeProvider";
 import { useContext } from "react";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
 interface IconLinkProps {
-  href: string;
+  blok: Blok
 }
 
-export function IconLink({ href }: IconLinkProps) {
+export function IconLink({ blok }: IconLinkProps) {
   const { theme } = useContext(ThemeContext);
 
+  const link = blok.link[0]
+
   return (
-    <A className="icon-link" href={href}>
+    <A className="icon-link" href={link.url}>
       <div
         className={`icon-link__icon ${
           theme === "dark"
@@ -21,12 +24,12 @@ export function IconLink({ href }: IconLinkProps) {
             : "bg-lightgray border-light-15"
         }`}
       >
-        <VectorGraphic svg="/images/svgs/placeholder-icon.svg" />
+        <VectorGraphic svg={blok.icon.filename} />
       </div>
       <div className="icon-link__text">
-        <p className="p-m hl">Serverless Inference</p>
+        <p className="p-m hl">{link.text}</p>
         <p className="p-s">
-          Access latest state-of-the-art AI models in one click
+          {blok.text}
         </p>
       </div>
     </A>

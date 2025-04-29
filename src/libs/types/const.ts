@@ -10,3 +10,14 @@ export type Blok = {
   component: string;
   [key: string]: any;
 };
+
+export interface StoryblokAsset {
+  id: number
+  alt?: string
+  name: string
+  focus?: string
+  title?: string
+  filename: string
+  copyright?: string
+  fieldtype: 'asset'
+}

@@ -1,0 +1,87 @@
+'use client';
+import React, { type JSX } from 'react';
+
+interface Props {
+  content: any;
+  className?: string;
+}
+
+const renderNode = (node: any, index: number): React.ReactNode => {
+  switch (node.type) {
+    case 'paragraph':
+      return <p key={index}>{node.content?.map(renderNode)}</p>;
+
+    case 'heading':
+      const Tag = `h${node.attrs.level}` as keyof JSX.IntrinsicElements;
+      return <Tag key={index}>{node.content?.map(renderNode)}</Tag>;
+
+    case 'bullet_list':
+      return <ul key={index}>{node.content?.map(renderNode)}</ul>;
+
+    case 'ordered_list':
+      return <ol key={index}>{node.content?.map(renderNode)}</ol>;
+
+    case 'list_item':
+      return <li key={index}>{node.content?.map(renderNode)}</li>;
+
+    case 'hard_break':
+      return <br key={index} />;
+
+    case 'text':
+      let text = node.text;
+      if (node.marks) {
+        node.marks.forEach((mark: any) => {
+          switch (mark.type) {
+            case 'bold':
+              text = <strong key={index}>{text}</strong>;
+              break;
+            case 'italic':
+              text = <em key={index}>{text}</em>;
+              break;
+            case 'underline':
+              text = <u key={index}>{text}</u>;
+              break;
+            case 'link':
+              text = (
+                <a
+                  key={index}
+                  href={mark.attrs.href}
+                  target={mark.attrs.target || '_self'}
+                  rel="noopener noreferrer"
+                >
+                  {text}
+                </a>
+              );
+              break;
+          }
+        });
+      }
+      return text;
+
+    case 'image':
+      return (
+        <img
+          key={index}
+          src={node.attrs.src}
+          alt={node.attrs.alt || ''}
+          width={node.attrs.width}
+          height={node.attrs.height}
+        />
+      );
+
+    default:
+      return null;
+  }
+};
+
+const SafeRichTextRenderer: React.FC<Props> = ({ content }) => {
+  if (!content?.content) return null;
+
+  return (
+    <>
+      {content.content.map((node: any, index: number) => renderNode(node, index))}
+    </>
+  );
+};
+
+export default SafeRichTextRenderer;

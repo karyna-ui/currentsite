@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",
   },
+  images: {
+    domains: ['a-us.storyblok.com']
+  }
 };
 
 export default nextConfig;
