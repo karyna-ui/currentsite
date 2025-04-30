@@ -58,6 +58,10 @@ h1,
   @include font-styles.p-s;
 }
 
+.p-l {
+  @include font-styles.p-l;
+}
+
 .t-h2 {
   @include font-styles.tH2;
 }
