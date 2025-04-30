@@ -11,10 +11,6 @@
   }
 
   &__list {
-    > div {
-      @apply h-full;
-    }
-
     @apply col-span-full mt-[var(--spacer-min)];
 
     @include large {
@@ -42,6 +38,14 @@
         @include large {
           @apply hidden;
         }
+
+        .p-s {
+          @apply text-[var(--darkgray-65)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--color-gray)];
+          }
+        }
       }
     }
 
@@ -61,6 +65,49 @@
       .p-l {
         @include large {
           @apply -translate-x-4;
+        }
+      }
+    }
+  }
+
+  &__footer {
+    @apply pb-[var(--spacer-min)] mt-[var(--spacer-min)];
+
+    @include large {
+      @apply pb-[var(--spacer-small)];
+    }
+
+    .footer-item {
+      &.prev,
+      &.next {
+        @apply hidden;
+
+        @include large {
+          @apply block;
+        }
+      }
+
+      &.current {
+        @apply flex items-center justify-between col-span-full;
+
+        @include large {
+          @apply col-start-4 col-span-10;
+        }
+      }
+
+      &__counter {
+        @apply flex items-center gap-[5px];
+
+        span {
+          @apply relative w-[5px] h-[7px] bg-[var(--darkgray)] opacity-30;
+
+          &:where([data-theme="dark"] *) {
+            @apply bg-[var(--lightgray)];
+          }
+
+          &.active {
+            @apply opacity-100;
+          }
         }
       }
     }

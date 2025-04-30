@@ -1,0 +1,14 @@
+.svg-arrow {
+  path {
+    @apply fill-[var(--darkgray)];
+
+    &:where([data-theme="dark"] *) {
+      @apply fill-[var(--lightgray)];
+    }
+  }
+
+  .normal,
+  .hover {
+    transition: transform 120ms linear;
+  }
+}

@@ -1,0 +1,51 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+@keyframes btn-icon-animate {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.btn-icon {
+  @apply relative overflow-hidden flex items-center justify-center w-[40px] h-[40px] rounded-[8px];
+  @apply border-1 border-[var(--darkgray)]/15 cursor-pointer;
+
+  &.flip {
+    @apply scale-x-[-1];
+  }
+
+  &::before {
+    content: "";
+    @apply absolute w-full h-full bg-[var(--darkgray)]/15;
+    @apply opacity-0;
+  }
+
+  @include desktop {
+    @apply w-[48px] h-[48px];
+  }
+
+  &:where([data-theme="dark"] *) {
+    @apply border-[var(--lightgray)]/15;
+
+    &::before {
+      @apply bg-[var(--lightgray)]/15;
+    }
+  }
+
+  &:hover {
+    &::before {
+      animation: btn-icon-animate 250ms linear;
+    }
+
+    .normal {
+      transform: translate(-6px, 0);
+    }
+
+    .hover {
+      transform: translate(0, 0);
+    }
+  }
+}
