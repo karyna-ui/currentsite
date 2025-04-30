@@ -3,8 +3,8 @@ import "./style.scss";
 
 export function HomeStats() {
   return (
-    <section>
-      <div className="home-stats layout-grid-large">
+    <section className="home-stats">
+      <div className="layout-grid-large">
         <Squares bottom />
         <div className="home-stats__media">
           <div className="home-stats__media__content">
@@ -20,3 +20,4 @@ export function HomeStats() {
     </section>
   );
 }
+

@@ -5,11 +5,11 @@
   @apply col-span-full;
 
   &__media {
-    @apply relative col-span-full aspect-[3/2] bg-black rounded-[12px];
+    @apply relative col-span-full aspect-[4/5] bg-black rounded-[12px];
     @apply flex items-end p-2;
 
     @include desktop {
-      @apply col-span-8 aspect-[4/5] p-4;
+      @apply col-span-8 p-4;
     }
   }
 
@@ -20,3 +20,4 @@
     }
   }
 }
+
