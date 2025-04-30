@@ -4,20 +4,65 @@
 .home-stats {
   @apply col-span-full;
 
+  .layout-grid-large {
+    @apply pb-[var(--spacer-min)];
+
+    @include large {
+      @apply pb-[var(--spacer-small)];
+    }
+  }
+
   &__media {
     @apply relative col-span-full aspect-[4/5] bg-black rounded-[12px];
-    @apply flex items-end p-2;
+    @apply flex items-end p-3;
 
-    @include desktop {
+    @include large {
       @apply col-span-8 p-4;
+    }
+
+    &__content {
+      @apply flex flex-col gap-2;
     }
   }
 
   &__list {
-    @apply col-span-full;
-    @include desktop {
-      @apply col-span-8;
+    @apply flex flex-col gap-1 col-span-full;
+
+    @include large {
+      @apply col-span-8 gap-2;
+    }
+
+    &--item {
+      @apply grid-cols-8 relative w-full h-[120px] rounded-[12px] py-1;
+      @apply border-1 border-[var(--darkgray)]/15;
+
+      @include large {
+        @apply h-1/4;
+      }
+
+      &:where([data-theme="dark"] *) {
+        @apply border-[var(--lightgray)]/15;
+      }
+
+      &--content {
+        @apply flex flex-col justify-center ml-2 gap-1 col-span-6;
+
+        @include large {
+          @apply col-start-2 col-span-4 ml-0;
+        }
+
+        .t-h3 {
+          @apply text-[var(--color-contrast)];
+        }
+      }
+
+      &--image {
+        @apply flex items-center justify-end col-start-7 col-span-2;
+
+        > div {
+          @apply relative h-full aspect-square rounded-[8px] mr-1 bg-black;
+        }
+      }
     }
   }
 }
-
