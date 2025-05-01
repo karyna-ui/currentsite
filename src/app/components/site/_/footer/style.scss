@@ -1,0 +1,96 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.footer {
+  @apply relative w-full h-auto bg-[var(--black)];
+  @apply rounded-[12px] mt-[var(--spacer-small)];
+  overflow: hidden;
+
+  &--logo {
+    @apply flex items-center justify-center py-[var(--spacer-mid)];
+  }
+
+  &--item {
+    @apply relative flex flex-col justify-between col-span-full rounded-[8px];
+    @apply border-1 border-[var(--lightgray)]/15;
+    @apply p-2;
+
+    * {
+      color: var(--white) !important;
+    }
+
+    @include desktop {
+      @apply col-span-4;
+    }
+
+    .label {
+      @apply pb-2 border-b border-b-[var(--lightgray)]/15;
+    }
+
+    &__list {
+      @apply pt-2 mt-auto;
+
+      ul {
+        @apply flex flex-col h-full gap-1;
+      }
+
+      a,
+      .a-div {
+        font-family: var(--font-kh);
+        @apply text-[16px];
+
+        @include desktop {
+          @apply text-[18px];
+        }
+      }
+    }
+  }
+
+  &--links {
+    @apply flex items-center gap-2;
+    @apply col-span-full;
+
+    &:nth-child(1) {
+      @include desktop {
+        @apply col-span-8;
+      }
+    }
+
+    &:nth-child(2) {
+      @include desktop {
+        @apply col-start-9 col-span-4;
+      }
+    }
+
+    &:nth-child(3) {
+      @include desktop {
+        @apply justify-end col-start-13 col-span-4;
+      }
+    }
+
+    a,
+    .a-div {
+      white-space: nowrap;
+    }
+  }
+
+  &--copyright {
+    font-family: var(--font-kh);
+    font-size: 30vw;
+    line-height: 0.7;
+    mask-image: linear-gradient(
+      to bottom,
+      black,
+      transparent,
+      transparent 180%
+    );
+    @apply left-1/2 mt-[var(--spacer-min)];
+    @apply translate-y-[18%] opacity-30;
+
+    @include desktop {
+      font-size: 16vw;
+      @apply mt-[var(--spacer-small)];
+      @apply translate-y-[30%];
+    }
+  }
+}

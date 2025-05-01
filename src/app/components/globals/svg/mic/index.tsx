@@ -19,6 +19,7 @@ export function Mic() {
         fill="url(#paint0_radial_11255_8642)"
       />
       <rect
+        className="svg-mic--gradient"
         x="1"
         y="1"
         width="126"

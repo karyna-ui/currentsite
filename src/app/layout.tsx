@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/hooks/ThemeProvider";
 import StoryblokProvider from "./components/globals/storyblok-provider";
 import { Wrapper } from "./components/globals/wrapper";
+import { Footer } from "./components/site/_/footer";
 import { Header } from "./components/site/_/header";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function RootLayout({
           >
             <Header />
             <Wrapper>{children}</Wrapper>
+            <Footer />
           </body>
         </html>
       </ThemeProvider>

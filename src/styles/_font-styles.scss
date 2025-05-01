@@ -94,6 +94,6 @@
 @mixin tH3 {
   font-family: var(--font-geist);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 1;
   @include size-font(20px, 28px, 28px);
 }
