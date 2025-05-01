@@ -1,0 +1,70 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-faq {
+  &__media {
+    @apply relative flex flex-col items-center justify-between overflow-hidden;
+    @apply col-span-full w-full aspect-[3/4] rounded-[12px] bg-white;
+
+    img {
+      @apply absolute w-full h-full object-cover object-bottom;
+    }
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--black)] p-2;
+    }
+
+    @include desktop {
+      @apply aspect-[16/9] p-4;
+    }
+
+    &--title {
+      @apply relative flex flex-col items-center gap-1;
+
+      .p-n {
+        @apply text-[var(--darkgray-65)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
+      }
+    }
+
+    &--mic {
+      @apply relative flex items-center justify-center;
+    }
+
+    &--actions {
+      @apply relative w-full flex flex-col gap-2 items-center;
+
+      label {
+        @apply text-[var(--lightgray)];
+      }
+
+      .item__holder {
+        @apply relative flex justify-start;
+        @apply overflow-x-scroll px-2;
+        width: calc(100% + 32px);
+
+        @include desktop {
+          @apply w-full justify-center px-0;
+        }
+
+        &--list {
+          @apply flex items-center gap-1;
+
+          a,
+          .a-div {
+            @apply relative block backdrop-blur-md;
+          }
+
+          span {
+            @apply relative block bg-[var(--purple)]/50 text-[12px];
+            @apply rounded-[8px] whitespace-nowrap px-2 py-1;
+            @apply border-1 border-[var(--lightgray)]/25 leading-none;
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,11 +2,17 @@ import gsap, { SplitText } from "gsap/all";
 import React, {
   cloneElement,
   createContext,
+  HTMLAttributes,
   isValidElement,
   useEffect,
   useRef,
 } from "react";
 import "./style.scss";
+
+interface LetterRevealProps extends HTMLAttributes<HTMLElement> {
+  children?: React.ReactNode;
+  trigger?: boolean;
+}
 
 const LetterRevealContext = createContext<{
   isRevealed: boolean;
@@ -16,7 +22,11 @@ const LetterRevealContext = createContext<{
   setIsRevealed: () => {},
 });
 
-export function LetterReveal({ children }: { children: React.ReactNode }) {
+export function LetterReveal({
+  children,
+  trigger = false,
+  ...props
+}: LetterRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,16 +38,19 @@ export function LetterReveal({ children }: { children: React.ReactNode }) {
     gsap.set(s.words, { opacity: 0.15 });
     const t = gsap.to(s.words, {
       opacity: 1,
-      stagger: 0.1,
-      scrollTrigger: {
-        trigger: elementRef.current,
-        start: "top 90%",
-        end: "bottom 70%",
-        scrub: true,
-      },
+      stagger: 0.025,
+      scrollTrigger: trigger
+        ? {
+            trigger: elementRef.current,
+            start: "top 90%",
+            end: "bottom 70%",
+            scrub: true,
+          }
+        : null,
     });
 
     return () => {
+      s.revert();
       t.kill();
     };
   }, []);
@@ -45,6 +58,7 @@ export function LetterReveal({ children }: { children: React.ReactNode }) {
   return (
     <LetterRevealContext.Provider
       value={{ isRevealed: false, setIsRevealed: () => {} }}
+      {...props}
     >
       {isValidElement(children)
         ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -55,4 +69,3 @@ export function LetterReveal({ children }: { children: React.ReactNode }) {
     </LetterRevealContext.Provider>
   );
 }
-

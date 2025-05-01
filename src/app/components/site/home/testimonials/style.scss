@@ -32,8 +32,8 @@
       }
 
       > div {
-        @apply relative flex flex-col gap-1;
-        @apply translate-x-full left-4;
+        @apply relative flex flex-col;
+        @apply translate-x-4 left-full;
 
         @include large {
           @apply hidden;
@@ -87,11 +87,34 @@
         }
       }
 
+      &.prev,
+      &.next {
+        @include large {
+          @apply col-span-3;
+        }
+      }
+
       &.current {
         @apply flex items-center justify-between col-span-full;
 
         @include large {
           @apply col-start-4 col-span-10;
+        }
+      }
+
+      &.name {
+        @apply hidden;
+
+        @include large {
+          @apply flex flex-col col-start-4 col-span-10 mb-2;
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray-65)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--color-gray)];
+          }
         }
       }
 

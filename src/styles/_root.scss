@@ -1,6 +1,11 @@
 @use "variables";
 
 :root {
+  --mobile: 375px;
+  --desktop: 800px;
+  --large: 960px;
+  --wide: 1720px;
+
   --cyan: #40ffdd;
   --purple: #5b25d4;
   --orange: #ff8400;

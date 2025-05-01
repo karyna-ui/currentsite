@@ -1,0 +1,10 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.svg-mic {
+  @apply w-[96px] h-[96px];
+
+  @include desktop {
+    @apply w-[128px] h-[128px];
+  }
+}
