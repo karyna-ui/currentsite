@@ -1,0 +1,6 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+#gl {
+  @apply fixed w-full h-[100vh] top-0 left-0;
+}

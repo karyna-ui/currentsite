@@ -2,6 +2,7 @@
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
+import { GLImage } from "@/app/components/three/image";
 import { ButtonType } from "@/libs/types/const";
 import { useEffect, useState } from "react";
 import "./style.scss";
@@ -20,6 +21,7 @@ export function HomeHero() {
 
   return (
     <section className="home-hero">
+      <GLImage debug />
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">

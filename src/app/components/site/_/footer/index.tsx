@@ -64,23 +64,23 @@ export function Footer() {
       </div>
       <div className="layout-grid my-4">
         <div className="footer--links">
-          <A>
+          <A href="/">
             <label>Privacy Policy</label>
           </A>
-          <A>
+          <A href="/">
             <label>FAQ</label>
           </A>
-          <A>
+          <A href="/">
             <label>Terms Of Use</label>
           </A>
         </div>
         <div className="footer--links">
-          <A>
+          <A href="/">
             <label>© Hyperbolic 2025</label>
           </A>
         </div>
         <div className="footer--links">
-          <A>
+          <A href="/">
             <label>tagline hyperbolic</label>
           </A>
         </div>
