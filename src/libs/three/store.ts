@@ -16,9 +16,11 @@ import vertexShader from "./glsl/vertex.glsl";
 interface iItem {
   dom: HTMLElement;
   mesh: Mesh;
+  shader: ShaderMaterial;
   width: number;
   height: number;
   x: number;
+  y: number;
   top: number;
 }
 

@@ -1,21 +1,93 @@
 "use client";
+import { useThreeReady } from "@/hooks/useThreeReady";
+import { useLenis } from "@/libs/lenis";
 import threeStore from "@/libs/three/store";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
-import { Camera, Scene, WebGLRenderer } from "three";
+import { Camera, Scene, Vector2, WebGLRenderer } from "three";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
 
 export function Three() {
+  const { items } = useThreeReady();
+  const [ready, setReady] = useState(false);
+  const lenis = useLenis();
   const sceneRef = useRef<Scene | null>(null);
   const cameraRef = useRef<Camera | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<WebGLRenderer | null>(null);
-  const { width, height } = useWindowSize();
+  const { width = 0, height = 0 } = useWindowSize();
 
-  const animate = () => {
-    if (sceneRef.current && cameraRef.current) {
+  const resolution = new Vector2(width, height);
+  const scrollOffset = new Vector2(0, 0);
+  const padding = 0;
+  let strength = 0;
+  let previousScroll = 0;
+
+  const updateStrength = (scrollDelta: number, dt: number) => {
+    const targetStrength = (Math.abs(scrollDelta) * 10) / height;
+    strength *= Math.exp(-dt * 10);
+    strength += Math.min(targetStrength, 5);
+  };
+
+  const updateUniforms = (dt: number, scroll: number) => {
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+
+      item.shader.uniforms.u_time.value += dt;
+      item.shader.uniforms.u_strength.value = Math.min(1, strength);
+      item.shader.uniforms.u_resolution.value.set(resolution.x, resolution.y);
+
+      scrollOffset.set(0, scroll - height * padding);
+    }
+  };
+
+  const updateCanvasPosition = () => {
+    if (canvasRef.current) {
+      canvasRef.current.style.transform = `translate(${scrollOffset.x}px, ${scrollOffset.y}px)`;
+    }
+  };
+
+  const updateItemPositions = () => {
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const rect = item.dom.getBoundingClientRect();
+
+      item.width = rect.width;
+      item.height = rect.height;
+      item.x = rect.left + scrollOffset.x;
+      item.y = rect.top + scrollOffset.y;
+
+      item.shader.uniforms.u_domWH.value.set(item.width, item.height);
+    }
+  };
+
+  const updateMeshes = () => {
+    const canvasTop = scrollOffset.y;
+    const canvasBottom = canvasTop + resolution.y;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+
+      item.shader.uniforms.u_domXY.value.set(item.x, item.y);
+
+      item.mesh.visible =
+        item.y < canvasBottom && item.y + item.height > canvasTop;
+    }
+  };
+
+  const animate = (t: number, dt: number) => {
+    if (sceneRef.current && cameraRef.current && lenis) {
+      const scroll = -lenis.scroll;
+      const scrollDelta = previousScroll - scroll;
+
+      updateStrength(scrollDelta, dt);
+      updateUniforms(dt, scroll);
+      updateCanvasPosition();
+      updateMeshes();
+
       rendererRef.current?.render(sceneRef.current, cameraRef.current);
+      previousScroll = scroll;
     }
   };
 
@@ -40,15 +112,28 @@ export function Three() {
 
       threeStore.emitter.emit("ready");
       Tempus.add(animate, { priority: -10 });
+
+      setTimeout(() => {
+        setReady(true);
+      }, 5);
     }
   }, []);
 
   // Resize the renderer when the window size changes
   useEffect(() => {
-    if (rendererRef.current) {
-      rendererRef.current.setSize(width, height);
+    if (rendererRef.current && canvasRef.current) {
+      const canvasHeight = height * (1 + padding * 2);
+
+      rendererRef.current.setSize(width, canvasHeight);
+      canvasRef.current.style.width = `${width}px`;
+      canvasRef.current.style.height = `${canvasHeight}px`;
+
+      // resolution.set(width, canvasHeight);
+      scrollOffset.set(0, lenis?.scroll || 0);
+
+      updateItemPositions();
     }
-  }, [width, height]);
+  }, [width, height, ready]);
 
   return (
     <div id="gl">

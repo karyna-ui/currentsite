@@ -3,4 +3,8 @@
 
 #gl {
   @apply fixed w-full h-[100vh] top-0 left-0;
+
+  > canvas {
+    @apply absolute w-full h-full;
+  }
 }

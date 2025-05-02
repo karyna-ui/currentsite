@@ -22,12 +22,15 @@ export function GLImage({ options, debug }: GLImageProps) {
     items.push({
       dom: dom.current as HTMLElement,
       mesh,
+      shader: imageShader,
       width: 1,
       height: 1,
       x: 0,
+      y: 0,
       top: 0,
     });
 
+    mesh.frustumCulled = false;
     scene?.add(mesh);
   }, [ready]);
 
