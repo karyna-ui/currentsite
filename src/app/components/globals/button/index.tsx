@@ -13,44 +13,63 @@ type ButtonProps = {
   href?: string;
 };
 
-const SYMBOLS = " %&_#{}- 0192837465 ";
-
 export function Button({
   label,
   href,
   type = ButtonType.PRIMARY,
   small = false,
 }: ButtonProps) {
-  const textRef = useRef<HTMLSpanElement>(null);
+  const textRefNormal = useRef<HTMLSpanElement>(null);
+  const textRefHover = useRef<HTMLSpanElement>(null);
   const pinsRef = useRef<HTMLDivElement[]>([]);
   const tl = useRef<GSAPTimeline | null>(null);
 
   const handleMouseEnter = () => {
-    if (textRef.current) {
-      tl.current?.progress(0).play();
-      gsap.to(textRef.current, {
-        duration: TDuration.MEDIUM,
-        scrambleText: {
-          text: label,
-          chars: SYMBOLS,
-        },
-      });
-    }
+    tl.current?.progress(0).play();
+  };
+
+  const handleMouseLeave = () => {
+    tl.current?.reverse();
   };
 
   useEffect(() => {
-    tl.current = gsap.timeline({ paused: true });
+    tl.current = gsap.timeline({
+      paused: true,
+    });
 
-    tl.current.to(gsap.utils.shuffle(pinsRef.current), {
-      duration: TDuration.SHORT,
-      ease: TEase.ROUGH_FAST,
-      opacity: 0,
-      repeat: 1,
-      yoyo: true,
-      stagger: 0.05,
+    const duration = TDuration.MEDIUM;
+    const ease = TEase.IN_OUT;
+
+    tl.current.to(textRefNormal.current, { duration, ease, y: "-100%" }, 0);
+    tl.current.to(textRefHover.current, { duration, ease, y: 0 }, 0);
+
+    pinsRef.current.forEach((pin, _i) => {
+      let x = 0;
+      let y = 0;
+
+      switch (_i) {
+        case 0:
+          x = -14;
+          y = -14;
+          break;
+        case 1:
+          x = 14;
+          y = -14;
+          break;
+        case 2:
+          x = -14;
+          y = 14;
+          break;
+        case 3:
+          x = 14;
+          y = 14;
+          break;
+      }
+      tl.current?.to(pin, { duration, ease, x, y }, 0);
     });
 
     return () => {
+      tl.current?.revert();
       tl.current?.kill();
     };
   }, []);
@@ -60,6 +79,7 @@ export function Button({
       <button
         className={`button ${type} ${small ? "small" : ""}`}
         onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
         <div className="pin fill-a">
           {[...Array(4)].map((_, i) => (
@@ -72,11 +92,10 @@ export function Button({
           ))}
         </div>
         <div className="content">
-          <span>{label}</span>
-          <span ref={textRef}>{label}</span>
+          <span ref={textRefNormal}>{label}</span>
+          <span ref={textRefHover}>{label}</span>
         </div>
       </button>
     </A>
   );
 }
-

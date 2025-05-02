@@ -1,16 +1,34 @@
 "use client";
+import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { ButtonType } from "@/libs/types/const";
+import { useEffect, useState } from "react";
 import "./style.scss";
+
+const WordsArray = ["[Accessible]", "[Affordable]", "[Scalable]"];
+
 export function HomeHero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % WordsArray.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="home-hero">
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
           <span>the</span>
-          <span>[Accessible]</span>
+          <span key={index}>
+            <ScrambleText>
+              <span>{WordsArray[index]}</span>
+            </ScrambleText>
+          </span>
           <span>Ai cloud</span>
         </h1>
         <div className="home-hero__content">

@@ -19,7 +19,7 @@ export function A({ href, noNewTab = false, children, ...rest }: LinkProps) {
     if (isAbsolute) {
       return (
         <a
-          className="a-div has-link"
+          className="a-div has-link cursor-pointer"
           href={href}
           target="_blank"
           rel="noopener noreferrer"
@@ -32,14 +32,14 @@ export function A({ href, noNewTab = false, children, ...rest }: LinkProps) {
 
     if (isAnchor) {
       return (
-        <a className="a-div" href={href} {...rest}>
+        <a className="a-div cursor-pointer" href={href} {...rest}>
           {children}
         </a>
       );
     }
 
     return (
-      <Link className="a-div has-link" href={href} {...rest}>
+      <Link className="a-div has-link cursor-pointer" href={href} {...rest}>
         {children}
       </Link>
     );

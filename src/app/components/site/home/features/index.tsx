@@ -62,7 +62,7 @@ export function HomeFeatures() {
       </div>
       <div className="home-features__content">
         <div className="layout-grid">
-          <LetterReveal>
+          <LetterReveal trigger>
             <h2 className="t-h2">
               Hyperbolic is the <u>infrastructure</u> powering the world&apos;s
               leading AI projects
@@ -72,10 +72,9 @@ export function HomeFeatures() {
       </div>
       <div className="home-features__links layout-grid">
         {[...Array(4)].map((_, i) => (
-          <IconLink key={i} href="#" />
+          <IconLink key={i} href="#" delay={i * 1} />
         ))}
       </div>
     </section>
   );
 }
-

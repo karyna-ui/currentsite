@@ -28,16 +28,16 @@ export function HomeFaq() {
             <label>ask me about</label>
             <div className="item__holder">
               <div className="item__holder--list">
-                <A>
+                <A href="/">
                   <span>Getting started</span>
                 </A>
-                <A>
+                <A href="/">
                   <span>Technical requirements</span>
                 </A>
-                <A>
+                <A href="/">
                   <span>Payment and billing</span>
                 </A>
-                <A>
+                <A href="/">
                   <span>GPUs available</span>
                 </A>
               </div>

@@ -2,9 +2,10 @@
 import { ButtonType } from "@/libs/types/const";
 import clsx from "clsx";
 import { Button } from "../../globals/button";
+import { Label } from "../../globals/label";
 import { Link } from "../../globals/link";
+import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
-
 interface TitleBlokProps {
   centered?: boolean;
 }
@@ -12,13 +13,22 @@ interface TitleBlokProps {
 export function TitleBlok({ centered }: TitleBlokProps) {
   return (
     <div className={clsx("title-blok", { "title-blok--centered": centered })}>
-      <label>GPU MARKETPLACE</label>
+      <Label>GPU MARKETPLACE</Label>
       <p className="t-h2">
-        Spin Up Affordable <u>GPUs On-Demand</u>
+        <LetterReveal trigger>
+          <span>
+            Spin Up Affordable <u>GPUs On-Demand</u>
+          </span>
+        </LetterReveal>
       </p>
       <p className="p-n">
-        Hyperbolic provides a global network of compute to unlock tap-and-go GPU
-        rentals at the lowest prices. Start in seconds, and keep running.
+        <LetterReveal trigger>
+          <span>
+            Hyperbolic provides a global network of compute to unlock tap-and-go
+            GPU rentals at the lowest prices. Start in seconds, and keep
+            running.
+          </span>
+        </LetterReveal>
       </p>
       <div className="title-blok__actions">
         <Button label="Label" type={ButtonType.PURPLE} />

@@ -51,6 +51,7 @@ export function LetterReveal({
 
     return () => {
       s.revert();
+      t.revert();
       t.kill();
     };
   }, []);

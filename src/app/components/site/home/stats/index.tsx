@@ -1,3 +1,5 @@
+"use client";
+import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { ButtonType } from "@/libs/types/const";
@@ -16,15 +18,17 @@ export function HomeStats() {
         </div>
         <div className="home-stats__list">
           {[...Array(4)].map((_, i) => (
-            <div className="home-stats__list--item layout-grid-inner" key={i}>
-              <div className="home-stats__list--item--content">
-                <p className="t-h3">165K+ developers</p>
-                <p className="p-n">leveraging Hyperbolic’s AI ecosystem</p>
+            <ContentReveal trigger key={i}>
+              <div className="home-stats__list--item layout-grid-inner">
+                <div className="home-stats__list--item--content">
+                  <p className="t-h3">165K+ developers</p>
+                  <p className="p-n">leveraging Hyperbolic’s AI ecosystem</p>
+                </div>
+                <div className="home-stats__list--item--image">
+                  <div />
+                </div>
               </div>
-              <div className="home-stats__list--item--image">
-                <div />
-              </div>
-            </div>
+            </ContentReveal>
           ))}
         </div>
       </div>

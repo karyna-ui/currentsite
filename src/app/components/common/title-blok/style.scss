@@ -19,24 +19,6 @@
     }
   }
 
-  label {
-    @apply relative flex items-end gap-1 text-[var(--darkgray-65)];
-
-    &:where([data-theme="dark"] *) {
-      @apply text-[var(--gray)];
-
-      &::before {
-        @apply bg-[var(--gray)!important];
-      }
-    }
-
-    &::before {
-      content: "";
-      @apply relative w-[5px] h-[7px] bg-[var(--darkgray-65)];
-      @apply animate-pulse;
-    }
-  }
-
   .t-h2 {
     @apply text-balance;
   }
