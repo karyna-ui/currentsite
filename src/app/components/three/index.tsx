@@ -18,7 +18,7 @@ export function Three() {
   const rendererRef = useRef<WebGLRenderer | null>(null);
   const { width = 0, height = 0 } = useWindowSize();
 
-  const resolution = new Vector2(width, height);
+  const resolution = useRef(new Vector2(width, height));
   const scrollOffset = new Vector2(0, 0);
   const padding = 0;
   let strength = 0;
@@ -36,7 +36,7 @@ export function Three() {
 
       item.shader.uniforms.u_time.value += dt;
       item.shader.uniforms.u_strength.value = Math.min(1, strength);
-      item.shader.uniforms.u_resolution.value.set(resolution.x, resolution.y);
+      item.shader.uniforms.u_resolution.value.copy(resolution.current);
 
       scrollOffset.set(0, scroll - height * padding);
     }
@@ -64,7 +64,7 @@ export function Three() {
 
   const updateMeshes = () => {
     const canvasTop = scrollOffset.y;
-    const canvasBottom = canvasTop + resolution.y;
+    const canvasBottom = canvasTop + resolution.current.y;
 
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
@@ -128,7 +128,7 @@ export function Three() {
       canvasRef.current.style.width = `${width}px`;
       canvasRef.current.style.height = `${canvasHeight}px`;
 
-      // resolution.set(width, canvasHeight);
+      resolution.current.set(width, canvasHeight);
       scrollOffset.set(0, lenis?.scroll || 0);
 
       updateItemPositions();
@@ -141,3 +141,4 @@ export function Three() {
     </div>
   );
 }
+

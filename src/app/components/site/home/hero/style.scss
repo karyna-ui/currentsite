@@ -59,8 +59,11 @@
   }
 
   .gl-image {
+    @apply relative w-full aspect-[3/4];
+
     @include desktop {
-      @apply left-1/2 -translate-x-1/4  h-full aspect-[6/7.1];
+      @apply absolute left-1/2 -translate-x-1/4 w-auto h-full aspect-[6/7.1];
     }
   }
 }
+

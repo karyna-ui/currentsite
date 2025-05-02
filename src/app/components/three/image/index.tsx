@@ -1,7 +1,7 @@
 "use client";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
-import { Mesh } from "three";
+import { Mesh, UniformsUtils } from "three";
 import "./style.scss";
 
 interface GLImageProps {
@@ -17,6 +17,8 @@ export function GLImage({ options, debug }: GLImageProps) {
     if (!ready) return;
 
     const imageShader = shader.clone();
+    imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
+    
     const mesh = new Mesh(geometry, imageShader);
 
     items.push({
@@ -32,6 +34,12 @@ export function GLImage({ options, debug }: GLImageProps) {
 
     mesh.frustumCulled = false;
     scene?.add(mesh);
+
+    return () => {
+      imageShader.dispose();
+      mesh.geometry.dispose();
+      scene?.remove(mesh);
+    };
   }, [ready]);
 
   return (
@@ -42,3 +50,4 @@ export function GLImage({ options, debug }: GLImageProps) {
     />
   );
 }
+
