@@ -1,45 +1,57 @@
 "use client";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
-import { Mesh, UniformsUtils } from "three";
+import { ClampToEdgeWrapping, LinearFilter, Mesh, UniformsUtils } from "three";
 import "./style.scss";
 
+interface GLImageOptions {
+  texture: string;
+}
+
 interface GLImageProps {
-  options?: object;
+  options: GLImageOptions;
   debug?: boolean;
 }
 
 export function GLImage({ options, debug }: GLImageProps) {
   const dom = useRef<HTMLDivElement>(null);
-  const { ready, scene, geometry, shader, items } = useThreeReady();
+  const { loader, ready, scene, geometry, shader, items } = useThreeReady();
 
   useEffect(() => {
     if (!ready) return;
 
-    const imageShader = shader.clone();
-    imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
-    
-    const mesh = new Mesh(geometry, imageShader);
+    loader.load(options.texture, (texture) => {
+      console.log(texture);
+      texture.minFilter = LinearFilter;
+      texture.magFilter = LinearFilter;
+      texture.wrapS = ClampToEdgeWrapping;
 
-    items.push({
-      dom: dom.current as HTMLElement,
-      mesh,
-      shader: imageShader,
-      width: 1,
-      height: 1,
-      x: 0,
-      y: 0,
-      top: 0,
+      const imageShader = shader.clone();
+      imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
+      imageShader.uniforms.u_texture.value = texture;
+
+      const mesh = new Mesh(geometry, imageShader);
+
+      items.push({
+        dom: dom.current as HTMLElement,
+        mesh,
+        shader: imageShader,
+        width: 1,
+        height: 1,
+        x: 0,
+        y: 0,
+        top: 0,
+      });
+
+      mesh.frustumCulled = false;
+      scene?.add(mesh);
+
+      return () => {
+        imageShader.dispose();
+        mesh.geometry.dispose();
+        scene?.remove(mesh);
+      };
     });
-
-    mesh.frustumCulled = false;
-    scene?.add(mesh);
-
-    return () => {
-      imageShader.dispose();
-      mesh.geometry.dispose();
-      scene?.remove(mesh);
-    };
   }, [ready]);
 
   return (
@@ -50,4 +62,3 @@ export function GLImage({ options, debug }: GLImageProps) {
     />
   );
 }
-

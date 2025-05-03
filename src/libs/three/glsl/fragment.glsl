@@ -1,39 +1,28 @@
 uniform sampler2D u_texture;
-uniform vec4 u_rands;
-uniform float u_strength;
+uniform sampler2D u_gradient;
 uniform float u_time;
 uniform float u_id;
-
 varying vec2 v_uv;
 
-#define NUM_SAMPLES 5
+const vec3 BACKGROUND_COLOR = vec3(0.129, 0.0078, 0.459); // 210175 converted to RGB
+const vec3 GRADIENT_01 = vec3(0.356, 0.129, 0.831); // 5b21d4 converted to RGB
+const vec3 GRADIENT_02 = vec3(0.345, 0.498, 0.800); // 587fcc converted to RGB
 
-// hash function by Dave_Hoskins from https://www.shadertoy.com/view/4djSRW
-vec4 hash43(vec3 p) {
-	vec4 p4 = fract(vec4(p.xyzx)  * vec4(.1031, .1030, .0973, .1099));
-    p4 += dot(p4, p4.wzxy+33.33);
-    return fract((p4.xxyz+p4.yzzw)*p4.zywx);
+/*
+vec3 getColor(float luminosity) {
+    
+    if(luminosity >= .4 && luminosity < .5) return GRADIENT_01;
+    else if(luminosity >= .5 && luminosity < .6) return GRADIENT_02;
+    return BACKGROUND_COLOR;
 }
+*/
 
 void main() {
+    vec2 uv = v_uv;
+    vec4 color = texture2D(u_texture, uv);
 
-    // get some white noise
-    vec4 noises = hash43(vec3(gl_FragCoord.xy, u_id));
+    float luminance = color.r;
+    vec4 gradientColor = texture2D(u_gradient, vec2(luminance, 0.5));
 
-    // get lazy random glitchy uv offset
-    vec4 rands = hash43(vec3(floor(sin(v_uv.x * 2. + u_rands.x * 6.283) * mix(3., 40., u_rands.y)) * 30., u_id, u_rands.z));
-    vec2 uvOffset = vec2(0., (rands.x - .5) * 0.5 * (rands.y > .7 ? 1. : 0.)) / float(NUM_SAMPLES) * (0.05 + u_strength * 0.3);
-
-    vec2 uv = v_uv + noises.xy * uvOffset;
-    vec3 color = vec3(v_uv, 0.);
-
-    // accumulate samples
-    for (int i = 0; i < NUM_SAMPLES; i++) {
-        // color += texture2D(u_texture, uv).rgb;
-        uv += uvOffset;
-    }
-
-    // normalize and apply strength
-    color /= float(NUM_SAMPLES);
-    gl_FragColor = vec4(color * (1. + u_strength * 2.), 1.);
+    gl_FragColor = vec4(gradientColor.rgb, color.a);
 }

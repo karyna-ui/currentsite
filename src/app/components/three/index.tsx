@@ -1,6 +1,5 @@
 "use client";
 import { useThreeReady } from "@/hooks/useThreeReady";
-import { useLenis } from "@/libs/lenis";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
@@ -11,7 +10,6 @@ import "./style.scss";
 export function Three() {
   const { items } = useThreeReady();
   const [ready, setReady] = useState(false);
-  const lenis = useLenis();
   const sceneRef = useRef<Scene | null>(null);
   const cameraRef = useRef<Camera | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,7 +17,7 @@ export function Three() {
   const { width = 0, height = 0 } = useWindowSize();
 
   const resolution = useRef(new Vector2(width, height));
-  const scrollOffset = new Vector2(0, 0);
+  const scrollOffset = useRef(new Vector2(0, 0));
   const padding = 0;
   let strength = 0;
   let previousScroll = 0;
@@ -37,14 +35,15 @@ export function Three() {
       item.shader.uniforms.u_time.value += dt;
       item.shader.uniforms.u_strength.value = Math.min(1, strength);
       item.shader.uniforms.u_resolution.value.copy(resolution.current);
+      item.shader.uniforms.u_scrollOffset.value.copy(scrollOffset.current);
 
-      scrollOffset.set(0, scroll - height * padding);
+      scrollOffset.current.set(0, scroll - height * padding);
     }
   };
 
   const updateCanvasPosition = () => {
     if (canvasRef.current) {
-      canvasRef.current.style.transform = `translate(${scrollOffset.x}px, ${scrollOffset.y}px)`;
+      canvasRef.current.style.transform = `translate(${scrollOffset.current.x}px, ${scrollOffset.current.y}px)`;
     }
   };
 
@@ -55,20 +54,21 @@ export function Three() {
 
       item.width = rect.width;
       item.height = rect.height;
-      item.x = rect.left + scrollOffset.x;
-      item.y = rect.top + scrollOffset.y;
+      item.x = rect.left + scrollOffset.current.x;
+      item.y = rect.top + scrollOffset.current.y;
 
       item.shader.uniforms.u_domWH.value.set(item.width, item.height);
     }
   };
 
   const updateMeshes = () => {
-    const canvasTop = scrollOffset.y;
+    const canvasTop = scrollOffset.current.y;
     const canvasBottom = canvasTop + resolution.current.y;
 
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
 
+      console.log(item.x, item.y);
       item.shader.uniforms.u_domXY.value.set(item.x, item.y);
 
       item.mesh.visible =
@@ -77,8 +77,8 @@ export function Three() {
   };
 
   const animate = (t: number, dt: number) => {
-    if (sceneRef.current && cameraRef.current && lenis) {
-      const scroll = -lenis.scroll;
+    if (sceneRef.current && cameraRef.current) {
+      const scroll = window.scrollY;
       const scrollDelta = previousScroll - scroll;
 
       updateStrength(scrollDelta, dt);
@@ -129,7 +129,7 @@ export function Three() {
       canvasRef.current.style.height = `${canvasHeight}px`;
 
       resolution.current.set(width, canvasHeight);
-      scrollOffset.set(0, lenis?.scroll || 0);
+      scrollOffset.current.set(0, window.scrollY || 0);
 
       updateItemPositions();
     }
@@ -141,4 +141,3 @@ export function Three() {
     </div>
   );
 }
-

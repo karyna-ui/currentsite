@@ -29,6 +29,7 @@ export function useThreeReady() {
     geometry: threeStore.geometry,
     shader: threeStore.shader,
     items: threeStore.items,
+    loader: threeStore.loader,
     ready,
   };
 }

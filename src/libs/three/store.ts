@@ -1,11 +1,11 @@
 import mitt from "mitt";
 import {
   Camera,
-  DoubleSide,
   Mesh,
   PlaneGeometry,
   Scene,
   ShaderMaterial,
+  TextureLoader,
   Vector2,
   Vector4,
   WebGLRenderer,
@@ -32,16 +32,21 @@ interface ThreeStoreType {
   shader: ShaderMaterial;
   items: iItem[];
   emitter: ReturnType<typeof mitt>;
+  loader: TextureLoader;
 }
+
+const loader = new TextureLoader();
+const gradient = loader.loadAsync("/textures/gradient-map.png");
 
 const threeStore: ThreeStoreType = {
   scene: null,
   camera: null,
   renderer: null,
-  geometry: new PlaneGeometry(1, 1, 1),
+  geometry: new PlaneGeometry(1, 1, 1, 1),
   shader: new ShaderMaterial({
     uniforms: {
       u_texture: { value: null },
+      u_gradient: { value: gradient },
       u_domXY: { value: new Vector2(0, 0) },
       u_domWH: { value: new Vector2(1, 1) },
       u_resolution: { value: new Vector2(1, 1) },
@@ -53,11 +58,12 @@ const threeStore: ThreeStoreType = {
     },
     vertexShader: vertexShader,
     fragmentShader: fragmentShader,
-    side: DoubleSide,
     transparent: true,
+    depthTest: false,
   }),
   items: [],
   emitter: mitt(),
+  loader: new TextureLoader(),
 };
 
 export default threeStore;

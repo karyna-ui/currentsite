@@ -21,7 +21,7 @@ export function HomeHero() {
 
   return (
     <section className="home-hero">
-      <GLImage debug />
+      <GLImage options={{ texture: "/textures/placeholder.png" }} />
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
