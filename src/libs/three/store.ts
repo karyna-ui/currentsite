@@ -5,6 +5,7 @@ import {
   PlaneGeometry,
   Scene,
   ShaderMaterial,
+  Texture,
   TextureLoader,
   Vector2,
   Vector4,
@@ -33,10 +34,8 @@ interface ThreeStoreType {
   items: iItem[];
   emitter: ReturnType<typeof mitt>;
   loader: TextureLoader;
+  gradient: Texture | null;
 }
-
-const loader = new TextureLoader();
-const gradient = loader.loadAsync("/textures/gradient-map.png");
 
 const threeStore: ThreeStoreType = {
   scene: null,
@@ -46,7 +45,7 @@ const threeStore: ThreeStoreType = {
   shader: new ShaderMaterial({
     uniforms: {
       u_texture: { value: null },
-      u_gradient: { value: gradient },
+      u_gradient: { value: null },
       u_domXY: { value: new Vector2(0, 0) },
       u_domWH: { value: new Vector2(1, 1) },
       u_resolution: { value: new Vector2(1, 1) },
@@ -64,6 +63,8 @@ const threeStore: ThreeStoreType = {
   items: [],
   emitter: mitt(),
   loader: new TextureLoader(),
+  gradient: null,
 };
 
 export default threeStore;
+

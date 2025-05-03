@@ -30,6 +30,8 @@ export function useThreeReady() {
     shader: threeStore.shader,
     items: threeStore.items,
     loader: threeStore.loader,
+    gradient: ready ? threeStore.gradient : null,
     ready,
   };
 }
+

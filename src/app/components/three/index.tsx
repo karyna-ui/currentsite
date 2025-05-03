@@ -3,12 +3,19 @@ import { useThreeReady } from "@/hooks/useThreeReady";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
-import { Camera, Scene, Vector2, WebGLRenderer } from "three";
+import {
+  Camera,
+  ClampToEdgeWrapping,
+  LinearFilter,
+  Scene,
+  Vector2,
+  WebGLRenderer,
+} from "three";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
 
 export function Three() {
-  const { items } = useThreeReady();
+  const { items, loader } = useThreeReady();
   const [ready, setReady] = useState(false);
   const sceneRef = useRef<Scene | null>(null);
   const cameraRef = useRef<Camera | null>(null);
@@ -68,7 +75,6 @@ export function Three() {
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
 
-      console.log(item.x, item.y);
       item.shader.uniforms.u_domXY.value.set(item.x, item.y);
 
       item.mesh.visible =
@@ -92,31 +98,45 @@ export function Three() {
   };
 
   useEffect(() => {
-    if (canvasRef.current) {
-      const canvas = canvasRef.current;
-      const renderer = new WebGLRenderer({ canvas, alpha: true });
-      const scene = new Scene();
-      const camera = new Camera();
+    let isCancelled = false;
+    const canvas = canvasRef.current as HTMLCanvasElement;
+    const renderer = new WebGLRenderer({ canvas, alpha: true });
+    const scene = new Scene();
+    const camera = new Camera();
 
-      sceneRef.current = scene;
-      cameraRef.current = camera;
-      rendererRef.current = renderer;
+    sceneRef.current = scene;
+    cameraRef.current = camera;
+    rendererRef.current = renderer;
 
-      threeStore.scene = scene;
-      threeStore.camera = camera;
-      threeStore.renderer = renderer;
+    threeStore.scene = scene;
+    threeStore.camera = camera;
+    threeStore.renderer = renderer;
 
-      // renderer.setClearColor(0x000000);
-      renderer.setPixelRatio(1.5);
-      renderer.setSize(width, height);
+    // renderer.setClearColor(0x000000);
+    renderer.setPixelRatio(1.5);
+    renderer.setSize(width, height);
 
-      threeStore.emitter.emit("ready");
-      Tempus.add(animate, { priority: -10 });
+    threeStore.emitter.emit("ready");
+    const unsubscribe = Tempus.add(animate, { priority: -10 });
+
+    loader.load("/textures/gradient-map.png", (texture) => {
+      if (isCancelled) return;
+      texture.minFilter = LinearFilter;
+      texture.magFilter = LinearFilter;
+      texture.wrapS = ClampToEdgeWrapping;
+      texture.wrapT = ClampToEdgeWrapping;
+      threeStore.gradient = texture;
 
       setTimeout(() => {
         setReady(true);
-      }, 5);
-    }
+      }, 1000);
+    });
+
+    return () => {
+      isCancelled = true;
+      unsubscribe?.();
+      renderer.dispose();
+    };
   }, []);
 
   // Resize the renderer when the window size changes
@@ -141,3 +161,4 @@ export function Three() {
     </div>
   );
 }
+

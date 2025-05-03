@@ -1,5 +1,6 @@
 "use client";
 import { useThreeReady } from "@/hooks/useThreeReady";
+import threeStore from "@/libs/three/store";
 import { useEffect, useRef } from "react";
 import { ClampToEdgeWrapping, LinearFilter, Mesh, UniformsUtils } from "three";
 import "./style.scss";
@@ -21,14 +22,15 @@ export function GLImage({ options, debug }: GLImageProps) {
     if (!ready) return;
 
     loader.load(options.texture, (texture) => {
-      console.log(texture);
       texture.minFilter = LinearFilter;
       texture.magFilter = LinearFilter;
       texture.wrapS = ClampToEdgeWrapping;
+      texture.wrapT = ClampToEdgeWrapping;
 
       const imageShader = shader.clone();
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
       imageShader.uniforms.u_texture.value = texture;
+      imageShader.uniforms.u_gradient.value = threeStore.gradient;
 
       const mesh = new Mesh(geometry, imageShader);
 
@@ -62,3 +64,4 @@ export function GLImage({ options, debug }: GLImageProps) {
     />
   );
 }
+
