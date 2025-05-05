@@ -2,6 +2,5 @@
 @reference "tailwindcss";
 
 canvas {
-  @apply absolute w-full h-full;
+  @apply absolute w-full h-full will-change-transform;
 }
-

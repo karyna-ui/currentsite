@@ -2,7 +2,7 @@
 import { useThreeReady } from "@/hooks/useThreeReady";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef } from "react";
-import { ClampToEdgeWrapping, LinearFilter, Mesh, UniformsUtils } from "three";
+import { Mesh, UniformsUtils } from "three";
 import "./style.scss";
 
 interface GLImageOptions {
@@ -22,11 +22,7 @@ export function GLImage({ options, debug }: GLImageProps) {
     if (!ready) return;
 
     loader.load(options.texture, (texture) => {
-      texture.minFilter = LinearFilter;
-      texture.magFilter = LinearFilter;
-      texture.wrapS = ClampToEdgeWrapping;
-      texture.wrapT = ClampToEdgeWrapping;
-
+      console.log(texture);
       const imageShader = shader.clone();
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
       imageShader.uniforms.u_texture.value = texture;
@@ -66,4 +62,3 @@ export function GLImage({ options, debug }: GLImageProps) {
     />
   );
 }
-

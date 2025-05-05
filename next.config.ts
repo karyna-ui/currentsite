@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  appDir: true,
   devIndicators: false,
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",
@@ -25,4 +26,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

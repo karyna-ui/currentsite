@@ -6,7 +6,7 @@ import "./style.scss";
 export function Wrapper({
   children,
   lenis = {
-    duration: 1.2,
+    duration: 2,
   },
 }: {
   children: React.ReactNode;
@@ -24,4 +24,3 @@ export function Wrapper({
     </>
   );
 }
-

@@ -11,7 +11,6 @@ import {
   Vector2,
   WebGLRenderer,
 } from "three";
-import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
 
 export function Three() {
@@ -21,16 +20,15 @@ export function Three() {
   const cameraRef = useRef<Camera | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<WebGLRenderer | null>(null);
-  const { width = 0, height = 0 } = useWindowSize();
 
-  const resolution = useRef(new Vector2(width, height));
+  const resolution = useRef(new Vector2(window.innerWidth, window.innerHeight));
   const scrollOffset = useRef(new Vector2(0, 0));
-  const padding = 0.25;
+  const padding = 0;
   let strength = 0;
   let previousScroll = 0;
 
   const updateStrength = (scrollDelta: number, dt: number) => {
-    const targetStrength = (Math.abs(scrollDelta) * 10) / height;
+    const targetStrength = (Math.abs(scrollDelta) * 10) / window.innerHeight;
     strength *= Math.exp(-dt * 10);
     strength += Math.min(targetStrength, 5);
   };
@@ -43,7 +41,7 @@ export function Three() {
       item.shader.uniforms.u_strength.value = Math.min(1, strength);
       item.shader.uniforms.u_resolution.value.copy(resolution.current);
       item.shader.uniforms.u_scrollOffset.value.copy(scrollOffset.current);
-      scrollOffset.current.set(0, scroll - height * padding);
+      scrollOffset.current.set(0, scroll - window.innerHeight * padding);
     }
   };
 
@@ -97,8 +95,21 @@ export function Three() {
     }
   };
 
+  const onResize = () => {
+    if (rendererRef.current && canvasRef.current) {
+      const canvasHeight = window.innerHeight * (1 + padding * 2);
+      resolution.current.set(window.innerWidth, canvasHeight);
+
+      rendererRef.current.setSize(window.innerWidth, canvasHeight);
+      canvasRef.current.style.width = `${window.innerWidth}px`;
+      canvasRef.current.style.height = `${canvasHeight}px`;
+      scrollOffset.current.set(0, window.scrollY || 0);
+
+      updateItemPositions();
+    }
+  };
+
   useEffect(() => {
-    console.log(padding);
     let isCancelled = false;
     const canvas = canvasRef.current as HTMLCanvasElement;
     const renderer = new WebGLRenderer({ canvas, alpha: true });
@@ -114,11 +125,11 @@ export function Three() {
     threeStore.renderer = renderer;
 
     // renderer.setClearColor(0x000000);
-    renderer.setPixelRatio(1.5);
-    renderer.setSize(width, height);
+    renderer.setPixelRatio(2);
+    // renderer.setSize(window.innerWidth, window.innerHeight);
 
     threeStore.emitter.emit("ready");
-    const unsubscribe = Tempus.add(animate, { priority: 10 });
+    const unsubscribe = Tempus.add(animate, { priority: 1 });
 
     loader.load("/textures/gradient-map.png", (texture) => {
       if (isCancelled) return;
@@ -130,8 +141,12 @@ export function Three() {
 
       setTimeout(() => {
         setReady(true);
-      }, 1000);
+      }, 500);
     });
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(onResize).observe(document.documentElement);
+    }
 
     return () => {
       isCancelled = true;
@@ -141,20 +156,7 @@ export function Three() {
   }, []);
 
   // Resize the renderer when the window size changes
-  useEffect(() => {
-    if (rendererRef.current && canvasRef.current) {
-      const canvasHeight = height * (1 + padding * 2);
-
-      rendererRef.current.setSize(width, canvasHeight);
-      canvasRef.current.style.width = `${width}px`;
-      canvasRef.current.style.height = `${canvasHeight}px`;
-
-      resolution.current.set(width, canvasHeight);
-      scrollOffset.current.set(0, window.scrollY || 0);
-
-      updateItemPositions();
-    }
-  }, [width, height, ready]);
+  useEffect(onResize, [ready]);
 
   return <canvas ref={canvasRef} />;
 }
