@@ -49,6 +49,8 @@ const threeStore: ThreeStoreType = {
       u_domXY: { value: new Vector2(0, 0) },
       u_domWH: { value: new Vector2(1, 1) },
       u_resolution: { value: new Vector2(1, 1) },
+      u_aspect: { value: 1 },
+      u_size: { value: 1 },
       u_scrollOffset: { value: new Vector2(0, 0) },
       u_time: { value: 0 },
       u_strength: { value: 0 },

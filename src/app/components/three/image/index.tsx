@@ -31,6 +31,8 @@ export function GLImage({ options, debug }: GLImageProps) {
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
       imageShader.uniforms.u_texture.value = texture;
       imageShader.uniforms.u_gradient.value = threeStore.gradient;
+      imageShader.uniforms.u_size.value =
+        texture.image.width / texture.image.height;
 
       const mesh = new Mesh(geometry, imageShader);
 

@@ -26,6 +26,7 @@ export function Three() {
   const resolution = useRef(new Vector2(width, height));
   const scrollOffset = useRef(new Vector2(0, 0));
   const padding = 0;
+  let time = 0;
   let strength = 0;
   let previousScroll = 0;
 
@@ -65,6 +66,7 @@ export function Three() {
       item.y = rect.top + scrollOffset.current.y;
 
       item.shader.uniforms.u_domWH.value.set(item.width, item.height);
+      item.shader.uniforms.u_aspect.value = rect.width / rect.height;
     }
   };
 
@@ -82,10 +84,14 @@ export function Three() {
     }
   };
 
-  const animate = (t: number, dt: number) => {
+  const animate = (t: number, _dt: number) => {
     if (sceneRef.current && cameraRef.current) {
       const scroll = window.scrollY;
       const scrollDelta = previousScroll - scroll;
+
+      const newTime = performance.now() / 1000;
+      const dt = newTime - time;
+      time = newTime;
 
       updateStrength(scrollDelta, dt);
       updateUniforms(dt, scroll);
@@ -119,6 +125,7 @@ export function Three() {
     threeStore.emitter.emit("ready");
     const unsubscribe = Tempus.add(animate, { priority: -10 });
 
+    time = performance.now() / 1000;
     loader.load("/textures/gradient-map.png", (texture) => {
       if (isCancelled) return;
       texture.minFilter = LinearFilter;
@@ -155,10 +162,6 @@ export function Three() {
     }
   }, [width, height, ready]);
 
-  return (
-    <div id="gl">
-      <canvas ref={canvasRef} />
-    </div>
-  );
+  return <canvas ref={canvasRef} />;
 }
 
