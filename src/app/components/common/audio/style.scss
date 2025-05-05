@@ -1,0 +1,108 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.audio {
+  @apply relative rounded-[12px];
+
+  @include large {
+    @apply py-[var(--spacer-medium)] w-full aspect-[16/8] max-h-[840px];
+    @apply bg-gradient-to-b from-[var(--purple)] to-[var(--purple)]/50;
+  }
+
+  &__wrapper {
+    @apply col-span-full;
+
+    @include large {
+      @apply relative w-full;
+      @apply col-start-2 col-span-14;
+    }
+
+    @include wide {
+      @apply col-start-3 col-span-12;
+    }
+
+    &__media {
+      @apply flex flex-col gap-2;
+
+      @include large {
+        @apply col-span-8 gap-4;
+      }
+    }
+
+    &__content {
+      @apply overflow-hidden;
+      mask-image: linear-gradient(to bottom, transparent, black, transparent);
+
+      @include large {
+        @apply col-start-10 col-span-7;
+      }
+
+      p {
+        @apply absolute top-1/2;
+      }
+    }
+
+    &__actions {
+      @apply relative w-fit flex items-center gap-1;
+    }
+  }
+
+  .icon {
+    @apply relative w-[28px] h-[28px] rounded-[8px] border border-[var(--lightgray)]/15;
+    @apply flex justify-center items-center cursor-pointer backdrop-blur-xs;
+    @apply transition-all duration-[150ms];
+
+    .vector-graphic {
+      @apply relative bg-[var(--white)];
+    }
+
+    &.play {
+      .vector-graphic {
+        @apply w-[10px] h-[12px];
+      }
+    }
+
+    &.volume {
+      .vector-graphic {
+        @apply w-[14px] h-[14px];
+      }
+    }
+
+    &:hover {
+      @apply border-2 bg-[var(--white)];
+
+      .vector-graphic {
+        @apply bg-[var(--purple)];
+      }
+    }
+  }
+
+  .bar {
+    @apply relative flex-1 w-full h-[18px] rounded-[8px];
+    @apply border border-[var(--lightgray)]/15 px-[5px] mx-1;
+    @apply flex items-center backdrop-blur-xs;
+
+    @include large {
+      @apply w-[160px];
+    }
+
+    &__progress {
+      @apply relative w-1/2 h-[5px] bg-[var(--white)] rounded-[8px];
+
+      &--head {
+        @apply absolute -right-[5px] w-[10px] h-[10px] bg-[var(--orange)] rounded-full;
+        @apply top-1/2 -translate-y-1/2;
+      }
+    }
+  }
+
+  &:where([data-theme="light"] *) {
+    p {
+      color: var(--lightgray);
+    }
+
+    label {
+      color: var(--gray);
+    }
+  }
+}

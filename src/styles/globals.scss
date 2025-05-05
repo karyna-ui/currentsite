@@ -29,7 +29,8 @@ body {
 }
 
 label,
-.label {
+.label,
+.caption {
   @include font-styles.label;
 }
 

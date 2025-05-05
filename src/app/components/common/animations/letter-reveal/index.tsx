@@ -7,7 +7,6 @@ import React, {
   useEffect,
   useRef,
 } from "react";
-import "./style.scss";
 
 interface LetterRevealProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
