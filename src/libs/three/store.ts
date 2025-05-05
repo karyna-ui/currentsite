@@ -1,6 +1,7 @@
 import mitt from "mitt";
 import {
   Camera,
+  DoubleSide,
   Mesh,
   PlaneGeometry,
   Scene,
@@ -59,6 +60,7 @@ const threeStore: ThreeStoreType = {
     },
     vertexShader: vertexShader,
     fragmentShader: fragmentShader,
+    side: DoubleSide,
     transparent: true,
     depthTest: false,
   }),
@@ -69,4 +71,3 @@ const threeStore: ThreeStoreType = {
 };
 
 export default threeStore;
-

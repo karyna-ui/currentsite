@@ -25,8 +25,7 @@ export function Three() {
 
   const resolution = useRef(new Vector2(width, height));
   const scrollOffset = useRef(new Vector2(0, 0));
-  const padding = 0;
-  let time = 0;
+  const padding = 0.25;
   let strength = 0;
   let previousScroll = 0;
 
@@ -44,7 +43,6 @@ export function Three() {
       item.shader.uniforms.u_strength.value = Math.min(1, strength);
       item.shader.uniforms.u_resolution.value.copy(resolution.current);
       item.shader.uniforms.u_scrollOffset.value.copy(scrollOffset.current);
-
       scrollOffset.current.set(0, scroll - height * padding);
     }
   };
@@ -84,14 +82,10 @@ export function Three() {
     }
   };
 
-  const animate = (t: number, _dt: number) => {
+  const animate = (t: number, dt: number) => {
     if (sceneRef.current && cameraRef.current) {
       const scroll = window.scrollY;
       const scrollDelta = previousScroll - scroll;
-
-      const newTime = performance.now() / 1000;
-      const dt = newTime - time;
-      time = newTime;
 
       updateStrength(scrollDelta, dt);
       updateUniforms(dt, scroll);
@@ -104,6 +98,7 @@ export function Three() {
   };
 
   useEffect(() => {
+    console.log(padding);
     let isCancelled = false;
     const canvas = canvasRef.current as HTMLCanvasElement;
     const renderer = new WebGLRenderer({ canvas, alpha: true });
@@ -123,9 +118,8 @@ export function Three() {
     renderer.setSize(width, height);
 
     threeStore.emitter.emit("ready");
-    const unsubscribe = Tempus.add(animate, { priority: -10 });
+    const unsubscribe = Tempus.add(animate, { priority: 10 });
 
-    time = performance.now() / 1000;
     loader.load("/textures/gradient-map.png", (texture) => {
       if (isCancelled) return;
       texture.minFilter = LinearFilter;
@@ -164,4 +158,3 @@ export function Three() {
 
   return <canvas ref={canvasRef} />;
 }
-
