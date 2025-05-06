@@ -1,0 +1,67 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.about-team {
+  &__title {
+    @apply flex flex-col col-span-full gap-2;
+    @apply mt-[var(--spacer-min)];
+
+    @include desktop {
+      @apply col-start-3 col-span-4;
+      @apply mt-0;
+    }
+
+    .p-n {
+      @apply text-[var(--darkgray-65)];
+
+      &:where([data-theme="dark"] *) {
+        @apply text-[var(--gray)];
+      }
+    }
+  }
+
+  &__members {
+    @apply flex flex-wrap px-1 mt-[var(--spacer-small)];
+
+    @include desktop {
+      @apply border-b border-b-[var(--darkgray)]/15;
+
+      &:where([data-theme="dark"] *) {
+        @apply border-b-[var(--lightgray)]/15;
+      }
+    }
+
+    .member-item {
+      @apply w-full aspect-[4/6] border-t border-t-[var(--darkgray)]/15;
+
+      &:where([data-theme="dark"] *) {
+        @apply border-t-[var(--lightgray)]/15;
+      }
+
+      @media screen and (min-width: 600px) and (max-width: 959px) {
+        @apply relative w-1/2;
+
+        &:not(:nth-child(2n)) {
+          @apply border-r border-r-[var(--darkgray)]/15;
+
+          &:where([data-theme="dark"] *) {
+            @apply border-r-[var(--lightgray)]/15;
+          }
+        }
+      }
+
+      @include large {
+        @apply relative w-1/5;
+        border-right: none;
+
+        &:not(:nth-child(5n)) {
+          @apply border-r border-r-[var(--darkgray)]/15;
+
+          &:where([data-theme="dark"] *) {
+            @apply border-r-[var(--lightgray)]/15;
+          }
+        }
+      }
+    }
+  }
+}
