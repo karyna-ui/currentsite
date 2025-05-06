@@ -25,7 +25,13 @@ export function Team() {
         </div>
       </div>
       <div className="about-team__members">
-        <div className="member-item">1</div>
+        <div className="member-item">
+          <div className="member-item__image"></div>
+          <div className="member-item__content">
+            <p className="p-m">Dr. Jasper (Yue) Zhang</p>
+            <p className="p-s">Co-Founder & CEO</p>
+          </div>
+        </div>
         <div className="member-item">2</div>
         <div className="member-item">3</div>
         <div className="member-item">4</div>
