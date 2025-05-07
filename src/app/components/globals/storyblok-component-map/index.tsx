@@ -2,6 +2,7 @@
 
 import { HomeHero } from "@/app/components/site/home/hero";
 import { HomeFeatures } from "@/app/components/site/home/features";
+import { HomeCards } from "@/app/components/site/home/cards";
 import type { FC } from 'react';
 import type { Blok } from "@/libs/types/const";
 
@@ -9,7 +10,8 @@ type StoryblokComponentType = FC<any>;
 
 const COMPONENT_MAP: Record<string, StoryblokComponentType>  = {
   'home-hero-new': HomeHero,
-  'home-features': HomeFeatures
+  'home-features': HomeFeatures,
+  'home-cards': HomeCards
 };
 
 interface Props {
