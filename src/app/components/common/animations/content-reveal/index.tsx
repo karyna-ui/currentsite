@@ -13,6 +13,7 @@ interface ContentRevealProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
   trigger?: boolean;
   delay?: number;
+  stagger?: number;
 }
 
 const ContentRevealContext = createContext<{
@@ -27,18 +28,20 @@ export function ContentReveal({
   children,
   trigger = false,
   delay = 0,
+  stagger = 0,
   ...props
 }: ContentRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     gsap.set(elementRef.current, { opacity: 0 });
+
     const t = gsap.to(
       elementRef.current,
       trigger
         ? {
+            delay: stagger,
             opacity: 1,
-            stagger: delay,
             scrollTrigger: {
               trigger: elementRef.current,
               start: `top ${90 - delay * 3}%`,

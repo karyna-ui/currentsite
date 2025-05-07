@@ -1,9 +1,37 @@
 "use client";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
+
+import { ContentReveal } from "@/app/components/common/animations/content-reveal";
+import { A } from "@/app/components/globals/a-div";
+import { BtnIcon } from "@/app/components/globals/btn-icon";
+import { Link } from "@/app/components/globals/link";
+import { VectorGraphic } from "@/app/components/globals/vector-graphic";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 import "./style.scss";
 
 export function Team() {
+  const teamsRef = useRef<HTMLDivElement[]>([]);
+
+  useEffect(() => {
+    // gsap.set(teamsRef.current, { opacity: 0 });
+    /*
+    teamsRef.current.forEach((member, _index) => {
+      gsap.to(member, {
+        opacity: 1,
+        duration: 1,
+        ease: "power2.in",
+        delay: _index * 0.05,
+        scrollTrigger: {
+          trigger: member,
+          start: `top 90%`,
+        },
+      });
+    });
+    */
+  }, []);
+
   return (
     <section className="about-team">
       <div className="layout-grid">
@@ -25,27 +53,64 @@ export function Team() {
         </div>
       </div>
       <div className="about-team__members">
-        <div className="member-item">
-          <div className="member-item__image"></div>
-          <div className="member-item__content">
-            <p className="p-m">Dr. Jasper (Yue) Zhang</p>
-            <p className="p-s">Co-Founder & CEO</p>
-          </div>
-        </div>
-        <div className="member-item">2</div>
-        <div className="member-item">3</div>
-        <div className="member-item">4</div>
-        <div className="member-item">5</div>
-        <div className="member-item">6</div>
-        <div className="member-item">7</div>
-        <div className="member-item">8</div>
-        <div className="member-item">9</div>
-        <div className="member-item">10</div>
-        <div className="member-item">11</div>
-        <div className="member-item">12</div>
-        <div className="member-item">13</div>
-        <div className="member-item">14</div>
-        <div className="member-item">15</div>
+        {Array.from({ length: 10 }).map((_, index) => {
+          if (index === 3 || index === 6) {
+            return <div className="member-item" key={index}></div>;
+          }
+          return (
+            <div
+              ref={(el) => {
+                if (el) teamsRef.current.push(el);
+              }}
+              className="member-item"
+              key={index}
+            >
+              <div className="member-item__image">
+                <div>
+                  <ContentReveal trigger>
+                    <Image
+                      src="/images/placeholders/team.webp"
+                      alt="Jasper (Yue) Zhang"
+                      width={1024}
+                      height={1024}
+                    />
+                  </ContentReveal>
+                </div>
+              </div>
+              <div className="member-item__content">
+                <p className="p-m">
+                  <LetterReveal trigger>
+                    <span>Dr. Jasper (Yue) Zhang</span>
+                  </LetterReveal>
+                </p>
+                <p className="p-s color-gray">
+                  <LetterReveal trigger>
+                    <span>Co-Founder & CEO</span>
+                  </LetterReveal>
+                </p>
+                <div className="member-item__content__actions">
+                  <ContentReveal trigger delay={0.1}>
+                    <A href="#">
+                      <BtnIcon>
+                        <VectorGraphic svg="/images/svgs/social/in.svg" />
+                      </BtnIcon>
+                    </A>
+                  </ContentReveal>
+                  <ContentReveal trigger delay={0.2}>
+                    <A href="#">
+                      <BtnIcon>
+                        <VectorGraphic svg="/images/svgs/social/x.svg" />
+                      </BtnIcon>
+                    </A>
+                  </ContentReveal>
+                  <ContentReveal trigger delay={0.3}>
+                    <Link href="#">Read Bio</Link>
+                  </ContentReveal>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

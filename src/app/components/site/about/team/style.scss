@@ -32,7 +32,7 @@
     }
 
     .member-item {
-      @apply w-full aspect-[3/5] border-t border-t-[var(--darkgray)]/15 p-1;
+      @apply w-full h-auto border-t border-t-[var(--darkgray)]/15 p-1;
       @apply flex flex-col gap-2;
 
       &:where([data-theme="dark"] *) {
@@ -40,7 +40,7 @@
       }
 
       @media screen and (min-width: 600px) and (max-width: 959px) {
-        @apply relative w-1/2 p-2;
+        @apply relative w-1/2 aspect-[3/4] p-2;
 
         &:not(:nth-child(2n)) {
           @apply border-r border-r-[var(--darkgray)]/15;
@@ -52,7 +52,7 @@
       }
 
       @include large {
-        @apply relative w-1/5 p-2;
+        @apply relative aspect-[3/4] w-1/5 p-[1.5vw];
         border-right: none;
 
         &:not(:nth-child(5n)) {
@@ -68,29 +68,61 @@
         @apply relative w-full aspect-[5/6] rounded-[12px];
         @apply border border-[var(--darkgray)]/15;
 
+        > div {
+          @apply absolute w-full h-full p-1 overflow-hidden;
+
+          img {
+            @apply relative w-full h-full object-cover rounded-[6px];
+          }
+        }
+
         &:where([data-theme="dark"] *) {
           @apply border-[var(--lightgray)]/15;
         }
       }
 
       &__content {
-        .p-m {
+        @apply mt-auto;
+
+        > .p-m {
           @media screen and (min-width: 600px) and (max-width: 959px) {
-            font-size: 2.5vw;
+            font-size: 2.3vw;
           }
 
           @include large {
-            font-size: 1.5vw;
+            font-size: 1.4vw;
           }
         }
 
-        .p-s {
+        > .p-s {
           @media screen and (min-width: 600px) and (max-width: 959px) {
             font-size: 1.8vw;
           }
 
           @include large {
             font-size: 1.2vw;
+          }
+        }
+
+        &__actions {
+          @apply flex flex-row items-center gap-1 mt-2;
+
+          .vector-graphic {
+            @apply absolute w-[12px] h-[12px] bg-[var(--darkgray)];
+
+            &:where([data-theme="dark"] *) {
+              @apply bg-[var(--lightgray)];
+            }
+          }
+
+          .btn-icon {
+            @apply w-[32px] h-[32px];
+          }
+
+          .link {
+            @include desktop {
+              @apply ml-1;
+            }
           }
         }
       }
