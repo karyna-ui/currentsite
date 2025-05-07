@@ -8,7 +8,7 @@ import StoryblokMedia from "../../globals/storyblok-media";
 interface CardProps extends React.HTMLProps<HTMLDivElement> {
   index: string;
   feature?: boolean;
-  blok: Blok
+  blok?: Blok
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
@@ -26,10 +26,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </Label>
           <div className="card__content">
             <div className="card__content__text">
-              <p className="t-h3">{blok.title}</p>
-              <p className="p-n">{blok.text}</p>
-              {blok.stats?.length && <div className="properties layout-grid-inner">
-                {blok.stats.map((stat: { title: string; text: string;}, i: number) => (
+              <p className="t-h3">{blok?.title}</p>
+              <p className="p-n">{blok?.text}</p>
+              {blok?.stats?.length && <div className="properties layout-grid-inner">
+                {blok?.stats.map((stat: { title: string; text: string;}, i: number) => (
                   <div key={i}>
                     <span className="p-s">{stat.title}</span>
                     <span className="mono">{stat.text}</span>
@@ -40,7 +40,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="card__image">
             <div className="card__image__wrapper">
-              <StoryblokMedia blok={blok.media?.[0]}/>
+              <StoryblokMedia blok={blok?.media?.[0]}/>
             </div>
           </div>
         </div>
