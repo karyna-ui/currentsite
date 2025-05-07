@@ -35,16 +35,18 @@ export function HomeHero({ blok } : HomeHeroProps) {
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
-          {blok?.title_lines?.map((item, index) => {
-            return <span key={index}>{item.text}</span>
+          {blok?.title_lines?.map((item, i) => {
+            if (item.component === "scramble-text") {
+              return (
+                <span key={index}>
+                  <ScrambleText>
+                    <span>{WordsArray[index]}</span>
+                  </ScrambleText>
+                </span> 
+              )
+            }
+            return <span key={i}>{item.text}</span>
           })}
-          {/* <span>the</span>
-          <span key={index}>
-            <ScrambleText>
-              <span>{WordsArray[index]}</span>
-            </ScrambleText>
-          </span>
-          <span>Ai cloud</span> */}
         </h1>
         <div className="home-hero__content">
           <div>
