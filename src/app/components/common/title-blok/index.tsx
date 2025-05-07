@@ -1,38 +1,44 @@
 "use client";
-import { ButtonType } from "@/libs/types/const";
+import { Blok, ButtonType } from "@/libs/types/const";
 import clsx from "clsx";
 import { Button } from "../../globals/button";
 import { Label } from "../../globals/label";
 import { Link } from "../../globals/link";
 import { LetterReveal } from "../animations/letter-reveal";
+import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import "./style.scss";
+
 interface TitleBlokProps {
   centered?: boolean;
+  eyebrow: string;
+  text: string;
+  buttons: Blok[];
+  title: Object;
 }
 
-export function TitleBlok({ centered }: TitleBlokProps) {
+export function TitleBlok({ centered, eyebrow, text, title, buttons }: TitleBlokProps) {
   return (
     <div className={clsx("title-blok", { "title-blok--centered": centered })}>
-      <Label>GPU MARKETPLACE</Label>
-      <p className="t-h2">
+      <Label>{eyebrow}</Label>
+      <span className="t-h2">
         <LetterReveal trigger>
           <span>
-            Spin Up Affordable <u>GPUs On-Demand</u>
+            <StoryblokRichText content={title}/>
           </span>
         </LetterReveal>
-      </p>
+      </span>
       <p className="p-n">
         <LetterReveal trigger>
-          <span>
-            Hyperbolic provides a global network of compute to unlock tap-and-go
-            GPU rentals at the lowest prices. Start in seconds, and keep
-            running.
-          </span>
+          <span>{text}</span>
         </LetterReveal>
       </p>
       <div className="title-blok__actions">
-        <Button label="Label" type={ButtonType.PURPLE} />
-        <Link href="#">Learn More About us</Link>
+        {buttons?.map((item, index) => {
+          if (item.type === "link") {
+            return <Link key={index} href={item.link[0].url.url}>{item.link[0].text}</Link>
+          }
+          return <Button key={index} href={item.link[0].url.url} label={item.link[0].text} type={ButtonType[item.type as keyof typeof ButtonType]}/>
+        })}        
       </div>
     </div>
   );

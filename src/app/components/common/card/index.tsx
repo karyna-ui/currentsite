@@ -2,17 +2,20 @@
 import { forwardRef } from "react";
 import { Label } from "../../globals/label";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
+import StoryblokMedia from "../../globals/storyblok-media";
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {
   index: string;
   feature?: boolean;
+  blok: Blok
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   props,
-  ref
+  ref,
 ) {
-  const { index, feature, ...rest } = props;
+  const { index, feature, blok, ...rest } = props;
 
   return (
     <>
@@ -23,23 +26,22 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </Label>
           <div className="card__content">
             <div className="card__content__text">
-              <p className="t-h3">Become GPU rich</p>
-              <p className="p-n">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Quisquam, quos.
-              </p>
-              <div className="properties layout-grid-inner">
-                {[...Array(3)].map((_, i) => (
+              <p className="t-h3">{blok.title}</p>
+              <p className="p-n">{blok.text}</p>
+              {blok.stats?.length && <div className="properties layout-grid-inner">
+                {blok.stats.map((stat: { title: string; text: string;}, i: number) => (
                   <div key={i}>
-                    <span className="p-s">RTX 4090s</span>
-                    <span className="mono">$0.35/hr</span>
+                    <span className="p-s">{stat.title}</span>
+                    <span className="mono">{stat.text}</span>
                   </div>
                 ))}
-              </div>
+              </div>}
             </div>
           </div>
           <div className="card__image">
-            <div className="card__image__wrapper"></div>
+            <div className="card__image__wrapper">
+              <StoryblokMedia blok={blok.media?.[0]}/>
+            </div>
           </div>
         </div>
       )}
@@ -50,15 +52,14 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="feature__content">
             <div className="feature__content__text">
-              <p className="t-h3">Become GPU rich</p>
-              <p className="p-n">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Quisquam, quos.
-              </p>
+              <p className="t-h3">{blok?.title}</p>
+              <p className="p-n">{blok?.text}</p>
             </div>
           </div>
           <div className="feature__image">
-            <div className="feature__image__wrapper"></div>
+            <div className="feature__image__wrapper">
+              <StoryblokMedia blok={blok?.media?.[0]}/>
+            </div>
           </div>
         </div>
       )}

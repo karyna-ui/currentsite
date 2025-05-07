@@ -16,9 +16,6 @@ interface HomeHeroProps {
   }
 }
 
-
-const WordsArray = ["[Accessible]", "[Affordable]", "[Scalable]"];
-
 export function HomeHero({ blok } : HomeHeroProps) {
   const [index, setIndex] = useState(0);
 
@@ -41,7 +38,7 @@ export function HomeHero({ blok } : HomeHeroProps) {
                 <span key={i}>
                   <span key={index}>
                     <ScrambleText>
-                      <span>{WordsArray[index]}</span>
+                      <span>{item.text_items[index].text}</span>
                     </ScrambleText>
                   </span>
                 </span> 

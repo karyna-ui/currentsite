@@ -55,10 +55,6 @@
       @include desktop {
         @apply col-span-10 col-start-4;
       }
-
-      strong {
-        color: var(--color-purple);
-      }
     }
   }
 

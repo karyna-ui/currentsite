@@ -8,8 +8,19 @@ import gsap, { ScrollTrigger } from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-export function HomeCards() {
+type HomeCardsProps = {
+  blok: {
+    eyebrow: string
+    text: string
+    title: Blok[]
+    buttons: Blok[]
+    cards: Blok[]
+  }
+}
+
+export function HomeCards({ blok } : HomeCardsProps) {
   const isDesktop = useBreakpoints();
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -88,7 +99,12 @@ export function HomeCards() {
         <Squares top bottom />
         <div className="home-cards__title">
           <div className="home-cards__title layout-grid">
-            <TitleBlok />
+            <TitleBlok 
+              title={blok.title}
+              eyebrow={blok.eyebrow}
+              text={blok.text}
+              buttons={blok.buttons}
+            />
           </div>
         </div>
         <div ref={wrapperRef} className="home-cards">
@@ -98,13 +114,14 @@ export function HomeCards() {
                 {counter}/{cardsRef.current.length}
               </Label>
               <div className="home-cards__content__wrapper">
-                {[...Array(4)].map((_, i) => (
+                {blok.cards.map((card, i) => (
                   <Card
                     key={i}
                     index={`${i + 1}/${cardsRef.current.length}`}
                     ref={(el) => {
                       if (el) cardsRef.current[i] = el;
                     }}
+                    blok={card}
                   />
                 ))}
               </div>
