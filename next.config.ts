@@ -6,7 +6,9 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",
   },
-
+  images: {
+    domains: ['a-us.storyblok.com']
+  },
   turbopack: {
     rules: {
       "*.{glsl,vs,fs,vert,frag}": {

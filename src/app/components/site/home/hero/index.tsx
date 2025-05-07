@@ -6,15 +6,25 @@ import { GLImage } from "@/app/components/three/image";
 import { ButtonType } from "@/libs/types/const";
 import { useEffect, useState } from "react";
 import "./style.scss";
+import type { Blok } from "@/libs/types/const";
+
+interface HomeHeroProps {
+  blok: {
+    buttons: Blok[]
+    title_lines: Blok[]
+    text: string
+  }
+}
+
 
 const WordsArray = ["[Accessible]", "[Affordable]", "[Scalable]"];
 
-export function HomeHero() {
+export function HomeHero({ blok } : HomeHeroProps) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % WordsArray.length);
+      setIndex((prev) => (prev + 1) % blok.title_lines.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -25,23 +35,28 @@ export function HomeHero() {
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
-          <span>the</span>
-          <span key={index}>
-            <ScrambleText>
-              <span>{WordsArray[index]}</span>
-            </ScrambleText>
-          </span>
-          <span>Ai cloud</span>
+          {blok?.title_lines?.map((item, i) => {
+            if (item.component === "scramble-text") {
+              return (
+                <span key={i}>
+                  <span key={index}>
+                    <ScrambleText>
+                      <span>{WordsArray[index]}</span>
+                    </ScrambleText>
+                  </span>
+                </span> 
+              )
+            }
+            return <span key={i}>{item.text}</span>
+          })}
         </h1>
         <div className="home-hero__content">
           <div>
-            <p className="p-m">
-              Join 165,000+ developers and researchers building with on-demand
-              GPUs and running inference on the latest models.
-            </p>
+            <p className="p-m">{blok?.text}</p>
             <div className="flex gap-4">
-              <Button label="Deploy GPUs" type={ButtonType.PURPLE} />
-              <Button label="Run Inference" type={ButtonType.SECONDARY} />
+              {blok?.buttons?.map((item, index) => {
+                return <Button key={index} href={item.link[0].url.url} label={item.link[0].text} type={ButtonType[item.type as keyof typeof ButtonType]}/>
+              })}
             </div>
           </div>
         </div>

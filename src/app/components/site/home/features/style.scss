@@ -1,4 +1,5 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 .home-features {
@@ -49,9 +50,14 @@
     h2 {
       @apply col-span-full text-center;
       @apply max-w-[820px] mx-auto;
+      @include tH2;
 
       @include desktop {
         @apply col-span-10 col-start-4;
+      }
+
+      strong {
+        color: var(--color-purple);
       }
     }
   }
