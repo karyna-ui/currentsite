@@ -10,10 +10,10 @@ import "./style.scss";
 
 interface TitleBlokProps {
   centered?: boolean;
-  eyebrow: string;
-  text: string;
-  buttons: Blok[];
-  title: object;
+  eyebrow?: string;
+  text?: string;
+  buttons?: Blok[];
+  title?: object;
 }
 
 export function TitleBlok({ centered, eyebrow, text, title, buttons }: TitleBlokProps) {
