@@ -30,17 +30,16 @@ export function HomeFeatures({ blok } : { blok: Blok }) {
       </div>
       <div className="home-features__content">
         <div className="layout-grid">
-          <LetterReveal>
+          <LetterReveal trigger>
             {blok?.text && <StoryblokRichText content={blok.text}/>}
           </LetterReveal>
         </div>
       </div>
       <div className="home-features__links layout-grid">
-        {blok.links?.map((item: Blok) => (
-          <IconLink blok={item} key={item._uid} />
+        {blok.links?.map((item: Blok, i: number) => (
+          <IconLink blok={item} key={item._uid} delay={i * 1}/>
         ))}
       </div>
     </section>
   );
 }
-

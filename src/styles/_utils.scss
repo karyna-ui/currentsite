@@ -31,6 +31,12 @@
 
 section {
   @apply relative my-[var(--spacer-small)];
-  
 }
 
+.color-gray {
+  @apply text-[var(--darkgray-65)];
+
+  &:where([data-theme="dark"] *) {
+    @apply text-[var(--gray)];
+  }
+}

@@ -1,0 +1,138 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-testimonials {
+  &__title {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply col-start-6 col-span-6;
+    }
+  }
+
+  &__list {
+    @apply col-span-full mt-[var(--spacer-min)];
+
+    @include large {
+      @apply col-start-4 col-span-10 mt-[var(--spacer-small)];
+    }
+
+    &--media {
+      @apply flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
+      @apply border-1 border-[var(--darkgray)]/15;
+      @apply bg-[var(--lightgray)];
+
+      @include large {
+        @apply order-[inherit] col-span-6 mt-0;
+      }
+
+      &:where([data-theme="dark"] *) {
+        @apply border-[var(--lightgray)]/15;
+        @apply bg-[var(--darkgray)];
+      }
+
+      > div {
+        @apply relative flex flex-col;
+        @apply translate-x-4 left-full;
+
+        @include large {
+          @apply hidden;
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray-65)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--color-gray)];
+          }
+        }
+      }
+    }
+
+    &--content {
+      @apply col-span-full;
+
+      @include large {
+        @apply col-start-8 col-span-9;
+      }
+
+      @media (min-width: 960px) and (max-width: 1719px) {
+        .p-l {
+          font-size: 1.75vw;
+        }
+      }
+
+      .p-l {
+        @include large {
+          @apply -translate-x-4;
+        }
+      }
+    }
+  }
+
+  &__footer {
+    @apply pb-[var(--spacer-min)] mt-[var(--spacer-min)];
+
+    @include large {
+      @apply pb-[var(--spacer-small)];
+    }
+
+    .footer-item {
+      &.prev,
+      &.next {
+        @apply hidden;
+
+        @include large {
+          @apply block;
+        }
+      }
+
+      &.prev,
+      &.next {
+        @include large {
+          @apply col-span-3;
+        }
+      }
+
+      &.current {
+        @apply flex items-center justify-between col-span-full;
+
+        @include large {
+          @apply col-start-4 col-span-10;
+        }
+      }
+
+      &.name {
+        @apply hidden;
+
+        @include large {
+          @apply flex flex-col col-start-4 col-span-10 mb-2;
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray-65)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--color-gray)];
+          }
+        }
+      }
+
+      &__counter {
+        @apply flex items-center gap-[5px];
+
+        span {
+          @apply relative w-[5px] h-[7px] bg-[var(--darkgray)] opacity-30;
+
+          &:where([data-theme="dark"] *) {
+            @apply bg-[var(--lightgray)];
+          }
+
+          &.active {
+            @apply opacity-100;
+          }
+        }
+      }
+    }
+  }
+}

@@ -29,7 +29,8 @@ body {
 }
 
 label,
-.label {
+.label,
+.caption {
   @include font-styles.label;
 }
 
@@ -56,6 +57,10 @@ h1,
 
 .p-s {
   @include font-styles.p-s;
+}
+
+.p-l {
+  @include font-styles.p-l;
 }
 
 .t-h2 {

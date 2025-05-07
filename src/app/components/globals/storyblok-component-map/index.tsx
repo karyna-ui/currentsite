@@ -3,6 +3,13 @@
 import { HomeHero } from "@/app/components/site/home/hero";
 import { HomeFeatures } from "@/app/components/site/home/features";
 import { HomeCards } from "@/app/components/site/home/cards";
+import { HomeList } from "@/app/components/site/home/list"
+import { HomeServices } from "@/app/components/site/home/services"
+import { HomeStats } from "@/app/components/site/home/stats"
+import { HomeTestimonials } from "@/app/components/site/home/testimonials";
+import { HomeFaq } from "@/app/components/site/home/faq"
+import { EndPage } from "@/app/components/common/end-page";
+
 import type { FC } from 'react';
 import type { Blok } from "@/libs/types/const";
 
@@ -11,7 +18,13 @@ type StoryblokComponentType = FC<any>;
 const COMPONENT_MAP: Record<string, StoryblokComponentType>  = {
   'home-hero-new': HomeHero,
   'home-features': HomeFeatures,
-  'home-cards': HomeCards
+  'home-cards': HomeCards,
+  'home-list': HomeList,
+  'home-services-new': HomeServices,
+  'home-stats': HomeStats,
+  'home-testimonials-new': HomeTestimonials,
+  'home-faq': HomeFaq,
+  'end-page': EndPage
 };
 
 interface Props {

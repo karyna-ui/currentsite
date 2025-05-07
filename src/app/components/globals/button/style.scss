@@ -1,6 +1,17 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+@keyframes button-hover {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 [data-theme="light"] {
   .button {
     &.primary {
@@ -19,7 +30,19 @@
 
 .button {
   @apply relative flex items-center justify-center px-4 rounded-[6px] h-[40px];
-  @apply font-semibold text-sm select-none cursor-pointer;
+  @apply font-semibold text-sm select-none cursor-pointer overflow-hidden;
+
+  &::after {
+    content: "";
+    @apply absolute inset-0 bg-[var(--color-black)]/20;
+    @apply opacity-0;
+  }
+
+  &:hover {
+    &::after {
+      animation: button-hover 350ms ease-out;
+    }
+  }
 
   @include desktop {
     @apply h-[56px] text-base;
@@ -80,17 +103,20 @@
   }
 
   .content {
-    position: relative;
+    @apply relative w-full h-full;
 
     span {
       @apply relative inline-block whitespace-nowrap;
 
       &:nth-child(1) {
-        @apply opacity-0;
+        @apply relative w-full h-full;
+        @apply flex items-center justify-center;
       }
 
       &:nth-child(2) {
-        @apply absolute left-0 top-0;
+        @apply absolute w-full h-full left-0 top-0;
+        @apply flex items-center justify-center;
+        @apply translate-y-full;
       }
     }
   }

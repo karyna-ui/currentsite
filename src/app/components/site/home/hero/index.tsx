@@ -1,7 +1,10 @@
 "use client";
+import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
+import { GLImage } from "@/app/components/three/image";
 import { ButtonType } from "@/libs/types/const";
+import { useEffect, useState } from "react";
 import "./style.scss";
 import type { Blok } from "@/libs/types/const";
 
@@ -13,15 +16,35 @@ interface HomeHeroProps {
   }
 }
 
+
+const WordsArray = ["[Accessible]", "[Affordable]", "[Scalable]"];
+
 export function HomeHero({ blok } : HomeHeroProps) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % blok.title_lines.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="home-hero">
+      <GLImage options={{ texture: "/textures/placeholder.png" }} />
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
           {blok?.title_lines?.map((item, index) => {
             return <span key={index}>{item.text}</span>
           })}
+          {/* <span>the</span>
+          <span key={index}>
+            <ScrambleText>
+              <span>{WordsArray[index]}</span>
+            </ScrambleText>
+          </span>
+          <span>Ai cloud</span> */}
         </h1>
         <div className="home-hero__content">
           <div>

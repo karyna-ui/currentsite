@@ -72,8 +72,9 @@ export function HomeCards() {
     triggerRef.current.refresh();
 
     return () => {
-      tl.kill();
-      ol.kill();
+      tl.revert().kill();
+      ol.revert().kill();
+
       if (triggerRef.current) {
         triggerRef.current.kill();
         triggerRef.current = null;
@@ -93,7 +94,7 @@ export function HomeCards() {
         <div ref={wrapperRef} className="home-cards">
           <div className="layout-grid">
             <div className="home-cards__content layout-grid">
-              <Label className="counter desktop-only">
+              <Label className="counter desktop-only" readonly>
                 {counter}/{cardsRef.current.length}
               </Label>
               <div className="home-cards__content__wrapper">

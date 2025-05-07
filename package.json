@@ -9,19 +9,23 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.1.2",
     "@storyblok/react": "^4.6.0",
     "@studio-freight/hamo": "^0.6.33",
+    "@types/three": "^0.176.0",
     "clsx": "^2.1.1",
     "fecha": "^4.2.3",
     "gsap": "file:vendors/gsap-bonus.tgz",
     "hamo": "^1.0.0-dev.6",
     "lenis": "^1.2.3",
     "lodash": "^4.17.21",
+    "mitt": "^3.0.1",
     "next": "15.3.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "storyblok-js-client": "^6.10.11",
     "tempus": "^1.0.0-dev.10",
+    "three": "^0.176.0",
     "usehooks-ts": "^3.1.1"
   },
   "devDependencies": {
@@ -32,7 +36,9 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.3.1",
+    "glslify-loader": "^2.0.0",
     "postcss": "^8.5.3",
+    "raw-loader": "^4.0.2",
     "sass": "^1.86.3",
     "tailwindcss": "^4.1.4",
     "typescript": "^5"

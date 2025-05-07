@@ -64,8 +64,9 @@ export function HomeList() {
     triggerRef.current.refresh();
 
     return () => {
-      tl.kill();
-      ol.kill();
+      tl.revert().kill();
+      ol.revert().kill();
+
       if (triggerRef.current) {
         triggerRef.current.kill();
         triggerRef.current = null;

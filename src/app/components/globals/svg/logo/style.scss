@@ -1,3 +1,4 @@
+@use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
 [data-theme="light"] {
@@ -5,5 +6,13 @@
     path {
       @apply fill-black;
     }
+  }
+}
+
+.svg-logo-simple {
+  @apply h-[32px];
+
+  @include desktop {
+    @apply h-[40px];
   }
 }

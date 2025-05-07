@@ -16,17 +16,23 @@
     }
   }
 
+  &::before {
+    content: "";
+    @apply relative w-[5px] h-[7px] bg-[var(--darkgray-65)];
+    @apply animate-pulse;
+  }
+
+  &.fixed {
+    &::before {
+      @apply bg-[var(--gray)!important];
+    }
+  }
+
   &:where([data-theme="dark"] *) {
     @apply text-[var(--gray)];
 
     &::before {
       @apply bg-[var(--gray)!important];
     }
-  }
-
-  &::before {
-    content: "";
-    @apply relative w-[5px] h-[7px] bg-[var(--darkgray-65)];
-    @apply animate-pulse;
   }
 }

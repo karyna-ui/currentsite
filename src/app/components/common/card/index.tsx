@@ -18,7 +18,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     <>
       {!feature && (
         <div ref={ref} {...rest} className="card layout-grid">
-          <Label className="card__index">{index}</Label>
+          <Label className="card__index" readonly>
+            {index}
+          </Label>
           <div className="card__content">
             <div className="card__content__text">
               <p className="t-h3">Become GPU rich</p>
