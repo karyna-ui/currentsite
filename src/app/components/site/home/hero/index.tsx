@@ -38,10 +38,12 @@ export function HomeHero({ blok } : HomeHeroProps) {
           {blok?.title_lines?.map((item, i) => {
             if (item.component === "scramble-text") {
               return (
-                <span key={index}>
-                  <ScrambleText>
-                    <span>{WordsArray[index]}</span>
-                  </ScrambleText>
+                <span key={i}>
+                  <span key={index}>
+                    <ScrambleText>
+                      <span>{WordsArray[index]}</span>
+                    </ScrambleText>
+                  </span>
                 </span> 
               )
             }
