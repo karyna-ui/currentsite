@@ -13,7 +13,7 @@ interface TitleBlokProps {
   eyebrow: string;
   text: string;
   buttons: Blok[];
-  title: Object;
+  title: object;
 }
 
 export function TitleBlok({ centered, eyebrow, text, title, buttons }: TitleBlokProps) {
