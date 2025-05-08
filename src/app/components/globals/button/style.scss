@@ -62,6 +62,7 @@
     }
   }
 
+  &.tiny-purple,
   &.purple {
     @apply bg-[var(--color-purple)] text-[var(--color-white)];
 
@@ -70,12 +71,30 @@
     }
   }
 
+  &.tiny-purple {
+    @apply px-2;
+    @include desktop {
+      @apply h-[40px];
+    }
+  }
+
+  &.tiny-black,
   &.secondary {
     @apply bg-transparent text-[var(--color-white)];
     @apply border border-[var(--color-lightgray)]/10;
 
     .pin div {
       @apply bg-[var(--color-orange)];
+    }
+  }
+
+  &.tiny-black {
+    @apply px-2 bg-[var(--white)] text-[var(--black)] border-1 border-[var(--darkgray)]/15;
+    @include desktop {
+      @apply h-[40px];
+    }
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--black)] text-[var(--white)];
     }
   }
 

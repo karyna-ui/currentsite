@@ -30,6 +30,19 @@
   }
 }
 
+// Clamp text block to number of lines
+@mixin line-clamp($lines: 3, $mobile-lines: $lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+
+  @include mobile {
+    -webkit-line-clamp: $mobile-lines;
+  }
+}
+
 .mobile-only {
   @include desktop {
     display: none !important;

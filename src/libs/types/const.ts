@@ -2,6 +2,8 @@ export enum ButtonType {
   PRIMARY = "primary",
   SECONDARY = "secondary",
   PURPLE = "purple",
+  TINY_PURPLE = "tiny-purple",
+  TINY_BLACK = "tiny-black",
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -12,12 +14,12 @@ export type Blok = {
 };
 
 export interface StoryblokAsset {
-  id: number
-  alt?: string
-  name: string
-  focus?: string
-  title?: string
-  filename: string
-  copyright?: string
-  fieldtype: 'asset'
+  id: number;
+  alt?: string;
+  name: string;
+  focus?: string;
+  title?: string;
+  filename: string;
+  copyright?: string;
+  fieldtype: "asset";
 }

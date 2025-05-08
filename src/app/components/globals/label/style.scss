@@ -2,7 +2,8 @@
 @reference "tailwindcss";
 
 .label {
-  @apply relative flex items-end gap-1 text-[var(--darkgray-65)];
+  @apply relative flex items-end gap-1 text-[var(--darkgray-65)] whitespace-nowrap;
+  line-height: 1.5cap;
 
   &.contrast {
     &::before {
@@ -18,8 +19,9 @@
 
   &::before {
     content: "";
-    @apply relative w-[5px] h-[7px] bg-[var(--darkgray-65)];
+    @apply relative  w-[5px] h-[7px] -translate-y-[2px] bg-[var(--darkgray-65)];
     @apply animate-pulse;
+    flex: 0 0 5px;
   }
 
   &.fixed {

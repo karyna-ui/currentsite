@@ -9,7 +9,6 @@ interface Props {
 }
 
 const renderNode = (node: any, index: number): React.ReactNode => {
-  console.log(node.type, node);
   switch (node.type) {
     case "paragraph":
       return <p key={index}>{node.content?.map(renderNode)}</p>;

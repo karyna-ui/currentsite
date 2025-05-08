@@ -11,6 +11,7 @@ type ButtonProps = {
   type?: ButtonType;
   small?: boolean;
   href?: string;
+  callback?: () => void;
 };
 
 export function Button({
@@ -18,6 +19,7 @@ export function Button({
   href,
   type = ButtonType.PRIMARY,
   small = false,
+  callback,
 }: ButtonProps) {
   const textRefNormal = useRef<HTMLSpanElement>(null);
   const textRefHover = useRef<HTMLSpanElement>(null);
@@ -43,30 +45,32 @@ export function Button({
     tl.current.to(textRefNormal.current, { duration, ease, y: "-100%" }, 0);
     tl.current.to(textRefHover.current, { duration, ease, y: 0 }, 0);
 
-    pinsRef.current.forEach((pin, _i) => {
-      let x = 0;
-      let y = 0;
+    if (type !== ButtonType.TINY_PURPLE && type !== ButtonType.TINY_BLACK) {
+      pinsRef.current.forEach((pin, _i) => {
+        let x = 0;
+        let y = 0;
 
-      switch (_i) {
-        case 0:
-          x = -14;
-          y = -14;
-          break;
-        case 1:
-          x = 14;
-          y = -14;
-          break;
-        case 2:
-          x = -14;
-          y = 14;
-          break;
-        case 3:
-          x = 14;
-          y = 14;
-          break;
-      }
-      tl.current?.to(pin, { duration, ease, x, y }, 0);
-    });
+        switch (_i) {
+          case 0:
+            x = -14;
+            y = -14;
+            break;
+          case 1:
+            x = 14;
+            y = -14;
+            break;
+          case 2:
+            x = -14;
+            y = 14;
+            break;
+          case 3:
+            x = 14;
+            y = 14;
+            break;
+        }
+        tl.current?.to(pin, { duration, ease, x, y }, 0);
+      });
+    }
 
     return () => {
       tl.current?.revert();
@@ -80,17 +84,20 @@ export function Button({
         className={`button ${type} ${small ? "small" : ""}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        onClick={callback ? () => callback() : undefined}
       >
-        <div className="pin fill-a">
-          {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              ref={(el: HTMLDivElement | null) => {
-                if (el) pinsRef.current.push(el);
-              }}
-            />
-          ))}
-        </div>
+        {type !== ButtonType.TINY_PURPLE && type !== ButtonType.TINY_BLACK && (
+          <div className="pin fill-a">
+            {[...Array(4)].map((_, i) => (
+              <div
+                key={i}
+                ref={(el: HTMLDivElement | null) => {
+                  if (el) pinsRef.current.push(el);
+                }}
+              />
+            ))}
+          </div>
+        )}
         <div className="content">
           <span ref={textRefNormal}>{label}</span>
           <span ref={textRefHover}>{label}</span>

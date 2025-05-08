@@ -19,11 +19,20 @@
     }
   }
 
+  &__tab {
+    @apply absolute top-0 w-full h-0 flex items-center justify-center gap-1;
+  }
+
   &__content {
-    @apply flex w-full border-t-1 col-span-full;
+    @apply relative flex flex-col w-full border-t-1 col-span-full overflow-hidden;
+
+    @include xlarge {
+      @apply flex-row;
+    }
 
     .d-cards-wrapper {
-      @apply h-fit;
+      @apply flex flex-nowrap h-fit p-4 gap-2;
+      @apply overflow-x-auto snap-x snap-mandatory;
 
       @include xlarge {
         @apply w-1/2 grid grid-cols-2 gap-[var(--layout-columns-gap)] p-2;
@@ -35,8 +44,9 @@
       }
 
       .card {
-        @apply w-full aspect-square rounded-[12px] p-2;
-        @apply flex flex-col justify-between gap-2;
+        @apply snap-center w-full aspect-square rounded-[12px] p-2;
+        @apply flex flex-col justify-between gap-2 max-h-[200px];
+        flex: 0 0 90%;
 
         @include xlarge {
           @apply p-3 gap-8;
@@ -55,27 +65,82 @@
         @apply w-auto grow-1;
       }
 
+      &.supply {
+        @apply overflow-x-auto;
+
+        .row {
+          @apply min-w-[640px];
+
+          @include xlarge {
+            @apply min-w-[inherit];
+          }
+
+          &.actions,
+          &.item {
+            > * {
+              &:nth-child(1) {
+                @apply ml-[14px];
+
+                @include xlarge {
+                  @apply ml-[0px];
+                }
+              }
+            }
+          }
+
+          &.actions {
+            > * {
+              &:nth-child(2) {
+                width: 66.6% !important;
+              }
+            }
+          }
+
+          > * {
+            width: 33.3% !important;
+
+            @include xlarge {
+              width: 33.3% !important;
+            }
+          }
+        }
+      }
+
       .row {
         @apply w-full flex justify-between items-center h-[54px];
         @apply border-b-1;
 
         > * {
           &:nth-child(1) {
-            @apply w-2/5;
+            @apply w-3/5;
+
+            @include xlarge {
+              @apply w-2/5;
+            }
           }
 
           &:nth-child(2) {
-            @apply w-3/5;
+            @apply w-2/5;
+
+            @include xlarge {
+              @apply w-3/5;
+            }
           }
         }
 
         &.title {
-          @apply px-4;
+          @apply items-center px-[16px];
+
+          @include xlarge {
+            @apply px-[24px];
+          }
         }
 
         &.item {
+          @apply mx-auto;
+          width: calc(100% - var(--spacer-min));
+
           @include xlarge {
-            @apply mx-auto;
             width: calc(100% - var(--spacer-mid));
           }
 
@@ -89,11 +154,16 @@
         }
 
         &.actions {
-          @apply border-none my-[var(--spacer-min)];
+          @apply border-none my-[var(--spacer-min)] mx-auto;
+          width: calc(100% - var(--spacer-min));
 
           @include xlarge {
             @apply mx-auto;
             width: calc(100% - var(--spacer-mid));
+          }
+
+          .p-s {
+            @apply text-[11px] text-balance;
           }
         }
 
