@@ -25,6 +25,7 @@ export function Button({
   const textRefHover = useRef<HTMLSpanElement>(null);
   const pinsRef = useRef<HTMLDivElement[]>([]);
   const tl = useRef<GSAPTimeline | null>(null);
+  let isCancelled = false;
 
   const handleMouseEnter = () => {
     tl.current?.progress(0).play();
@@ -35,6 +36,7 @@ export function Button({
   };
 
   useEffect(() => {
+    if (isCancelled) return;
     tl.current = gsap.timeline({
       paused: true,
     });
@@ -73,6 +75,7 @@ export function Button({
     }
 
     return () => {
+      isCancelled = true;
       tl.current?.revert();
       tl.current?.kill();
     };

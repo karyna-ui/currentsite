@@ -3,13 +3,14 @@ import { Vision } from "../components/site/about/vision";
 import { Audio } from "../components/common/audio";
 import Investors from "../components/site/about/investors";
 
+import { Values } from "../components/site/[common]/values";
 import Join from "../components/site/about/join";
 import { Team } from "../components/site/about/team";
-
 export default function About() {
   return (
     <main>
       <Vision />
+      <Values />
       <Audio
         src="/audio/placeholder.mp3"
         label="Founding Story"

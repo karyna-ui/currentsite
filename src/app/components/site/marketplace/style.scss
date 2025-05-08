@@ -3,7 +3,7 @@
 
 .marketplace-ds {
   &__wrapper {
-    @apply col-span-full rounded-[12px] min-h-[300px] bg-[var(--white)];
+    @apply relative col-span-full rounded-[12px] min-h-[300px] bg-[var(--white)];
     @apply border-1 flex flex-col justify-center items-center;
 
     &:where([data-theme="dark"] *) {
@@ -49,7 +49,7 @@
         flex: 0 0 90%;
 
         @include xlarge {
-          @apply p-3 gap-8;
+          @apply p-3 gap-4;
         }
 
         .p-m {

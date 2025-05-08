@@ -1,0 +1,100 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.about-values {
+  &__wrapper {
+    @apply py-[var(--spacer-min)];
+
+    @include desktop {
+      @apply py-[var(--spacer-small)];
+    }
+
+    &--media {
+      @apply col-span-full;
+
+      @include desktop {
+        @apply col-span-6;
+      }
+    }
+
+    &--bar {
+      @apply hidden;
+
+      @include desktop {
+        @apply block col-span-1 col-start-7;
+        @apply relative left-0 top-0 w-[20px] h-full;
+        @apply -translate-x-[var(--layout-gap)] rounded-[12px];
+        @apply border-l-1 border-l-[var(--darkgray)]/15;
+
+        &:where([data-theme="dark"] *) {
+          @apply border-l-[var(--lightgray)]/15;
+        }
+      }
+    }
+
+    &--content {
+      @apply col-span-full;
+
+      @include desktop {
+        @apply relative col-start-8 col-span-9;
+      }
+    }
+  }
+
+  &__list {
+    &__blok {
+      @apply col-span-full;
+      @include desktop {
+        @apply relative col-start-7 col-span-10;
+      }
+
+      .value-item {
+        @apply relative col-span-full py-2;
+        @apply border-t-1 border-t-[var(--darkgray)]/15;
+        @apply flex flex-col gap-2;
+
+        &::before {
+          content: "";
+          @apply absolute left-0 -top-[1px] w-[5px] h-[1px];
+          @apply bg-[var(--orange)];
+        }
+
+        &:where([data-theme="dark"] *) {
+          @apply border-t-[var(--lightgray)]/15;
+
+          &::before {
+            @apply bg-[var(--purple)];
+          }
+        }
+
+        @include desktop {
+          @apply col-span-8;
+        }
+
+        .t-h3 {
+          @apply mt-2;
+
+          @include desktop {
+            @apply mt-4;
+          }
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray)]/65;
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--gray)];
+          }
+        }
+      }
+    }
+
+    p.title {
+      @apply my-[var(--spacer-min)];
+
+      @include desktop {
+        @apply mt-0 mb-[var(--spacer-small)];
+      }
+    }
+  }
+}

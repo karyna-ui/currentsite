@@ -6,8 +6,9 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/hooks/ThemeProvider";
 import StoryblokProvider from "./components/globals/storyblok-provider";
 import { Wrapper } from "./components/globals/wrapper";
-import { Footer } from "./components/site/_/footer";
-import { Header } from "./components/site/_/header";
+
+import { Footer } from "./components/site/[layout]/footer";
+import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
 export const metadata: Metadata = {
   title: "Hyperbolic 2025",
