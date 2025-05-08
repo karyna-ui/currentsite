@@ -18,6 +18,12 @@
   }
 }
 
+@mixin xlarge {
+  @media (min-width: #{variables.$xlarge}) {
+    @content;
+  }
+}
+
 @mixin wide {
   @media (min-width: #{variables.$wide}) {
     @content;

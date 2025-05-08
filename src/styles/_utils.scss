@@ -40,3 +40,27 @@ section {
     @apply text-[var(--gray)];
   }
 }
+
+.bg-gray {
+  @apply bg-[var(--darkgray)]/5;
+
+  &:where([data-theme="dark"] *) {
+    @apply bg-[var(--lightgray)]/10;
+  }
+}
+
+.border-gray {
+  @apply border-[var(--darkgray)]/15;
+
+  &:where([data-theme="dark"] *) {
+    @apply border-[var(--lightgray)]/15;
+  }
+}
+
+.svg-fill {
+  @apply bg-[var(--darkgray)];
+
+  &:where([data-theme="dark"] *) {
+    @apply bg-[var(--lightgray)];
+  }
+}

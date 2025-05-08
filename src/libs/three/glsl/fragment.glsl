@@ -42,7 +42,11 @@ void main() {
     // Sample the texture and apply gradient
     vec4 color = texture2D(u_texture, containUV);
     float luminance = color.r;
-    vec4 gradientColor = texture2D(u_gradient, vec2(luminance, 0.5));
+
+    vec2 gradientUV = vec2(luminance, 0.5);
+    // gradientUV.x += gradientUV.y;
+    
+    vec4 gradientColor = texture2D(u_gradient, gradientUV);
 
     gl_FragColor = vec4(gradientColor.rgb, color.a);
 }

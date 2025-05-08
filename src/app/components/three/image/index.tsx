@@ -2,7 +2,7 @@
 import { useThreeReady } from "@/hooks/useThreeReady";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef } from "react";
-import { Mesh, UniformsUtils } from "three";
+import { Mesh, RepeatWrapping, UniformsUtils } from "three";
 import "./style.scss";
 
 interface GLImageOptions {
@@ -22,7 +22,9 @@ export function GLImage({ options, debug }: GLImageProps) {
     if (!ready) return;
 
     loader.load(options.texture, (texture) => {
-      console.log(texture);
+      texture.wrapS = RepeatWrapping;
+      texture.wrapT = RepeatWrapping;
+
       const imageShader = shader.clone();
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
       imageShader.uniforms.u_texture.value = texture;

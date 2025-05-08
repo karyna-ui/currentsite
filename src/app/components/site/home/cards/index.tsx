@@ -4,23 +4,23 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
 import useBreakpoints from "@/hooks/useBreakpoints";
+import { Blok } from "@/libs/types/const";
 import gsap, { ScrollTrigger } from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
-import { Blok } from "@/libs/types/const";
 
 type HomeCardsProps = {
   blok: {
-    eyebrow: string
-    text: string
-    title: Blok[]
-    buttons: Blok[]
-    cards: Blok[]
-  }
-}
+    eyebrow: string;
+    text: string;
+    title: Blok[];
+    buttons: Blok[];
+    cards: Blok[];
+  };
+};
 
-export function HomeCards({ blok } : HomeCardsProps) {
+export function HomeCards({ blok }: HomeCardsProps) {
   const isDesktop = useBreakpoints();
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ export function HomeCards({ blok } : HomeCardsProps) {
         <Squares top bottom />
         <div className="home-cards__title">
           <div className="home-cards__title layout-grid">
-            <TitleBlok 
+            <TitleBlok
               title={blok.title}
               eyebrow={blok.eyebrow}
               text={blok.text}

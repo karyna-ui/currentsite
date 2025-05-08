@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import {
   Camera,
-  ClampToEdgeWrapping,
   LinearFilter,
+  RepeatWrapping,
   Scene,
   Vector2,
   WebGLRenderer,
@@ -135,8 +135,8 @@ export function Three() {
       if (isCancelled) return;
       texture.minFilter = LinearFilter;
       texture.magFilter = LinearFilter;
-      texture.wrapS = ClampToEdgeWrapping;
-      texture.wrapT = ClampToEdgeWrapping;
+      texture.wrapS = RepeatWrapping;
+      texture.wrapT = RepeatWrapping;
       threeStore.gradient = texture;
 
       setTimeout(() => {

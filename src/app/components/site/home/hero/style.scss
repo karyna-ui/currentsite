@@ -42,7 +42,7 @@
     @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
 
     @include desktop {
-      @apply w-[400px] col-start-2;
+      @apply col-span-6 max-w-[420px] col-start-2;
     }
 
     > div {
@@ -58,6 +58,19 @@
     }
   }
 
+  &__arrows {
+    @apply hidden;
+
+    @include desktop {
+      @apply col-start-16 block col-span-1;
+      @apply text-[62px] font-bold;
+
+      span {
+        @apply relative block scale-y-[-1];
+      }
+    }
+  }
+
   .gl-image {
     @apply relative w-full aspect-[3/4];
 
@@ -66,4 +79,3 @@
     }
   }
 }
-

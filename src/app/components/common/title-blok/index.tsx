@@ -1,11 +1,11 @@
 "use client";
+import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import { Blok, ButtonType } from "@/libs/types/const";
 import clsx from "clsx";
 import { Button } from "../../globals/button";
 import { Label } from "../../globals/label";
 import { Link } from "../../globals/link";
 import { LetterReveal } from "../animations/letter-reveal";
-import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import "./style.scss";
 
 interface TitleBlokProps {
@@ -13,17 +13,23 @@ interface TitleBlokProps {
   eyebrow?: string;
   text?: string;
   buttons?: Blok[];
-  title?: object;
+  title?: object | string;
 }
 
-export function TitleBlok({ centered, eyebrow, text, title, buttons }: TitleBlokProps) {
+export function TitleBlok({
+  centered,
+  eyebrow,
+  text,
+  title,
+  buttons,
+}: TitleBlokProps) {
   return (
     <div className={clsx("title-blok", { "title-blok--centered": centered })}>
-      <Label>{eyebrow}</Label>
+      {eyebrow ? <Label>{eyebrow}</Label> : null}
       <span className="t-h2">
         <LetterReveal trigger>
           <span>
-            <StoryblokRichText content={title}/>
+            <StoryblokRichText content={title} />
           </span>
         </LetterReveal>
       </span>
@@ -35,10 +41,21 @@ export function TitleBlok({ centered, eyebrow, text, title, buttons }: TitleBlok
       <div className="title-blok__actions">
         {buttons?.map((item, index) => {
           if (item.type === "link") {
-            return <Link key={index} href={item.link[0].url.url}>{item.link[0].text}</Link>
+            return (
+              <Link key={index} href={item.link[0].url.url}>
+                {item.link[0].text}
+              </Link>
+            );
           }
-          return <Button key={index} href={item.link[0].url.url} label={item.link[0].text} type={ButtonType[item.type as keyof typeof ButtonType]}/>
-        })}        
+          return (
+            <Button
+              key={index}
+              href={item.link[0].url.url}
+              label={item.link[0].text}
+              type={ButtonType[item.type as keyof typeof ButtonType]}
+            />
+          );
+        })}
       </div>
     </div>
   );

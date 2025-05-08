@@ -1,0 +1,106 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-ds {
+  &__wrapper {
+    @apply col-span-full rounded-[12px] min-h-[300px] bg-[var(--white)];
+    @apply border-1 flex flex-col justify-center items-center;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--black)];
+    }
+
+    @include xlarge {
+      @apply col-start-2 col-span-14;
+    }
+
+    .title-blok {
+      @apply text-center justify-center items-center px-[var(--spacer-mid)] py-[var(--spacer-small)];
+    }
+  }
+
+  &__content {
+    @apply flex w-full border-t-1 col-span-full;
+
+    .d-cards-wrapper {
+      @apply h-fit;
+
+      @include xlarge {
+        @apply w-1/2 grid grid-cols-2 gap-[var(--layout-columns-gap)] p-2;
+        @apply border-r-1;
+      }
+
+      @include wide {
+        @apply grid-cols-3;
+      }
+
+      .card {
+        @apply w-full aspect-square rounded-[12px] p-2;
+        @apply flex flex-col justify-between gap-2;
+
+        @include xlarge {
+          @apply p-3 gap-8;
+        }
+
+        .p-m {
+          @apply max-w-[200px];
+        }
+      }
+    }
+
+    .d-list-wrapper {
+      @apply w-full;
+
+      @include xlarge {
+        @apply w-auto grow-1;
+      }
+
+      .row {
+        @apply w-full flex justify-between items-center h-[54px];
+        @apply border-b-1;
+
+        > * {
+          &:nth-child(1) {
+            @apply w-2/5;
+          }
+
+          &:nth-child(2) {
+            @apply w-3/5;
+          }
+        }
+
+        &.title {
+          @apply px-4;
+        }
+
+        &.item {
+          @include xlarge {
+            @apply mx-auto;
+            width: calc(100% - var(--spacer-mid));
+          }
+
+          > div {
+            @apply flex items-center gap-2;
+          }
+
+          .na {
+            @apply opacity-50;
+          }
+        }
+
+        &.actions {
+          @apply border-none my-[var(--spacer-min)];
+
+          @include xlarge {
+            @apply mx-auto;
+            width: calc(100% - var(--spacer-mid));
+          }
+        }
+
+        .vector-graphic {
+          @apply relative w-6 h-6;
+        }
+      }
+    }
+  }
+}

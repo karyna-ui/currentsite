@@ -1,11 +1,13 @@
+import clsx from "clsx";
 import { useMemo } from "react";
 import "./style.scss";
 
 interface VectorGraphicProps {
   svg: string;
+  className?: string;
 }
 
-export function VectorGraphic({ svg }: VectorGraphicProps) {
+export function VectorGraphic({ svg, className }: VectorGraphicProps) {
   const source = useMemo(() => {
     return svg.replace("https://a", "https://a2");
   }, [svg]);
@@ -21,5 +23,5 @@ export function VectorGraphic({ svg }: VectorGraphicProps) {
     return null;
   }
 
-  return <div className="vector-graphic" style={style} />;
+  return <div className={clsx("vector-graphic", className)} style={style} />;
 }
