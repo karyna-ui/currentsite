@@ -3,10 +3,10 @@
 
 .inference-pricing-models {
   &__wrapper {
-    @apply col-span-full grid;
+    @apply col-span-full grid mt-[var(--spacer-min)];
 
     @include large {
-      @apply grid-cols-14 col-span-14 col-start-2;
+      @apply grid-cols-14 col-span-14 col-start-2 mt-0;
     }
 
     .content {

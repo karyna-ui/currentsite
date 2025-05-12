@@ -1,0 +1,56 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.inference-availability {
+  &__wrapper {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply grid-cols-14 col-start-2 col-span-14;
+    }
+  }
+
+  .title-blok {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply col-span-5;
+    }
+  }
+
+  .logo-grid {
+    @apply flex flex-col gap-1  col-span-full;
+
+    @include desktop {
+      @apply col-start-7 col-span-8;
+    }
+
+    > div {
+      @apply flex flex-nowrap justify-end gap-1;
+
+      mask-image: linear-gradient(
+        to left,
+        black,
+        transparent 80%,
+        transparent 120%
+      );
+    }
+
+    &--item {
+      @apply relative flex justify-center items-center;
+      @apply h-[120px] px-4 rounded-[16px];
+
+      &.border-gray {
+        @apply w-[220px] border-1;
+      }
+
+      .vector-graphic {
+        @apply h-[40px] w-auto aspect-16/9 bg-[var(--black)];
+
+        &:where([data-theme="dark"] *) {
+          @apply bg-[var(--white)];
+        }
+      }
+    }
+  }
+}

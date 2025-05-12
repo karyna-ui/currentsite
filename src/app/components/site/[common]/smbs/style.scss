@@ -1,0 +1,48 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.smbs {
+  .title-blok {
+    @apply mx-auto;
+
+    > * {
+      @apply w-full text-center;
+    }
+  }
+
+  &__wrapper {
+    @apply border-t-1 mt-4;
+
+    > div {
+      @apply flex items-end justify-start col-span-full gap-2;
+      @apply border-b-1 pb-2;
+
+      @include desktop {
+        @apply items-start flex-col col-span-4 pr-2 pb-0;
+        @apply border-b-0;
+
+        &:not(:last-child) {
+          @apply border-r-1;
+        }
+      }
+    }
+
+    .media {
+      @apply w-[96px] h-[96px] rounded-[8px] overflow-hidden mt-2;
+      flex: 0 0 96px;
+
+      @include desktop {
+        @apply w-[144px] h-[144px];
+        flex: 0 0 144px;
+      }
+
+      img {
+        @apply w-full h-full object-cover object-center;
+      }
+    }
+
+    p {
+      @apply text-balance;
+    }
+  }
+}
