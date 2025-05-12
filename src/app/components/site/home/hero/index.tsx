@@ -28,7 +28,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
   return (
     <section className="home-hero">
-      <GLImage options={{ texture: "/textures/placeholder.png" }} />
+      <GLImage options={{ texture: "/textures/placeholder.webp" }} />
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
