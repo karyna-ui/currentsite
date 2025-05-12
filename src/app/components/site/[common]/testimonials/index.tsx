@@ -9,7 +9,7 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { useStep } from "usehooks-ts";
 import { Data } from "./data/";
 
-export function HomeTestimonials() {
+export function Testimonials() {
   const [current, helpers] = useStep(Data.length);
 
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =

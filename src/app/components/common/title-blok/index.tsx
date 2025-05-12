@@ -10,6 +10,7 @@ import "./style.scss";
 
 interface TitleBlokProps {
   centered?: boolean;
+  small?: boolean;
   eyebrow?: string;
   text?: string;
   buttons?: Blok[];
@@ -22,11 +23,12 @@ export function TitleBlok({
   text,
   title,
   buttons,
+  small,
 }: TitleBlokProps) {
   return (
     <div className={clsx("title-blok", { "title-blok--centered": centered })}>
       {eyebrow ? <Label>{eyebrow}</Label> : null}
-      <span className="t-h2">
+      <span className={small ? "t-h3" : "t-h2"}>
         <LetterReveal trigger>
           <span>
             <StoryblokRichText content={title} />

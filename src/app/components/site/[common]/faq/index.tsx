@@ -3,7 +3,7 @@ import { Mic } from "@/app/components/globals/svg/mic";
 import Image from "next/image";
 import "./style.scss";
 
-export function HomeFaq() {
+export function Faq() {
   return (
     <section className="home-faq">
       <div className="layout-grid-large">

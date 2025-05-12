@@ -1,30 +1,30 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { HomeHero } from "@/app/components/site/home/hero";
-import { HomeFeatures } from "@/app/components/site/home/features";
-import { HomeCards } from "@/app/components/site/home/cards";
-import { HomeList } from "@/app/components/site/home/list"
-import { HomeServices } from "@/app/components/site/home/services"
-import { HomeStats } from "@/app/components/site/home/stats"
-import { HomeTestimonials } from "@/app/components/site/home/testimonials";
-import { HomeFaq } from "@/app/components/site/home/faq"
 import { EndPage } from "@/app/components/common/end-page";
+import { Faq } from "@/app/components/site/[common]/faq";
+import { HomeCards } from "@/app/components/site/home/cards";
+import { HomeHero } from "@/app/components/site/home/hero";
+import { HomeList } from "@/app/components/site/home/list";
+import { HomeServices } from "@/app/components/site/home/services";
+import { HomeStats } from "@/app/components/site/home/stats";
 
-import type { FC } from 'react';
 import type { Blok } from "@/libs/types/const";
+import type { FC } from "react";
+import { Features } from "../../site/[common]/features";
+import { Testimonials } from "../../site/[common]/testimonials";
 
 type StoryblokComponentType = FC<any>;
 
-const COMPONENT_MAP: Record<string, StoryblokComponentType>  = {
-  'home-hero-new': HomeHero,
-  'home-features': HomeFeatures,
-  'home-cards': HomeCards,
-  'home-list': HomeList,
-  'home-services-new': HomeServices,
-  'home-stats': HomeStats,
-  'home-testimonials-new': HomeTestimonials,
-  'home-faq': HomeFaq,
-  'end-page': EndPage
+const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
+  "home-hero-new": HomeHero,
+  "home-features": Features,
+  "home-cards": HomeCards,
+  "home-list": HomeList,
+  "home-services-new": HomeServices,
+  "home-stats": HomeStats,
+  "home-testimonials-new": Testimonials,
+  "home-faq": Faq,
+  "end-page": EndPage,
 };
 
 interface Props {

@@ -1,14 +1,14 @@
 "use client";
+import { TitleBlok } from "@/app/components/common/title-blok";
 import { ButtonType } from "@/libs/types/const";
 import clsx from "clsx";
 import { useState } from "react";
-import { TitleBlok } from "../../common/title-blok";
-import { Button } from "../../globals/button";
-import { Label } from "../../globals/label";
-import { VectorGraphic } from "../../globals/vector-graphic";
+import { Button } from "../../../globals/button";
+import { Label } from "../../../globals/label";
+import { VectorGraphic } from "../../../globals/vector-graphic";
 import "./style.scss";
 
-export default function DemandSupply() {
+export default function TabList() {
   const [isDemand, setIsDemand] = useState(true);
 
   return (

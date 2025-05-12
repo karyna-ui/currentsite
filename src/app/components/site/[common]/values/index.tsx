@@ -11,7 +11,11 @@ export function Values() {
       <div className="about-values__list layout-grid">
         <Squares top />
         <div className="about-values__list__blok">
-          <p className="t-h3 title">Values</p>
+          <p className="t-h3 title">
+            <LetterReveal trigger>
+              <span>Values</span>
+            </LetterReveal>
+          </p>
           <div className="layout-grid-inner">
             <ContentReveal trigger>
               <div className="value-item">
