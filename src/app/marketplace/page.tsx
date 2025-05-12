@@ -7,7 +7,7 @@ import UseCases from "../components/site/marketplace/use-cases";
 
 export default function Marketplace() {
   return (
-    <main>
+    <main className="page-marketplace">
       <TabList />
       <Values />
       <UseCases />

@@ -1,13 +1,11 @@
 "use client";
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
+import { IconCard } from "@/app/components/common/icon-card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { A } from "@/app/components/globals/a-div";
-import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import Image from "next/image";
 import "./style.scss";
-
 export default function UseCases() {
   return (
     <section className="marketplace-use-cases">
@@ -30,16 +28,12 @@ export default function UseCases() {
         <div className="marketplace-use-cases__wrapper layout-grid-inner">
           <ul className="list">
             {Array.from({ length: 4 }).map((_, index) => (
-              <ContentReveal trigger key={index}>
-                <li className="list__item border-gray">
-                  <A href="#">
-                    <div className="list__item--icon border-gray">
-                      <VectorGraphic svg="/images/svgs/use-cases-icon.svg" />
-                    </div>
-                    <p className="p-n">Machine learning training</p>
-                  </A>
-                </li>
-              </ContentReveal>
+              <li key={index}>
+                <IconCard
+                  svg="/images/svgs/use-cases-icon.svg"
+                  title="Machine learning training"
+                />
+              </li>
             ))}
           </ul>
           <div className="quote">

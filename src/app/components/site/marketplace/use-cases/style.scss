@@ -23,48 +23,6 @@
     @include xlarge {
       @apply mt-14 col-span-4;
     }
-
-    &__item {
-      @apply relative w-full rounded-[8px];
-      @apply border-1;
-
-      &:hover {
-        @apply bg-[var(--purple)];
-
-        .list__item--icon {
-          @apply bg-[var(--white)];
-
-          .vector-graphic {
-            @apply bg-[var(--purple)];
-          }
-        }
-
-        p {
-          @apply text-[var(--white)];
-        }
-      }
-
-      .a-div {
-        @apply flex items-center gap-2 p-[12px];
-      }
-
-      &--icon {
-        @apply relative w-[36px] h-[36px] rounded-[8px];
-        @apply flex items-center justify-center border-1;
-
-        @include xlarge {
-          @apply w-[48px] h-[48px];
-        }
-
-        .vector-graphic {
-          @apply w-[16px] h-[16px] bg-[var(--purple)];
-
-          &:where([data-theme="dark"] *) {
-            @apply bg-[var(--white)];
-          }
-        }
-      }
-    }
   }
 
   .quote {

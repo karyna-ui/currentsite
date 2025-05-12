@@ -8,7 +8,7 @@ import Join from "../components/site/about/join";
 import { Team } from "../components/site/about/team";
 export default function About() {
   return (
-    <main>
+    <main className="page-about">
       <Vision />
       <Values />
       <Audio
