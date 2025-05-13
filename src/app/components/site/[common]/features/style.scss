@@ -47,8 +47,11 @@
       @apply py-[var(--spacer-medium)];
     }
 
-    h2 {
+    div {
       @apply col-span-full text-center;
+    }
+
+    h2 {
       @apply max-w-[820px] mx-auto;
       @include tH2;
 

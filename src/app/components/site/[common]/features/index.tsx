@@ -7,7 +7,6 @@ import type { Blok } from "@/libs/types/const";
 import { StoryblokAsset } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
-
 export function Features({ blok }: { blok: Blok }) {
   return (
     <section className="home-features">
@@ -32,7 +31,7 @@ export function Features({ blok }: { blok: Blok }) {
       <div className="home-features__content">
         <div className="layout-grid">
           <LetterReveal trigger>
-            {blok?.text && <StoryblokRichText content={blok.text} />}
+            <div>{blok?.text && <StoryblokRichText content={blok.text} />}</div>
           </LetterReveal>
         </div>
       </div>

@@ -21,11 +21,30 @@
 }
 
 .home-list__title {
+  @apply relative;
+
   .title-blok {
     @apply mb-[var(--spacer-min)];
 
     @include desktop {
       @apply col-start-2 col-span-6 mb-[var(--spacer-small)];
+    }
+  }
+
+  .gl-image {
+    @apply relative w-full h-auto flex justify-end;
+    z-index: 20;
+
+    @include desktop {
+      @apply absolute -bottom-[4vw] -right-[5vw] w-[30vw] aspect-square;
+    }
+
+    img {
+      @apply relative -mt-[15vw] w-[50vw] h-auto;
+
+      @include desktop {
+        @apply w-full h-fit object-contain mt-0;
+      }
     }
   }
 }

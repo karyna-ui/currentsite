@@ -30,19 +30,21 @@ export function LetterReveal({
 
   useEffect(() => {
     const s = new SplitText(elementRef.current, {
-      type: "words",
+      type: "words, chars",
       wordsClass: "word",
+      charsClass: "char",
     });
 
-    gsap.set(s.words, { opacity: 0.15 });
-    const t = gsap.to(s.words, {
+    // gsap.set(s.words, { opacity: 0.05 });
+    gsap.set(s.chars, { opacity: 0.05 });
+    const t = gsap.to(s.chars, {
       opacity: 1,
-      stagger: 0.025,
+      stagger: 0.0125,
       scrollTrigger: trigger
         ? {
             trigger: elementRef.current,
-            start: "top 90%",
-            end: "bottom 70%",
+            start: "top 95%",
+            end: "bottom 72%",
             scrub: true,
           }
         : null,

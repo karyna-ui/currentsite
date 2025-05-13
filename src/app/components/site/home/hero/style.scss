@@ -8,6 +8,14 @@
     @apply relative pt-[var(--spacing-16)];
   }
 
+  &__wrapper {
+    @apply relative -mt-[30vw];
+
+    @include desktop {
+      @apply mt-0;
+    }
+  }
+
   &__title {
     @apply col-span-full;
 
@@ -20,8 +28,13 @@
         }
       }
 
+      &:nth-child(1) {
+        z-index: 20;
+      }
+
       &:nth-child(2) {
         @apply text-center;
+        z-index: 20;
 
         @include desktop {
           @apply text-left;
@@ -33,6 +46,7 @@
 
         @include desktop {
           @apply text-left;
+          mask-image: linear-gradient(to right, black, transparent 100%);
         }
       }
     }
@@ -73,9 +87,15 @@
 
   .gl-image {
     @apply relative w-full aspect-[3/4];
+    z-index: 10;
+    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
 
     @include desktop {
       @apply absolute left-1/2 -translate-x-1/4 w-auto h-full aspect-[6/7.1];
+    }
+
+    img {
+      @apply w-full h-full object-contain object-bottom;
     }
   }
 }

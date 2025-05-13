@@ -4,23 +4,25 @@ import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import useBreakpoints from "@/hooks/useBreakpoints";
+import { Blok } from "@/libs/types/const";
 import gsap, { ScrollTrigger } from "gsap/all";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
-import { Blok } from "@/libs/types/const";
 
 type HomeListProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export function HomeList({ blok } : HomeListProps) {
+export function HomeList({ blok }: HomeListProps) {
   const isDesktop = useBreakpoints();
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
   const { width } = useWindowSize();
 
   useEffect(() => {
@@ -68,6 +70,17 @@ export function HomeList({ blok } : HomeListProps) {
 
     triggerRef.current.refresh();
 
+    gsap.set(imageRef.current, { y: "20%" });
+    gsap.to(imageRef.current, {
+      y: "-20%",
+      scrollTrigger: {
+        trigger: imageRef.current,
+        start: "top 100%",
+        end: "bottom 20%",
+        scrub: true,
+      },
+    });
+
     return () => {
       tl.revert().kill();
       ol.revert().kill();
@@ -85,11 +98,21 @@ export function HomeList({ blok } : HomeListProps) {
         <Squares top bottom />
         <div className="home-list__title">
           <div className="layout-grid">
-            <TitleBlok 
+            <TitleBlok
               eyebrow={blok.eyebrow}
               title={blok.title}
               text={blok.text}
               buttons={blok.buttons}
+            />
+          </div>
+
+          <div ref={imageRef} className="gl-image">
+            <Image
+              src="/textures/butterfly.png"
+              alt="placeholder"
+              width={1137}
+              height={1524}
+              draggable={false}
             />
           </div>
         </div>
