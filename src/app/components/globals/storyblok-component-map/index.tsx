@@ -48,7 +48,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "about-team-new": Team,
   "investors": Investors,
   'vision': Vision,
-  "audio": Audio
+  "about-audio": Audio
 };
 
 interface Props {

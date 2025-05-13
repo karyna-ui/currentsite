@@ -6,15 +6,18 @@ import { Label } from "../../globals/label";
 import { VectorGraphic } from "../../globals/vector-graphic";
 import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
+
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
+  blok: Blok
   src?: string;
   label?: string;
   title?: string;
   caption?: string;
 }
 
-export function Audio({ label, title, caption, src, ...props }: AudioProps) {
+export function Audio({ label, title, caption, src, blok, ...props }: AudioProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [percentRead, setPercentRead] = useState(0);
@@ -81,14 +84,16 @@ export function Audio({ label, title, caption, src, ...props }: AudioProps) {
     };
   }, [update]);
 
+  console.log(blok)
+
   return (
     <section className="audio  layout-grid-large" {...props}>
       <div className="audio__wrapper layout-grid-inner">
         <div className="audio__wrapper__media">
-          <Label fixed>{label}</Label>
+          <Label fixed>{blok.eyebrow}</Label>
           <p className="t-h2">
             <LetterReveal trigger>
-              <span>{title}</span>
+              <span>{blok.title}</span>
             </LetterReveal>
           </p>
           <div className="audio__wrapper__actions">
@@ -114,7 +119,7 @@ export function Audio({ label, title, caption, src, ...props }: AudioProps) {
             </div>
             <div className="bar">
               <audio ref={audioRef} preload="auto">
-                <source src={src} type="audio/mpeg" />
+                <source src={blok.audio_file.filename} type="audio/mpeg" />
               </audio>
               <div ref={progressRef} className="bar__progress">
                 <div className="bar__progress--head" />
@@ -127,7 +132,7 @@ export function Audio({ label, title, caption, src, ...props }: AudioProps) {
           <p
             ref={captionRef}
             className="p-m"
-            dangerouslySetInnerHTML={{ __html: caption || "" }}
+            dangerouslySetInnerHTML={{ __html: blok.caption.replace(/\n/g, "<br/>") || "" }}
           />
         </div>
       </div>
