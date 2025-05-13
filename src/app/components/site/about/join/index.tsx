@@ -3,17 +3,30 @@
 import { TitleBlok } from "@/app/components/common/title-blok";
 import { Label } from "@/app/components/globals/label";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
+import Image from "next/image";
 
-export default function Join() {
+type JoinProps = {
+  blok: Blok
+}
+
+export default function Join({ blok } : JoinProps) {
   return (
     <section className="about-join layout-grid-large">
-      <div className="about-join__media"></div>
+      <div className="about-join__media">
+        <Image
+          src={blok.image.filename}
+          alt="join us"
+          width={700}
+          height={800}
+        />
+      </div>
       <div className="about-join__content layout-grid-inner">
         <div className="layout-block">
-          <Label>Join Us</Label>
+          <Label>{blok.eyebrow}</Label>
           <TitleBlok
-            title="Hyperbolic isn’t just another AI company— we’re building the backbone of open access infrastructure."
-            text="If you’re driven by impact, believe in open-source, and want to help build the most powerful AI cloud ever created, we want you on the team."
+            title={blok.title}
+            text={blok.text}
           />
         </div>
       </div>

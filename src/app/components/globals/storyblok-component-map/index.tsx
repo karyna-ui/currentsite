@@ -21,6 +21,7 @@ import SMBs from "@/app/components/site/[common]/smbs";
 import Availability from "@/app/components/site/inference/availability"
 import Pricing from "@/app/components/site/inference/pricing";
 import PricingModels from "@/app/components/site/inference/pricing-models";
+import Join from "@/app/components/site/about/join";
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
@@ -48,7 +49,8 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "about-team-new": Team,
   "about-investors": Investors,
   'about-vision': Vision,
-  "about-audio": Audio
+  "about-audio": Audio,
+  "about-careers": Join
 };
 
 interface Props {
