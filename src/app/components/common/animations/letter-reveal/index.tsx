@@ -1,4 +1,3 @@
-"use client";
 import gsap, { SplitText } from "gsap/all";
 import React, {
   cloneElement,
