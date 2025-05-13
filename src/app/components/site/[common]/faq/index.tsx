@@ -1,3 +1,5 @@
+import { ContentReveal } from "@/app/components/common/animations/content-reveal";
+import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { A } from "@/app/components/globals/a-div";
 import { Mic } from "@/app/components/globals/svg/mic";
 import Image from "next/image";
@@ -16,8 +18,16 @@ export function Faq() {
           />
 
           <div className="home-faq__media--title">
-            <p className="h1">Have questions?</p>
-            <p className="p-n">Ask our AI agent and you will get answers.</p>
+            <p className="h1">
+              <LetterReveal trigger>
+                <span>Have questions?</span>
+              </LetterReveal>
+            </p>
+            <p className="p-n">
+              <LetterReveal trigger>
+                <span>Ask our AI agent and you will get answers.</span>
+              </LetterReveal>
+            </p>
           </div>
 
           <div className="home-faq__media--mic">
@@ -25,21 +35,20 @@ export function Faq() {
           </div>
 
           <div className="home-faq__media--actions">
-            <label>ask me about</label>
+            <label>
+              <LetterReveal trigger>
+                <span>ask me about</span>
+              </LetterReveal>
+            </label>
             <div className="item__holder">
               <div className="item__holder--list">
-                <A href="/">
-                  <span>Getting started</span>
-                </A>
-                <A href="/">
-                  <span>Technical requirements</span>
-                </A>
-                <A href="/">
-                  <span>Payment and billing</span>
-                </A>
-                <A href="/">
-                  <span>GPUs available</span>
-                </A>
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <ContentReveal key={i} trigger>
+                    <A href="/">
+                      <span>Getting started {i}</span>
+                    </A>
+                  </ContentReveal>
+                ))}
               </div>
             </div>
           </div>

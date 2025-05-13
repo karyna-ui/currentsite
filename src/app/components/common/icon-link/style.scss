@@ -2,7 +2,7 @@
 @reference "tailwindcss";
 
 .icon-link {
-  @apply flex items-start gap-2 mb-2;
+  @apply flex items-start gap-2 mb-2 cursor-pointer;
 
   @include desktop {
     @apply mb-0;
@@ -10,7 +10,8 @@
 
   &:hover {
     .hl {
-      @apply underline;
+      // @apply underline;
+      text-decoration: underline !important;
     }
   }
 
@@ -50,4 +51,3 @@
     }
   }
 }
-

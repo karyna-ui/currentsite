@@ -1,6 +1,7 @@
 export enum ButtonType {
   PRIMARY = "primary",
   SECONDARY = "secondary",
+  GRAY = "gray",
   PURPLE = "purple",
   TINY_PURPLE = "tiny-purple",
   TINY_BLACK = "tiny-black",

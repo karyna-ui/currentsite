@@ -1,9 +1,11 @@
 "use client";
 import { ButtonType } from "@/libs/types/const";
 import { TDuration, TEase } from "@/libs/types/gsap";
+import clsx from "clsx";
 import gsap from "gsap/all";
 import { useEffect, useRef } from "react";
 import { A } from "../a-div";
+import { VectorGraphic } from "../vector-graphic";
 import "./style.scss";
 
 type ButtonProps = {
@@ -11,6 +13,7 @@ type ButtonProps = {
   type?: ButtonType;
   small?: boolean;
   href?: string;
+  icon?: string;
   callback?: () => void;
 };
 
@@ -21,6 +24,7 @@ export function Button({
   href,
   type = ButtonType.PRIMARY,
   small = false,
+  icon,
   callback,
 }: ButtonProps) {
   const textRefNormal = useRef<HTMLSpanElement>(null);
@@ -85,7 +89,7 @@ export function Button({
   return (
     <A href={href}>
       <button
-        className={`button ${type} ${small ? "small" : ""}`}
+        className={clsx("button", type, small && "small", icon && "icon")}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onClick={callback ? () => callback() : undefined}
@@ -100,6 +104,11 @@ export function Button({
                 }}
               />
             ))}
+          </div>
+        )}
+        {icon && (
+          <div className="icon">
+            <VectorGraphic svg={icon} />
           </div>
         )}
         <div className="content">

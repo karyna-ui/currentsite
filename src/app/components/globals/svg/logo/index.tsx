@@ -9,6 +9,7 @@ export function Logo({ simple }: LogoProps) {
     <>
       {!simple ? (
         <svg
+          className="svg-logo"
           width="178"
           height="29"
           viewBox="0 0 178 29"

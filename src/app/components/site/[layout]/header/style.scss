@@ -12,7 +12,7 @@
 
 .header {
   @apply fixed top-0 left-0 w-full h-[56px];
-  @apply flex items-center justify-between z-50;
+  @apply flex items-center justify-between z-[50];
 
   @include desktop {
     @apply h-[62px];
@@ -48,6 +48,33 @@
 
     @include desktop {
       @apply w-[160px];
+    }
+  }
+
+  &__nav {
+    @apply absolute top-0 w-full h-full;
+
+    @include desktop {
+      @apply right-0 flex gap-1 items-start justify-end pt-[2px] pr-[56px];
+      z-index: 10;
+    }
+
+    .a-div {
+      width: 100%;
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    > div {
+      @apply flex flex-col items-center gap-1;
+
+      &.menu {
+        @include desktop {
+          @apply mt-[76px];
+        }
+      }
     }
   }
 }
