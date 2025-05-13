@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV !== "development",
   },
   images: {
-    domains: ['a-us.storyblok.com']
+    domains: ["a-us.storyblok.com", "a2-us.storyblok.com"],
   },
   turbopack: {
     rules: {

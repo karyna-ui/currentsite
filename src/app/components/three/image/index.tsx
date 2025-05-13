@@ -36,6 +36,7 @@ export function GLImage({ options, debug }: GLImageProps) {
     loader.load(options.texture, (texture) => {
       //texture.wrapS = ClampToEdgeWrapping;
       //texture.wrapT = ClampToEdgeWrapping;
+      texture.needsUpdate = true;
 
       const imageShader = shader.clone();
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
@@ -94,7 +95,16 @@ export function GLImage({ options, debug }: GLImageProps) {
         scene?.remove(mesh);
       };
     });
-  }, [ready, geometry, items, loader, options.texture, position, scene, shader]);
+  }, [
+    ready,
+    geometry,
+    items,
+    loader,
+    options.texture,
+    position,
+    scene,
+    shader,
+  ]);
 
   return (
     <div ref={ref} className={`gl-image ${debug ? "debug" : ""}`}>
