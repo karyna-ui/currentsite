@@ -27,6 +27,7 @@ export default function Join({ blok } : JoinProps) {
           <TitleBlok
             title={blok.title}
             text={blok.text}
+            buttons={blok.buttons}
           />
         </div>
       </div>
