@@ -10,8 +10,13 @@ import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-export function Team() {
+type TeamProps = {
+  blok: Blok
+}
+
+export function Team({ blok } : TeamProps) {
   const teamsRef = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
@@ -39,24 +44,21 @@ export function Team() {
         <div className="about-team__title">
           <p className="t-h3">
             <LetterReveal>
-              <span>Team</span>
+              <span>{blok.title}</span>
             </LetterReveal>
           </p>
           <p className="p-n">
             <LetterReveal>
-              <span>
-                We&apos;re researchers, builders and innovators building an
-                inclusive AI ecosystem.
-              </span>
+              <span>{blok.text}</span>
             </LetterReveal>
           </p>
         </div>
       </div>
       <div className="about-team__members">
-        {Array.from({ length: 10 }).map((_, index) => {
-          if (index === 3 || index === 6) {
-            return <div className="member-item" key={index}></div>;
-          }
+        {blok.team_members.map((item: Blok, index: number) => {
+          // if (index === 3 || index === 6) {
+          //   return <div className="member-item" key={index}></div>;
+          // }
           return (
             <div
               ref={(el) => {
@@ -69,43 +71,49 @@ export function Team() {
                 <div>
                   <ContentReveal trigger>
                     <Image
-                      src="/images/placeholders/team.webp"
-                      alt="Jasper (Yue) Zhang"
+                      src={item.image.filename}
+                      alt={item.name}
                       width={1024}
                       height={1024}
                     />
+                    {/* <Image
+                      src={item.heat_map.filename}
+                      alt="Jasper (Yue) Zhang"
+                      width={1024}
+                      height={1024}
+                    /> */}
                   </ContentReveal>
                 </div>
               </div>
               <div className="member-item__content">
                 <p className="p-m">
                   <LetterReveal trigger>
-                    <span>Dr. Jasper (Yue) Zhang</span>
+                    <span>{item.name}</span>
                   </LetterReveal>
                 </p>
                 <p className="p-s color-gray">
                   <LetterReveal trigger>
-                    <span>Co-Founder & CEO</span>
+                    <span>{item.title}</span>
                   </LetterReveal>
                 </p>
                 <div className="member-item__content__actions">
-                  <ContentReveal trigger delay={0.1}>
-                    <A href="#">
+                  {item.linkedin?.url && <ContentReveal trigger delay={0.1}>
+                    <A href={item.linkedin.url}>
                       <BtnIcon>
                         <VectorGraphic svg="/images/svgs/social/in.svg" />
                       </BtnIcon>
                     </A>
-                  </ContentReveal>
-                  <ContentReveal trigger delay={0.2}>
-                    <A href="#">
+                  </ContentReveal>}
+                  {item.x_twitter?.url && <ContentReveal trigger delay={0.2}>
+                    <A href={item.x_twitter.url}>
                       <BtnIcon>
                         <VectorGraphic svg="/images/svgs/social/x.svg" />
                       </BtnIcon>
                     </A>
-                  </ContentReveal>
-                  <ContentReveal trigger delay={0.3}>
+                  </ContentReveal>}
+                  {item.bio && <ContentReveal trigger delay={0.3}>
                     <Link href="#">Read Bio</Link>
-                  </ContentReveal>
+                  </ContentReveal>}
                 </div>
               </div>
             </div>

@@ -10,6 +10,10 @@ import { HomeStats } from "@/app/components/site/home/stats";
 import { Features } from "@/app/components/site/[common]/features";
 import { Testimonials } from "@/app/components/site/[common]/testimonials";
 import { Values } from '@/app/components/site/[common]/values'
+import { Audio } from "@/app/components/common/audio";
+import { Vision } from "@/app/components/site/about/vision";
+import Investors from "@/app/components/site/about/investors";
+import { Team } from "@/app/components/site/about/team";
 import TabList from "@/app/components/site/marketplace/tab-list"
 import UseCases from "@/app/components/site/marketplace/use-cases"
 import Comparison from "@/app/components/site/marketplace/comparison"
@@ -41,6 +45,10 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "availability": Availability,
   'pricing': Pricing,
   "smbs": SMBs,
+  "about-team-new": Team,
+  "investors": Investors,
+  'vision': Vision,
+  "audio": Audio
 };
 
 interface Props {
