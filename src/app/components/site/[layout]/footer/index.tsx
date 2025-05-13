@@ -1,10 +1,23 @@
+"use client"
 import { A } from "@/app/components/globals/a-div";
 import { Label } from "@/app/components/globals/label";
 import { Marquee } from "@/app/components/globals/marquee";
 import { Logo } from "@/app/components/globals/svg/logo";
 import { Data } from "./data";
 import "./style.scss";
+import useStoryblokStory from "@/hooks/useStoryblokStory";
+import { Blok } from "@/libs/types/const";
+
 export function Footer() {
+
+  const { story } = useStoryblokStory({
+    slug: "config-new",
+  });
+
+  console.log(story)
+
+  const { pages, resources, socials, legal } = story?.content ?? {}
+
   return (
     <footer className="footer">
       <div className="footer--logo">
@@ -14,10 +27,10 @@ export function Footer() {
         <div className="footer--item">
           <Label fixed>socials</Label>
           <ul className="footer--item__list">
-            {Data.socials.map((social) => (
-              <li key={social.name}>
-                <A href={social.url}>
-                  <span>{social.name}</span>
+            {socials?.map((social: Blok, i: number) => (
+              <li key={i}>
+                <A href={social.url.url}>
+                  <span>{social.text}</span>
                 </A>
               </li>
             ))}
@@ -26,10 +39,10 @@ export function Footer() {
         <div className="footer--item">
           <Label fixed>pages</Label>
           <ul className="footer--item__list">
-            {Data.menu.map((item) => (
-              <li key={item.name}>
-                <A href={item.url}>
-                  <span>{item.name}</span>
+            {pages?.map((item: Blok, i: number) => (
+              <li key={i}>
+                <A href={item.url.url}>
+                  <span>{item.text}</span>
                 </A>
               </li>
             ))}
@@ -38,10 +51,10 @@ export function Footer() {
         <div className="footer--item">
           <Label fixed>resources</Label>
           <ul className="footer--item__list">
-            {Data.resources.map((resource) => (
-              <li key={resource.name}>
-                <A href={resource.url}>
-                  <span>{resource.name}</span>
+            {resources?.map((resource: Blok, i: number) => (
+              <li key={i}>
+                <A href={resource.url.url}>
+                  <span>{resource.text}</span>
                 </A>
               </li>
             ))}
@@ -64,15 +77,11 @@ export function Footer() {
       </div>
       <div className="layout-grid my-4">
         <div className="footer--links">
-          <A href="/">
-            <label>Privacy Policy</label>
-          </A>
-          <A href="/">
-            <label>FAQ</label>
-          </A>
-          <A href="/">
-            <label>Terms Of Use</label>
-          </A>
+          {legal?.map((item: Blok, i: number) => (
+            <A href={item.url.url} key={i}>
+              <label>{item.text}</label>
+            </A>
+          ))}
         </div>
         <div className="footer--links">
           <A href="/">
