@@ -6,7 +6,19 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import Image from "next/image";
 import "./style.scss";
-export default function UseCases() {
+import { Blok } from "@/libs/types/const";
+import { useState } from "react";
+
+type UseCasesProps = {
+  blok: Blok
+}
+
+export default function UseCases({ blok }: UseCasesProps) {
+
+  const { quotes } = blok ?? {}
+
+  const [currentIndex, setCurrentIndex] = useState(0)
+
   return (
     <section className="marketplace-use-cases">
       <div className="layout-grid">
@@ -27,11 +39,12 @@ export default function UseCases() {
         </div>
         <div className="marketplace-use-cases__wrapper layout-grid-inner">
           <ul className="list">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <li key={index}>
+            {quotes.map((item: Blok, index: number) => (
+              <li key={index} onClick={() => setCurrentIndex(index)}>
                 <IconCard
-                  svg="/images/svgs/use-cases-icon.svg"
-                  title="Machine learning training"
+                  svg={item.icon[0].image.filename}
+                  title={item.title}
+                  link={false}
                 />
               </li>
             ))}
@@ -41,8 +54,7 @@ export default function UseCases() {
             <p className="p-l">
               <LetterReveal trigger>
                 <span>
-                  Short quote from user about how ML researchers benefit from
-                  marketplace
+                  {quotes[currentIndex].quote}
                 </span>
               </LetterReveal>
             </p>
@@ -51,8 +63,8 @@ export default function UseCases() {
               <ContentReveal trigger>
                 <div className="quote__author--image border-gray">
                   <Image
-                    src="/images/placeholders/team.webp"
-                    alt="Reynold Xin"
+                    src={quotes[currentIndex].image[0].image.filename}
+                    alt={quotes[currentIndex].name}
                     width={100}
                     height={100}
                   />
@@ -61,12 +73,12 @@ export default function UseCases() {
               <div className="quote__author--name">
                 <p className="p-m">
                   <LetterReveal trigger>
-                    <span>Reynold Xin</span>
+                    <span>{quotes[currentIndex].name}</span>
                   </LetterReveal>
                 </p>
                 <p className="p-s color-gray">
                   <LetterReveal trigger>
-                    <span>CTO, Databricks</span>
+                    <span>{quotes[currentIndex].role}</span>
                   </LetterReveal>
                 </p>
               </div>

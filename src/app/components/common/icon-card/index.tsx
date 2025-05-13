@@ -7,7 +7,7 @@ import "./style.scss";
 interface IconCardProps {
   svg: string;
   title: string;
-  link?: string;
+  link?: string | boolean;
 }
 
 export function IconCard({ svg, title, link = "#" }: IconCardProps) {

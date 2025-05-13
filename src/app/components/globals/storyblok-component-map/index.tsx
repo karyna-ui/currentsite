@@ -7,11 +7,15 @@ import { HomeHero } from "@/app/components/site/home/hero";
 import { HomeList } from "@/app/components/site/home/list";
 import { HomeServices } from "@/app/components/site/home/services";
 import { HomeStats } from "@/app/components/site/home/stats";
+import { Features } from "@/app/components/site/[common]/features";
+import { Testimonials } from "@/app/components/site/[common]/testimonials";
+import { Values } from '@/app/components/site/[common]/values'
+import TabList from "@/app/components/site/marketplace/tab-list"
+import UseCases from "@/app/components/site/marketplace/use-cases"
+import Comparison from "@/app/components/site/marketplace/comparison"
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
-import { Features } from "../../site/[common]/features";
-import { Testimonials } from "../../site/[common]/testimonials";
 
 type StoryblokComponentType = FC<any>;
 
@@ -25,6 +29,10 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "home-testimonials-new": Testimonials,
   "home-faq": Faq,
   "end-page": EndPage,
+  "tab-list": TabList,
+  'use-cases': UseCases,
+  "values": Values,
+  "comparison": Comparison,
 };
 
 interface Props {
