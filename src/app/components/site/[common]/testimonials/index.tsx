@@ -17,6 +17,8 @@ type TestimonialsProps = {
 export function Testimonials({ blok } : TestimonialsProps) {
   const [current, helpers] = useStep(blok?.testimonials.length);
 
+  console.log(blok)
+
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =
     helpers;
 
@@ -56,6 +58,9 @@ export function Testimonials({ blok } : TestimonialsProps) {
                   <span>{blok?.testimonials[current - 1].quote}</span>
                 </LetterReveal>
               </p>
+              <div className="logo-wrapper">
+                <StoryblokMedia blok={blok?.testimonials[current - 1].logo[0]}/>
+              </div>
             </div>
           </div>
         </div>
