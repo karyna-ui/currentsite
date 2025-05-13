@@ -26,15 +26,8 @@ export default function UseCases({ blok }: UseCasesProps) {
         <div className="marketplace-use-cases__title">
           <TitleBlok
             small
-            eyebrow="Use Cases"
-            title={{
-              content: [
-                {
-                  type: "text",
-                  text: "Built for Every Workload",
-                },
-              ],
-            }}
+            eyebrow={blok.eyebrow}
+            title={blok.title}
           />
         </div>
         <div className="marketplace-use-cases__wrapper layout-grid-inner">

@@ -1,18 +1,17 @@
-// import { Features } from "../components/site/[common]/features";
+"use client"
 
-import SMBs from "../components/site/[common]/smbs";
-import Availability from "../components/site/inference/availability";
-import Pricing from "../components/site/inference/pricing";
-import PricingModels from "../components/site/inference/pricing-models";
+import useStoryblokStory from "@/hooks/useStoryblokStory";
+import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-map";
 
 export default function Inference() {
+
+  const { story } = useStoryblokStory({
+    slug: "inference",
+  });
+
   return (
     <main className="page-inference">
-      {/* <Features /> */}
-      <Availability />
-      <Pricing />
-      <PricingModels />
-      <SMBs />
+      <StoryBlokComponentMap bloks={story?.content?.body ?? []} />
     </main>
   );
 }

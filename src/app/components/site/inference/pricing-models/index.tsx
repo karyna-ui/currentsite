@@ -4,26 +4,36 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import Image from "next/image";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
+import { useState } from "react";
 
-export default function PricingModels() {
+type PricingModelsProps = {
+  blok: Blok
+}
+
+export default function PricingModels({ blok } : PricingModelsProps) {
+
+  const { models } = blok ?? {}
+
+  const [currentIndex, setCurrentIndex] = useState(0)
+
   return (
     <section className="inference-pricing-models layout-grid">
       <div className="inference-pricing-models__wrapper layout-grid-inner">
         <Squares top />
         <div className="content">
           <TitleBlok
-            eyebrow="Pricing Models"
-            title={{
-              content: [{ type: "text", text: "Serverless Endpoints Pricing" }],
-            }}
-            text="Explore AI models tailored for diverse language tasks and applications. From specialized instruction-following models to versatile base models, find the best tool for your AI needs."
+            eyebrow={blok.eyebrow}
+            title={blok.title}
+            text={blok.text}
           />
           <ul className="content__list">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <li className="content__list--item" key={index}>
+            {models?.map((item: Blok, index: number) => (
+              <li className="content__list--item" key={index} onClick={() => setCurrentIndex(index)}>
                 <IconCard
-                  svg="/images/svgs/use-cases-icon.svg"
-                  title="Machine learning training"
+                  svg={item.icon[0].image.filename}
+                  title={item.title}
+                  link={false}
                 />
               </li>
             ))}
@@ -32,7 +42,7 @@ export default function PricingModels() {
         <div className="media">
           <div className="media__image">
             <Image
-              src="/images/placeholders/team.webp"
+              src={models[currentIndex].image[0].image.filename}
               alt="Pricing models"
               width={100}
               height={100}

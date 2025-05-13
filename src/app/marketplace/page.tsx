@@ -1,6 +1,6 @@
 "use client"
 import useStoryblokStory from "@/hooks/useStoryblokStory";
-import StoryBlokComponentMap from "../components/globals/storyblok-component-map";
+import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-map";
 
 export default function Marketplace() {
 

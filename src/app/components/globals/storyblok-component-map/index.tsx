@@ -13,6 +13,10 @@ import { Values } from '@/app/components/site/[common]/values'
 import TabList from "@/app/components/site/marketplace/tab-list"
 import UseCases from "@/app/components/site/marketplace/use-cases"
 import Comparison from "@/app/components/site/marketplace/comparison"
+import SMBs from "@/app/components/site/[common]/smbs";
+import Availability from "@/app/components/site/inference/availability"
+import Pricing from "@/app/components/site/inference/pricing";
+import PricingModels from "@/app/components/site/inference/pricing-models";
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
@@ -33,6 +37,10 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   'use-cases': UseCases,
   "values": Values,
   "comparison": Comparison,
+  "pricing-models": PricingModels,
+  "availability": Availability,
+  'pricing': Pricing,
+  "smbs": SMBs,
 };
 
 interface Props {
