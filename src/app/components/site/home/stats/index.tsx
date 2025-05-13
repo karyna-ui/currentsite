@@ -2,30 +2,47 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
-import { ButtonType } from "@/libs/types/const";
+import { Blok, ButtonType } from "@/libs/types/const";
 import "./style.scss";
+import StoryblokMedia from "@/app/components/globals/storyblok-media";
 
-export function HomeStats() {
+type HomeStatsProps = {
+  blok: Blok
+}
+
+export function HomeStats({ blok } : HomeStatsProps) {
+
+  console.log(blok)
+
   return (
     <section className="home-stats">
       <div className="layout-grid-large">
         <Squares bottom />
-        <div className="home-stats__media">
+        <div 
+          className="home-stats__media"
+          style={{
+            backgroundImage: `url(${blok.image[0].image.filename})`
+          }}
+        >
           <div className="home-stats__media__content">
-            <p className="h1">Hyperbolic Works, No Hyperbole</p>
-            <Button label="Label" type={ButtonType.PURPLE} />
+            <p className="h1">{blok.title}</p>
+            <Button 
+              label={blok.button[0].link[0].text} 
+              href={blok.button[0].link[0].url}
+              type={ButtonType[blok.button[0].type as keyof typeof ButtonType]} 
+            />
           </div>
         </div>
         <div className="home-stats__list">
-          {[...Array(4)].map((_, i) => (
+          {blok.cards.map((card: Blok, i: number) => (
             <ContentReveal trigger key={i}>
               <div className="home-stats__list--item layout-grid-inner">
                 <div className="home-stats__list--item--content">
-                  <p className="t-h3">165K+ developers</p>
-                  <p className="p-n">leveraging Hyperbolic’s AI ecosystem</p>
+                  <p className="t-h3">{card.title}</p>
+                  <p className="p-n">{card.text}</p>
                 </div>
                 <div className="home-stats__list--item--image">
-                  <div />
+                  <StoryblokMedia blok={card.media[0]}/>
                 </div>
               </div>
             </ContentReveal>
