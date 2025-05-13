@@ -1,10 +1,22 @@
+"use client"
 import { Button } from "@/app/components/globals/button";
 import { Logo } from "@/app/components/globals/svg/logo";
 import { Menu } from "@/app/components/globals/svg/menu";
-import { ButtonType } from "@/libs/types/const";
+import { Blok, ButtonType } from "@/libs/types/const";
 import "./style.scss";
+import useStoryblokStory from "@/hooks/useStoryblokStory";
+import { resolveLink } from '@/utils/resolveLink'
+import { A } from "@/app/components/globals/a-div";
 
 export function Header() {
+
+  const { story } = useStoryblokStory({
+    slug: "config-new",
+  });
+
+  const { nav_pages, button_links } = story?.content ?? {}
+  console.log(nav_pages)
+
   return (
     <header className="header">
       <div className="header__gradient" />
@@ -14,31 +26,32 @@ export function Header() {
         </div>
         <div>
           <div className="actions opacity-100">
-            <Button label="Schedule a call" type={ButtonType.SECONDARY} small />
-            <Button label="Start Building" type={ButtonType.PURPLE} small />
+            {nav_pages?.map((item: Blok, i: number) => (
+              <A key={i} href={resolveLink(item.url)}>{item.text}</A>
+            ))}
+            {button_links?.map((item: Blok, i: number) => (
+              <Button 
+                key={i} 
+                label={item.link[0].text} 
+                type={ButtonType[item.type as keyof typeof ButtonType]} 
+                small
+                href={resolveLink(item.link[0].url)}
+              />
+            ))}
             <Menu />
           </div>
           <nav className="header__nav opacity-0 pointer-events-none">
             <div className="menu">
               <Button label="Homepage" type={ButtonType.GRAY} small href="/" />
-              <Button
-                label="About"
-                type={ButtonType.GRAY}
-                small
-                href="/about"
-              />
-              <Button
-                label="Docs"
-                type={ButtonType.GRAY}
-                small
-                href="https://studiofreight.com/"
-              />
-              <Button
-                label="Blog"
-                type={ButtonType.GRAY}
-                small
-                href="https://studiofreight.com/"
-              />
+              {nav_pages?.map((item: Blok, i: number) => (
+                <Button
+                  key={i}
+                  label={item.text}
+                  type={ButtonType.GRAY}
+                  small
+                  href={resolveLink(item.url)}
+                />
+              ))}
             </div>
             <div>
               <Button

@@ -12,11 +12,6 @@ export function Footer() {
 
   const { story } = useStoryblokStory({
     slug: "config-new",
-    options: {
-      resolve_relations: [
-        'global-new.link-blok'
-      ]
-    }
   });
 
   const { pages, resources, socials, legal } = story?.content ?? {}
