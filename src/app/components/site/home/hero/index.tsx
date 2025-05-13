@@ -6,14 +6,11 @@ import { GLImage } from "@/app/components/three/image";
 import type { Blok } from "@/libs/types/const";
 import { ButtonType } from "@/libs/types/const";
 import { useEffect, useState } from "react";
+import { Link } from "@/app/components/globals/link";
 import "./style.scss";
 
 interface HomeHeroProps {
-  blok: {
-    buttons: Blok[];
-    title_lines: Blok[];
-    text: string;
-  };
+  blok: Blok
 }
 
 export function HomeHero({ blok }: HomeHeroProps) {
@@ -28,11 +25,11 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
   return (
     <section className="home-hero">
-      <GLImage options={{ texture: "/textures/placeholder.webp" }} />
+      <GLImage options={{ texture: blok.image[0].image.filename.replace('https://a-us.storyblok.com', 'https://a2-us.storyblok.com') }} />
       <div className="layout-grid">
         <Squares bottom />
         <h1 className="display home-hero__title layout-grid-inner">
-          {blok?.title_lines?.map((item, i) => {
+          {blok?.title_lines?.map((item: Blok, i: number) => {
             if (item.component === "scramble-text") {
               return (
                 <span key={i}>
@@ -50,8 +47,15 @@ export function HomeHero({ blok }: HomeHeroProps) {
         <div className="home-hero__content">
           <div>
             <p className="p-m">{blok?.text}</p>
-            <div className="flex gap-4">
-              {blok?.buttons?.map((item, index) => {
+            <div className="flex gap-4 items-center">
+              {blok.buttons?.map((item: Blok, index: number) => {
+                if (item.type === "link") {
+                  return (
+                    <Link key={index} href={item.link[0].url.url}>
+                      {item.link[0].text}
+                    </Link>
+                  );
+                }
                 return (
                   <Button
                     key={index}
