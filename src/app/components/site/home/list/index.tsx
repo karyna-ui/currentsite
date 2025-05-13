@@ -8,8 +8,13 @@ import gsap, { ScrollTrigger } from "gsap/all";
 import { useEffect, useRef } from "react";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-export function HomeList() {
+type HomeListProps = {
+  blok: Blok
+}
+
+export function HomeList({ blok } : HomeListProps) {
   const isDesktop = useBreakpoints();
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -80,17 +85,23 @@ export function HomeList() {
         <Squares top bottom />
         <div className="home-list__title">
           <div className="layout-grid">
-            <TitleBlok />
+            <TitleBlok 
+              eyebrow={blok.eyebrow}
+              title={blok.title}
+              text={blok.text}
+              buttons={blok.buttons}
+            />
           </div>
         </div>
         <div ref={wrapperRef} className="home-list">
           <div className="layout-grid">
             <div className="home-list__content layout-grid">
               <div className="home-list__content__wrapper">
-                {[...Array(4)].map((_, i) => (
+                {blok.cards.map((card, i) => (
                   <Card
                     key={i}
                     feature
+                    blok={card}
                     index={`${i + 1}`.toString().padStart(2, "0")}
                     ref={(el) => {
                       if (el) cardsRef.current[i] = el;
