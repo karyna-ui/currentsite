@@ -3,7 +3,6 @@ import { A } from "@/app/components/globals/a-div";
 import { Label } from "@/app/components/globals/label";
 import { Marquee } from "@/app/components/globals/marquee";
 import { Logo } from "@/app/components/globals/svg/logo";
-import { Data } from "./data";
 import "./style.scss";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { Blok } from "@/libs/types/const";
@@ -13,8 +12,6 @@ export function Footer() {
   const { story } = useStoryblokStory({
     slug: "config-new",
   });
-
-  console.log(story)
 
   const { pages, resources, socials, legal } = story?.content ?? {}
 

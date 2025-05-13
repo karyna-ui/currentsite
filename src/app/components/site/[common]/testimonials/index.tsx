@@ -17,8 +17,6 @@ type TestimonialsProps = {
 export function Testimonials({ blok } : TestimonialsProps) {
   const [current, helpers] = useStep(blok?.testimonials.length);
 
-  console.log(blok)
-
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =
     helpers;
 
