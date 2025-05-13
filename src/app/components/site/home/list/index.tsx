@@ -97,7 +97,7 @@ export function HomeList({ blok } : HomeListProps) {
           <div className="layout-grid">
             <div className="home-list__content layout-grid">
               <div className="home-list__content__wrapper">
-                {blok.cards.map((card, i) => (
+                {blok.cards.map((card: Blok, i: number) => (
                   <Card
                     key={i}
                     feature
