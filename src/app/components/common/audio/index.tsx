@@ -11,13 +11,9 @@ import { Blok } from "@/libs/types/const";
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
   blok: Blok
-  src?: string;
-  label?: string;
-  title?: string;
-  caption?: string;
 }
 
-export function Audio({ label, title, caption, src, blok, ...props }: AudioProps) {
+export function Audio({ blok, ...props }: AudioProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [percentRead, setPercentRead] = useState(0);
