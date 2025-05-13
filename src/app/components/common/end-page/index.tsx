@@ -2,6 +2,7 @@
 import { Blok, ButtonType } from "@/libs/types/const";
 import { Button } from "../../globals/button";
 import { LetterReveal } from "../animations/letter-reveal";
+import { Link } from "../../globals/link";
 import "./style.scss";
 
 type EndPageProps = {
@@ -18,14 +19,23 @@ export function EndPage({ blok } : EndPageProps) {
           </LetterReveal>
         </p>
         <div className="end-page__content--actions">
-          {blok.buttons.map((button: Blok, i: number) => (
-            <Button 
-              key={i} 
-              label={button.link[0].text} 
-              href={button.link[0].url} 
-              type={ButtonType[button.type as keyof typeof ButtonType]} 
-            />
-          ))}
+            {blok.buttons?.map((item: Blok, index: number) => {
+              if (item.type === "link") {
+                return (
+                  <Link key={index} href={item.link[0].url.url}>
+                    {item.link[0].text}
+                  </Link>
+                );
+              }
+              return (
+                <Button
+                  key={index}
+                  href={item.link[0].url.url}
+                  label={item.link[0].text}
+                  type={ButtonType[item.type as keyof typeof ButtonType]}
+                />
+              );
+            })}
         </div>
       </div>
     </div>

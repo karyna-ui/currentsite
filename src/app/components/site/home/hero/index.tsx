@@ -2,20 +2,15 @@
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
+import { Link } from "@/app/components/globals/link";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import { ButtonType } from "@/libs/types/const";
-import gsap from "gsap/all";
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import "./style.scss";
 
 interface HomeHeroProps {
-  blok: {
-    buttons: Blok[];
-    title_lines: Blok[];
-    text: string;
-  };
+  blok: Blok;
 }
 
 export function HomeHero({ blok }: HomeHeroProps) {
@@ -37,24 +32,19 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
   return (
     <section className="home-hero">
-      {/* <GLImage options={{ texture: "/textures/placeholder.webp" }} /> */}
+      <GLImage
+        options={{
+          texture: blok.image[0].image.filename.replace(
+            "https://a-us.storyblok.com",
+            "https://a2-us.storyblok.com"
+          ),
+        }}
+      />
 
-      <div className="gl-image">
-        <Image
-          src="/textures/home-image.png"
-          alt="placeholder"
-          width={1440}
-          height={1748}
-          draggable={false}
-        />
-      </div>
-      <div className="home-hero__wrapper layout-grid">
+      <div className="layout-grid">
         <Squares bottom />
-        <h1
-          ref={titleRef}
-          className="display home-hero__title layout-grid-inner"
-        >
-          {blok?.title_lines?.map((item, i) => {
+        <h1 className="display home-hero__title layout-grid-inner">
+          {blok?.title_lines?.map((item: Blok, i: number) => {
             if (item.component === "scramble-text") {
               return (
                 <span key={i}>
@@ -76,8 +66,15 @@ export function HomeHero({ blok }: HomeHeroProps) {
         <div className="home-hero__content">
           <div>
             <p className="p-m">{blok?.text}</p>
-            <div className="flex gap-4">
-              {blok?.buttons?.map((item, index) => {
+            <div className="flex gap-4 items-center">
+              {blok.buttons?.map((item: Blok, index: number) => {
+                if (item.type === "link") {
+                  return (
+                    <Link key={index} href={item.link[0].url.url}>
+                      {item.link[0].text}
+                    </Link>
+                  );
+                }
                 return (
                   <Button
                     key={index}
