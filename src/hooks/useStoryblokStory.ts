@@ -5,6 +5,7 @@ import { getStoryblokApi } from "@storyblok/react"
 
 interface UseStoryblokStoryOptions {
   slug: string
+  options: object
 }
 
 interface StoryblokStoryResponse {
@@ -16,7 +17,7 @@ interface StoryblokStoryResponse {
   [key: string]: any
 }
 
-export default function useStoryblokStory({ slug }: UseStoryblokStoryOptions) {
+export default function useStoryblokStory({ slug, options }: UseStoryblokStoryOptions) {
   const [story, setStory] = useState<StoryblokStoryResponse["data"] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
@@ -28,6 +29,7 @@ export default function useStoryblokStory({ slug }: UseStoryblokStoryOptions) {
         const storyblokApi = getStoryblokApi()
         const { data } = await storyblokApi.get(`cdn/stories/${slug}`, {
           version: "draft",
+          ...options
         })
         setStory(data.story)
       } catch (err) {

@@ -6,11 +6,17 @@ import { Logo } from "@/app/components/globals/svg/logo";
 import "./style.scss";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { Blok } from "@/libs/types/const";
+import { resolveLink } from '@/utils/resolveLink'
 
 export function Footer() {
 
   const { story } = useStoryblokStory({
     slug: "config-new",
+    options: {
+      resolve_relations: [
+        'global-new.link-blok'
+      ]
+    }
   });
 
   const { pages, resources, socials, legal } = story?.content ?? {}
@@ -26,7 +32,7 @@ export function Footer() {
           <ul className="footer--item__list">
             {socials?.map((social: Blok, i: number) => (
               <li key={i}>
-                <A href={social.url.url}>
+                <A href={resolveLink(social.url)}>
                   <span>{social.text}</span>
                 </A>
               </li>
@@ -38,7 +44,7 @@ export function Footer() {
           <ul className="footer--item__list">
             {pages?.map((item: Blok, i: number) => (
               <li key={i}>
-                <A href={item.url.url}>
+                <A href={resolveLink(item.url)}>
                   <span>{item.text}</span>
                 </A>
               </li>
@@ -50,7 +56,7 @@ export function Footer() {
           <ul className="footer--item__list">
             {resources?.map((resource: Blok, i: number) => (
               <li key={i}>
-                <A href={resource.url.url}>
+                <A href={resolveLink(resource.url)}>
                   <span>{resource.text}</span>
                 </A>
               </li>
@@ -75,7 +81,7 @@ export function Footer() {
       <div className="layout-grid my-4">
         <div className="footer--links">
           {legal?.map((item: Blok, i: number) => (
-            <A href={item.url.url} key={i}>
+            <A href={resolveLink(item.url)} key={i}>
               <label>{item.text}</label>
             </A>
           ))}
