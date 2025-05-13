@@ -59,7 +59,7 @@ export function ScrambleText({
       t.revert();
       t.kill();
     };
-  }, []);
+  }, [readonly, trigger]);
 
   return (
     <ScrambleTextContext.Provider

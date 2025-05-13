@@ -79,7 +79,7 @@ export function Audio({ label, title, caption, src, ...props }: AudioProps) {
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
     };
-  }, []);
+  }, [update]);
 
   return (
     <section className="audio  layout-grid-large" {...props}>

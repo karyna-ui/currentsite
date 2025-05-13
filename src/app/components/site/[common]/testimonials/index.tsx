@@ -7,16 +7,15 @@ import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { useStep } from "usehooks-ts";
-import { Data } from "./data/";
 import { Blok } from "@/libs/types/const";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
 
 type TestimonialsProps = {
-  blok: Blok
+  blok?: Blok
 }
 
 export function Testimonials({ blok } : TestimonialsProps) {
-  const [current, helpers] = useStep(blok.testimonials.length);
+  const [current, helpers] = useStep(blok?.testimonials.length);
 
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =
     helpers;
@@ -28,8 +27,8 @@ export function Testimonials({ blok } : TestimonialsProps) {
         <div className="home-testimonials__title">
           <TitleBlok 
             centered
-            eyebrow={blok.eyebrow}
-            title={blok.title}
+            eyebrow={blok?.eyebrow}
+            title={blok?.title}
           />
         </div>
       </div>
@@ -37,16 +36,16 @@ export function Testimonials({ blok } : TestimonialsProps) {
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
             <div className="home-testimonials__list--media">
-              <StoryblokMedia blok={blok.testimonials[current - 1].image[0]}/>
+              <StoryblokMedia blok={blok?.testimonials[current - 1].image[0]}/>
               <div className="block" key={current}>
                 <p className="p-m">
                   <LetterReveal>
-                    <span>{blok.testimonials[current - 1].name}</span>
+                    <span>{blok?.testimonials[current - 1].name}</span>
                   </LetterReveal>
                 </p>
                 <p className="p-s">
                   <LetterReveal>
-                    <span>{blok.testimonials[current - 1].role}</span>
+                    <span>{blok?.testimonials[current - 1].role}</span>
                   </LetterReveal>
                 </p>
               </div>
@@ -54,7 +53,7 @@ export function Testimonials({ blok } : TestimonialsProps) {
             <div className="home-testimonials__list--content">
               <p className="p-l" key={current}>
                 <LetterReveal>
-                  <span>{blok.testimonials[current - 1].quote}</span>
+                  <span>{blok?.testimonials[current - 1].quote}</span>
                 </LetterReveal>
               </p>
             </div>
@@ -68,7 +67,7 @@ export function Testimonials({ blok } : TestimonialsProps) {
               {canGoToPrevStep && (
                 <p className="p-s opacity-50" key={current}>
                   <LetterReveal>
-                    <span>{blok.testimonials[current - 2].name}</span>
+                    <span>{blok?.testimonials[current - 2].name}</span>
                   </LetterReveal>
                 </p>
               )}
@@ -76,19 +75,19 @@ export function Testimonials({ blok } : TestimonialsProps) {
             <div className="footer-item name" key={current}>
               <p className="p-m">
                 <LetterReveal>
-                  <span>{blok.testimonials[current - 1].name}</span>
+                  <span>{blok?.testimonials[current - 1].name}</span>
                 </LetterReveal>
               </p>
               <p className="p-s">
                 <LetterReveal>
-                  <span>{blok.testimonials[current - 1].role}</span>
+                  <span>{blok?.testimonials[current - 1].role}</span>
                 </LetterReveal>
               </p>
             </div>
             <div className="footer-item next">
               <p className="p-s opacity-50">
                 <LetterReveal>
-                  <span>{blok.testimonials[current - 1].name}</span>
+                  <span>{blok?.testimonials[current - 1].name}</span>
                 </LetterReveal>
               </p>
             </div>
@@ -99,7 +98,7 @@ export function Testimonials({ blok } : TestimonialsProps) {
               <Arrow />
             </BtnIcon>
             <div className="footer-item__counter">
-              {Array.from({ length: blok.testimonials.length }).map((_, index) => (
+              {Array.from({ length: blok?.testimonials.length }).map((_, index) => (
                 <span
                   className={current === index + 1 ? "active" : ""}
                   key={index}

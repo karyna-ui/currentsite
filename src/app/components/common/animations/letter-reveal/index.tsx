@@ -53,7 +53,7 @@ export function LetterReveal({
       t.revert();
       t.kill();
     };
-  }, []);
+  }, [trigger]);
 
   return (
     <LetterRevealContext.Provider

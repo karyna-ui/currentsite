@@ -24,7 +24,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
       setIndex((prev) => (prev + 1) % blok.title_lines.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [blok.title_lines.length]);
 
   return (
     <section className="home-hero">

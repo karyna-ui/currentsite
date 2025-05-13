@@ -61,7 +61,7 @@ export function ContentReveal({
       t.revert();
       t.kill();
     };
-  }, []);
+  }, [delay, stagger, trigger]);
 
   return (
     <ContentRevealContext.Provider

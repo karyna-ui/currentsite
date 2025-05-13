@@ -153,7 +153,7 @@ export function Three() {
       unsubscribe?.();
       renderer.dispose();
     };
-  }, []);
+  }, [loader]);
 
   // Resize the renderer when the window size changes
   useEffect(onResize, [ready]);

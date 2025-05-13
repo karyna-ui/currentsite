@@ -94,7 +94,7 @@ export function GLImage({ options, debug }: GLImageProps) {
         scene?.remove(mesh);
       };
     });
-  }, [ready]);
+  }, [ready, geometry, items, loader, options.texture, position, scene, shader]);
 
   return (
     <div ref={ref} className={`gl-image ${debug ? "debug" : ""}`}>

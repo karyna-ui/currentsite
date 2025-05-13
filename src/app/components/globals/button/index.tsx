@@ -14,6 +14,8 @@ type ButtonProps = {
   callback?: () => void;
 };
 
+let isCancelled = false;
+
 export function Button({
   label,
   href,
@@ -25,7 +27,6 @@ export function Button({
   const textRefHover = useRef<HTMLSpanElement>(null);
   const pinsRef = useRef<HTMLDivElement[]>([]);
   const tl = useRef<GSAPTimeline | null>(null);
-  let isCancelled = false;
 
   const handleMouseEnter = () => {
     tl.current?.progress(0).play();
@@ -79,7 +80,7 @@ export function Button({
       tl.current?.revert();
       tl.current?.kill();
     };
-  }, []);
+  }, [type]);
 
   return (
     <A href={href}>
