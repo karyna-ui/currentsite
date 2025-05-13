@@ -26,10 +26,16 @@
 
       &__content {
         &--image {
-          @apply col-span-3 aspect-[9/16] bg-black rounded-[6px];
+          @apply relative col-span-3 aspect-[9/16] bg-black rounded-[6px] overflow-hidden;
 
           @include large {
             @apply col-span-6;
+          }
+
+          img {
+            @apply absolute top-0 left-0 w-full h-full object-cover object-center;
+            width: 100% !important;
+            height: 100% !important;
           }
         }
 

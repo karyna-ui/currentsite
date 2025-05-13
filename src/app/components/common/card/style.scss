@@ -90,6 +90,12 @@
       &:where([data-theme="dark"] *) {
         @apply border-[var(--lightgray)]/15;
       }
+
+      img {
+        @apply absolute top-0 left-0 w-full h-full object-cover object-center;
+        width: 100% !important;
+        height: 100% !important;
+      }
     }
   }
 }
@@ -152,10 +158,16 @@
 
     &__wrapper {
       @apply relative rounded-[12px] w-full h-full overflow-hidden;
-      @apply bg-[black] border-1  border-[var(--darkgray)]/15;
+      @apply bg-black border-1 border-[var(--darkgray)]/15;
 
       &:where([data-theme="dark"] *) {
         @apply border-[var(--lightgray)]/15;
+      }
+
+      img {
+        @apply absolute top-0 left-0 w-full h-full object-cover object-center;
+        width: 100% !important;
+        height: 100% !important;
       }
     }
   }

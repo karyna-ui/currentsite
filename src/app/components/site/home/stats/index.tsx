@@ -2,31 +2,31 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
+import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { Blok, ButtonType } from "@/libs/types/const";
 import "./style.scss";
-import StoryblokMedia from "@/app/components/globals/storyblok-media";
 
 type HomeStatsProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export function HomeStats({ blok } : HomeStatsProps) {
+export function HomeStats({ blok }: HomeStatsProps) {
   return (
     <section className="home-stats">
       <div className="layout-grid-large">
         <Squares bottom />
-        <div 
+        <div
           className="home-stats__media"
           style={{
-            backgroundImage: `url(${blok.image[0].image.filename})`
+            backgroundImage: `url(${blok.image[0].image.filename})`,
           }}
         >
           <div className="home-stats__media__content">
             <p className="h1">{blok.title}</p>
-            <Button 
-              label={blok.button[0].link[0].text} 
+            <Button
+              label={blok.button[0].link[0].text}
               href={blok.button[0].link[0].url}
-              type={ButtonType[blok.button[0].type as keyof typeof ButtonType]} 
+              type={ButtonType[blok.button[0].type as keyof typeof ButtonType]}
             />
           </div>
         </div>
@@ -39,7 +39,9 @@ export function HomeStats({ blok } : HomeStatsProps) {
                   <p className="p-n">{card.text}</p>
                 </div>
                 <div className="home-stats__list--item--image">
-                  <StoryblokMedia blok={card.media[0]}/>
+                  <div>
+                    <StoryblokMedia blok={card.media[0]} />
+                  </div>
                 </div>
               </div>
             </ContentReveal>

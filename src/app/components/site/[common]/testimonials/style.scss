@@ -18,9 +18,15 @@
     }
 
     &--media {
-      @apply flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
+      @apply relative flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
       @apply border-1 border-[var(--darkgray)]/15;
       @apply bg-[var(--lightgray)];
+
+      img {
+        @apply relative top-0 left-0 w-full h-full object-cover object-center rounded-[12px];
+        width: 100% !important;
+        height: 100% !important;
+      }
 
       @include large {
         @apply order-[inherit] col-span-6 mt-0;
@@ -33,7 +39,8 @@
 
       > div {
         @apply relative flex flex-col;
-        @apply translate-x-4 left-full;
+        @apply translate-x-4 left-0;
+        flex: 0 0 200px;
 
         @include large {
           @apply hidden;
