@@ -11,9 +11,6 @@ type HomeStatsProps = {
 }
 
 export function HomeStats({ blok } : HomeStatsProps) {
-
-  console.log(blok)
-
   return (
     <section className="home-stats">
       <div className="layout-grid-large">
