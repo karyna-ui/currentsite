@@ -15,7 +15,6 @@ export function Header() {
   });
 
   const { nav_pages, button_links } = story?.content ?? {}
-  console.log(nav_pages)
 
   return (
     <header className="header">

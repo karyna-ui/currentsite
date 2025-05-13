@@ -70,12 +70,12 @@ export function Team({ blok } : TeamProps) {
               <div className="member-item__image">
                 <div>
                   <ContentReveal trigger>
-                    <Image
+                    {item.image.filename && <Image
                       src={item.image.filename}
                       alt={item.name}
                       width={1024}
                       height={1024}
-                    />
+                    />}
                     {/* <Image
                       src={item.heat_map.filename}
                       alt="Jasper (Yue) Zhang"

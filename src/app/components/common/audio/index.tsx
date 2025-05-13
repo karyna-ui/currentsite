@@ -80,8 +80,6 @@ export function Audio({ blok, ...props }: AudioProps) {
     };
   }, [update]);
 
-  console.log(blok)
-
   return (
     <section className="audio  layout-grid-large" {...props}>
       <div className="audio__wrapper layout-grid-inner">

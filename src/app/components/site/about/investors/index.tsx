@@ -3,29 +3,25 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { Label } from "@/app/components/globals/label";
 import { Marquee } from "@/app/components/globals/marquee";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
+import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-const svgs = [
-  "/images/svgs/investors/lightspeed.svg",
-  "/images/svgs/investors/polychain.svg",
-  "/images/svgs/investors/variant.svg",
-  "/images/svgs/investors/ch1.svg",
-  "/images/svgs/investors/samsung-next.svg",
-  "/images/svgs/investors/bankless.svg",
-  "/images/svgs/investors/ok-ventures.svg",
-];
+type InvestorsProps = {
+  blok: Blok
+}
 
-export default function Investors() {
+export default function Investors({ blok } : InvestorsProps) {
+
   return (
     <section className="about-investors">
       <div className="layout-grid">
         <div className="about-investors__content layout-block">
-          <Label contrast>Investors</Label>
+          <Label contrast>{blok.eyebrow}</Label>
           <p className="t-h2">
             <LetterReveal trigger>
               <span>
-                We proudly count <u>leading investors</u> among our biggest
-                believers.
+                <StoryblokRichText content={blok.title}/>
               </span>
             </LetterReveal>
           </p>
@@ -33,8 +29,8 @@ export default function Investors() {
       </div>
       <div className="about-investors__marquee">
         <Marquee repeat={2}>
-          {svgs.map((svg, i) => (
-            <VectorGraphic className="svg-fill" svg={svg} key={i} />
+          {blok.logos?.map((logo: Blok, i: number) => (
+            <VectorGraphic className="svg-fill" svg={logo.filename} key={i} />
           ))}
         </Marquee>
       </div>
