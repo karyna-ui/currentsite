@@ -1,6 +1,6 @@
 uniform sampler2D u_texture;
 uniform sampler2D u_gradient;
-uniform vec2 u_mouse;
+uniform vec2 u_mouseN;
 uniform vec2 u_resolution;
 uniform float u_time;
 uniform float u_aspect;
@@ -8,6 +8,7 @@ uniform float u_strength;
 uniform float u_velocity;
 uniform float u_size;
 uniform float u_id;
+uniform bool u_contain;
 
 varying vec2 v_uv;
 
@@ -32,10 +33,52 @@ vec2 getContainUV() {
     return (uv - offset) / scale;
 }
 
-void main() {
-    
-    vec2 containUV = getContainUV();
+vec2 getCoverUV() {
+    vec2 uv = v_uv;
+    float planeAspect = u_aspect;
+    float textureAspect = u_size;
 
-    vec4 color = texture2D(u_texture, containUV);
+    vec2 scale = vec2(1.0);
+    vec2 offset = vec2(0.0);
+
+    if (textureAspect > planeAspect) {
+        // Texture is wider than container - fit height
+        scale.x = planeAspect / textureAspect;
+        offset.x = (1.0 - scale.x) * 0.5;
+        uv.x = offset.x + uv.x * scale.x;
+    } else {
+        // Texture is taller than container - fit width
+        scale.y = textureAspect / planeAspect;
+        offset.y = (1.0 - scale.y) * 0.5;
+        uv.y = offset.y + uv.y * scale.y;
+    }
+
+    return uv;
+}
+
+void main() {
+    vec2 imageUV = getCoverUV();
+    if (u_contain == true) { imageUV = getContainUV(); }
+   
+    vec4 color = texture2D(u_texture, imageUV);
+
+    if (u_contain == false) {
+        vec4 heatMap = texture2D(u_gradient, imageUV);
+
+        // Create a mask based on mouse position
+        vec2 mousePos = u_mouseN; // Normalized mouse position
+        
+        // Calculate distance from current pixel to mouse position
+        float dist = distance(imageUV, mousePos);
+        
+        // Create a circular mask with smooth edges
+        float radius = 0.3 * u_velocity; // Adjust radius as needed
+        float smoothness = 0.1; // Edge smoothness
+        float mask = 1.0 - smoothstep(radius - smoothness, radius, dist);
+        
+        // Apply the mask to blend between the texture and gradient
+        color = mix(color, heatMap, mask);
+    }
+
     gl_FragColor = color;
 }

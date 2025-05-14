@@ -7,17 +7,19 @@ import { A } from "@/app/components/globals/a-div";
 import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
-import Image from "next/image";
+import { GLImage } from "@/app/components/three/image";
+import { Blok } from "@/libs/types/const";
 import { useEffect, useRef } from "react";
 import "./style.scss";
-import { Blok } from "@/libs/types/const";
 
 type TeamProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export function Team({ blok } : TeamProps) {
+export function Team({ blok }: TeamProps) {
   const teamsRef = useRef<HTMLDivElement[]>([]);
+
+  console.log(blok);
 
   useEffect(() => {
     // gsap.set(teamsRef.current, { opacity: 0 });
@@ -69,20 +71,26 @@ export function Team({ blok } : TeamProps) {
             >
               <div className="member-item__image">
                 <div>
+                  <GLImage
+                    options={{
+                      texture: item.image.filename,
+                      heatMap: item.heat_map.filename,
+                    }}
+                  />
+
+                  {/*
                   <ContentReveal trigger>
-                    {item.image.filename && <Image
-                      src={item.image.filename}
-                      alt={item.name}
-                      width={1024}
-                      height={1024}
-                    />}
-                    {/* <Image
-                      src={item.heat_map.filename}
-                      alt="Jasper (Yue) Zhang"
-                      width={1024}
-                      height={1024}
-                    /> */}
+                    {item.image.filename && (
+                      <Image
+                        src={item.image.filename}
+                        alt={item.name}
+                        width={1024}
+                        height={1024}
+                      />
+                    )}
+                  
                   </ContentReveal>
+                  */}
                 </div>
               </div>
               <div className="member-item__content">
@@ -97,23 +105,29 @@ export function Team({ blok } : TeamProps) {
                   </LetterReveal>
                 </p>
                 <div className="member-item__content__actions">
-                  {item.linkedin?.url && <ContentReveal trigger delay={0.1}>
-                    <A href={item.linkedin.url}>
-                      <BtnIcon>
-                        <VectorGraphic svg="/images/svgs/social/in.svg" />
-                      </BtnIcon>
-                    </A>
-                  </ContentReveal>}
-                  {item.x_twitter?.url && <ContentReveal trigger delay={0.2}>
-                    <A href={item.x_twitter.url}>
-                      <BtnIcon>
-                        <VectorGraphic svg="/images/svgs/social/x.svg" />
-                      </BtnIcon>
-                    </A>
-                  </ContentReveal>}
-                  {item.bio && <ContentReveal trigger delay={0.3}>
-                    <Link href="#">Read Bio</Link>
-                  </ContentReveal>}
+                  {item.linkedin?.url && (
+                    <ContentReveal trigger delay={0.1}>
+                      <A href={item.linkedin.url}>
+                        <BtnIcon>
+                          <VectorGraphic svg="/images/svgs/social/in.svg" />
+                        </BtnIcon>
+                      </A>
+                    </ContentReveal>
+                  )}
+                  {item.x_twitter?.url && (
+                    <ContentReveal trigger delay={0.2}>
+                      <A href={item.x_twitter.url}>
+                        <BtnIcon>
+                          <VectorGraphic svg="/images/svgs/social/x.svg" />
+                        </BtnIcon>
+                      </A>
+                    </ContentReveal>
+                  )}
+                  {item.bio && (
+                    <ContentReveal trigger delay={0.3}>
+                      <Link href="#">Read Bio</Link>
+                    </ContentReveal>
+                  )}
                 </div>
               </div>
             </div>

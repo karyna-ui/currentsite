@@ -1,16 +1,17 @@
 "use client";
+import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
+
 import React, { HTMLAttributes, useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import { Label } from "../../globals/label";
 import { VectorGraphic } from "../../globals/vector-graphic";
 import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
-import { Blok } from "@/libs/types/const";
 
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
-  blok: Blok
+  blok: Blok;
 }
 
 export function Audio({ blok, ...props }: AudioProps) {
@@ -53,6 +54,7 @@ export function Audio({ blok, ...props }: AudioProps) {
     setIsPlaying(false);
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const update = () => {
     if (!audioRef.current || !progressRef.current || !captionRef.current)
       return;
@@ -72,9 +74,10 @@ export function Audio({ blok, ...props }: AudioProps) {
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
 
-    Tempus.add(update, { priority: 10 });
+    const callback = Tempus.add(update, { priority: 10 });
 
     return () => {
+      callback?.();
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
     };
@@ -126,7 +129,9 @@ export function Audio({ blok, ...props }: AudioProps) {
           <p
             ref={captionRef}
             className="p-m"
-            dangerouslySetInnerHTML={{ __html: blok.caption.replace(/\n/g, "<br/>") || "" }}
+            dangerouslySetInnerHTML={{
+              __html: blok.caption.replace(/\n/g, "<br/>") || "",
+            }}
           />
         </div>
       </div>

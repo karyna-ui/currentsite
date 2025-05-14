@@ -71,6 +71,7 @@
         > div {
           @apply absolute w-full h-full p-1 overflow-hidden;
 
+          .gl-image,
           img {
             @apply relative w-full h-full object-cover rounded-[6px];
           }
@@ -82,7 +83,7 @@
       }
 
       &__content {
-        @apply mt-auto;
+        // @apply mt-auto;
 
         > .p-m {
           @media screen and (min-width: 600px) and (max-width: 959px) {

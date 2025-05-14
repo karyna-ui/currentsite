@@ -1,27 +1,26 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { Audio } from "@/app/components/common/audio";
 import { EndPage } from "@/app/components/common/end-page";
 import { Faq } from "@/app/components/site/[common]/faq";
+import { Features } from "@/app/components/site/[common]/features";
+import SMBs from "@/app/components/site/[common]/smbs";
+import { Testimonials } from "@/app/components/site/[common]/testimonials";
+import { Values } from "@/app/components/site/[common]/values";
+import Join from "@/app/components/site/about/join";
+import { Team } from "@/app/components/site/about/team";
+import { Vision } from "@/app/components/site/about/vision";
 import { HomeCards } from "@/app/components/site/home/cards";
 import { HomeHero } from "@/app/components/site/home/hero";
 import { HomeList } from "@/app/components/site/home/list";
 import { HomeServices } from "@/app/components/site/home/services";
 import { HomeStats } from "@/app/components/site/home/stats";
-import { Features } from "@/app/components/site/[common]/features";
-import { Testimonials } from "@/app/components/site/[common]/testimonials";
-import { Values } from '@/app/components/site/[common]/values'
-import { Audio } from "@/app/components/common/audio";
-import { Vision } from "@/app/components/site/about/vision";
-import Investors from "@/app/components/site/about/investors";
-import { Team } from "@/app/components/site/about/team";
-import TabList from "@/app/components/site/marketplace/tab-list"
-import UseCases from "@/app/components/site/marketplace/use-cases"
-import Comparison from "@/app/components/site/marketplace/comparison"
-import SMBs from "@/app/components/site/[common]/smbs";
-import Availability from "@/app/components/site/inference/availability"
+import Availability from "@/app/components/site/inference/availability";
 import Pricing from "@/app/components/site/inference/pricing";
 import PricingModels from "@/app/components/site/inference/pricing-models";
-import Join from "@/app/components/site/about/join";
+import Comparison from "@/app/components/site/marketplace/comparison";
+import TabList from "@/app/components/site/marketplace/tab-list";
+import UseCases from "@/app/components/site/marketplace/use-cases";
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
@@ -39,18 +38,18 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "home-faq": Faq,
   "end-page": EndPage,
   "tab-list": TabList,
-  'use-cases': UseCases,
-  "values": Values,
-  "comparison": Comparison,
+  "use-cases": UseCases,
+  values: Values,
+  comparison: Comparison,
   "pricing-models": PricingModels,
-  "availability": Availability,
-  'pricing': Pricing,
-  "smbs": SMBs,
+  availability: Availability,
+  pricing: Pricing,
+  smbs: SMBs,
   "about-team-new": Team,
-  "about-investors": Investors,
-  'about-vision': Vision,
+  /* "about-investors": Investors, */
+  "about-vision": Vision,
   "about-audio": Audio,
-  "about-careers": Join
+  "about-careers": Join,
 };
 
 interface Props {

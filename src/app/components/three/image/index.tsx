@@ -1,13 +1,14 @@
 "use client";
-import { useMousePosition } from "@/hooks/useMouse";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
 import Tempus from "tempus";
 import { Mesh, UniformsUtils, Vector2 } from "three";
+import { lerp } from "three/src/math/MathUtils.js";
 import { useIntersectionObserver } from "usehooks-ts";
 import "./style.scss";
 interface GLImageOptions {
   texture: string;
+  heatMap?: string;
 }
 
 interface GLImageProps {
@@ -16,7 +17,7 @@ interface GLImageProps {
 }
 
 export function GLImage({ options, debug }: GLImageProps) {
-  const { position } = useMousePosition();
+  const isHoverRef = useRef(false);
   const dom = useRef<HTMLDivElement>(null);
   const { loader, ready, scene, geometry, shader, items } = useThreeReady();
   const { isIntersecting, ref } = useIntersectionObserver({
@@ -33,13 +34,16 @@ export function GLImage({ options, debug }: GLImageProps) {
     if (!ready) return;
 
     loader.load(options.texture, (texture) => {
-      //texture.wrapS = ClampToEdgeWrapping;
-      //texture.wrapT = ClampToEdgeWrapping;
       texture.needsUpdate = true;
 
       const imageShader = shader.clone();
+
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
+      imageShader.uniforms.u_contain.value = options.heatMap ? false : true;
       imageShader.uniforms.u_texture.value = texture;
+      if (options.heatMap) {
+        imageShader.uniforms.u_gradient.value = loader.load(options.heatMap);
+      }
       // imageShader.uniforms.u_gradient.value = threeStore.gradient;
       imageShader.uniforms.u_size.value =
         texture.image.width / texture.image.height;
@@ -60,29 +64,46 @@ export function GLImage({ options, debug }: GLImageProps) {
       mesh.frustumCulled = false;
       scene?.add(mesh);
 
-      const tmp = new Vector2(0, 0);
       const mouse = new Vector2(0, 0);
+      const mouseN = new Vector2(0, 0);
+      const tmpMouse = new Vector2(0, 0);
       const update = () => {
+        mouse.copy(imageShader.uniforms.u_mouseP.value);
+        // Get the element and its bounding rectangle
         const element = dom.current;
         if (!element) return;
 
         const rect = element.getBoundingClientRect();
+        const localX = Math.min(
+          Math.max((mouse.x - rect.left) / rect.width, 0),
+          1
+        );
+        const localY = Math.min(
+          Math.max(1 - (mouse.y - rect.top) / rect.height, 0),
+          1
+        );
 
-        // Mouse in screen coords
-        const { x, y } = position.current; // ← from useMousePosition ref
+        tmpMouse.set(localX, localY);
+        mouseN.lerp(tmpMouse, 0.05);
 
-        // Calculate mouse relative to element
-        const localX = (x - rect.left) / rect.width;
-        const localY = (y - rect.top) / rect.height;
+        // Calculate mouse velocity
+        const prevMousePos = imageShader.uniforms.u_mouseN.value.clone();
+        const velocity = mouseN.distanceTo(prevMousePos);
 
-        // Optional: Clamp between 0 and 1
-        const clampedX = Math.min(Math.max(localX, 0), 1);
-        const clampedY = Math.min(Math.max(localY, 0), 1);
-        tmp.set(clampedX, 1 - clampedY);
-        mouse.lerpVectors(mouse, tmp, 0.15);
+        // Normalize velocity to a 0-1 range
+        // Using a threshold to cap the maximum velocity
+        const maxVelocity = 0.05;
+        const normalizedVelocity = Math.min(velocity / maxVelocity, 1);
+        console.log(normalizedVelocity);
 
-        imageShader.uniforms.u_mouse.value.copy(mouse);
-        imageShader.uniforms.u_velocity.value = 1;
+        // Update velocity uniform
+
+        imageShader.uniforms.u_mouseN.value.copy(mouseN);
+        imageShader.uniforms.u_velocity.value = lerp(
+          imageShader.uniforms.u_velocity.value,
+          normalizedVelocity,
+          0.5
+        );
       };
 
       const unsubscribe = Tempus.add(update);
@@ -94,19 +115,19 @@ export function GLImage({ options, debug }: GLImageProps) {
         scene?.remove(mesh);
       };
     });
-  }, [
-    ready,
-    geometry,
-    items,
-    loader,
-    options.texture,
-    position,
-    scene,
-    shader,
-  ]);
+  }, [ready]);
 
   return (
-    <div ref={ref} className={`gl-image ${debug ? "debug" : ""}`}>
+    <div
+      ref={ref}
+      className={`gl-image ${debug ? "debug" : ""}`}
+      onMouseEnter={() => {
+        isHoverRef.current = true;
+      }}
+      onMouseLeave={() => {
+        isHoverRef.current = false;
+      }}
+    >
       <div ref={dom} data-options={options} className="absolute inset-0" />
     </div>
   );

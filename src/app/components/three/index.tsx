@@ -83,6 +83,7 @@ export function Three() {
     if (sceneRef.current && cameraRef.current) {
       const scroll = window.scrollY;
       const scrollDelta = previousScroll - scroll;
+      scrollOffset.current.y = window.scrollY;
 
       updateStrength(scrollDelta, dt);
       updateUniforms(dt, scroll);
@@ -102,7 +103,7 @@ export function Three() {
       rendererRef.current.setSize(window.innerWidth, canvasHeight);
       canvasRef.current.style.width = `${window.innerWidth}px`;
       canvasRef.current.style.height = `${canvasHeight}px`;
-      scrollOffset.current.set(0, window.scrollY || 0);
+      scrollOffset.current.y = window.scrollY;
 
       updateItemPositions();
     }

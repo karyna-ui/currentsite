@@ -45,6 +45,7 @@ const threeStore: ThreeStoreType = {
   geometry: new PlaneGeometry(1, 1, 1, 1),
   shader: new ShaderMaterial({
     uniforms: {
+      u_contain: { value: true },
       u_texture: { value: null },
       u_gradient: { value: null },
       u_domXY: { value: new Vector2(0, 0) },
