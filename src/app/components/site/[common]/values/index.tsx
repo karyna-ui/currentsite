@@ -16,6 +16,7 @@ export function Values({ blok } : ValuesProps ) {
 
   return (
     <section className="about-values">
+      <img src={blok.image.filename}/>
       <div className="about-values__list layout-grid">
         <Squares top />
         <div className="about-values__list__blok">
