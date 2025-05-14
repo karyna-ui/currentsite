@@ -18,6 +18,19 @@
     @apply h-[62px];
   }
 
+  .overlay {
+    @apply fixed top-0 left-0 w-full h-full bg-[var(--lightgray)]/98 opacity-0 pointer-events-none;
+    @apply transition-all duration-300 ease-out;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--darkgray)]/98;
+    }
+
+    &.active {
+      @apply opacity-100 pointer-events-auto;
+    }
+  }
+
   &__gradient {
     @apply absolute top-0 left-0 w-full h-[2px];
 
@@ -39,8 +52,61 @@
     @apply flex items-center justify-between pt-[2px];
   }
 
+  .theme-toggle {
+    @apply absolute bottom-4 flex items-center justify-between gap-1 w-[64px] h-[32px] rounded-[32px];
+    @apply border-1 px-[12px] backdrop-blur-[10px];
+
+    @include desktop {
+      @apply relative bottom-[inherit];
+    }
+
+    .vector-graphic {
+      @apply relative w-[12px] h-[12px] bg-[var(--darkgray)];
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-[var(--gray)];
+      }
+    }
+
+    .toggle-handle {
+      @apply absolute top-1/2 -translate-y-1/2 w-[15px] h-[15px] bg-[var(--purple)];
+      @apply left-0 translate-x-[36px] will-change-transform;
+      @apply rounded-[32px] transition-all duration-300 ease-in-out;
+
+      &:where([data-theme="dark"] *) {
+        @apply left-0 translate-x-[11px];
+      }
+    }
+  }
+
   .actions {
     @apply flex items-center gap-1;
+
+    .nav-links {
+      @apply hidden  items-center gap-2;
+
+      @include large {
+        @apply flex mr-1 gap-4;
+      }
+
+      a {
+        @apply cursor-pointer;
+
+        &:hover {
+          label {
+            text-decoration: underline !important;
+          }
+        }
+      }
+    }
+
+    .link-button {
+      @apply hidden;
+
+      @include desktop {
+        @apply block;
+      }
+    }
   }
 
   .svg-logo {
@@ -52,10 +118,14 @@
   }
 
   &__nav {
-    @apply absolute top-0 w-full h-full;
+    @apply fixed flex flex-col items-center gap-1 top-0 right-0 w-full h-full pointer-events-none;
+
+    &.active {
+      pointer-events: auto;
+    }
 
     @include desktop {
-      @apply right-0 flex gap-1 items-start justify-end pt-[2px] pr-[56px];
+      @apply right-0 flex flex-row gap-1 items-start justify-end pt-[8px] pr-[80px];
       z-index: 10;
     }
 
@@ -71,8 +141,20 @@
       @apply flex flex-col items-center gap-1;
 
       &.menu {
+        @apply w-full max-w-[320px] order-2;
+
         @include desktop {
-          @apply mt-[76px];
+          @apply w-auto order-1 mt-[76px];
+        }
+      }
+
+      &.extra {
+        @apply order-1 mt-[76px];
+        width: calc(100% - 32px);
+
+        @include desktop {
+          @apply w-auto order-2 mt-0;
+          @apply flex items-end;
         }
       }
     }

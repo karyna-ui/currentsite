@@ -1,6 +1,9 @@
-varying vec2 v_uv;
 uniform float u_aspect; 
 uniform float u_time;
+uniform float u_velocity;
+uniform vec2 u_mouseN;
+
+varying vec2 v_uv;
 
 // Simple hash-based noise function (value noise)
 float hash(vec2 p) {
@@ -13,40 +16,47 @@ float noise(vec2 p) {
     vec2 i = floor(p);
     vec2 f = fract(p);
 
-    // 4 corners
     float a = hash(i);
     float b = hash(i + vec2(1.0, 0.0));
     float c = hash(i + vec2(0.0, 1.0));
     float d = hash(i + vec2(1.0, 1.0));
 
-    // Smooth interpolation
     vec2 u = f * f * (3.0 - 2.0 * f);
 
-    // Bilinear interpolation
     return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
 void main() {
-    float squareSize = 0.0035;
-    float paddingSize = 0.0025;
+    float squareSize = 0.0075 / u_aspect; 
+    float paddingSize =  0.0075 / u_aspect; 
     float cellSize = squareSize + paddingSize;
 
     vec2 correctedUV = vec2(v_uv.x, v_uv.y / u_aspect);
-
     vec2 cellId = floor(correctedUV / cellSize);
     vec2 cellPos = mod(correctedUV, vec2(cellSize));
 
     float gray = mix(0.1, 0.8, hash(cellId));
-    float alpha = mix(0.1, 0.2, hash(cellId));
+    float h = hash(cellId);
+    float alpha = h < 0.55 - (.05 * u_velocity) ? 0.0 : mix(0.1, 0.2, hash(cellId + 42.0));
 
-    // Use Perlin-style noise based on cellId or UV for finer noise
+    // Base noise
     float n = noise(cellId * 2.5 + vec2(u_time * 0.0015));
+
+    // Distance to mouse (UV space, not aspect corrected)
+    float d = distance(v_uv, u_mouseN);
+
+    // Smooth influence around mouse
+    float boost = smoothstep(1. * u_velocity, 0.0, d);  
+
+    // Boost noise value near mouse
+    n += boost * 0.5; 
+    n = clamp(n, 0.2, 1.0); 
 
     vec3 squareColor = vec3(gray * n);
     vec3 bgColor = vec3(0.0);
 
     if (cellPos.x < squareSize && cellPos.y < squareSize) {
-        gl_FragColor = vec4(squareColor, alpha * v_uv.y);
+        gl_FragColor = vec4(squareColor, alpha * v_uv.y * 2.);
     } else {
         gl_FragColor = vec4(bgColor, 0.0);
     }

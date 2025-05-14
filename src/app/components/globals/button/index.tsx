@@ -3,7 +3,7 @@ import { ButtonType } from "@/libs/types/const";
 import { TDuration, TEase } from "@/libs/types/gsap";
 import clsx from "clsx";
 import gsap from "gsap/all";
-import { useEffect, useRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { A } from "../a-div";
 import { VectorGraphic } from "../vector-graphic";
 import "./style.scss";
@@ -14,108 +14,117 @@ type ButtonProps = {
   small?: boolean;
   href?: string;
   icon?: string;
+  className?: string;
   callback?: () => void;
 };
 
 let isCancelled = false;
 
-export function Button({
-  label,
-  href,
-  type = ButtonType.PRIMARY,
-  small = false,
-  icon,
-  callback,
-}: ButtonProps) {
-  const textRefNormal = useRef<HTMLSpanElement>(null);
-  const textRefHover = useRef<HTMLSpanElement>(null);
-  const pinsRef = useRef<HTMLDivElement[]>([]);
-  const tl = useRef<GSAPTimeline | null>(null);
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      label,
+      href,
+      type = ButtonType.PRIMARY,
+      small = false,
+      icon,
+      callback,
+      className,
+    },
+    ref
+  ) => {
+    const textRefNormal = useRef<HTMLSpanElement>(null);
+    const textRefHover = useRef<HTMLSpanElement>(null);
+    const pinsRef = useRef<HTMLDivElement[]>([]);
+    const tl = useRef<GSAPTimeline | null>(null);
 
-  const handleMouseEnter = () => {
-    tl.current?.progress(0).play();
-  };
-
-  const handleMouseLeave = () => {
-    tl.current?.reverse();
-  };
-
-  useEffect(() => {
-    if (isCancelled) return;
-    tl.current = gsap.timeline({
-      paused: true,
-    });
-
-    const duration = TDuration.MEDIUM;
-    const ease = TEase.IN_OUT;
-
-    tl.current.to(textRefNormal.current, { duration, ease, y: "-100%" }, 0);
-    tl.current.to(textRefHover.current, { duration, ease, y: 0 }, 0);
-
-    if (type !== ButtonType.TINY_PURPLE && type !== ButtonType.TINY_BLACK) {
-      pinsRef.current.forEach((pin, _i) => {
-        let x = 0;
-        let y = 0;
-
-        switch (_i) {
-          case 0:
-            x = -14;
-            y = -14;
-            break;
-          case 1:
-            x = 14;
-            y = -14;
-            break;
-          case 2:
-            x = -14;
-            y = 14;
-            break;
-          case 3:
-            x = 14;
-            y = 14;
-            break;
-        }
-        tl.current?.to(pin, { duration, ease, x, y }, 0);
-      });
-    }
-
-    return () => {
-      isCancelled = true;
-      tl.current?.revert();
-      tl.current?.kill();
+    const handleMouseEnter = () => {
+      tl.current?.progress(0).play();
     };
-  }, [type]);
 
-  return (
-    <A href={href}>
-      <button
-        className={clsx("button", type, small && "small", icon && "icon")}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={callback ? () => callback() : undefined}
-      >
-        {type !== ButtonType.TINY_PURPLE && type !== ButtonType.TINY_BLACK && (
-          <div className="pin fill-a">
-            {[...Array(4)].map((_, i) => (
-              <div
-                key={i}
-                ref={(el: HTMLDivElement | null) => {
-                  if (el) pinsRef.current.push(el);
-                }}
-              />
-            ))}
+    const handleMouseLeave = () => {
+      tl.current?.reverse();
+    };
+
+    useEffect(() => {
+      if (isCancelled) return;
+      tl.current = gsap.timeline({ paused: true });
+
+      const duration = TDuration.MEDIUM;
+      const ease = TEase.IN_OUT;
+
+      tl.current.to(textRefNormal.current, { duration, ease, y: "-100%" }, 0);
+      tl.current.to(textRefHover.current, { duration, ease, y: 0 }, 0);
+
+      if (type !== ButtonType.TINY_PURPLE && type !== ButtonType.TINY_BLACK) {
+        pinsRef.current.forEach((pin, _i) => {
+          let x = 0;
+          let y = 0;
+
+          switch (_i) {
+            case 0:
+              x = -14;
+              y = -14;
+              break;
+            case 1:
+              x = 14;
+              y = -14;
+              break;
+            case 2:
+              x = -14;
+              y = 14;
+              break;
+            case 3:
+              x = 14;
+              y = 14;
+              break;
+          }
+          tl.current?.to(pin, { duration, ease, x, y }, 0);
+        });
+      }
+
+      return () => {
+        isCancelled = true;
+        tl.current?.revert();
+        tl.current?.kill();
+      };
+    }, [type]);
+
+    return (
+      <A href={href} className={className}>
+        <button
+          ref={ref}
+          className={clsx("button", type, small && "small", icon && "icon")}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          onClick={callback ? () => callback() : undefined}
+        >
+          {type !== ButtonType.TINY_PURPLE &&
+            type !== ButtonType.TINY_BLACK && (
+              <div className="pin fill-a">
+                {[...Array(4)].map((_, i) => (
+                  <div
+                    key={i}
+                    ref={(el: HTMLDivElement | null) => {
+                      if (el) pinsRef.current.push(el);
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          {icon && (
+            <div className="icon">
+              <VectorGraphic svg={icon} />
+            </div>
+          )}
+          <div className="content">
+            <span ref={textRefNormal}>{label}</span>
+            <span ref={textRefHover}>{label}</span>
           </div>
-        )}
-        {icon && (
-          <div className="icon">
-            <VectorGraphic svg={icon} />
-          </div>
-        )}
-        <div className="content">
-          <span ref={textRefNormal}>{label}</span>
-          <span ref={textRefHover}>{label}</span>
-        </div>
-      </button>
-    </A>
-  );
-}
+        </button>
+      </A>
+    );
+  }
+);
+
+Button.displayName = "Button"; // Needed for forwardRef components

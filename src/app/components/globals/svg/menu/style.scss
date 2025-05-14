@@ -3,6 +3,8 @@
 
 .svg-menu {
   @apply w-[40px] cursor-pointer;
+  @apply backdrop-blur-[10px];
+  z-index: 99;
 
   @include desktop {
     @apply w-[48px];

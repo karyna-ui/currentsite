@@ -106,7 +106,6 @@
 
   &.gray {
     @apply bg-[var(--lightgray)]/10 text-[var(--white)];
-    @apply backdrop-blur-[10px];
 
     .pin div {
       @apply bg-[var(--gray)];

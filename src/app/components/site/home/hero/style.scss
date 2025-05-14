@@ -91,7 +91,7 @@
     mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
 
     @include desktop {
-      @apply absolute left-1/2 -translate-x-1/4 w-auto h-full aspect-[6/7.1];
+      @apply absolute left-1/2 -translate-x-1/4 w-auto h-full aspect-[1/1];
     }
 
     img {

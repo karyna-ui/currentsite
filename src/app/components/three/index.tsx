@@ -1,4 +1,5 @@
 "use client";
+import { useMousePosition } from "@/hooks/useMouse";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef, useState } from "react";
@@ -7,6 +8,7 @@ import { Camera, Scene, Vector2, WebGLRenderer } from "three";
 import "./style.scss";
 
 export function Three() {
+  const { position } = useMousePosition();
   const { items, loader } = useThreeReady();
   const [ready, setReady] = useState(false);
   const sceneRef = useRef<Scene | null>(null);
@@ -34,6 +36,7 @@ export function Three() {
       item.shader.uniforms.u_strength.value = Math.min(1, strength);
       item.shader.uniforms.u_resolution.value.copy(resolution.current);
       item.shader.uniforms.u_scrollOffset.value.copy(scrollOffset.current);
+      item.shader.uniforms.u_mouseP.value.copy(position.current);
       scrollOffset.current.set(0, scroll - window.innerHeight * padding);
     }
   };

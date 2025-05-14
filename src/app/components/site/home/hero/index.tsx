@@ -53,10 +53,12 @@ export function HomeHero({ blok }: HomeHeroProps) {
             "https://a-us.storyblok.com",
             "https://a2-us.storyblok.com"
           )}
-          alt="placeholder"
+          alt={blok.image[0].image.filename}
           width={200}
           height={100}
           draggable={false}
+          quality={90}
+          priority
         />
       </div>
 

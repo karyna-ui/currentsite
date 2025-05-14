@@ -1,17 +1,22 @@
+import clsx from "clsx";
 import Link from "next/link";
-import { HTMLAttributes } from "react";
+import { forwardRef, HTMLAttributes } from "react";
 
 type LinkProps = {
   href?: string | boolean;
   noNewTab?: boolean;
   children?: React.ReactNode;
+  className?: string;
 } & HTMLAttributes<HTMLElement>;
 
 const isAbsoluteLink = (href: string) => /^(?:[a-z]+:)?\/\//i.test(href);
 const isMailOrTel = (href: string) => /^mailto:|^tel:/i.test(href);
 const isAnchorLink = (href: string) => href.startsWith("#");
 
-export function A({ href, noNewTab = false, children, ...rest }: LinkProps) {
+export const A = forwardRef<
+  HTMLAnchorElement | HTMLDivElement | HTMLLinkElement,
+  LinkProps
+>(({ href, noNewTab = false, children, className, ...rest }, ref) => {
   if (typeof href === "string") {
     const isAbsolute = !noNewTab && (isMailOrTel(href) || isAbsoluteLink(href));
     const isAnchor = isAnchorLink(href);
@@ -19,7 +24,8 @@ export function A({ href, noNewTab = false, children, ...rest }: LinkProps) {
     if (isAbsolute) {
       return (
         <a
-          className="a-div has-link cursor-pointer"
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          className={clsx("a-div has-link cursor-pointer", className)}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
@@ -32,22 +38,38 @@ export function A({ href, noNewTab = false, children, ...rest }: LinkProps) {
 
     if (isAnchor) {
       return (
-        <a className="a-div cursor-pointer" href={href} {...rest}>
+        <a
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          className={clsx("a-div cursor-pointer", className)}
+          href={href}
+          {...rest}
+        >
           {children}
         </a>
       );
     }
 
     return (
-      <Link className="a-div has-link cursor-pointer" href={href} {...rest}>
+      <Link
+        ref={ref as React.Ref<HTMLAnchorElement>}
+        className={clsx("a-div has-link cursor-pointer", className)}
+        href={href}
+        {...rest}
+      >
         {children}
       </Link>
     );
   }
 
   return (
-    <div className="a-div" {...rest}>
+    <div
+      ref={ref as React.Ref<HTMLDivElement>}
+      className={clsx("a-div", className)}
+      {...rest}
+    >
       {children}
     </div>
   );
-}
+});
+
+A.displayName = "A";
