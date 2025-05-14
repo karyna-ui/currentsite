@@ -4,11 +4,11 @@ import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { Link } from "@/app/components/globals/link";
 import { GLBackground } from "@/app/components/three/background";
+import { GLImage } from "@/app/components/three/image";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import { ButtonType } from "@/libs/types/const";
 import gsap from "gsap/all";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
@@ -36,17 +36,18 @@ export function HomeHero({ blok }: HomeHeroProps) {
   return (
     <section className="home-hero">
       <GLBackground />
-      {/* 
+
       <GLImage
         options={{
-          texture: blok.image[0].image.filename.replace(
-            "https://a-us.storyblok.com",
-            "https://a2-us.storyblok.com"
-          ),
+          texture: "/textures/placeholder.webp",
+          heatMap: "/textures/placeholder-heat.webp",
+          contain: true,
+          dynamic: true,
+          radius: 0.5,
         }}
-      /
-      */}
+      />
 
+      {/* 
       <div className="gl-image">
         <Image
           src={blok.image[0].image.filename.replace(
@@ -61,6 +62,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
           priority
         />
       </div>
+        */}
 
       <div className="layout-grid">
         <Squares bottom />

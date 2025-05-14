@@ -88,7 +88,9 @@ export function Header() {
       <div className="header__gradient" />
       <div className="layout-block">
         <div>
-          <Logo />
+          <A href="/">
+            <Logo />
+          </A>
         </div>
         <div>
           <div className="actions opacity-100">

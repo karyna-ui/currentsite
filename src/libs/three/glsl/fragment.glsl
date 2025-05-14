@@ -8,7 +8,9 @@ uniform float u_strength;
 uniform float u_velocity;
 uniform float u_size;
 uniform float u_id;
+uniform float u_radius;
 uniform bool u_contain;
+uniform bool u_heatmap;
 
 varying vec2 v_uv;
 
@@ -62,13 +64,15 @@ void main() {
    
     vec4 color = texture2D(u_texture, imageUV);
 
-    if (u_contain == false) {
+    if (u_heatmap == true) {
         vec4 heatMap = texture2D(u_gradient, imageUV);
-        
 
         vec2 mousePos = u_mouseN;
-        float pixelSize = 0.05; // Size of each pixel cell
-        vec2 pixelatedUV = floor(imageUV / pixelSize) * pixelSize;
+        //float pixelSize = 0.05; // Size of each pixel cell
+        float pixelSize = 0.025 / u_aspect; 
+        float cellSize = pixelSize;
+
+        vec2 pixelatedUV = floor(imageUV / cellSize) * cellSize;
         
         // Add displacement based on mouse position and velocity
         float displacementStrength = 0. * u_velocity;
@@ -76,19 +80,19 @@ void main() {
         
 
         float dist = distance(pixelatedUV, mousePos);
-        float radius = 1.25 * u_velocity;
+        float radius = u_radius * u_velocity;
         float mask = step(dist, radius); // Hard edge for pixelated look
         
         // Apply noise to create more interesting pixelated effect
         float noise = fract(sin(dot(pixelatedUV, vec2(12.9898, 78.233))) * 43758.5453);
         mask *= step(0.12 * u_velocity, noise); // Add some random holes in the mask
         
-  
         color = mix(color, heatMap, mask);
         
         // Apply displacement to affected areas
         if (mask > 0.0 && dist > radius * 0.5) {
             color = texture2D(u_texture, imageUV + displacement);
+
         }
     }
 

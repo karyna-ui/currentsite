@@ -48,6 +48,8 @@ const threeStore: ThreeStoreType = {
       u_contain: { value: true },
       u_texture: { value: null },
       u_gradient: { value: null },
+      u_heatmap: { value: false },
+      u_radius: { value: 1.25 },
       u_domXY: { value: new Vector2(0, 0) },
       u_domWH: { value: new Vector2(1, 1) },
       u_resolution: { value: new Vector2(1, 1) },

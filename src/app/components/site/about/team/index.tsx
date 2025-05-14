@@ -75,6 +75,7 @@ export function Team({ blok }: TeamProps) {
                     options={{
                       texture: item.image.filename,
                       heatMap: item.heat_map.filename,
+                      contain: false,
                     }}
                   />
 

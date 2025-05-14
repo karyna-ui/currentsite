@@ -9,6 +9,9 @@ import "./style.scss";
 interface GLImageOptions {
   texture: string;
   heatMap?: string;
+  contain?: boolean;
+  dynamic?: boolean;
+  radius?: number;
 }
 
 interface GLImageProps {
@@ -17,7 +20,7 @@ interface GLImageProps {
 }
 
 export function GLImage({ options, debug }: GLImageProps) {
-  const isHoverRef = useRef(false);
+  const isHoverRef = useRef(options.dynamic);
   const dom = useRef<HTMLDivElement>(null);
   const { loader, ready, scene, geometry, shader, items } = useThreeReady();
   const { isIntersecting, ref } = useIntersectionObserver({
@@ -36,11 +39,14 @@ export function GLImage({ options, debug }: GLImageProps) {
     const imageShader = shader.clone();
 
     imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
-    imageShader.uniforms.u_contain.value = options.heatMap ? false : true;
+    imageShader.uniforms.u_radius.value = options.radius || 1.25;
+    imageShader.uniforms.u_heatmap.value = options.heatMap ? true : false;
+    imageShader.uniforms.u_contain.value = !options.contain ? false : true;
     imageShader.uniforms.u_texture.value = loader.load(options.texture);
     if (options.heatMap) {
       imageShader.uniforms.u_gradient.value = loader.load(options.heatMap);
     }
+
     // imageShader.uniforms.u_gradient.value = threeStore.gradient;
     imageShader.uniforms.u_size.value = 1;
     const mesh = new Mesh(geometry, imageShader);
@@ -97,7 +103,7 @@ export function GLImage({ options, debug }: GLImageProps) {
 
       imageShader.uniforms.u_velocity.value = lerp(
         imageShader.uniforms.u_velocity.value,
-        isHoverRef.current ? normalizedVelocity : 0,
+        isHoverRef.current || options.dynamic ? normalizedVelocity : 0,
         0.1
       );
     };
