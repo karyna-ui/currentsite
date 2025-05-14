@@ -5,12 +5,16 @@ import { Button } from "@/app/components/globals/button";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { Blok, ButtonType } from "@/libs/types/const";
 import "./style.scss";
+import { useTheme } from "@/hooks/ThemeProvider";
 
 type HomeStatsProps = {
   blok: Blok;
 };
 
 export function HomeStats({ blok }: HomeStatsProps) {
+
+  const { theme } = useTheme()
+
   return (
     <section className="home-stats">
       <div className="layout-grid-large">
@@ -40,7 +44,7 @@ export function HomeStats({ blok }: HomeStatsProps) {
                 </div>
                 <div className="home-stats__list--item--image">
                   <div>
-                    <StoryblokMedia blok={card.media[0]} />
+                    <StoryblokMedia blok={card[`media_${theme}`][0]} />
                   </div>
                 </div>
               </div>

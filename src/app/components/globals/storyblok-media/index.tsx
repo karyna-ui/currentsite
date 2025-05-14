@@ -20,7 +20,10 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({ blok }) => {
   if (hasVideo) {
     return (
       <video
-        controls
+        autoPlay
+        muted
+        playsInline
+        loop
         poster={hasImage ? blok?.image?.filename : undefined}
         style={{ maxWidth: '100%', height: 'auto' }}
       >

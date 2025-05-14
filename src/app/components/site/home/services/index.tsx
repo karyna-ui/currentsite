@@ -27,7 +27,7 @@ export function HomeServices({ blok } : HomeServicesProps) {
           <div className="service-card" key={i}>
             <div className="service-card__content layout-grid-inner">
               <div className="service-card__content--image">
-                <StoryblokMedia blok={card.media[0]}/>
+                <StoryblokMedia blok={card.media_dark[0]}/>
               </div>
               <div className="service-card__content--text">
                 <p className="t-h3">

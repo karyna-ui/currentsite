@@ -4,6 +4,7 @@ import { Label } from "../../globals/label";
 import "./style.scss";
 import { Blok } from "@/libs/types/const";
 import StoryblokMedia from "../../globals/storyblok-media";
+import { useTheme } from "@/hooks/ThemeProvider";
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {
   index: string;
@@ -16,6 +17,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   ref,
 ) {
   const { index, feature, blok, ...rest } = props;
+
+  const { theme } = useTheme()
 
   return (
     <>
@@ -40,7 +43,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="card__image">
             <div className="card__image__wrapper">
-              <StoryblokMedia blok={blok?.media?.[0]}/>
+              {theme === "light" && <StoryblokMedia blok={blok?.media_light?.[0]}/>}
+              {theme === "dark" && <StoryblokMedia blok={blok?.media_dark?.[0]}/>}
             </div>
           </div>
         </div>
@@ -58,7 +62,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="feature__image">
             <div className="feature__image__wrapper">
-              <StoryblokMedia blok={blok?.media?.[0]}/>
+              {theme === "light" && <StoryblokMedia blok={blok?.media_light?.[0]}/>}
+              {theme === "dark" && <StoryblokMedia blok={blok?.media_dark?.[0]}/>}
             </div>
           </div>
         </div>
