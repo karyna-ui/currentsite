@@ -20,7 +20,7 @@ export function VoiceRecorder({ setText } : VoiceRecorderProps) {
   const stopRecording = () => {
     recorder.stop()
       .getMp3()
-      .then(async ([buffer]) => {
+      .then(async ([buffer]: [BlobPart[]]) => {
         setIsRecording(false);
 
         const formData = new FormData();
