@@ -3,17 +3,50 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { A } from "@/app/components/globals/a-div";
-import { Mic } from "@/app/components/globals/svg/mic";
 import Image from "next/image";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
+import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
+import { useState, useEffect } from "react";
 
-export function Faq() {
+type FaqProps = {
+  blok: Blok
+}
+
+export function Faq({ blok }: FaqProps) {
+  const [text, setText] = useState("")
+  console.log(blok)
+
+  const speakText = async (text: string) => {
+    const res = await fetch("/api/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+
+    if (!res.ok) {
+      console.error("TTS failed");
+      return;
+    }
+
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    audio.play();
+  }
+
+  useEffect(() => {
+    if (text) {
+      speakText(text)
+    }
+  }, [speakText, text])
+
   return (
     <section className="home-faq">
       <div className="layout-grid-large">
         <div className="home-faq__media">
           <Image
-            src="/images/placeholders/faq.webp"
+            src={blok.image.filename}
             alt="FAQ"
             width={1920}
             height={810}
@@ -22,18 +55,20 @@ export function Faq() {
           <div className="home-faq__media--title">
             <p className="h1">
               <LetterReveal trigger>
-                <span>Have questions?</span>
+                <span>{blok.title}</span>
               </LetterReveal>
             </p>
             <p className="p-n">
               <LetterReveal trigger>
-                <span>Ask our AI agent and you will get answers.</span>
+                <span>{blok.text}</span>
               </LetterReveal>
             </p>
           </div>
 
           <div className="home-faq__media--mic">
-            <Mic />
+            <VoiceRecorder
+              setText={setText}
+            />
           </div>
 
           <div className="home-faq__media--actions">
@@ -44,10 +79,10 @@ export function Faq() {
             </label>
             <div className="item__holder">
               <div className="item__holder--list">
-                {Array.from({ length: 4 }).map((_, i) => (
+                {blok.options?.map((item: Blok, i: number) => (
                   <ContentReveal key={i} trigger>
                     <A href="/">
-                      <span>Getting started {i}</span>
+                      <span>{item.text}</span>
                     </A>
                   </ContentReveal>
                 ))}
