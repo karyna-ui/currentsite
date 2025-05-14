@@ -64,7 +64,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
       </div>
         */}
 
-      <div className="layout-grid">
+      <div className="home-hero__wrapper layout-grid">
         <Squares bottom />
         <h1
           ref={titleRef}
