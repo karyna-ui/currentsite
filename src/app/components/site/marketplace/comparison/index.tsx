@@ -4,20 +4,24 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-export default function Comparison() {
+type ComparisonProps = {
+  blok: Blok
+}
+
+export default function Comparison({ blok } : ComparisonProps) {
   return (
     <section className="marketplace-comparison">
-      <div className="layout-grid">
+      <img src={blok.image.filename}/>
+      <div className="layout-grid">  
         <Squares top />
         <div className="marketplace-comparison__wrapper layout-grid-inner">
           <TitleBlok
             centered
-            eyebrow="Comparison"
-            title={{
-              content: [{ type: "text", text: "Way more Options" }],
-            }}
-            text="No vendor lock-in, instant availability, and up to 75% cost savings."
+            eyebrow={blok.eyebrow}
+            title={blok.title}
+            text={blok.text}
           />
 
           <div className="grid-container layout-grid-inner">
@@ -25,65 +29,45 @@ export default function Comparison() {
               <ContentReveal trigger>
                 <div className="item item__header layout-grid-inner border-gray">
                   <div>
-                    <Label>Provider</Label>
+                    <Label>{blok.table.thead[0].value}</Label>
                   </div>
                 </div>
               </ContentReveal>
-              <ContentReveal trigger>
-                <div className="item item__header layout-grid-inner border-gray">
-                  <div>
-                    <p className="p-s">AWS</p>
+              {blok.table.tbody.map((row: Blok, i: number) => (
+                <ContentReveal trigger key={i}>
+                  <div className="item item__header layout-grid-inner border-gray">
+                    <div>
+                      <p className="p-s">{row.body[0].value}</p>
+                    </div>
                   </div>
-                </div>
-              </ContentReveal>
-              <ContentReveal trigger>
-                <div className="item item__header layout-grid-inner border-gray">
-                  <div>
-                    <p className="p-s">Fluidstack</p>
-                  </div>
-                </div>
-              </ContentReveal>
+                </ContentReveal>
+              ))}
             </div>
 
             <div className="list-container">
               <div className="marketplace-comparison__wrapper__grid ">
                 <ContentReveal trigger>
                   <div className="item item__header layout-grid-inner border-gray">
-                    <div>
-                      <Label>H100 SXM</Label>
-                    </div>
-                    <div>
-                      <Label>H200</Label>
-                    </div>
-                    <div>
-                      <Label>RTX 4090</Label>
-                    </div>
-                    <div>
-                      <Label>RTX 3080</Label>
-                    </div>
-                    <div>
-                      <Label>RTX 3070</Label>
-                    </div>
+                    {blok.table.thead.slice(1).map((item: Blok, index: number) => (
+                      <div key={index}>
+                        <Label>{item.value}</Label>
+                      </div>
+                    ))}
                   </div>
                 </ContentReveal>
-                {Array.from({ length: 2 }).map((_, index) => (
-                  <ContentReveal trigger key={index}>
+                {blok.table.tbody.map((row: Blok, row_i: number) => (
+                  <ContentReveal trigger key={row_i}>
                     <div className="item layout-grid-inner border-gray">
-                      <div>
-                        <label>9.01X Cheaper</label>
-                      </div>
-                      <div>
-                        <label>4.88X Cheaper</label>
-                      </div>
-                      <div>
-                        <label className="na">not available</label>
-                      </div>
-                      <div>
-                        <label className="na">not available</label>
-                      </div>
-                      <div>
-                        <label className="na">not available</label>
-                      </div>
+                      {row.body.slice(1)?.map((item: Blok, index: number) => {
+                        const className = !item.value.length ? "na" : ""
+                        const content = !item.value.length ? "Not Available" : item.value
+
+                        return (
+                          <div key={index}>
+                            <label className={className}>{content}</label>
+                          </div>
+                        )
+                      })}
                     </div>
                   </ContentReveal>
                 ))}

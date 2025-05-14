@@ -40,7 +40,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "tab-list": TabList,
   "use-cases": UseCases,
   values: Values,
-  comparison: Comparison,
+  "marketplace-comparison": Comparison,
   "pricing-models": PricingModels,
   availability: Availability,
   pricing: Pricing,
