@@ -4,37 +4,37 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import Image from "next/image";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-export default function SMBs() {
+type SmbProps = {
+  blok: Blok
+}
+
+export default function SMBs({ blok } : SmbProps) {
   return (
     <section className="smbs">
       <div className="layout-block">
         <Squares top />
         <TitleBlok
           centered
-          eyebrow="Custom Model"
-          title={{
-            content: [{ type: "text", text: "Solutions for SMBs" }],
-          }}
-          text="Running 24/7 inference or hitting 100K+ tokens/min? Hyperbolic’s Dedicated Hosting gives you guaranteed performance, full control, and simple pricing."
+          eyebrow={blok.eyebrow}
+          title={blok.title}
+          text={blok.text}
         />
       </div>
       <div className="smbs__wrapper layout-grid border-gray">
-        {Array.from({ length: 4 }).map((_, index) => (
+        {blok.items?.map((item: Blok, index: number) => (
           <ContentReveal trigger key={index} stagger={index * 0.5}>
             <div className="border-gray">
               <div className="media">
                 <Image
-                  src="/images/placeholders/team.webp"
-                  alt="SMB"
+                  src={item.image.filename}
+                  alt={item.text}
                   width={96}
                   height={96}
                 />
               </div>
-              <p className="p-m">
-                Supports VLMs, LLMs, image/audio/video gen, quantization,
-                batching, and speculative decoding
-              </p>
+              <p className="p-m">{item.text}</p>
             </div>
           </ContentReveal>
         ))}
