@@ -1,21 +1,22 @@
 "use client";
 import { useMousePosition } from "@/hooks/useMouse";
 import { useThreeReady } from "@/hooks/useThreeReady";
+import { useLenis } from "@/libs/lenis";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import { Camera, Scene, Vector2, WebGLRenderer } from "three";
 import "./style.scss";
-
 export function Three() {
   const { position } = useMousePosition();
-  const { items, loader } = useThreeReady();
+  const { items } = useThreeReady();
   const [ready, setReady] = useState(false);
   const sceneRef = useRef<Scene | null>(null);
   const cameraRef = useRef<Camera | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<WebGLRenderer | null>(null);
 
+  const lenis = useLenis();
   const resolution = useRef(new Vector2(window.innerWidth, window.innerHeight));
   const scrollOffset = useRef(new Vector2(0, 0));
   const padding = 0;
@@ -43,7 +44,9 @@ export function Three() {
 
   const updateCanvasPosition = () => {
     if (canvasRef.current) {
-      canvasRef.current.style.transform = `translate(${scrollOffset.current.x}px, ${scrollOffset.current.y}px)`;
+      if (lenis && lenis.progress <= 1) {
+        canvasRef.current.style.transform = `translate(${scrollOffset.current.x}px, ${scrollOffset.current.y}px)`;
+      }
     }
   };
 
@@ -106,7 +109,9 @@ export function Three() {
   };
 
   useEffect(() => {
-    // let isCancelled = false;
+    if (rendererRef.current) return; // Already initialized
+
+    console.log("useEffect");
     const canvas = canvasRef.current as HTMLCanvasElement;
     const renderer = new WebGLRenderer({ canvas, alpha: true });
     const scene = new Scene();
@@ -127,20 +132,6 @@ export function Three() {
     threeStore.emitter.emit("ready");
     const unsubscribe = Tempus.add(animate, { priority: 1 });
 
-    /*
-    loader.load("/textures/gradient-map.png", (texture) => {
-      if (isCancelled) return;
-      texture.minFilter = LinearFilter;
-      texture.magFilter = LinearFilter;
-      texture.wrapS = RepeatWrapping;
-      texture.wrapT = RepeatWrapping;
-      threeStore.gradient = texture;
-
-      setTimeout(() => {
-        setReady(true);
-      }, 500);
-    });
-    */
     setTimeout(() => {
       setReady(true);
     }, 500);
@@ -150,11 +141,13 @@ export function Three() {
     }
 
     return () => {
-      // isCancelled = true;
       unsubscribe?.();
       renderer.dispose();
+      sceneRef.current = null;
+      cameraRef.current = null;
+      rendererRef.current = null;
     };
-  }, [loader]);
+  }, []);
 
   // Resize the renderer when the window size changes
   useEffect(onResize, [ready]);

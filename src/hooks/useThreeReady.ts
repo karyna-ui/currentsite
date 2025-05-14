@@ -34,4 +34,3 @@ export function useThreeReady() {
     ready,
   };
 }
-

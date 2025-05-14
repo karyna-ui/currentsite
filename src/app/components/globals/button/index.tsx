@@ -88,7 +88,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         tl.current?.revert();
         tl.current?.kill();
       };
-    }, [type]);
+    }, []);
 
     return (
       <A href={href} className={className}>
