@@ -57,7 +57,7 @@ export function Testimonials({ blok } : TestimonialsProps) {
                 </LetterReveal>
               </p>
               <div className="logo-wrapper">
-                <StoryblokMedia blok={blok?.testimonials[current - 1].logo[0]}/>
+                <StoryblokMedia blok={blok?.testimonials[current - 1].logo?.[0]}/>
               </div>
             </div>
           </div>
@@ -90,7 +90,7 @@ export function Testimonials({ blok } : TestimonialsProps) {
             <div className="footer-item next">
               <p className="p-s opacity-50">
                 <LetterReveal>
-                  <span>{blok?.testimonials[current - 1].name}</span>
+                  <span>{blok?.testimonials[current]?.name}</span>
                 </LetterReveal>
               </p>
             </div>
