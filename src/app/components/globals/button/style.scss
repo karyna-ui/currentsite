@@ -54,6 +54,7 @@
 .button {
   @apply relative flex flex-col items-center justify-center px-4 rounded-[6px] h-[40px];
   @apply font-semibold text-sm select-none cursor-pointer overflow-hidden;
+  @apply backdrop-blur-[10px];
 
   &.icon {
     @apply gap-1;

@@ -3,14 +3,7 @@ import { useThreeReady } from "@/hooks/useThreeReady";
 import threeStore from "@/libs/three/store";
 import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
-import {
-  Camera,
-  LinearFilter,
-  RepeatWrapping,
-  Scene,
-  Vector2,
-  WebGLRenderer,
-} from "three";
+import { Camera, Scene, Vector2, WebGLRenderer } from "three";
 import "./style.scss";
 
 export function Three() {
@@ -110,7 +103,7 @@ export function Three() {
   };
 
   useEffect(() => {
-    let isCancelled = false;
+    // let isCancelled = false;
     const canvas = canvasRef.current as HTMLCanvasElement;
     const renderer = new WebGLRenderer({ canvas, alpha: true });
     const scene = new Scene();
@@ -131,6 +124,7 @@ export function Three() {
     threeStore.emitter.emit("ready");
     const unsubscribe = Tempus.add(animate, { priority: 1 });
 
+    /*
     loader.load("/textures/gradient-map.png", (texture) => {
       if (isCancelled) return;
       texture.minFilter = LinearFilter;
@@ -143,13 +137,17 @@ export function Three() {
         setReady(true);
       }, 500);
     });
+    */
+    setTimeout(() => {
+      setReady(true);
+    }, 500);
 
     if (window.ResizeObserver) {
       new ResizeObserver(onResize).observe(document.documentElement);
     }
 
     return () => {
-      isCancelled = true;
+      // isCancelled = true;
       unsubscribe?.();
       renderer.dispose();
     };

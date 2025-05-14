@@ -3,6 +3,7 @@ import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { Link } from "@/app/components/globals/link";
+import { GLBackground } from "@/app/components/three/background";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import { ButtonType } from "@/libs/types/const";
@@ -34,6 +35,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
   return (
     <section className="home-hero">
+      <GLBackground />
       {/* 
       <GLImage
         options={{

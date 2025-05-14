@@ -1,7 +1,6 @@
 "use client";
 import { useMousePosition } from "@/hooks/useMouse";
 import { useThreeReady } from "@/hooks/useThreeReady";
-import threeStore from "@/libs/three/store";
 import { useEffect, useRef } from "react";
 import Tempus from "tempus";
 import { Mesh, UniformsUtils, Vector2 } from "three";
@@ -41,7 +40,7 @@ export function GLImage({ options, debug }: GLImageProps) {
       const imageShader = shader.clone();
       imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
       imageShader.uniforms.u_texture.value = texture;
-      imageShader.uniforms.u_gradient.value = threeStore.gradient;
+      // imageShader.uniforms.u_gradient.value = threeStore.gradient;
       imageShader.uniforms.u_size.value =
         texture.image.width / texture.image.height;
 

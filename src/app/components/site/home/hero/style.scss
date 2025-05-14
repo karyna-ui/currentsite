@@ -2,7 +2,7 @@
 @reference "tailwindcss";
 
 .home-hero {
-  @apply relative;
+  @apply relative mt-0;
 
   > .layout-grid {
     @apply relative pt-[var(--spacing-16)];

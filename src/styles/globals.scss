@@ -20,6 +20,11 @@ body {
   text-rendering: optimizeLegibility !important;
 }
 
+img {
+  user-select: none;
+  pointer-events: none;
+}
+
 ::selection {
   @apply bg-contrast text-secondary;
 }
@@ -72,7 +77,8 @@ h1,
 }
 
 .hl,
-u, strong {
+u,
+strong {
   text-decoration: none !important;
   @apply text-contrast;
 }
