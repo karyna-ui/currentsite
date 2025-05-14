@@ -9,6 +9,8 @@
 
 html {
   @apply bg-secondary text-primary;
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none; /* Optional */
 }
 
 body {
