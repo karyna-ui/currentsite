@@ -28,5 +28,4 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-// 👇 This is your custom hook
 export const useTheme = () => useContext(ThemeContext);

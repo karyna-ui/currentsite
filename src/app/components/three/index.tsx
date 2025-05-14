@@ -111,7 +111,6 @@ export function Three() {
   useEffect(() => {
     if (rendererRef.current) return; // Already initialized
 
-    console.log("useEffect");
     const canvas = canvasRef.current as HTMLCanvasElement;
     const renderer = new WebGLRenderer({ canvas, alpha: true });
     const scene = new Scene();
