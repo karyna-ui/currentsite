@@ -60,6 +60,8 @@
 
     &__wrapper {
       @apply sticky top-0 col-span-full;
+      transform-style: preserve-3d;
+      perspective: 1000px;
       // @apply not-first:absolute not-first:opacity-0 not-first:pointer-events-none;
 
       @include desktop {

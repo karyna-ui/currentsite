@@ -48,16 +48,43 @@ export function HomeList({ blok }: HomeListProps) {
     const tl = gsap.timeline({ paused: true, stagger: 0 });
     const ol = gsap.timeline({ paused: true, stagger: 0 });
 
-    cards.slice(1).forEach((card) => {
-      gsap.set(card, { opacity: 0 });
+    cards.slice(1).forEach((card, i) => {
+      gsap.set(card, {
+        opacity: 1,
+        z: 30,
+        y:
+          wrapper.offsetHeight +
+          (window.innerHeight - wrapper.offsetHeight) / 2,
+      });
 
-      ol.to(card, { opacity: 1, ease: "power3.out" });
+      const totalCards = cards.length - 1;
+      const cardIndex = i + 1;
+      const cardStart = (cardIndex - 1) / totalCards;
+      const cardEnd = cardIndex / totalCards;
+
+      const mapProgress = (overallProgress: number) => {
+        if (overallProgress < cardStart) return 0;
+        if (overallProgress > cardEnd) return 1;
+        return (overallProgress - cardStart) / (cardEnd - cardStart);
+      };
+
+      ol.to(card, {
+        opacity: 1,
+        ease: "power3.out",
+        onUpdateParams: [i],
+        onUpdate: () => {
+          const p = 1 - mapProgress(ol.progress());
+          gsap.set(cards[i], { opacity: p, z: (1 - p) * -30 });
+        },
+      });
+
       tl.to(card, { y: 0 });
     });
 
     triggerRef.current = ScrollTrigger.create({
-      trigger: section,
-      start: `${wrapper.offsetTop + wrapper.offsetHeight / 2}px 50%`,
+      trigger: wrapper,
+      //start: `${wrapper.offsetTop + wrapper.offsetHeight / 2}px 50%`,
+      start: `${wrapper.offsetHeight / 2}px 50%`,
       end: `+=${cards.length * 1.5 * 100}%`,
       pin: true,
       scrub: true,

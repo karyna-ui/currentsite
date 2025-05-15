@@ -1,24 +1,24 @@
 "use client";
+import { useTheme } from "@/hooks/ThemeProvider";
+import { Blok } from "@/libs/types/const";
 import { forwardRef } from "react";
 import { Label } from "../../globals/label";
-import "./style.scss";
-import { Blok } from "@/libs/types/const";
 import StoryblokMedia from "../../globals/storyblok-media";
-import { useTheme } from "@/hooks/ThemeProvider";
+import "./style.scss";
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {
   index: string;
   feature?: boolean;
-  blok?: Blok
+  blok?: Blok;
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   props,
-  ref,
+  ref
 ) {
   const { index, feature, blok, ...rest } = props;
 
-  const { theme } = useTheme()
+  const { theme } = useTheme();
 
   return (
     <>
@@ -31,20 +31,28 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
             <div className="card__content__text">
               <p className="t-h3">{blok?.title}</p>
               <p className="p-n">{blok?.text}</p>
-              {blok?.stats?.length && <div className="properties layout-grid-inner">
-                {blok?.stats.map((stat: { title: string; text: string;}, i: number) => (
-                  <div key={i}>
-                    <span className="p-s">{stat.title}</span>
-                    <span className="mono">{stat.text}</span>
-                  </div>
-                ))}
-              </div>}
+              {blok?.stats?.length && (
+                <div className="properties layout-grid-inner">
+                  {blok?.stats.map(
+                    (stat: { title: string; text: string }, i: number) => (
+                      <div key={i}>
+                        <span className="p-s">{stat.title}</span>
+                        <span className="mono">{stat.text}</span>
+                      </div>
+                    )
+                  )}
+                </div>
+              )}
             </div>
           </div>
           <div className="card__image">
             <div className="card__image__wrapper">
-              {theme === "light" && <StoryblokMedia blok={blok?.media_light?.[0]}/>}
-              {theme === "dark" && <StoryblokMedia blok={blok?.media_dark?.[0]}/>}
+              {theme === "light" && (
+                <StoryblokMedia blok={blok?.media_light?.[0]} />
+              )}
+              {theme === "dark" && (
+                <StoryblokMedia blok={blok?.media_dark?.[0]} />
+              )}
             </div>
           </div>
         </div>
@@ -62,8 +70,12 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="feature__image">
             <div className="feature__image__wrapper">
-              {theme === "light" && <StoryblokMedia blok={blok?.media_light?.[0]}/>}
-              {theme === "dark" && <StoryblokMedia blok={blok?.media_dark?.[0]}/>}
+              {theme === "light" && (
+                <StoryblokMedia blok={blok?.media_light?.[0]} />
+              )}
+              {theme === "dark" && (
+                <StoryblokMedia blok={blok?.media_dark?.[0]} />
+              )}
             </div>
           </div>
         </div>
