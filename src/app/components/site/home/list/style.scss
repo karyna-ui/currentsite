@@ -32,7 +32,7 @@
   }
 
   .gl-image {
-    @apply relative w-full h-auto flex justify-end;
+    @apply relative w-full aspect-square h-auto flex justify-end;
     z-index: 20;
 
     @include desktop {

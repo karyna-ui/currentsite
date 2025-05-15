@@ -4,6 +4,13 @@
 main.page-home {
   @include large {
     .home-testimonials {
+      @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--darkgray)]/10;
+
+      &::before {
+        content: "";
+        @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[var(--lightgray)];
+      }
+
       &:where([data-theme="dark"] *) {
         @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--lightgray)]/10;
 
@@ -27,7 +34,7 @@ main.page-home {
 
   &__list {
     @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
-    @apply p-[12px];
+    @apply p-[12px] bg-[var(--lightgray)];
 
     &:where([data-theme="dark"] *) {
       @apply bg-[var(--darkgray)];
@@ -108,6 +115,11 @@ main.page-home {
   }
 
   &__footer__wrapper {
+    &::before {
+      content: "";
+      @apply absolute w-[100vw] h-full left-1/2 -translate-x-1/2  bg-[var(--lightgray)];
+    }
+
     &:where([data-theme="dark"] *) {
       &::before {
         content: "";

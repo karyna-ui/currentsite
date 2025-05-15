@@ -29,6 +29,7 @@ export function HomeCards({ blok }: HomeCardsProps) {
   const { width } = useWindowSize();
   const [counter, setCounter] = useState(1);
 
+  console.log("cards", blok);
   useEffect(() => {
     const cards = cardsRef.current.slice(0);
 
@@ -40,7 +41,6 @@ export function HomeCards({ blok }: HomeCardsProps) {
       }
 
       gsap.set(cards, { y: "0%", opacity: 1, z: 0 });
-
       return;
     }
 

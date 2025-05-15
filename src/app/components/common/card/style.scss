@@ -161,19 +161,18 @@
 
     &__wrapper {
       @apply relative rounded-[12px] w-full h-full overflow-hidden;
-      @apply bg-black border-1 border-[var(--darkgray)]/15;
+      @apply bg-[var(--lightgray)] border-1 border-[var(--darkgray)]/15;
       display: grid;
       place-items: center;
 
       &:where([data-theme="dark"] *) {
-        @apply border-[var(--lightgray)]/15;
+        @apply border-[var(--lightgray)]/15 bg-[var(--darkgray)];
       }
 
       img {
-        @apply w-full h-full object-center;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
+        @apply w-full h-full object-cover object-center;
+        width: 100% !important;
+        height: 100% !important;
       }
     }
   }

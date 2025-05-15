@@ -4,8 +4,10 @@
 
 main.page-home {
   .home-features {
+    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--gray)];
+
     &:where([data-theme="dark"] *) {
-      @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--black)];
+      @apply from-[var(--darkgray)] to-[var(--black)];
     }
   }
 }

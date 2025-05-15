@@ -19,8 +19,6 @@ type TeamProps = {
 export function Team({ blok }: TeamProps) {
   const teamsRef = useRef<HTMLDivElement[]>([]);
 
-  console.log(blok);
-
   useEffect(() => {
     // gsap.set(teamsRef.current, { opacity: 0 });
     /*

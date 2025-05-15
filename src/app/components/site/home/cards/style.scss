@@ -3,6 +3,13 @@
 
 main.page-home {
   .home-cards-section {
+    @apply bg-gradient-to-b from-[var(--gray)] to-[var(--lightgray)];
+
+    &::before {
+      content: "";
+      @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[var(--gray)];
+    }
+
     &:where([data-theme="dark"] *) {
       @apply bg-gradient-to-b from-[var(--black)] to-[var(--darkgray)];
 

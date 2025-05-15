@@ -3,14 +3,13 @@
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import useBreakpoints from "@/hooks/useBreakpoints";
 import { Blok } from "@/libs/types/const";
 import gsap, { ScrollTrigger } from "gsap/all";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
-
 type HomeListProps = {
   blok: Blok;
 };
@@ -132,7 +131,14 @@ export function HomeList({ blok }: HomeListProps) {
               buttons={blok.buttons}
             />
           </div>
+          <GLPixelReveal
+            options={{
+              texture: "/textures/butterfly.png",
+              contain: true,
+            }}
+          />
 
+          {/*
           <div ref={imageRef} className="gl-image">
             <Image
               src="/textures/butterfly.png"
@@ -142,6 +148,7 @@ export function HomeList({ blok }: HomeListProps) {
               draggable={false}
             />
           </div>
+          */}
         </div>
         <div ref={wrapperRef} className="home-list">
           <div className="layout-grid">
