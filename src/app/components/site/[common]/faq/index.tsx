@@ -15,6 +15,7 @@ type FaqProps = {
 
 export function Faq({ blok }: FaqProps) {
   const [text, setText] = useState("")
+  const [loading, setLoading] = useState(false)
   console.log(blok)
 
   const speakText = async (text: string) => {
@@ -26,6 +27,7 @@ export function Faq({ blok }: FaqProps) {
 
     if (!res.ok) {
       console.error("TTS failed");
+      setLoading(false)
       return;
     }
 
@@ -33,11 +35,23 @@ export function Faq({ blok }: FaqProps) {
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
     audio.play();
+    setLoading(false)
+  }
+
+  const getResponse = async (text: string) => {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text }),
+    });
+
+    const data = await res.json();
+    speakText(data.reply)
   }
 
   useEffect(() => {
     if (text) {
-      speakText(text)
+      getResponse(text)
     }
   }, [text])
 
@@ -68,6 +82,8 @@ export function Faq({ blok }: FaqProps) {
           <div className="home-faq__media--mic">
             <VoiceRecorder
               setText={setText}
+              loading={loading}
+              setLoading={setLoading}
             />
           </div>
 

@@ -8,16 +8,30 @@ const recorder = new MicRecorder({ bitRate: 128 });
 
 type VoiceRecorderProps = {
   setText: Dispatch<SetStateAction<string>>
+  loading: boolean
+  setLoading: Dispatch<SetStateAction<boolean>>
 }
 
-export function VoiceRecorder({ setText } : VoiceRecorderProps) {
+export function VoiceRecorder({ setText, loading, setLoading } : VoiceRecorderProps) {
   const [isRecording, setIsRecording] = useState(false);
 
+  async function hasMicrophone() {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    return devices.some(device => device.kind === "audioinput");
+  }
+
   const startRecording = () => {
-    recorder.start().then(() => setIsRecording(true));
+    hasMicrophone().then(hasMic => {
+      if (!hasMic) {
+        alert("No Microphone found")
+      } else {
+        recorder.start().then(() => setIsRecording(true));
+      }
+    })
   };
 
   const stopRecording = () => {
+    setLoading(true)
     recorder.stop()
       .getMp3()
       .then(async ([buffer]: [BlobPart[]]) => {
@@ -42,7 +56,7 @@ export function VoiceRecorder({ setText } : VoiceRecorderProps) {
   return (
     <div>
       <button onClick={isRecording ? stopRecording : startRecording}>
-        <Mic />
+        {loading ? <span>loading</span> : <Mic />}
       </button>
     </div>
   );
