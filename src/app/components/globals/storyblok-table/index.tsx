@@ -1,13 +1,10 @@
-import { Blok } from "@/libs/types/const"
+import { Blok } from "@/libs/types/const";
 
 type StoryblokTableProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export default function StoryblokTable({ blok } : StoryblokTableProps) {
-
-  console.log(blok)
-
+export default function StoryblokTable({ blok }: StoryblokTableProps) {
   return (
     <table>
       <tr>
@@ -22,7 +19,6 @@ export default function StoryblokTable({ blok } : StoryblokTableProps) {
           ))}
         </tr>
       ))}
-
     </table>
-  )
+  );
 }

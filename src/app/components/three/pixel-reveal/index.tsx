@@ -1,0 +1,108 @@
+"use client";
+import { useThreeReady } from "@/hooks/useThreeReady";
+import { useEffect, useRef } from "react";
+import Tempus from "tempus";
+import { Mesh, UniformsUtils } from "three";
+import { useIntersectionObserver } from "usehooks-ts";
+import fragmentShader from "./glsl/fragment.glsl";
+import vertexShader from "./glsl/vertex.glsl";
+import "./style.scss";
+
+interface GLPixelRevealOptions {
+  texture: string;
+  contain?: boolean;
+}
+
+interface GLPixelRevealProps {
+  options: GLPixelRevealOptions;
+  debug?: boolean;
+}
+
+export function GLPixelReveal({ options, debug }: GLPixelRevealProps) {
+  const dom = useRef<HTMLDivElement>(null);
+  const { loader, ready, scene, geometry, shader, items } = useThreeReady();
+  const { isIntersecting, ref } = useIntersectionObserver({
+    threshold: 0,
+  });
+
+  const isIntersectingRef = useRef(isIntersecting);
+
+  const glInitialized = useRef(false);
+
+  useEffect(() => {
+    isIntersectingRef.current = isIntersecting;
+  }, [isIntersecting]);
+
+  useEffect(() => {
+    if (!ready || !dom.current || glInitialized.current) return;
+    glInitialized.current = true;
+
+    const imageShader = shader.clone();
+    imageShader.vertexShader = vertexShader;
+    imageShader.fragmentShader = fragmentShader;
+    imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
+    imageShader.uniforms.u_texture.value = loader.load(options.texture);
+    imageShader.uniforms.u_contain.value = options.contain;
+
+    imageShader.uniforms.u_size.value =
+      dom.current.clientWidth / dom.current.clientHeight;
+
+    const mesh = new Mesh(geometry, imageShader);
+
+    items.push({
+      dom: dom.current as HTMLElement,
+      mesh,
+      shader: imageShader,
+      width: 1,
+      height: 1,
+      x: 0,
+      y: 0,
+      top: 0,
+    });
+
+    mesh.frustumCulled = false;
+    scene?.add(mesh);
+
+    const update = () => {
+      if (!isIntersectingRef.current || !imageShader.uniforms.u_texture.value)
+        return;
+
+      const image = imageShader.uniforms.u_texture.value.image;
+      imageShader.uniforms.u_size.value = image.width / image.height;
+
+      // Calculate visibility progress based on element's position in viewport
+      if (dom.current) {
+        const rect = dom.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const padding = 0; // 50px padding
+
+        const visibleTop = Math.max(0, rect.top - padding);
+        const visibleBottom = Math.min(windowHeight, rect.bottom + padding);
+        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+
+        const progress = visibleHeight / (rect.height + 2 * padding);
+        imageShader.uniforms.u_progress.value = progress;
+
+        console.log(progress);
+      }
+    };
+
+    const unsubscribe = Tempus.add(update);
+
+    return () => {
+      unsubscribe?.();
+      imageShader.dispose();
+      mesh.geometry.dispose();
+      scene?.remove(mesh);
+    };
+  }, [ready]);
+
+  return (
+    <div
+      ref={ref}
+      className={`gl-image gl-pixel-reveal ${debug ? "debug" : ""}`}
+    >
+      <div ref={dom} data-options={options} className="absolute inset-0" />
+    </div>
+  );
+}
