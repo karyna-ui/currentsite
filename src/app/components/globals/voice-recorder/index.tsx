@@ -7,7 +7,7 @@ import { Mic } from "@/app/components/globals/svg/mic";
 const recorder = new MicRecorder({ bitRate: 128 });
 
 type VoiceRecorderProps = {
-  setText: Dispatch<SetStateAction<string>>
+  setText: Dispatch<SetStateAction<string | null>>
   loading: boolean
   setLoading: Dispatch<SetStateAction<boolean>>
 }

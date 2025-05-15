@@ -14,14 +14,14 @@ type FaqProps = {
 };
 
 export function Faq({ blok }: FaqProps) {
-  const [text, setText] = useState("")
+  const [text, setText] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
   const speakText = async (text: string) => {
     const res = await fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, voice: blok.ai_voice }),
     });
 
     if (!res.ok) {
@@ -41,7 +41,7 @@ export function Faq({ blok }: FaqProps) {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text }),
+      body: JSON.stringify({ message: text, prompt: blok.ai_prompt }),
     });
 
     const data = await res.json();
@@ -96,7 +96,7 @@ export function Faq({ blok }: FaqProps) {
               <div className="item__holder--list">
                 {blok.options?.map((item: Blok, i: number) => (
                   <ContentReveal key={i} trigger>
-                    <A href="/">
+                    <A href={false} onClick={() => setText(item.text)}>
                       <span>{item.text}</span>
                     </A>
                   </ContentReveal>

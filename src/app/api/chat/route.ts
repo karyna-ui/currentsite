@@ -8,7 +8,7 @@ const openai = new OpenAI({
 
 export async function POST(req: NextRequest) {
   try {
-    const { message } = await req.json();
+    const { message, prompt } = await req.json();
 
     if (!message) {
       return NextResponse.json({ error: 'No message provided' }, { status: 400 });
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       messages: [
         {
           role: 'system',
-          content: 'You are a helpful assistant answering FAQs about the company Hyperbolic and their services.',
+          content: prompt,
         },
         {
           role: 'user',
