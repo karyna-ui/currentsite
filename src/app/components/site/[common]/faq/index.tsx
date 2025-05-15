@@ -16,9 +16,7 @@ type FaqProps = {
 export function Faq({ blok }: FaqProps) {
   const [text, setText] = useState("")
   const [loading, setLoading] = useState(false)
-  console.log(blok)
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const speakText = async (text: string) => {
     const res = await fetch("/api/tts", {
       method: "POST",
