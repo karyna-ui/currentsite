@@ -21,6 +21,8 @@ import PricingModels from "@/app/components/site/inference/pricing-models";
 import Comparison from "@/app/components/site/marketplace/comparison";
 import TabList from "@/app/components/site/marketplace/tab-list";
 import UseCases from "@/app/components/site/marketplace/use-cases";
+import { AboutHero } from "@/app/components/site/about/hero";
+import Investors from "@/app/components/site/about/investors";
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
@@ -46,10 +48,11 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   pricing: Pricing,
   smbs: SMBs,
   "about-team-new": Team,
-  /* "about-investors": Investors, */
+  "about-investors": Investors,
   "about-vision": Vision,
   "about-audio": Audio,
   "about-careers": Join,
+  "about-hero": AboutHero,
 };
 
 interface Props {

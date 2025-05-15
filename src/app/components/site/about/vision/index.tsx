@@ -11,6 +11,7 @@ type VisionProps = {
 export function Vision({ blok } : VisionProps) {
   return (
     <section className="about-vision">
+      <img src={blok.image.filename}/>
       <Squares top />
       <div className="about-vision__wrapper layout-grid">
         <div className="about-vision__wrapper--media"></div>
