@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
     const reply = chatCompletion.choices[0]?.message?.content;
     return NextResponse.json({ reply });
-  } catch (error: any) {
+  } catch (error) {
     console.error('OpenAI Error:', error);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
