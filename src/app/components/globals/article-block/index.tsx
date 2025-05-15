@@ -9,7 +9,7 @@ import cn from 'clsx'
 
 type ArticleBlockProps = {
   blok: Blok,
-  size: number
+  size?: number
 }
 
 export default function ArticleBlock({ blok, size = 0 }: ArticleBlockProps) {

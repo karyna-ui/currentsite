@@ -1,0 +1,49 @@
+@use "@/styles/_functions.scss" as *;
+
+.allArticles {
+  margin-top: 140px;
+
+  @include mobile {
+    margin-top: 92px;
+  }
+
+  .filterBar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+
+    > span {
+      background: var(--theme-grey-light);
+      padding: 0.462em 0.615em 0.538em 0.615em;
+      border-radius: 100px;
+    }
+
+    @include mobile {
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .grid {
+    row-gap: 60px;
+
+    > * {
+      grid-column: span 4;
+    }
+    .noArticles {
+      grid-column: 1/-1;
+    }
+
+    @include mobile {
+      row-gap: 24px;
+
+      > * {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  .loadButton {
+    margin-top: 64px;
+  }
+}

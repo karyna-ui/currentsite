@@ -1,0 +1,33 @@
+import { getStoryblokApi } from "@storyblok/react";
+import { useState, useEffect } from "react";
+
+const PER_PAGE = 100
+
+const fetchBlogPostsByPage = async (page) => {
+  const storyblokApi = getStoryblokApi();
+
+  const { data } = await storyblokApi.get('cdn/stories', {
+    starts_with: 'blog/',
+    is_startpage: false,
+    page,
+    per_page: PER_PAGE,
+  })
+  return data.stories
+}
+
+export default function useAllBlogPosts(page = 1) {
+  const [stories, setStories] = useState([])
+
+  useEffect(async () => {
+    const stories = await fetchBlogPostsByPage(page)
+    if (stories.length < PER_PAGE) {
+      setStories(stories)
+      return
+    }
+
+    const moreStories = await fetchAllBlogPosts(page + 1)
+    return setStories([...stories, ...moreStories])
+  }, [])
+
+  return stories
+}
