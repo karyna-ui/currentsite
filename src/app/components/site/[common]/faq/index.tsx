@@ -39,7 +39,7 @@ export function Faq({ blok }: FaqProps) {
     if (text) {
       speakText(text)
     }
-  }, [speakText, text])
+  }, [text])
 
   return (
     <section className="home-faq">
