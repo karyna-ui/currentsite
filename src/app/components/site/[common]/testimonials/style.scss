@@ -1,6 +1,21 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+main.page-home {
+  @include large {
+    .home-testimonials {
+      &:where([data-theme="dark"] *) {
+        @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--lightgray)]/10;
+
+        &::before {
+          content: "";
+          @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[var(--darkgray)];
+        }
+      }
+    }
+  }
+}
+
 .home-testimonials {
   &__title {
     @apply col-span-full;
@@ -11,7 +26,12 @@
   }
 
   &__list {
-    @apply col-span-full mt-[var(--spacer-min)];
+    @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
+    @apply p-[12px];
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--darkgray)];
+    }
 
     @include large {
       @apply col-start-4 col-span-10 mt-[var(--spacer-small)];
@@ -19,7 +39,7 @@
 
     &--media {
       @apply relative flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
-      @apply border-1 border-[var(--darkgray)]/15;
+      @apply border-1 border-[var(--darkgray)]/15 p-[4px];
       @apply bg-[var(--lightgray)];
 
       img {
@@ -87,8 +107,17 @@
     }
   }
 
+  &__footer__wrapper {
+    &:where([data-theme="dark"] *) {
+      &::before {
+        content: "";
+        @apply absolute w-[100vw] h-full left-1/2 -translate-x-1/2  bg-[var(--darkgray)];
+      }
+    }
+  }
+
   &__footer {
-    @apply pb-[var(--spacer-min)] mt-[var(--spacer-min)];
+    @apply pb-[var(--spacer-min)] pt-[var(--spacer-min)];
 
     @include large {
       @apply pb-[var(--spacer-small)];

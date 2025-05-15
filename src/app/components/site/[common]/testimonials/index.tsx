@@ -6,15 +6,15 @@ import { Arrow } from "@/app/components/globals/svg/arrow";
 import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
-import { useStep } from "usehooks-ts";
-import { Blok } from "@/libs/types/const";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
+import { Blok } from "@/libs/types/const";
+import { useStep } from "usehooks-ts";
 
 type TestimonialsProps = {
-  blok?: Blok
-}
+  blok?: Blok;
+};
 
-export function Testimonials({ blok } : TestimonialsProps) {
+export function Testimonials({ blok }: TestimonialsProps) {
   const [current, helpers] = useStep(blok?.testimonials.length);
 
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =
@@ -25,18 +25,14 @@ export function Testimonials({ blok } : TestimonialsProps) {
       <div className="layout-grid">
         <Squares top />
         <div className="home-testimonials__title">
-          <TitleBlok 
-            centered
-            eyebrow={blok?.eyebrow}
-            title={blok?.title}
-          />
+          <TitleBlok centered eyebrow={blok?.eyebrow} title={blok?.title} />
         </div>
       </div>
       <div className="layout-grid">
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
             <div className="home-testimonials__list--media">
-              <StoryblokMedia blok={blok?.testimonials[current - 1].image[0]}/>
+              <StoryblokMedia blok={blok?.testimonials[current - 1].image[0]} />
               <div className="block" key={current}>
                 <p className="p-m">
                   <LetterReveal>
@@ -57,13 +53,15 @@ export function Testimonials({ blok } : TestimonialsProps) {
                 </LetterReveal>
               </p>
               <div className="logo-wrapper">
-                <StoryblokMedia blok={blok?.testimonials[current - 1].logo?.[0]}/>
+                <StoryblokMedia
+                  blok={blok?.testimonials[current - 1].logo?.[0]}
+                />
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="layout-block">
+      <div className="home-testimonials__footer__wrapper layout-block">
         <div className="home-testimonials__footer layout-grid-inner">
           <div className="layout-grid-inner col-span-full">
             <div className="footer-item prev">
@@ -101,12 +99,14 @@ export function Testimonials({ blok } : TestimonialsProps) {
               <Arrow />
             </BtnIcon>
             <div className="footer-item__counter">
-              {Array.from({ length: blok?.testimonials.length }).map((_, index) => (
-                <span
-                  className={current === index + 1 ? "active" : ""}
-                  key={index}
-                />
-              ))}
+              {Array.from({ length: blok?.testimonials.length }).map(
+                (_, index) => (
+                  <span
+                    className={current === index + 1 ? "active" : ""}
+                    key={index}
+                  />
+                )
+              )}
             </div>
             <BtnIcon onClick={goToNextStep} flip disabled={!canGoToNextStep}>
               <Arrow />

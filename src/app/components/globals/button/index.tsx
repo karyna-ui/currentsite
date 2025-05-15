@@ -18,7 +18,7 @@ type ButtonProps = {
   callback?: () => void;
 };
 
-let isCancelled = false;
+// let isCancelled = false;
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -47,7 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     useEffect(() => {
-      if (isCancelled) return;
+      // if (isCancelled) return;
       tl.current = gsap.timeline({ paused: true });
 
       const duration = TDuration.MEDIUM;
@@ -84,7 +84,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       }
 
       return () => {
-        isCancelled = true;
+        // isCancelled = true;
         tl.current?.revert();
         tl.current?.kill();
       };
@@ -106,7 +106,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                   <div
                     key={i}
                     ref={(el: HTMLDivElement | null) => {
-                      if (el) pinsRef.current.push(el);
+                      if (el) pinsRef.current[i] = el;
                     }}
                   />
                 ))}

@@ -2,6 +2,8 @@
 @reference "tailwindcss";
 
 .home-faq {
+  @apply relative;
+
   &__media {
     @apply relative flex flex-col items-center justify-between overflow-hidden;
     @apply col-span-full w-full aspect-[3/4] rounded-[12px] bg-white;

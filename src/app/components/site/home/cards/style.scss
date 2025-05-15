@@ -1,6 +1,19 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+main.page-home {
+  .home-cards-section {
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--black)] to-[var(--darkgray)];
+
+      &::before {
+        content: "";
+        @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-black;
+      }
+    }
+  }
+}
+
 .home-cards-section {
   > .layout-block {
     @apply py-[var(--spacer-min)];
