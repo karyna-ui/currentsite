@@ -34,7 +34,22 @@ export function ContentReveal({
   const elementRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.set(elementRef.current, { opacity: 0 });
+    if (!elementRef.current) return;
+    gsap.set(elementRef.current, { opacity: 0, force3D: true });
+    // Check if the element has a data-gsap attribute and apply those values
+    if (elementRef.current) {
+      const dataGsap = elementRef.current.getAttribute("data-gsap");
+
+      if (dataGsap) {
+        try {
+          const gsapValues = JSON.parse(dataGsap);
+          // Apply the gsap values to the element
+          gsap.set(elementRef.current, gsapValues);
+        } catch (error) {
+          console.warn("Invalid data-gsap attribute:", error);
+        }
+      }
+    }
 
     const t = gsap.to(
       elementRef.current,
@@ -42,10 +57,14 @@ export function ContentReveal({
         ? {
             delay: stagger,
             opacity: 1,
+            x: 0,
+            y: 0,
+            z: 0,
+            force3D: true,
             scrollTrigger: {
               trigger: elementRef.current,
-              start: `top ${90 - delay * 3}%`,
-              end: `bottom ${70 - delay * 3}%`,
+              start: `top ${95 - delay * 3}%`,
+              end: `bottom ${75 - delay * 3}%`,
               scrub: true,
             },
           }

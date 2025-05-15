@@ -2,6 +2,14 @@
 @use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+main.page-home {
+  .home-features {
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--black)];
+    }
+  }
+}
+
 .home-features {
   @apply relative mt-[var(--spacer-min)];
 

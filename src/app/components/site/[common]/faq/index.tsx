@@ -3,20 +3,21 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { A } from "@/app/components/globals/a-div";
-import Image from "next/image";
-import "./style.scss";
-import { Blok } from "@/libs/types/const";
 import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
-import { useState, useEffect } from "react";
+import { Blok } from "@/libs/types/const";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import "./style.scss";
 
 type FaqProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
 export function Faq({ blok }: FaqProps) {
-  const [text, setText] = useState("")
-  console.log(blok)
+  const [text, setText] = useState("");
+  console.log(blok);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const speakText = async (text: string) => {
     const res = await fetch("/api/tts", {
       method: "POST",
@@ -33,13 +34,13 @@ export function Faq({ blok }: FaqProps) {
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
     audio.play();
-  }
+  };
 
   useEffect(() => {
     if (text) {
-      speakText(text)
+      speakText(text);
     }
-  }, [speakText, text])
+  }, [speakText, text]);
 
   return (
     <section className="home-faq">
@@ -66,9 +67,7 @@ export function Faq({ blok }: FaqProps) {
           </div>
 
           <div className="home-faq__media--mic">
-            <VoiceRecorder
-              setText={setText}
-            />
+            <VoiceRecorder setText={setText} />
           </div>
 
           <div className="home-faq__media--actions">

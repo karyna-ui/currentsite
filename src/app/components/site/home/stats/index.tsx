@@ -3,41 +3,48 @@ import { ContentReveal } from "@/app/components/common/animations/content-reveal
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
+import { useTheme } from "@/hooks/ThemeProvider";
 import { Blok, ButtonType } from "@/libs/types/const";
 import "./style.scss";
-import { useTheme } from "@/hooks/ThemeProvider";
 
 type HomeStatsProps = {
   blok: Blok;
 };
 
 export function HomeStats({ blok }: HomeStatsProps) {
-
-  const { theme } = useTheme()
+  const { theme } = useTheme();
 
   return (
     <section className="home-stats">
       <div className="layout-grid-large">
         <Squares bottom />
-        <div
-          className="home-stats__media"
-          style={{
-            backgroundImage: `url(${blok.image[0].image.filename})`,
-          }}
-        >
-          <div className="home-stats__media__content">
-            <p className="h1">{blok.title}</p>
-            <Button
-              label={blok.button[0].link[0].text}
-              href={blok.button[0].link[0].url}
-              type={ButtonType[blok.button[0].type as keyof typeof ButtonType]}
-            />
+        <ContentReveal trigger>
+          <div
+            data-gsap={JSON.stringify({ x: 0, y: "10%" })}
+            className="home-stats__media"
+            style={{
+              backgroundImage: `url(${blok.image[0].image.filename})`,
+            }}
+          >
+            <div className="home-stats__media__content">
+              <p className="h1">{blok.title}</p>
+              <Button
+                label={blok.button[0].link[0].text}
+                href={blok.button[0].link[0].url}
+                type={
+                  ButtonType[blok.button[0].type as keyof typeof ButtonType]
+                }
+              />
+            </div>
           </div>
-        </div>
+        </ContentReveal>
         <div className="home-stats__list">
           {blok.cards.map((card: Blok, i: number) => (
             <ContentReveal trigger key={i}>
-              <div className="home-stats__list--item layout-grid-inner">
+              <div
+                data-gsap={JSON.stringify({ x: "50%", y: 0 })}
+                className="home-stats__list--item layout-grid-inner"
+              >
                 <div className="home-stats__list--item--content">
                   <p className="t-h3">{card.title}</p>
                   <p className="p-n">{card.text}</p>

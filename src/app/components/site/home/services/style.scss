@@ -1,6 +1,14 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+main.page-home {
+  .home-services {
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--black)];
+    }
+  }
+}
+
 .home-services {
   .title-blok {
     @apply mx-auto mb-[var(--spacer-min)];

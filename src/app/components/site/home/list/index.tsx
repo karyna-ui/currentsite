@@ -40,7 +40,7 @@ export function HomeList({ blok }: HomeListProps) {
       return;
     }
 
-    const section = sectionRef.current;
+    // const section = sectionRef.current;
     const wrapper = wrapperRef.current as HTMLElement;
     const scroller = scrollerRef.current as HTMLElement;
 

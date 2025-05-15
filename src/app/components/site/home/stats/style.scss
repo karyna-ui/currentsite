@@ -1,6 +1,19 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+main.page-home {
+  .home-stats {
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--black)] to-[var(--darkgray)];
+
+      &::before {
+        content: "";
+        @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-black;
+      }
+    }
+  }
+}
+
 .home-stats {
   @apply col-span-full;
 
@@ -14,7 +27,7 @@
 
   &__media {
     @apply relative col-span-full aspect-[4/5] bg-black rounded-[12px];
-    @apply flex items-end p-3;
+    @apply flex items-end p-3 will-change-transform;
 
     @include large {
       @apply col-span-8 p-4;
@@ -33,8 +46,8 @@
     }
 
     &--item {
-      @apply grid-cols-8 relative w-full h-[120px] rounded-[12px] py-1;
-      @apply border-1 border-[var(--darkgray)]/15;
+      @apply relative grid-cols-8 w-full h-[120px] rounded-[12px] py-1;
+      @apply border-1 border-[var(--darkgray)]/15 will-change-transform;
 
       @include large {
         @apply h-1/4;
