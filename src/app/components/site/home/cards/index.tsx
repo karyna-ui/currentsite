@@ -3,6 +3,7 @@ import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
+import { GLImage } from "@/app/components/three/image";
 import useBreakpoints from "@/hooks/useBreakpoints";
 import { Blok } from "@/libs/types/const";
 import gsap, { ScrollTrigger } from "gsap/all";
@@ -121,6 +122,16 @@ export function HomeCards({ blok }: HomeCardsProps) {
 
   return (
     <section ref={sectionRef} className="home-cards-section">
+      <div className="home-cards-section__background" />
+      <GLImage
+        options={{
+          texture: "/textures/gpu-outlined.webp",
+          heatMap: "/textures/gpu-heatmap.webp",
+          contain: false,
+          dynamic: true,
+          radius: 0.75,
+        }}
+      />
       <div className="layout-block">
         <Squares top bottom />
         <div className="home-cards__title">
