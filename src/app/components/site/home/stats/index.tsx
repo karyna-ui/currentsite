@@ -42,7 +42,7 @@ export function HomeStats({ blok }: HomeStatsProps) {
           {blok.cards.map((card: Blok, i: number) => (
             <ContentReveal trigger key={i}>
               <div
-                data-gsap={JSON.stringify({ x: "50%", y: 0 })}
+                data-gsap={JSON.stringify({ x: 0, y: "30%" })}
                 className="home-stats__list--item layout-grid-inner"
               >
                 <div className="home-stats__list--item--content">
