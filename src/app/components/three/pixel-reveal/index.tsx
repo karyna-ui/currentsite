@@ -44,6 +44,10 @@ export function GLPixelReveal({ options, debug }: GLPixelRevealProps) {
     imageShader.uniforms.u_texture.value = loader.load(options.texture);
     imageShader.uniforms.u_contain.value = options.contain;
 
+    imageShader.uniforms.u_glitchInterval.value = 1;
+    imageShader.uniforms.u_glitchFrequency.value = 2;
+    imageShader.uniforms.u_bands.value = 8.0;
+
     imageShader.uniforms.u_size.value =
       dom.current.clientWidth / dom.current.clientHeight;
 
