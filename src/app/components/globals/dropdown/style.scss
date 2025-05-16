@@ -1,0 +1,95 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+
+.dropdown {
+  position: relative;
+  z-index: 5;
+  --transition-duration: 500ms;
+  --transition-easing: ease-out;
+  transition: width 0.5s ease-out, height 0.5s ease-out;
+  border-radius: 6px;
+  border: 1px solid rgba(238, 238, 238, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: auto;
+  height: 40px;
+  overflow: clip;
+  background-color: #1A1A1A;
+  @include p-n;
+
+  &:where([data-theme="light"] *) {
+    border-color: rgba(26, 26, 26, 0.15);
+    background-color: #EEE;
+  }
+
+  .toggle {
+    position: relative;
+    z-index: 2;
+    padding: 10px 12px 10px 16px;
+    color: var(--theme-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    justify-content: space-between;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      transition: transform var(--transition-duration) var(--transition-easing);
+      path {
+        fill: var(--color-gray);
+      }
+    }
+
+    @include mobile {
+      gap: 4px;
+
+      svg {
+        width: 8px;
+        height: 8px;
+      }
+    }
+  }
+
+  .options {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: min-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    background: var(--theme-grey-light);
+    padding: 0 16px 12px;
+    border-radius: desktop-vw(16px);
+    pointer-events: none;
+    transition: height 0.5s ease-out;
+    height: auto;
+    max-height: 160px;
+    overflow: clip;
+
+    @include mobile {
+      width: 101px;
+      gap: 6px;
+      border-radius: 16px;
+    }
+  }
+
+  &.open {
+    height: 200px;
+
+    .options {
+      pointer-events: all;
+      overflow-y: scroll;
+    }
+
+    .toggle {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}

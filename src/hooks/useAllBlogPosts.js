@@ -18,15 +18,19 @@ const fetchBlogPostsByPage = async (page) => {
 export default function useAllBlogPosts(page = 1) {
   const [stories, setStories] = useState([])
 
-  useEffect(async () => {
-    const stories = await fetchBlogPostsByPage(page)
-    if (stories.length < PER_PAGE) {
-      setStories(stories)
-      return
+  useEffect(() => {
+    const fn = async () => {
+      const stories = await fetchBlogPostsByPage(page)
+      if (stories.length < PER_PAGE) {
+        setStories(stories)
+        return
+      }
+  
+      const moreStories = await fetchAllBlogPosts(page + 1)
+      setStories([...stories, ...moreStories])
     }
 
-    const moreStories = await fetchAllBlogPosts(page + 1)
-    return setStories([...stories, ...moreStories])
+    fn()
   }, [])
 
   return stories

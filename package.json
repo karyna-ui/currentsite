@@ -12,6 +12,7 @@
     "@react-three/fiber": "^9.1.2",
     "@storyblok/react": "^4.6.0",
     "@studio-freight/hamo": "^0.6.33",
+    "@types/lodash": "^4.17.16",
     "@types/three": "^0.176.0",
     "@uidotdev/usehooks": "^2.4.1",
     "clsx": "^2.1.1",

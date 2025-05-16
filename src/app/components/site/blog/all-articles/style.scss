@@ -1,26 +1,45 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 
 .allArticles {
   margin-top: 140px;
+  padding-top: 64px;
 
   @include mobile {
     margin-top: 92px;
   }
 
   .filterBar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
+    align-items: flex-start;
     gap: 4px;
     margin-bottom: 24px;
+    padding-left: 24px;
 
-    > span {
-      background: var(--theme-grey-light);
-      padding: 0.462em 0.615em 0.538em 0.615em;
-      border-radius: 100px;
+    .filter-label {
+      background-color: #1A1A1A;
+      border: 1px solid rgba(238, 238, 238, 0.15);
+      padding: 10px 12px 10px 16px;
+      color: var(--theme-primary);
+      border-radius: 6px;
+      height: 40px;
+
+      @include p-n;
+
+      &:where([data-theme="light"] *) {
+        border-color: rgba(26, 26, 26, 0.15);
+        background-color: #EEE;
+      }
     }
 
     @include mobile {
       gap: 4px;
       margin-bottom: 24px;
+      padding-left: 16px;
     }
   }
 
@@ -38,7 +57,7 @@
       row-gap: 24px;
 
       > * {
-        grid-column: span 2;
+        grid-column: span 4;
       }
     }
   }
