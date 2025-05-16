@@ -3,6 +3,7 @@
 import useStoryblokStory from "@/hooks/useStoryblokStory"
 import { useParams } from "next/navigation";
 import { ArticleHeader } from "@/app/components/site/blog/article-header";
+import { ArticleBody } from "@/app/components/site/blog/article-body";
 
 export default function Article() {
   const params = useParams()
@@ -40,6 +41,7 @@ export default function Article() {
   return (
     <main>
       <ArticleHeader article={content}/>
+      <ArticleBody article={content}/>
     </main>
   )
 }

@@ -31,7 +31,7 @@ export function Features({ blok }: { blok: Blok }) {
       <div className="home-features__content">
         <div className="layout-grid">
           <LetterReveal trigger>
-            <div>{blok?.text && <StoryblokRichText content={blok.text} />}</div>
+            <div>{blok?.text && <StoryblokRichText blok={blok.text} />}</div>
           </LetterReveal>
         </div>
       </div>

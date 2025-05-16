@@ -21,7 +21,7 @@ export default function Investors({ blok } : InvestorsProps) {
           <p className="t-h2">
             <LetterReveal trigger>
               <span>
-                <StoryblokRichText content={blok.title}/>
+                <StoryblokRichText blok={blok.title}/>
               </span>
             </LetterReveal>
           </p>

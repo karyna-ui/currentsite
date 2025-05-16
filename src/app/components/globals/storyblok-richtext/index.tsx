@@ -4,7 +4,7 @@ import Image from "next/image";
 import React, { type JSX } from "react";
 
 interface Props {
-  content: any;
+  blok: any;
   className?: string;
 }
 
@@ -76,15 +76,15 @@ const renderNode = (node: any, index: number): React.ReactNode => {
   }
 };
 
-const SafeRichTextRenderer: React.FC<Props> = ({ content }) => {
-  // if (!content?.content) return null;
-  if (!content) return null;
+const SafeRichTextRenderer: React.FC<Props> = ({ blok }) => {
+  // if (!blok?.blok) return null;
+  if (!blok) return null;
 
   return (
     <>
-      {typeof content === "string"
-        ? content
-        : content.content.map((node: any, index: number) =>
+      {typeof blok === "string"
+        ? blok
+        : blok.content.map((node: any, index: number) =>
             renderNode(node, index)
           )}
     </>

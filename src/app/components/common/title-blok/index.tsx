@@ -31,7 +31,7 @@ export function TitleBlok({
       <span className={small ? "t-h3" : "t-h2"}>
         <LetterReveal trigger>
           <span>
-            <StoryblokRichText content={title} />
+            <StoryblokRichText blok={title} />
           </span>
         </LetterReveal>
       </span>

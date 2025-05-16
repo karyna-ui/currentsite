@@ -1,0 +1,57 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+
+.article-body {
+  .socialLinks {
+    grid-column: 1 / span 2;
+    position: relative;
+
+    .sticky {
+      position: sticky;
+      top: 94px;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+
+      > * {
+        // @include link-hover;
+      }
+    }
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  .body {
+    grid-column: 5 / span 8;
+    display: flex;
+    flex-direction: column;
+
+    > :first-child {
+      margin-top: 0;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    @include mobile {
+      grid-column: 1/-1;
+    }
+
+    p {
+      margin: 24px 0;
+    }
+
+    a, p {
+      @include p-n;
+    }
+
+    strong {
+      color: inherit;
+      @include p-n;
+    }
+  }
+}
