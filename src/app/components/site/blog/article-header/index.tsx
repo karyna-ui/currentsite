@@ -1,16 +1,18 @@
 import "./style.scss"
 
 import StoryblokMedia from "@/app/components/globals/storyblok-media"
-// import { Link } from 'app/(components)/link'
-// import { ChevronSVG } from 'app/(components)/svg/chevron'
-// import { MapComponents } from 'libs/storyblok/map'
 import { A } from "@/app/components/globals/a-div"
 import cn from 'clsx'
 import { format } from 'fecha'
 import { useMemo } from 'react'
 import { Label } from "@/app/components/globals/label"
+import { Blok } from "@/libs/types/const"
 
-export function ArticleHeader({ article }) {
+type ArticleHeaderProps = {
+  article: Blok
+}
+
+export function ArticleHeader({ article }: ArticleHeaderProps) {
   const formattedDate = useMemo(() => {
     if (!article?.date) return
     const d = new Date(article.date)
@@ -39,7 +41,6 @@ export function ArticleHeader({ article }) {
         </div>
 
         <StoryblokMedia blok={article.thumbnail[0]} />
-        {/* <MapComponents className="teaser" bloks={article.thumbnail} /> */}
       </div>
     </section>
   )
