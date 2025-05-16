@@ -84,4 +84,13 @@ main.page-home {
       }
     }
   }
+
+  .spacer {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.1;
+    @include h1;
+  }
 }

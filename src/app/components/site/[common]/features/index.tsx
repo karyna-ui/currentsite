@@ -40,6 +40,9 @@ export function Features({ blok }: { blok: Blok }) {
           <IconLink blok={item} key={item._uid} delay={i * 1} />
         ))}
       </div>
+      <div className="spacer">
+        SPACER JUST FOR AARON
+      </div>
     </section>
   );
 }
