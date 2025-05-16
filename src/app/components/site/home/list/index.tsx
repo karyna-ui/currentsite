@@ -150,6 +150,7 @@ export function HomeList({ blok }: HomeListProps) {
           </div>
           */}
         </div>
+
         <div ref={wrapperRef} className="home-list">
           <div className="layout-grid">
             <div className="home-list__content layout-grid">

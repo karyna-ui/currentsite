@@ -81,9 +81,15 @@ export function GLPixelReveal({ options, debug }: GLPixelRevealProps) {
         const visibleHeight = Math.max(0, visibleBottom - visibleTop);
 
         const progress = visibleHeight / (rect.height + 2 * padding);
-        imageShader.uniforms.u_progress.value = progress;
 
-        console.log(progress);
+        // Determine if element is disappearing from top or bottom
+        const isDisappearingFromTop =
+          rect.bottom < windowHeight && rect.top < 0;
+
+        const isDown = isDisappearingFromTop ? 1 : -1;
+
+        imageShader.uniforms.u_progress.value = progress;
+        imageShader.uniforms.u_direction.value = isDown;
       }
     };
 

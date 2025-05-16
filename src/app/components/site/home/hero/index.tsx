@@ -4,7 +4,7 @@ import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { Link } from "@/app/components/globals/link";
 import { GLBackground } from "@/app/components/three/background";
-import { GLImage } from "@/app/components/three/image";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import { ButtonType } from "@/libs/types/const";
@@ -37,13 +37,13 @@ export function HomeHero({ blok }: HomeHeroProps) {
     <section className="home-hero">
       <GLBackground />
 
-      <GLImage
+      <GLPixelReveal
         options={{
           texture: "/textures/placeholder.webp",
-          heatMap: "/textures/placeholder-heat.webp",
+          //heatMap: "/textures/placeholder-heat.webp",
           contain: true,
-          dynamic: true,
-          radius: 0.5,
+          //dynamic: true,
+          //radius: 0.5,
         }}
       />
 

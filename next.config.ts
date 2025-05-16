@@ -7,7 +7,20 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV !== "development",
   },
   images: {
-    domains: ["a-us.storyblok.com", "a2-us.storyblok.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "a-us.storyblok.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "a2-us.storyblok.com",
+        port: "",
+        pathname: "/**",
+      },
+    ],
   },
   turbopack: {
     rules: {

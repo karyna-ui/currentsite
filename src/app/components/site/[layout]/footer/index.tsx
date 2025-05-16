@@ -1,20 +1,44 @@
-"use client"
+"use client";
 import { A } from "@/app/components/globals/a-div";
 import { Label } from "@/app/components/globals/label";
 import { Marquee } from "@/app/components/globals/marquee";
 import { Logo } from "@/app/components/globals/svg/logo";
-import "./style.scss";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { Blok } from "@/libs/types/const";
-import { resolveLink } from '@/utils/resolveLink'
+import { resolveLink } from "@/utils/resolveLink";
+import gsap from "gsap/all";
+import { useEffect, useRef } from "react";
+import "./style.scss";
 
 export function Footer() {
-
   const { story } = useStoryblokStory({
     slug: "config-new",
   });
 
-  const { pages, resources, socials, legal } = story?.content ?? {}
+  const items = useRef<HTMLElement[]>([]);
+  const { pages, resources, socials, legal } = story?.content ?? {};
+
+  items.current = [];
+
+  useEffect(() => {
+    const elements = items.current.filter(Boolean);
+    if (elements.length > 0) {
+      console.log(elements);
+      gsap.set(elements, { y: "100%" });
+      gsap.to(elements, {
+        y: 0,
+        duration: 0.5,
+        eass: "power1.inOut",
+        stagger: 0.05,
+        scrollTrigger: {
+          trigger: elements[0],
+          start: "top 90%",
+          scrub: false,
+        },
+      });
+    }
+    return () => {};
+  }, [story]);
 
   return (
     <footer className="footer">
@@ -27,7 +51,12 @@ export function Footer() {
           <ul className="footer--item__list">
             {socials?.map((social: Blok, i: number) => (
               <li key={i}>
-                <A href={resolveLink(social.url)}>
+                <A
+                  ref={(el) => {
+                    if (el) items.current.push(el);
+                  }}
+                  href={resolveLink(social.url)}
+                >
                   <span>{social.text}</span>
                 </A>
               </li>
@@ -39,7 +68,12 @@ export function Footer() {
           <ul className="footer--item__list">
             {pages?.map((item: Blok, i: number) => (
               <li key={i}>
-                <A href={resolveLink(item.url)}>
+                <A
+                  ref={(el) => {
+                    if (el) items.current.push(el);
+                  }}
+                  href={resolveLink(item.url)}
+                >
                   <span>{item.text}</span>
                 </A>
               </li>
@@ -51,7 +85,12 @@ export function Footer() {
           <ul className="footer--item__list">
             {resources?.map((resource: Blok, i: number) => (
               <li key={i}>
-                <A href={resolveLink(resource.url)}>
+                <A
+                  ref={(el) => {
+                    if (el) items.current.push(el);
+                  }}
+                  href={resolveLink(resource.url)}
+                >
                   <span>{resource.text}</span>
                 </A>
               </li>
@@ -76,7 +115,13 @@ export function Footer() {
       <div className="layout-grid my-4">
         <div className="footer--links">
           {legal?.map((item: Blok, i: number) => (
-            <A href={resolveLink(item.url)} key={i}>
+            <A
+              ref={(el) => {
+                if (el) items.current.push(el);
+              }}
+              href={resolveLink(item.url)}
+              key={i}
+            >
               <label>{item.text}</label>
             </A>
           ))}

@@ -29,7 +29,6 @@ export function HomeCards({ blok }: HomeCardsProps) {
   const { width } = useWindowSize();
   const [counter, setCounter] = useState(1);
 
-  console.log("cards", blok);
   useEffect(() => {
     const cards = cardsRef.current.slice(0);
 

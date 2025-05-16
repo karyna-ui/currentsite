@@ -11,6 +11,7 @@ uniform float u_id;
 uniform float u_radius;
 uniform bool u_contain;
 uniform float u_progress;
+uniform float u_direction;
 
 varying vec2 v_uv;
 
@@ -133,7 +134,7 @@ void main() {
     vec2 snappedUV = pixelCoord * pixelSize + pixelSize * 0.5;
 
     // Compute row-based progress + chaos
-    float baseY = 1.0 - (pixelCoord.y / blocksY); // 0 at top → 1 at bottom
+    float baseY = u_direction == -1.0 ? 1.0 - (pixelCoord.y / blocksY) : pixelCoord.y / blocksY;
     float chaos = random(pixelCoord) * 0.1;       // Up to 10% delay jitter
     float revealThreshold = baseY + chaos;
 

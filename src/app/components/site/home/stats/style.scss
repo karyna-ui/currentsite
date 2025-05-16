@@ -35,6 +35,10 @@ main.page-home {
 
     &__content {
       @apply flex flex-col gap-2;
+
+      .h1 {
+        @apply text-[var(--lightgray)];
+      }
     }
   }
 
@@ -70,10 +74,10 @@ main.page-home {
       }
 
       &--image {
-        @apply relative flex items-center justify-end col-start-7 col-span-2 overflow-hidden;
+        @apply relative flex items-center justify-end col-start-7 col-span-2;
 
         > div {
-          @apply relative h-full aspect-square rounded-[8px] mr-1 bg-black overflow-hidden;
+          @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;
 
           img {
             @apply relative top-0 left-0 w-full h-full object-cover object-center;

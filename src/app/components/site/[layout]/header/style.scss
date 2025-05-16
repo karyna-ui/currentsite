@@ -120,6 +120,10 @@
   &__nav {
     @apply fixed flex flex-col items-center gap-1 top-0 right-0 w-full h-full pointer-events-none;
 
+    &__overlay {
+      @apply fixed top-0 left-0 w-full h-full;
+    }
+
     &.active {
       pointer-events: auto;
     }

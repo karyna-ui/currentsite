@@ -33,12 +33,14 @@
 
   .gl-image {
     @apply relative w-full aspect-square h-auto flex justify-end;
-    z-index: 20;
+    @apply -mt-[15vw] -right-[20vw];
 
     @include desktop {
-      @apply absolute -bottom-[4vw] -right-[5vw] w-[30vw] aspect-square;
+      @apply absolute -bottom-[4vw] -right-[10vw] w-[40vw] aspect-square;
+      @apply mt-0;
     }
 
+    /*
     img {
       @apply relative -mt-[15vw] w-[50vw] h-auto;
 
@@ -46,6 +48,7 @@
         @apply w-full h-fit object-contain mt-0;
       }
     }
+    */
   }
 }
 
@@ -70,10 +73,14 @@
     }
 
     .feature {
-      @apply relative col-span-full translate-y-0;
+      @apply relative col-span-full translate-y-0 -mt-[15vw];
 
       @include mobile {
         @apply border-t-0;
+      }
+
+      @include desktop {
+        @apply mt-0;
       }
 
       @include desktop {

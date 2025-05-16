@@ -34,10 +34,14 @@
         @apply flex flex-col h-full gap-1;
       }
 
+      li {
+        @apply relative overflow-hidden;
+      }
+
       a,
       .a-div {
         font-family: var(--font-kh);
-        @apply flex items-center gap-[4px] relative text-[16px] whitespace-nowrap;
+        @apply relative  flex items-center gap-[4px] text-[16px] whitespace-nowrap;
 
         &::after {
           content: ".";
@@ -55,9 +59,13 @@
             flex: 0 0 5px;
           }
 
-          > span {
+          span {
             @apply relative;
             color: var(--purple) !important;
+
+            .char {
+              color: var(--purple) !important;
+            }
           }
         }
 

@@ -34,12 +34,13 @@ main.page-home {
 
       &__content {
         &--image {
-          @apply relative col-span-3 aspect-[9/16] bg-black rounded-[6px] overflow-hidden;
+          @apply relative col-span-3 aspect-[9/16] rounded-[6px] overflow-hidden;
 
           @include large {
             @apply col-span-6;
           }
 
+          .gl-image,
           img {
             @apply absolute top-0 left-0 w-full h-full object-cover object-center;
             width: 100% !important;

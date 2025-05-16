@@ -62,6 +62,7 @@ const threeStore: ThreeStoreType = {
       u_strength: { value: 0 },
       u_velocity: { value: 0 },
       u_rands: { value: new Vector4(0, 0, 0, 0) },
+      u_direction: { value: 1 },
       u_progress: { value: 0 },
       u_id: { value: 0 },
     },

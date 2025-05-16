@@ -123,6 +123,7 @@ export function Header() {
             <Menu callback={onMenuClick} active={isMenuOpen} />
           </div>
           <nav className={clsx("header__nav", { active: isMenuOpen })}>
+            <div className="header__nav__overlay" onClick={onMenuClick} />
             <div className="menu">
               <Button
                 ref={(el) => {

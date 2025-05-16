@@ -105,7 +105,13 @@
 
 .feature {
   @apply relative grid-cols-14 w-full h-auto;
-  @apply pt-2 bg-[var(--lightgray)] border-t-1 border-b-1 border-[var(--darkgray)]/15;
+  @apply pt-2  border-t-1 border-b-1 border-[var(--darkgray)]/15;
+  //@apply bg-[var(--lightgray)];
+
+  &:where([data-theme="dark"] *) {
+    @apply border-[var(--lightgray)]/15;
+    // @apply bg-[var(--darkgray)];
+  }
 
   &[data-feature="true"] {
     @apply pt-0 rounded-[12px] border-1 border-[var(--darkgray)]/15;
@@ -113,10 +119,6 @@
 
   @include desktop {
     @apply pt-0 aspect-[16/6];
-  }
-
-  &:where([data-theme="dark"] *) {
-    @apply border-[var(--lightgray)]/15 bg-[var(--darkgray)];
   }
 
   &__index {

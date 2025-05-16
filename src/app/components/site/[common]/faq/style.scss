@@ -58,6 +58,7 @@
           a,
           .a-div {
             @apply relative block backdrop-blur-md;
+            @apply text-[var(--lightgray)];
           }
 
           span {
