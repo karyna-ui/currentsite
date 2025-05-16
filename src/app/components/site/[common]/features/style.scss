@@ -14,7 +14,7 @@ main.page-home {
 
 .home-features {
   @apply relative mt-[var(--spacer-min)];
-  margin-bottom: 90px;
+  padding-bottom: 90px;
 
   &__marquee {
     @apply relative flex flex-col gap-2;
