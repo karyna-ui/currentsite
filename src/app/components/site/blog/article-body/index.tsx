@@ -35,7 +35,7 @@ type ArticleBodyProps = {
   recircData?: Blok[]
 }
 
-export function ArticleBody({ article, recircData }: ArticleBodyProps) {
+export function ArticleBody({ article }: ArticleBodyProps) {
   const socialLinks = useMemo(() => {
     return article.social_links?.content?.social_links || []
   }, [article])
