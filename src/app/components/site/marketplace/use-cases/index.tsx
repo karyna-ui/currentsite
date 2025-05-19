@@ -4,31 +4,30 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { IconCard } from "@/app/components/common/icon-card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import Image from "next/image";
-import "./style.scss";
 import { Blok } from "@/libs/types/const";
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import "./style.scss";
 
 type UseCasesProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
 export default function UseCases({ blok }: UseCasesProps) {
+  const { quotes } = blok ?? {};
 
-  const { quotes } = blok ?? {}
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const [currentIndex, setCurrentIndex] = useState(0)
+  useEffect(() => {
+    console.log(currentIndex);
+  }, [currentIndex]);
 
   return (
     <section className="marketplace-use-cases">
       <div className="layout-grid">
         <Squares top />
         <div className="marketplace-use-cases__title">
-          <TitleBlok
-            small
-            eyebrow={blok.eyebrow}
-            title={blok.title}
-          />
+          <TitleBlok small eyebrow={blok.eyebrow} title={blok.title} />
         </div>
         <div className="marketplace-use-cases__wrapper layout-grid-inner">
           <ul className="list">
@@ -42,18 +41,16 @@ export default function UseCases({ blok }: UseCasesProps) {
               </li>
             ))}
           </ul>
-          <div className="quote">
+          <div className="quote" key={currentIndex}>
             <p className="display color-gray">“</p>
             <p className="p-l">
-              <LetterReveal trigger>
-                <span>
-                  {quotes[currentIndex].quote}
-                </span>
+              <LetterReveal>
+                <span>{quotes[currentIndex].quote}</span>
               </LetterReveal>
             </p>
 
             <div className="quote__author">
-              <ContentReveal trigger>
+              <ContentReveal ì>
                 <div className="quote__author--image border-gray">
                   <Image
                     src={quotes[currentIndex].image[0].image.filename}
@@ -65,12 +62,12 @@ export default function UseCases({ blok }: UseCasesProps) {
               </ContentReveal>
               <div className="quote__author--name">
                 <p className="p-m">
-                  <LetterReveal trigger>
+                  <LetterReveal>
                     <span>{quotes[currentIndex].name}</span>
                   </LetterReveal>
                 </p>
                 <p className="p-s color-gray">
-                  <LetterReveal trigger>
+                  <LetterReveal>
                     <span>{quotes[currentIndex].role}</span>
                   </LetterReveal>
                 </p>
