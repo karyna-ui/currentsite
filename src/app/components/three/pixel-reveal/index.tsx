@@ -11,12 +11,12 @@ import "./style.scss";
 interface GLPixelRevealOptions {
   texture: string;
   contain?: boolean;
-  className?: string;
 }
 
 interface GLPixelRevealProps {
   options: GLPixelRevealOptions;
   debug?: boolean;
+  className?: string;
 }
 
 export function GLPixelReveal({

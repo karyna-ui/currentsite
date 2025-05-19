@@ -4,11 +4,10 @@ import { Button } from "@/app/components/globals/button";
 import { GLBackground } from "@/app/components/three/background";
 import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
-import { ButtonType } from "@/libs/types/const";
+import { Blok, ButtonType } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useRef } from "react";
 import "./style.scss";
-import { Blok } from "@/libs/types/const";
 
 interface InferenceHeroProps {
   blok: Blok;
@@ -87,8 +86,14 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
             </div>
           </div>
         </div>
+        <GLPixelReveal
+          className="gl-image--right"
+          options={{
+            texture: "/textures/placeholder.webp",
+            contain: true,
+          }}
+        />
       </div>
-      <div className="gl-image gl-image--right" />
     </section>
   );
 }

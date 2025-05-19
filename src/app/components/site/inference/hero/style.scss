@@ -6,61 +6,51 @@
 
   &__wrapper {
     @apply relative -mt-[30vw];
-    place-items: center;
 
     @include desktop {
-      @apply mt-0 pb-[var(--spacer-small)];
+      @apply mt-0  py-[var(--spacer-small)];
     }
   }
 
   &__title {
     @apply col-span-full;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 
     span {
-      text-align: center;
-
+      @apply col-span-full;
       &:nth-child(1) {
-        z-index: 20;
+        @include desktop {
+          @apply col-start-4;
+        }
       }
 
       &:nth-child(2) {
-        @apply text-center;
-        z-index: 20;
-
         @include desktop {
-          @apply text-left;
+          @apply col-start-5;
         }
       }
 
       &:nth-child(3) {
-        @apply text-right;
-
+        @apply col-start-3;
         @include desktop {
-          @apply text-left;
-          mask-image: linear-gradient(to right, black, transparent 100%);
+          @apply col-start-5;
         }
       }
     }
   }
 
   &__content {
-    @apply relative mt-[24px] pb-[var(--spacer-small)];
+    @apply relative mt-3 pb-[var(--spacer-small)];
+    @apply col-span-full;
 
     @include desktop {
-      @apply max-w-[420px];
-      grid-column: 6 / span 4;
+      @apply col-span-5 col-start-7;
     }
 
     > div {
-      @apply flex flex-col gap-[24px];
-      align-items: center;
+      @apply flex flex-col items-center gap-[24px];
 
       p {
-        @apply text-[var(--darkgray-65)];
-        text-align: center;
+        @apply text-[var(--darkgray-65)] text-center text-balance;
 
         &:where([data-theme="dark"] *) {
           @apply text-[var(--color-gray)];
@@ -69,63 +59,23 @@
     }
   }
 
-  &__arrows {
-    @apply hidden;
-
-    @include desktop {
-      @apply col-start-16 block col-span-1;
-      @apply text-[62px] font-bold;
-
-      span {
-        @apply relative block scale-y-[-1];
-      }
-    }
-  }
-
-  .left-image {
-    width: 657px;
-    position: absolute;
-    top: -72px;
-    left: -83px;
-
-    @include mobile {
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 250px;
-    }
-  }
-
-  .right-image {
-    position: absolute;
-    top: 363px;
-    right: -80px;
-    width: 567px;
-    aspect-ratio: 1/1;
-
-    @include mobile {
-      width: 242px;
-      right: -20px;
-      bottom: 0;
-      top: unset;
-    }
-  }
-
   .gl-image {
     @apply relative w-full aspect-square;
-    @apply border-2 border-[red];
+    @apply -translate-y-[52px];
 
     &--left {
       @include desktop {
         @apply absolute w-[45vw] top-0 left-0;
-        @apply -translate-x-[5vw] -translate-y-[20%];
+        @apply -translate-x-[5vw];
+        @apply -translate-y-[62px];
       }
     }
 
     &--right {
+      @apply col-span-full;
       @include desktop {
         @apply absolute w-[35vw] bottom-0 right-0;
-        @apply translate-x-[2vw] translate-y-[20%];
+        @apply translate-x-[2vw];
       }
     }
   }

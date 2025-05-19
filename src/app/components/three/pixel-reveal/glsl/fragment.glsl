@@ -125,7 +125,7 @@ void main() {
     float rawStep = mix(64.0, 8.0, u_progress);
 
     // Snap to nearest lower multiple of 4
-    float stepSize = floor(rawStep / 4.0) * 4.0;
+    float stepSize = floor(rawStep / 1.0) * 1.0;
 
     float blockCount = u_resolution.y / stepSize;
     vec2 pixelSize = vec2(u_resolution.y / u_resolution.x, 1.0) / blockCount;
