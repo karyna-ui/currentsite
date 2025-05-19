@@ -7,6 +7,7 @@ import { useLenis } from "@/libs/lenis";
 import { Blok, ButtonType } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useRef } from "react";
+import { Link } from "@/app/components/globals/link";
 import "./style.scss";
 
 interface InferenceHeroProps {
@@ -51,9 +52,9 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
           ref={titleRef}
           className="display inference-hero__title layout-grid-inner"
         >
-          <span>State-</span>
-          <span>of-the-art</span>
-          <span>ai models</span>
+          {blok.title_lines.map((item: Blok, i: number) => (
+            <span key={i}>{item.text}</span>
+          ))}
         </h1>
         <div className="inference-hero__content">
           <div>
@@ -61,10 +62,7 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
               Start in minutes with low-latency, pay-as-you-go serverless
               inference.
             </p>
-            <div className="flex gap-4 items-center">
-              <Button label="Get Started" type={ButtonType.PURPLE} />
-              <Button label="Run Inference" type={ButtonType.SECONDARY} />
-              {/*
+            <div className="flex gap-4 items-center">            
               {blok.buttons?.map((item: Blok, index: number) => {
                 if (item.type === "link") {
                   return (
@@ -82,14 +80,14 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
                   />
                 );
               })}
-            */}
+           
             </div>
           </div>
         </div>
         <GLPixelReveal
           className="gl-image--right"
           options={{
-            texture: "/textures/placeholder.webp",
+            texture: blok.image_right.filename,
             contain: true,
           }}
         />
