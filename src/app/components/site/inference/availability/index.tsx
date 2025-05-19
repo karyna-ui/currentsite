@@ -1,16 +1,20 @@
 import { TitleBlok } from "@/app/components/common/title-blok";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-export default function InferenceAvailability() {
+type InferenceAvailabilityProps = {
+  blok: Blok
+}
+
+export default function InferenceAvailability({ blok }: InferenceAvailabilityProps) {
   return (
     <section className="inference-availability layout-grid">
       <div className="inference-availability__wrapper layout-grid-inner">
         <TitleBlok
-          eyebrow="Availability"
-          title={{
-            content: [{ type: "text", text: "Where Inference Happens" }],
-          }}
+          eyebrow={blok.eyebrow}
+          title={blok.title}
+          buttons={blok.buttons}
         />
         <div className="logo-grid">
           <div>
@@ -21,7 +25,7 @@ export default function InferenceAvailability() {
                 aspectRatio: "16/9",
               }}
             >
-              <VectorGraphic svg="/images/svgs/investors/ch1.svg" />
+              <VectorGraphic svg={blok.logos[0]?.filename} />
             </div>
             <div
               className="logo-grid--item bg-gray"
@@ -29,7 +33,7 @@ export default function InferenceAvailability() {
                 aspectRatio: "1/1",
               }}
             >
-              <VectorGraphic svg="/images/svgs/investors/bankless.svg" />
+              <VectorGraphic svg={blok.logos[1]?.filename} />
             </div>
           </div>
           <div>
@@ -40,7 +44,7 @@ export default function InferenceAvailability() {
                 aspectRatio: "1/.5",
               }}
             >
-              <VectorGraphic svg="/images/svgs/investors/lightspeed.svg" />
+              <VectorGraphic svg={blok.logos[2]?.filename} />
             </div>
             <div
               className="logo-grid--item bg-gray"
@@ -48,7 +52,7 @@ export default function InferenceAvailability() {
                 aspectRatio: "3/2",
               }}
             >
-              <VectorGraphic svg="/images/svgs/investors/samsung-next.svg" />
+              <VectorGraphic svg={blok.logos[3]?.filename} />
             </div>
           </div>
         </div>
