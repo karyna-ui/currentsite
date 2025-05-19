@@ -10,12 +10,14 @@
     @apply -translate-x-1/2 -translate-y-1/2 overflow-x-auto;
     @apply max-w-[100vw];
 
-    @include large {
+    @include desktop {
       @apply justify-center;
     }
 
-    .button {
-      @apply border;
+    > .a-div {
+      .button {
+        @apply border;
+      }
     }
   }
 
@@ -27,7 +29,7 @@
       @apply bg-black;
     }
 
-    @include large {
+    @include desktop {
       @apply col-span-14 col-start-2;
       @apply grid-cols-14;
     }
@@ -49,32 +51,33 @@
     @apply w-full col-span-full;
     @apply border-t;
 
-    @include large {
+    @include desktop {
       @apply grid-cols-14;
     }
 
     .type {
       @apply col-span-full p-2;
 
-      @include large {
+      @include desktop {
         @apply p-4 col-span-5;
       }
     }
 
-    .content {
+    .inner {
       @apply col-span-full pb-[var(--spacer-small)] border-t;
 
-      @include large {
+      @include desktop {
         @apply col-span-9 border-l border-t-[none];
       }
     }
   }
 
+  .pricing,
   .calculator {
     &__header {
       @apply flex flex-col gap-1 p-2 border-b;
 
-      @include large {
+      @include desktop {
         @apply p-4;
       }
 
@@ -89,19 +92,52 @@
       &__form {
         @apply w-full p-2;
 
-        @include large {
+        @include desktop {
           @apply grid-cols-9 p-4;
         }
 
         > div {
-          @apply col-span-4 my-1;
+          @apply col-span-full my-1;
 
-          @include large {
+          &.full {
+            @include desktop {
+              @apply col-span-8;
+            }
+          }
+
+          @include desktop {
+            @apply col-span-4;
+          }
+        }
+
+        .form-price {
+          @apply relative p-3 flex items-center justify-between gap-2;
+          @apply rounded-b-[16px] border;
+
+          &--gradient {
+            @apply absolute top-0 left-0 w-full h-[2px];
+
+            background: linear-gradient(
+              90deg,
+              #35de9c 0%,
+              #5527de 16.67%,
+              #ed3234 33.33%,
+              #e7b044 50%,
+              #fff727 66.67%,
+              #ffffff 83.33%,
+              #35de9c 100%
+            );
+            background-size: 200% 100%;
+            animation: gradient 20s linear infinite;
           }
         }
 
         .form-input {
           @apply flex flex-col gap-1;
+
+          &.actions {
+            @apply flex-col justify-center items-center;
+          }
 
           input {
             @apply w-full appearance-none rounded-[8px] focus:outline-none;
@@ -110,6 +146,37 @@
           }
         }
       }
+    }
+  }
+
+  .pricing {
+    &__header {
+      @apply col-span-full gap-1 border-b;
+      @apply grid grid-cols-8;
+      display: grid !important;
+
+      @include desktop {
+        @apply grid-cols-9;
+      }
+    }
+
+    label {
+      @apply col-span-4;
+    }
+
+    &__body {
+      @apply px-4;
+      &__grid {
+        @apply h-[40px] grid col-span-full items-center border-b-1;
+
+        @include desktop {
+          @apply grid-cols-9;
+        }
+      }
+    }
+
+    .grid-item {
+      @apply col-span-4;
     }
   }
 }

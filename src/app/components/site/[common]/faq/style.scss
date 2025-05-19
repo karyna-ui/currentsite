@@ -5,7 +5,7 @@
   @apply relative;
 
   &__media {
-    @apply relative flex flex-col items-center justify-between overflow-hidden;
+    @apply relative flex flex-col items-center justify-between overflow-hidden  p-2;
     @apply col-span-full w-full aspect-[3/4] rounded-[12px] bg-white;
 
     img {
@@ -13,7 +13,7 @@
     }
 
     &:where([data-theme="dark"] *) {
-      @apply bg-[var(--black)] p-2;
+      @apply bg-[var(--black)];
     }
 
     @include desktop {
