@@ -1,0 +1,85 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.inference-hero {
+  @apply relative mt-0;
+
+  > .layout-grid {
+    @apply relative pt-[var(--spacing-16)];
+  }
+
+  &__wrapper {
+    // @apply relative -mt-[30vw];
+
+    @include large {
+      @apply mt-0;
+    }
+  }
+
+  &__title {
+    @apply col-span-full;
+
+    span {
+      @apply w-full whitespace-nowrap col-span-full;
+
+      &:nth-child(1) {
+        @include large {
+          @apply col-start-4;
+        }
+      }
+
+      &:nth-child(2) {
+        @include large {
+          @apply col-start-5;
+        }
+      }
+
+      &:nth-child(3) {
+        @apply col-start-3;
+        @include large {
+          @apply col-start-5;
+        }
+      }
+    }
+  }
+
+  &__content {
+    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+
+    @include large {
+      @apply col-span-6 max-w-[420px] col-start-6;
+      @apply text-center;
+    }
+
+    > div {
+      @apply flex flex-col justify-center items-center gap-[24px];
+
+      p {
+        @apply text-[var(--darkgray-65)] text-center text-balance;
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
+      }
+    }
+  }
+
+  .gl-image {
+    @apply relative w-full aspect-square;
+    @apply border-2 border-[red];
+
+    &--left {
+      @include large {
+        @apply absolute left-0 top-0 w-[35vw];
+        @apply translate-x-[-5vw] translate-y-[-30%];
+      }
+    }
+
+    &--right {
+      @include large {
+        @apply absolute right-0 bottom-0 w-[35vw];
+        @apply translate-x-[5vw] translate-y-[10%];
+      }
+    }
+  }
+}

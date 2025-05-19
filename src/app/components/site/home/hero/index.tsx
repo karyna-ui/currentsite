@@ -47,23 +47,6 @@ export function HomeHero({ blok }: HomeHeroProps) {
         }}
       />
 
-      {/* 
-      <div className="gl-image">
-        <Image
-          src={blok.image[0].image.filename.replace(
-            "https://a-us.storyblok.com",
-            "https://a2-us.storyblok.com"
-          )}
-          alt={blok.image[0].image.filename}
-          width={200}
-          height={100}
-          draggable={false}
-          quality={90}
-          priority
-        />
-      </div>
-        */}
-
       <div className="home-hero__wrapper layout-grid">
         <Squares bottom />
         <h1
