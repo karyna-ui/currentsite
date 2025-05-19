@@ -1,17 +1,25 @@
 "use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import "./style.scss";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { Blok } from "@/libs/types/const";
+import "./style.scss";
 
 type VisionProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export function Vision({ blok } : VisionProps) {
+export function Vision({ blok }: VisionProps) {
   return (
     <section className="about-vision">
-      <img src={blok.image.filename}/>
+      <GLPixelReveal
+        options={{
+          texture: blok.image.filename.replace(
+            "https://a-us.storyblok.com",
+            "https://a2-us.storyblok.com"
+          ),
+        }}
+      />
       <Squares top />
       <div className="about-vision__wrapper layout-grid">
         <div className="about-vision__wrapper--media"></div>

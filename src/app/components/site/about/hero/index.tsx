@@ -1,10 +1,9 @@
 "use client";
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
-import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { Link } from "@/app/components/globals/link";
 import { GLBackground } from "@/app/components/three/background";
-import { GLImage } from "@/app/components/three/image";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import { ButtonType } from "@/libs/types/const";
@@ -37,44 +36,21 @@ export function AboutHero({ blok }: AboutHeroProps) {
     <section className="about-hero">
       <GLBackground />
 
-      <GLImage
+      <GLPixelReveal
         options={{
           texture: blok.image.filename.replace(
             "https://a-us.storyblok.com",
             "https://a2-us.storyblok.com"
           ),
-          heatMap: blok.image.filename.replace(
-            "https://a-us.storyblok.com",
-            "https://a2-us.storyblok.com"
-          ),
+
           contain: true,
-          dynamic: true,
-          radius: 0.5,
         }}
       />
 
-      {/* 
-      <div className="gl-image">
-        <Image
-          src={blok.image[0].image.filename.replace(
-            "https://a-us.storyblok.com",
-            "https://a2-us.storyblok.com"
-          )}
-          alt={blok.image[0].image.filename}
-          width={200}
-          height={100}
-          draggable={false}
-          quality={90}
-          priority
-        />
-      </div>
-        */}
-
-      <div className="home-hero__wrapper layout-grid">
-        <Squares bottom />
+      <div className="about-hero__wrapper layout-grid">
         <h1
           ref={titleRef}
-          className="display home-hero__title layout-grid-inner"
+          className="display about-hero__title layout-grid-inner"
         >
           {blok?.title_lines?.map((item: Blok, i: number) => {
             if (item.component === "scramble-text") {
@@ -95,7 +71,7 @@ export function AboutHero({ blok }: AboutHeroProps) {
             );
           })}
         </h1>
-        <div className="home-hero__content">
+        <div className="about-hero__content">
           <div>
             <p className="p-m">{blok?.text}</p>
             <div className="flex gap-4 items-center">
@@ -119,7 +95,7 @@ export function AboutHero({ blok }: AboutHeroProps) {
             </div>
           </div>
         </div>
-        <div className="home-hero__arrows">
+        <div className="about-hero__arrows">
           <span>↗↗</span>
         </div>
       </div>

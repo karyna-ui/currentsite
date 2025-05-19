@@ -2,29 +2,28 @@
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { Label } from "@/app/components/globals/label";
 import { Marquee } from "@/app/components/globals/marquee";
-import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
-import "./style.scss";
+import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { Blok } from "@/libs/types/const";
+import "./style.scss";
 
 type InvestorsProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export default function Investors({ blok } : InvestorsProps) {
-
+export default function Investors({ blok }: InvestorsProps) {
   return (
     <section className="about-investors">
       <div className="layout-grid">
         <div className="about-investors__content layout-block">
           <Label contrast>{blok.eyebrow}</Label>
-          <p className="t-h2">
+          <div className="t-h2">
             <LetterReveal trigger>
               <span>
-                <StoryblokRichText blok={blok.title}/>
+                <StoryblokRichText blok={blok.title} />
               </span>
             </LetterReveal>
-          </p>
+          </div>
         </div>
       </div>
       <div className="about-investors__marquee">

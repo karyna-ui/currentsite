@@ -22,9 +22,11 @@
     span {
       @apply w-full whitespace-nowrap col-span-full;
 
-      @include desktop {
-        &:last-child {
-          @apply col-start-2;
+      &:last-child {
+        @apply text-right;
+
+        @include desktop {
+          @apply col-start-1;
         }
       }
 
@@ -33,7 +35,7 @@
       }
 
       &:nth-child(2) {
-        @apply text-center;
+        // @apply text-center;
         z-index: 20;
 
         @include desktop {
@@ -42,11 +44,10 @@
       }
 
       &:nth-child(3) {
-        @apply text-right;
+        //@apply text-right;
 
         @include desktop {
           @apply text-left;
-          mask-image: linear-gradient(to right, black, transparent 100%);
         }
       }
     }
@@ -56,7 +57,7 @@
     @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
 
     @include desktop {
-      @apply col-span-6 max-w-[420px] col-start-2;
+      @apply col-span-6 max-w-[420px] -mt-[var(--spacer-small)];
     }
 
     > div {
@@ -76,7 +77,7 @@
     @apply hidden;
 
     @include desktop {
-      @apply col-start-16 block col-span-1;
+      @apply col-start-13 block col-span-1;
       @apply text-[62px] font-bold;
 
       span {
@@ -87,13 +88,10 @@
 
   .gl-image {
     @apply relative w-[120vw] -left-[10vw] aspect-[1];
-    z-index: 10;
-    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
-    pointer-events: none !important;
+    top: calc(-1 * var(--header-height));
 
     @include desktop {
       @apply absolute left-1/2 -translate-x-1/2 w-[905px] h-auto aspect-[1/1];
-      top: calc(-1 * var(--header-height));
     }
 
     img {
