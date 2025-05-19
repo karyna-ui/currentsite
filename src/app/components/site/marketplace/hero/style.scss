@@ -6,13 +6,13 @@
   @apply relative mt-0;
   padding-top: 100px;
   padding-bottom: 200px;
+  min-height: 950px;
 
   > .layout-grid {
     @apply relative pt-[var(--spacing-16)];
   }
 
   &__wrapper {
-    @apply relative -mt-[30vw];
 
     @include desktop {
       @apply mt-0;
@@ -22,12 +22,21 @@
   .eyebrow {
     @include tH3;
     white-space: nowrap;
-    grid-column: 2 / span 2;
+    margin-bottom: 16px;
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 2 / span 2;
+    }
   }
 
   &__title {
     @apply col-span-full;
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 2 / -1;
+    }
 
     span {
       @apply w-full whitespace-nowrap col-span-full;
@@ -96,13 +105,17 @@
   }
 
   .gl-image {
-    @apply relative w-[120vw] -left-[10vw] aspect-[1];
+    @apply relative w-[120vw] aspect-[1];
     z-index: 10;
     mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
     pointer-events: none !important;
+    position: absolute;
+    top: 400px;
+    width: 650px;
+    left: -30%;
 
     @include desktop {
-      @apply absolute left-1/2 -translate-x-1/4 aspect-[1/1];
+      @apply left-1/2 -translate-x-1/4 aspect-[1/1];
       width: 1112px;
       top: -150px;
     }
