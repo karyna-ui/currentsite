@@ -4,7 +4,7 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import { Button } from "@/app/components/globals/button";
 import { Label } from "@/app/components/globals/label";
 import { Blok, ButtonType } from "@/libs/types/const";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import "./style.scss";
 
 type Tab = {
@@ -14,7 +14,6 @@ type Tab = {
 
 export function PricingTab() {
   const [activeTab, setActiveTab] = useState(0);
-  const index = useRef(0);
 
   const tabs: Tab[] = [
     {
@@ -35,7 +34,7 @@ export function PricingTab() {
       },
     },
     {
-      type: "calculator",
+      type: "pricing",
       blok: {
         _uid: "1",
         component: "icon-link",
@@ -115,8 +114,8 @@ export function PricingTab() {
           <div className="type">
             <IconLink blok={tabs[activeTab].blok} />
           </div>
-          <div className="content border-gray">
-            {tabs[index.current].type === "calculator" && (
+          <div className="inner border-gray">
+            {tabs[activeTab].type === "calculator" && (
               <div className="calculator">
                 <div className="calculator__header text-gray border-gray">
                   <Label>Pricing Calculator</Label>
@@ -166,6 +165,58 @@ export function PricingTab() {
                           className="bg-gray"
                         />
                       </div>
+                    </div>
+                    <div className="full">
+                      <div className="form-price bg-gray border-gray">
+                        <div className="form-price--gradient" />
+                        <label>Estimated price</label>
+                        <p className="p-s">$0.0100/image</p>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="form-input actions">
+                        <Button
+                          label="Start Building"
+                          type={ButtonType.PURPLE}
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="form-input actions">
+                        <p className="p-t text-gray">
+                          Base Rate for SD family and Flux Dev: $0.01 for
+                          1024x1024 pixels with 25 steps. Base Rate for Flux
+                          Pro: $0.05 for 1024x1024 pixels with 50 steps. Price
+                          scales with image size and number of steps Formula:
+                          Base Rate * (width/1024) * (height/1024) * (steps/25)
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {tabs[activeTab].type === "pricing" && (
+              <div className="pricing">
+                <div className="pricing__header layout-grid-inner text-gray border-gray">
+                  <Label>Model</Label>
+                  <Label>Price</Label>
+                </div>
+                <div className="pricing__body">
+                  <div className="pricing__body__grid layout-grid-inner border-gray">
+                    <div className="grid-item">
+                      <p className="p-s">Melo TTS</p>
+                    </div>
+                    <div className="grid-item">
+                      <label>$0.0100/image</label>
+                    </div>
+                  </div>
+                  <div className="pricing__body__grid layout-grid-inner border-gray">
+                    <div className="grid-item">
+                      <p className="p-s">Melo TTS</p>
+                    </div>
+                    <div className="grid-item">
+                      <label>$0.0100/image</label>
                     </div>
                   </div>
                 </div>

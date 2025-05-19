@@ -66,6 +66,10 @@ h1,
   @include font-styles.p-s;
 }
 
+.p-t {
+  @include font-styles.p-t;
+}
+
 .p-l {
   @include font-styles.p-l;
 }
