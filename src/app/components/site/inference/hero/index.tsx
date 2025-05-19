@@ -8,14 +8,13 @@ import { ButtonType } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useRef } from "react";
 import "./style.scss";
+import { Blok } from "@/libs/types/const";
 
-/*
 interface InferenceHeroProps {
   blok: Blok;
 }
-*/
 
-export function InferenceHero() {
+export function InferenceHero({ blok }: InferenceHeroProps) {
   // const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -42,7 +41,7 @@ export function InferenceHero() {
       <GLPixelReveal
         className="gl-image--left"
         options={{
-          texture: "/textures/placeholder.webp",
+          texture: blok.image_left.filename,
           contain: true,
         }}
       />
