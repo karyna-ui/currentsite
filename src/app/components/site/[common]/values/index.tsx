@@ -17,7 +17,7 @@ export function Values({ blok }: ValuesProps) {
 
   return (
     <section className="about-values">
-      {blok.image && (
+      {blok.image?.filename && (
         <GLPixelReveal
           options={{
             texture: blok.image.filename.replace("https://a", "https://a2"),
