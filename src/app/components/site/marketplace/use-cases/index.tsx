@@ -50,7 +50,7 @@ export default function UseCases({ blok }: UseCasesProps) {
             </p>
 
             <div className="quote__author">
-              <ContentReveal ì>
+              <ContentReveal>
                 <div className="quote__author--image border-gray">
                   <Image
                     src={quotes[currentIndex].image[0].image.filename}
