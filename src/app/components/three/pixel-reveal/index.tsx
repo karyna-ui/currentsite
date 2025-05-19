@@ -11,6 +11,7 @@ import "./style.scss";
 interface GLPixelRevealOptions {
   texture: string;
   contain?: boolean;
+  className?: string;
 }
 
 interface GLPixelRevealProps {
@@ -18,7 +19,11 @@ interface GLPixelRevealProps {
   debug?: boolean;
 }
 
-export function GLPixelReveal({ options, debug }: GLPixelRevealProps) {
+export function GLPixelReveal({
+  options,
+  debug,
+  className,
+}: GLPixelRevealProps) {
   const dom = useRef<HTMLDivElement>(null);
   const { loader, ready, scene, geometry, shader, items } = useThreeReady();
   const { isIntersecting, ref } = useIntersectionObserver({
@@ -112,7 +117,9 @@ export function GLPixelReveal({ options, debug }: GLPixelRevealProps) {
   return (
     <div
       ref={ref}
-      className={`gl-image gl-pixel-reveal ${debug ? "debug" : ""}`}
+      className={`gl-image gl-pixel-reveal ${
+        debug ? "debug" : ""
+      } ${className}`}
     >
       <div ref={dom} data-options={options} className="absolute inset-0" />
     </div>

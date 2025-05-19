@@ -2,6 +2,7 @@
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { GLBackground } from "@/app/components/three/background";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
 import { ButtonType } from "@/libs/types/const";
 import gsap from "gsap/all";
@@ -37,19 +38,14 @@ export function InferenceHero() {
   return (
     <section className="inference-hero">
       <GLBackground />
-      <div className="gl-image gl-image--left" />
 
-      {/*
       <GLPixelReveal
+        className="gl-image--left"
         options={{
           texture: "/textures/placeholder.webp",
-          //heatMap: "/textures/placeholder-heat.webp",
           contain: true,
-          //dynamic: true,
-          //radius: 0.5,
         }}
       />
-      */}
 
       <div className="inference-hero__wrapper layout-grid">
         <Squares bottom />

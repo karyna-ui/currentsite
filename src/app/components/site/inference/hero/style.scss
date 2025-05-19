@@ -3,20 +3,13 @@
 
 .inference-hero {
   @apply relative mt-0;
-  padding-top: 400px;
-  padding-bottom: 250px;
-
-  @include desktop {
-    padding-top: 172px;
-    padding-bottom: 300px;
-  }
 
   &__wrapper {
     @apply relative -mt-[30vw];
     place-items: center;
 
     @include desktop {
-      @apply mt-0;
+      @apply mt-0 pb-[var(--spacer-small)];
     }
   }
 
@@ -119,18 +112,21 @@
   }
 
   .gl-image {
-    @apply relative aspect-[1];
-    width: 100%;
-    z-index: 10;
-    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
-    pointer-events: none !important;
+    @apply relative w-full aspect-square;
+    @apply border-2 border-[red];
 
-    @include desktop {
-      @apply w-auto h-full aspect-[1/1];
+    &--left {
+      @include desktop {
+        @apply absolute w-[45vw] top-0 left-0;
+        @apply -translate-x-[5vw] -translate-y-[20%];
+      }
     }
 
-    img {
-      @apply w-full h-full object-contain object-bottom;
+    &--right {
+      @include desktop {
+        @apply absolute w-[35vw] bottom-0 right-0;
+        @apply translate-x-[2vw] translate-y-[20%];
+      }
     }
   }
 }
