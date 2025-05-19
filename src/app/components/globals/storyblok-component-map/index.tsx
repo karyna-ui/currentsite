@@ -24,6 +24,7 @@ import UseCases from "@/app/components/site/marketplace/use-cases";
 import { AboutHero } from "@/app/components/site/about/hero";
 import Investors from "@/app/components/site/about/investors";
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
+import { MarketplaceHero } from "@/app/components/site/marketplace/hero";
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
@@ -54,7 +55,8 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "about-audio": Audio,
   "about-careers": Join,
   "about-hero": AboutHero,
-  "content-block": StoryblokRichText
+  "content-block": StoryblokRichText,
+  "marketplace-hero": MarketplaceHero
 };
 
 interface Props {

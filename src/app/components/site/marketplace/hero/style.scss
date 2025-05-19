@@ -1,0 +1,114 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-hero {
+  @apply relative mt-0;
+  padding-top: 100px;
+  padding-bottom: 200px;
+
+  > .layout-grid {
+    @apply relative pt-[var(--spacing-16)];
+  }
+
+  &__wrapper {
+    @apply relative -mt-[30vw];
+
+    @include desktop {
+      @apply mt-0;
+    }
+  }
+  
+  .eyebrow {
+    @include tH3;
+    white-space: nowrap;
+    grid-column: 2 / span 2;
+  }
+
+  &__title {
+    @apply col-span-full;
+    grid-column: 2 / -1;
+
+    span {
+      @apply w-full whitespace-nowrap col-span-full;
+
+      @include desktop {
+        &:last-child {
+          @apply col-start-2;
+        }
+      }
+
+      &:nth-child(1) {
+        z-index: 20;
+      }
+
+      &:nth-child(2) {
+        @apply text-center;
+        z-index: 20;
+
+        @include desktop {
+          @apply text-left;
+        }
+      }
+
+      &:nth-child(3) {
+        @apply text-right;
+
+        @include desktop {
+          @apply text-left;
+          mask-image: linear-gradient(to right, black, transparent 100%);
+        }
+      }
+    }
+  }
+
+  &__content {
+    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-span-6 max-w-[420px] col-start-2;
+    }
+
+    > div {
+      @apply flex flex-col gap-[24px];
+
+      p {
+        @apply text-[var(--darkgray-65)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
+      }
+    }
+  }
+
+  &__arrows {
+    @apply hidden;
+
+    @include desktop {
+      @apply col-start-16 block col-span-1;
+      @apply text-[62px] font-bold;
+
+      span {
+        @apply relative block scale-y-[-1];
+      }
+    }
+  }
+
+  .gl-image {
+    @apply relative w-[120vw] -left-[10vw] aspect-[1];
+    z-index: 10;
+    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
+    pointer-events: none !important;
+
+    @include desktop {
+      @apply absolute left-1/2 -translate-x-1/4 aspect-[1/1];
+      width: 1112px;
+      top: -150px;
+    }
+
+    img {
+      @apply w-full h-full object-contain object-bottom;
+    }
+  }
+}
