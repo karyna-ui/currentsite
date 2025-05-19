@@ -31,8 +31,9 @@ export function Testimonials({ blok }: TestimonialsProps) {
       <div className="layout-grid">
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
-            <div className="home-testimonials__list--media">
+            <div className="home-testimonials__list--media" key={current}>
               <StoryblokMedia blok={blok?.testimonials[current - 1].image[0]} />
+
               <div className="block" key={current}>
                 <p className="p-m">
                   <LetterReveal>
@@ -46,6 +47,7 @@ export function Testimonials({ blok }: TestimonialsProps) {
                 </p>
               </div>
             </div>
+
             <div className="home-testimonials__list--content">
               <p className="p-l" key={current}>
                 <LetterReveal>
@@ -73,6 +75,7 @@ export function Testimonials({ blok }: TestimonialsProps) {
                 </p>
               )}
             </div>
+
             <div className="footer-item name" key={current}>
               <p className="p-m">
                 <LetterReveal>
@@ -85,6 +88,7 @@ export function Testimonials({ blok }: TestimonialsProps) {
                 </LetterReveal>
               </p>
             </div>
+
             <div className="footer-item next">
               <p className="p-s opacity-50">
                 <LetterReveal>
