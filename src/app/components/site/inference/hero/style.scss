@@ -3,59 +3,71 @@
 
 .inference-hero {
   @apply relative mt-0;
+  padding-top: 400px;
+  padding-bottom: 250px;
 
-  > .layout-grid {
-    @apply relative pt-[var(--spacing-16)];
+  @include desktop {
+    padding-top: 172px;
+    padding-bottom: 300px;
   }
 
   &__wrapper {
-    // @apply relative -mt-[30vw];
+    @apply relative -mt-[30vw];
+    place-items: center;
 
-    @include large {
+    @include desktop {
       @apply mt-0;
     }
   }
 
   &__title {
     @apply col-span-full;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
     span {
-      @apply w-full whitespace-nowrap col-span-full;
+      text-align: center;
 
       &:nth-child(1) {
-        @include large {
-          @apply col-start-4;
-        }
+        z-index: 20;
       }
 
       &:nth-child(2) {
-        @include large {
-          @apply col-start-5;
+        @apply text-center;
+        z-index: 20;
+
+        @include desktop {
+          @apply text-left;
         }
       }
 
       &:nth-child(3) {
-        @apply col-start-3;
-        @include large {
-          @apply col-start-5;
+        @apply text-right;
+
+        @include desktop {
+          @apply text-left;
+          mask-image: linear-gradient(to right, black, transparent 100%);
         }
       }
     }
   }
 
   &__content {
-    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+    @apply relative mt-[24px] pb-[var(--spacer-small)];
 
-    @include large {
-      @apply col-span-6 max-w-[420px] col-start-6;
-      @apply text-center;
+    @include desktop {
+      @apply max-w-[420px];
+      grid-column: 6 / span 4;
     }
 
     > div {
-      @apply flex flex-col justify-center items-center gap-[24px];
+      @apply flex flex-col gap-[24px];
+      align-items: center;
 
       p {
-        @apply text-[var(--darkgray-65)] text-center text-balance;
+        @apply text-[var(--darkgray-65)];
+        text-align: center;
 
         &:where([data-theme="dark"] *) {
           @apply text-[var(--color-gray)];
@@ -64,22 +76,61 @@
     }
   }
 
-  .gl-image {
-    @apply relative w-full aspect-square;
-    @apply border-2 border-[red];
+  &__arrows {
+    @apply hidden;
 
-    &--left {
-      @include large {
-        @apply absolute left-0 top-0 w-[35vw];
-        @apply translate-x-[-5vw] translate-y-[-30%];
+    @include desktop {
+      @apply col-start-16 block col-span-1;
+      @apply text-[62px] font-bold;
+
+      span {
+        @apply relative block scale-y-[-1];
       }
     }
+  }
 
-    &--right {
-      @include large {
-        @apply absolute right-0 bottom-0 w-[35vw];
-        @apply translate-x-[5vw] translate-y-[10%];
-      }
+  .left-image {
+    width: 657px;
+    position: absolute;
+    top: -72px;
+    left: -83px;
+
+    @include mobile {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+    }
+  }
+
+  .right-image {
+    position: absolute;
+    top: 363px;
+    right: -80px;
+    width: 567px;
+    aspect-ratio: 1/1;
+
+    @include mobile {
+      width: 242px;
+      right: -20px;
+      bottom: 0;
+      top: unset;
+    }
+  }
+
+  .gl-image {
+    @apply relative aspect-[1];
+    width: 100%;
+    z-index: 10;
+    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
+    pointer-events: none !important;
+
+    @include desktop {
+      @apply w-auto h-full aspect-[1/1];
+    }
+
+    img {
+      @apply w-full h-full object-contain object-bottom;
     }
   }
 }
