@@ -9,6 +9,7 @@ import { resolveLink } from "@/utils/resolveLink";
 import gsap from "gsap/all";
 import { useEffect, useRef } from "react";
 import "./style.scss";
+import NewsletterSignup from "@/app/components/globals/newsletter-signup";
 
 export function Footer() {
   const { story } = useStoryblokStory({
@@ -99,17 +100,7 @@ export function Footer() {
         </div>
         <div className="footer--item">
           <Label fixed>newsletter</Label>
-          {/* 
-          <ul className="footer--item__list">
-            {Data.resources.map((resource) => (
-              <li key={resource.name}>
-                <A href={resource.url}>
-                  <span>{resource.name}</span>
-                </A>
-              </li>
-            ))}
-          </ul>
-          */}
+          <NewsletterSignup/>
         </div>
       </div>
       <div className="layout-grid my-4">

@@ -1,0 +1,33 @@
+@use "@/styles/_font-styles.scss" as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding-top: 32px;
+
+  label {
+    @include label;
+    font-size: 16px !important;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+
+    input {
+      background-color: rgba(238, 238, 238, 0.10);
+      color: #EEE;
+      padding: 12px 16px;
+      border-radius: 8px;
+      flex-grow: 1;
+    }
+
+    svg {
+      rotate: 180deg;
+    }
+  }
+}
