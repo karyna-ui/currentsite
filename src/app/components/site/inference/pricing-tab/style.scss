@@ -1,0 +1,115 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+@reference "tailwindcss";
+
+.inference__pricing-tab {
+  .tabs {
+    @apply absolute w-[100vw] top-0 left-1/2 px-4;
+    @apply flex justify-start items-center gap-1;
+    @apply -translate-x-1/2 -translate-y-1/2 overflow-x-auto;
+    @apply max-w-[100vw];
+
+    @include large {
+      @apply justify-center;
+    }
+
+    .button {
+      @apply border;
+    }
+  }
+
+  &__wrapper {
+    @apply relative bg-white rounded-[12px] border;
+    @apply col-span-full;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-black;
+    }
+
+    @include large {
+      @apply col-span-14 col-start-2;
+      @apply grid-cols-14;
+    }
+  }
+
+  .title {
+    @apply col-span-full px-4 py-[var(--spacer-small)];
+
+    .title-blok {
+      @apply mx-auto;
+
+      > * {
+        @apply w-full text-center;
+      }
+    }
+  }
+
+  &__columns {
+    @apply w-full col-span-full;
+    @apply border-t;
+
+    @include large {
+      @apply grid-cols-14;
+    }
+
+    .type {
+      @apply col-span-full p-2;
+
+      @include large {
+        @apply p-4 col-span-5;
+      }
+    }
+
+    .content {
+      @apply col-span-full pb-[var(--spacer-small)] border-t;
+
+      @include large {
+        @apply col-span-9 border-l border-t-[none];
+      }
+    }
+  }
+
+  .calculator {
+    &__header {
+      @apply flex flex-col gap-1 p-2 border-b;
+
+      @include large {
+        @apply p-4;
+      }
+
+      p {
+        @apply text-balance max-w-[320px];
+      }
+    }
+
+    &__body {
+      @apply w-full;
+
+      &__form {
+        @apply w-full p-2;
+
+        @include large {
+          @apply grid-cols-9 p-4;
+        }
+
+        > div {
+          @apply col-span-4 my-1;
+
+          @include large {
+          }
+        }
+
+        .form-input {
+          @apply flex flex-col gap-1;
+
+          input {
+            @apply w-full appearance-none rounded-[8px] focus:outline-none;
+            @apply h-[40px] px-2;
+            @include p-s;
+          }
+        }
+      }
+    }
+  }
+}

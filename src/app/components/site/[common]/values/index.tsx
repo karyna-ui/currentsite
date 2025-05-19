@@ -3,20 +3,29 @@ import { ContentReveal } from "@/app/components/common/animations/content-reveal
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
-import "./style.scss";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { Blok } from "@/libs/types/const";
+import "./style.scss";
 
 type ValuesProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export function Values({ blok } : ValuesProps ) {
-
-  const { values } = blok ?? {}
+//    {blok.image && <img src={blok.image.filename}/>}
+export function Values({ blok }: ValuesProps) {
+  const { values } = blok ?? {};
 
   return (
     <section className="about-values">
-      {blok.image && <img src={blok.image.filename}/>}
+      {blok.image && (
+        <GLPixelReveal
+          options={{
+            texture: blok.image.filename.replace("https://a", "https://a2"),
+            contain: true,
+          }}
+        />
+      )}
+
       <div className="about-values__list layout-grid">
         <Squares top />
         <div className="about-values__list__blok">

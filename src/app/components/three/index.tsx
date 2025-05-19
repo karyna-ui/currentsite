@@ -19,7 +19,7 @@ export function Three() {
   const lenis = useLenis();
   const resolution = useRef(new Vector2(window.innerWidth, window.innerHeight));
   const scrollOffset = useRef(new Vector2(0, 0));
-  const padding = 0.25;
+  const padding = 0;
   let strength = 0;
   let previousScroll = 0;
 
@@ -103,6 +103,7 @@ export function Three() {
       rendererRef.current.setSize(window.innerWidth, canvasHeight);
       canvasRef.current.style.width = `${window.innerWidth}px`;
       canvasRef.current.style.height = `${canvasHeight}px`;
+
       scrollOffset.current.y = window.scrollY;
 
       updateItemPositions();

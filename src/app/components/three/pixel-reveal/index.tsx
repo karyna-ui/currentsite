@@ -72,7 +72,9 @@ export function GLPixelReveal({ options, debug }: GLPixelRevealProps) {
         return;
 
       const image = imageShader.uniforms.u_texture.value.image;
-      imageShader.uniforms.u_size.value = image.width / image.height;
+      imageShader.uniforms.u_size.value = image
+        ? image.width / image.height
+        : 1;
 
       // Calculate visibility progress based on element's position in viewport
       if (dom.current) {

@@ -97,4 +97,13 @@
       }
     }
   }
+
+  .gl-image {
+    @apply relative w-full aspect-square;
+
+    @include desktop {
+      @apply absolute left-0 top-0 w-[45vw] aspect-square;
+      @apply -translate-x-[20%] -translate-y-[25%];
+    }
+  }
 }

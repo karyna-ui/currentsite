@@ -36,6 +36,10 @@
       }
     }
 
+    &.tiny-black {
+      @apply border-[var(--darkgray)]/10;
+    }
+
     &.purple {
       .icon {
         .vector-graphic {
@@ -113,7 +117,7 @@
   }
 
   &.tiny-purple {
-    @apply px-2;
+    @apply px-2 border-[var(--lightgray)]/10;
     @include desktop {
       @apply h-[40px];
     }
@@ -130,10 +134,11 @@
   }
 
   &.tiny-black {
-    @apply px-2 bg-[var(--white)] text-[var(--black)] border-1 border-[var(--darkgray)]/15;
+    @apply px-2 bg-[var(--white)] text-[var(--black)] border-1;
     @include desktop {
       @apply h-[40px];
     }
+
     &:where([data-theme="dark"] *) {
       @apply bg-[var(--black)] text-[var(--white)];
     }
