@@ -1,11 +1,10 @@
 "use client";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
-import { Blok, ButtonType } from "@/libs/types/const";
+import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
-import { Button } from "../../globals/button";
 import { Label } from "../../globals/label";
-import { Link } from "../../globals/link";
 import { LetterReveal } from "../animations/letter-reveal";
+import ButtonRender from "../../globals/button-render";
 import "./style.scss";
 
 interface TitleBlokProps {
@@ -41,23 +40,7 @@ export function TitleBlok({
         </LetterReveal>
       </p>
       <div className="title-blok__actions">
-        {buttons?.map((item, index) => {
-          if (item.type === "link") {
-            return (
-              <Link key={index} href={item.link[0].url.url}>
-                {item.link[0].text}
-              </Link>
-            );
-          }
-          return (
-            <Button
-              key={index}
-              href={item.link[0].url.url}
-              label={item.link[0].text}
-              type={ButtonType[item.type as keyof typeof ButtonType]}
-            />
-          );
-        })}
+        <ButtonRender buttons={buttons}/>
       </div>
     </div>
   );

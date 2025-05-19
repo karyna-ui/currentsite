@@ -1,16 +1,14 @@
 "use client";
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
-import { Button } from "@/app/components/globals/button";
-import { Link } from "@/app/components/globals/link";
 import { GLBackground } from "@/app/components/three/background";
 import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
-import { ButtonType } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
+import ButtonRender from "@/app/components/globals/button-render";
 
 interface HomeHeroProps {
   blok: Blok;
@@ -76,23 +74,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
           <div>
             <p className="p-m">{blok?.text}</p>
             <div className="flex gap-4 items-center">
-              {blok.buttons?.map((item: Blok, index: number) => {
-                if (item.type === "link") {
-                  return (
-                    <Link key={index} href={item.link[0].url.url}>
-                      {item.link[0].text}
-                    </Link>
-                  );
-                }
-                return (
-                  <Button
-                    key={index}
-                    href={item.link[0].url.url}
-                    label={item.link[0].text}
-                    type={ButtonType[item.type as keyof typeof ButtonType]}
-                  />
-                );
-              })}
+              <ButtonRender buttons={blok.buttons}/>
             </div>
           </div>
         </div>

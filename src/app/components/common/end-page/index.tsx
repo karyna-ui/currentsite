@@ -1,8 +1,7 @@
 "use client";
-import { Blok, ButtonType } from "@/libs/types/const";
-import { Button } from "../../globals/button";
+import { Blok } from "@/libs/types/const";
 import { LetterReveal } from "../animations/letter-reveal";
-import { Link } from "../../globals/link";
+import ButtonRender from "../../globals/button-render";
 import "./style.scss";
 
 type EndPageProps = {
@@ -19,23 +18,7 @@ export function EndPage({ blok } : EndPageProps) {
           </LetterReveal>
         </p>
         <div className="end-page__content--actions">
-            {blok.buttons?.map((item: Blok, index: number) => {
-              if (item.type === "link") {
-                return (
-                  <Link key={index} href={item.link[0].url.url}>
-                    {item.link[0].text}
-                  </Link>
-                );
-              }
-              return (
-                <Button
-                  key={index}
-                  href={item.link[0].url.url}
-                  label={item.link[0].text}
-                  type={ButtonType[item.type as keyof typeof ButtonType]}
-                />
-              );
-            })}
+          <ButtonRender buttons={blok.buttons}/>
         </div>
       </div>
     </div>
