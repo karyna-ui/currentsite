@@ -4,7 +4,7 @@ import { Link } from "../link"
 import { ButtonType } from "@/libs/types/const"
 
 type ButtonRenderProps = {
-  buttons: Blok[]
+  buttons: Blok[] | undefined
 }
 
 export default function ButtonRender({ buttons }: ButtonRenderProps) {
