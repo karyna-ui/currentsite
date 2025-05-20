@@ -5,6 +5,7 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { A } from "@/app/components/globals/a-div";
 import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
 import { Blok } from "@/libs/types/const";
+import clsx from "clsx";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import "./style.scss";
@@ -14,8 +15,9 @@ type FaqProps = {
 };
 
 export function Faq({ blok }: FaqProps) {
-  const [text, setText] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [text, setText] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [isRecording, setRecording] = useState(false);
 
   const speakText = async (text: string) => {
     const res = await fetch("/api/tts", {
@@ -26,7 +28,7 @@ export function Faq({ blok }: FaqProps) {
 
     if (!res.ok) {
       console.error("TTS failed");
-      setLoading(false)
+      setLoading(false);
       return;
     }
 
@@ -34,23 +36,23 @@ export function Faq({ blok }: FaqProps) {
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
     audio.play();
-    setLoading(false)
-  }
+    setLoading(false);
+  };
 
   const getResponse = async (text: string) => {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message: text, prompt: blok.ai_prompt }),
     });
 
     const data = await res.json();
-    speakText(data.reply)
-  }
+    speakText(data.reply);
+  };
 
   useEffect(() => {
     if (text) {
-      getResponse(text)
+      getResponse(text);
     }
   }, [text]);
 
@@ -78,11 +80,16 @@ export function Faq({ blok }: FaqProps) {
             </p>
           </div>
 
-          <div className="home-faq__media--mic">
+          <div
+            className={clsx("home-faq__media--mic", {
+              "is-recording": isRecording,
+            })}
+          >
             <VoiceRecorder
               setText={setText}
               loading={loading}
               setLoading={setLoading}
+              setRecording={setRecording}
             />
           </div>
 

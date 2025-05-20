@@ -1,6 +1,23 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+@keyframes mic-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
 .home-faq {
   @apply relative;
 
@@ -34,6 +51,47 @@
 
     &--mic {
       @apply relative flex items-center justify-center;
+      @apply cursor-pointer;
+
+      &.is-recording {
+        @apply cursor-default;
+        &:after,
+        &:before {
+          content: "";
+          @apply absolute inset-0 bg-white/70 rounded-full;
+          animation: mic-pulse 3s infinite;
+          animation-timing-function: linear;
+          z-index: 0;
+        }
+
+        &:after {
+          animation-delay: 1s;
+        }
+      }
+
+      &:hover {
+        svg {
+          path {
+            @apply origin-center scale-90;
+          }
+        }
+      }
+
+      > div {
+        @apply relative z-10 flex items-center justify-center;
+
+        > * {
+          @apply cursor-pointer;
+        }
+
+        svg {
+          pointer-events: none;
+
+          path {
+            @apply origin-center transition-all duration-300;
+          }
+        }
+      }
     }
 
     &--actions {

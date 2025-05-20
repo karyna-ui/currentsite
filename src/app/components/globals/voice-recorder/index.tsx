@@ -9,12 +9,14 @@ type VoiceRecorderProps = {
   setText: Dispatch<SetStateAction<string | null>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
+  setRecording: Dispatch<SetStateAction<boolean>>;
 };
 
 export function VoiceRecorder({
   setText,
   loading,
   setLoading,
+  setRecording,
 }: VoiceRecorderProps) {
   const [isRecording, setIsRecording] = useState(false);
 
@@ -28,12 +30,16 @@ export function VoiceRecorder({
       if (!hasMic) {
         alert("No Microphone found");
       } else {
-        recorder.start().then(() => setIsRecording(true));
+        recorder.start().then(() => {
+          setRecording(true);
+          setIsRecording(true);
+        });
       }
     });
   };
 
   const stopRecording = () => {
+    setRecording(false);
     setLoading(true);
     recorder
       .stop()
@@ -63,7 +69,11 @@ export function VoiceRecorder({
   return (
     <div>
       <button onClick={isRecording ? stopRecording : startRecording}>
-        {loading ? <span>loading</span> : <Mic />}
+        {loading ? (
+          <label className="animate-pulse">generating...</label>
+        ) : (
+          <Mic />
+        )}
       </button>
     </div>
   );
