@@ -60,7 +60,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "content-block": StoryblokRichText,
   "marketplace-hero": MarketplaceHero,
   "inference-hero": InferenceHero,
-  "pricing-calculator": PricingTab
+  "pricing-tabs": PricingTab
 };
 
 interface Props {
