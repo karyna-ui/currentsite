@@ -43,8 +43,8 @@ export default function Mobile({ blok }: Props) {
       </div>
       <div className="tier-wrapper">
         {blok.tiers.map((item: Blok, i: number) => (
-          <div className={`tier ${active === i && "active"}`} >
-            <ul className="tier-list" key={i} >
+          <div className={`tier ${active === i && "active"}`} key={i}>
+            <ul className="tier-list">
               <li>
                 <Label>rate limit</Label>
                 <span>{item.rate_limit}</span>
