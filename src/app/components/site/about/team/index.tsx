@@ -9,7 +9,7 @@ import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { GLImage } from "@/app/components/three/image";
 import { Blok } from "@/libs/types/const";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
 type TeamProps = {
@@ -18,6 +18,7 @@ type TeamProps = {
 
 export function Team({ blok }: TeamProps) {
   const teamsRef = useRef<HTMLDivElement[]>([]);
+  const [bioActive, setBioActive] = useState<null | number>(null)
 
   useEffect(() => {
     // gsap.set(teamsRef.current, { opacity: 0 });
@@ -67,7 +68,11 @@ export function Team({ blok }: TeamProps) {
               className="member-item"
               key={index}
             >
+            
               <div className="member-item__image">
+                <div className={`bio ${bioActive === index && "active"}`}>
+                  <p>{item.bio}</p>
+                </div>
                 <div>
                   <GLImage
                     options={{
@@ -124,7 +129,7 @@ export function Team({ blok }: TeamProps) {
                   )}
                   {item.bio && (
                     <ContentReveal trigger delay={0.3}>
-                      <Link href="#">Read Bio</Link>
+                      <Link onClick={() => setBioActive(bioActive === index ? null : index)}>Read Bio</Link>
                     </ContentReveal>
                   )}
                 </div>
