@@ -3,6 +3,8 @@ import "./style.scss"
 import { TitleBlok } from "@/app/components/common/title-blok"
 import ButtonRender from "@/app/components/globals/button-render"
 import { Label } from "@/app/components/globals/label"
+import useBreakpoints from "@/hooks/useBreakpoints"
+import Mobile from "./mobile"
 
 type PricingTableProps = {
   blok: Blok
@@ -21,6 +23,10 @@ const X = () => {
 }
 
 export default function PricingTable({ blok }: PricingTableProps) {
+  const isDesktop = useBreakpoints()
+
+  if (!isDesktop) return <Mobile blok={blok}/>
+
   return (
     <section className="pricing-table">
       <TitleBlok
@@ -34,7 +40,7 @@ export default function PricingTable({ blok }: PricingTableProps) {
           <th></th>
           {blok.tiers.map((item: Blok, i: number) => (
             <th key={i} className="h3">
-              
+
               {item.title}
             </th>
           ))}
