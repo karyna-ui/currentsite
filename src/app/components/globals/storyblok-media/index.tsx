@@ -30,6 +30,7 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({
         loop
         poster={hasImage ? blok?.image?.filename : undefined}
         style={{ maxWidth: "100%", height: "auto" }}
+        className="media"
       >
         <source src={blok?.video?.filename} type="video/mp4" />
         Your browser does not support the video tag.
@@ -47,6 +48,7 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({
         quality={90}
         priority={priority}
         style={{ width: "100%", height: "auto" }}
+        className="media"
       />
     );
   }

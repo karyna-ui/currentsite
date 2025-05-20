@@ -8,6 +8,7 @@ import { Blok } from '@/libs/types/const'
 import './style.scss'
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
 import Quote from '../quote'
+import FullBleedMedia from '../full-media'
 
 const ShareButton = () => {
   const [copied, setCopied] = useState(false)
@@ -43,8 +44,6 @@ export function ArticleBody({ article }: ArticleBodyProps) {
 
   if (!article) return
 
-  console.log(article)
-
   return (
     <>
       <article
@@ -61,7 +60,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
 
         <div className="body">
           {article.body.map((blok: Blok, i: number) => {
-            console.log(blok)
+            console.log(blok.component)
             switch(blok.component) {
               case "content-block":
                 return <StoryblokRichText blok={blok.content} key={i}/>
@@ -71,6 +70,10 @@ export function ArticleBody({ article }: ArticleBodyProps) {
                   key={i} 
                   blok={blok}
                 />
+
+              case "full-bleed-media":
+                console.log(blok)
+                return <FullBleedMedia blok={blok}/>
             }
           })}
         </div>

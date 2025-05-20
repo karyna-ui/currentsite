@@ -7,8 +7,6 @@ type Props = {
 
 export default function Quote({ blok }: Props) {
 
-  console.log(blok)
-
   return (
     <div className="quote-wrapper">
       <p className="quote">"{blok.quote}"</p>
