@@ -24,10 +24,11 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
   return (
     <section className="article-header layout-grid">
       <div className="inner">
-        <Label className="topic">{article.topic}</Label>
-
-        <h1 className="title">{article.title}</h1>
-        <h6 className={cn("subtitle", "blog-body")}>{article.subtitle}</h6>
+        <Label className="topic" contrast>
+          {article.topic}
+        </Label>
+        <h2 className="t-h2">{article.title}</h2>
+        <p className={cn("subtitle", "blog-body p-m")}>{article.subtitle}</p>
 
         <div className="metadata">
           <A className={cn("indexLink", "desktop-only")} href="/blog">

@@ -1,0 +1,59 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.list-dropdown {
+  @apply relative h-auto rounded-[8px];
+  @apply flex flex-col items-center justify-start;
+  @apply border z-[90] pr-4 bg-[var(--lightgray)];
+
+  &:where([data-theme="dark"] *) {
+    @apply bg-[var(--darkgray)];
+  }
+
+  &.readonly {
+    .list-dropdown--label {
+      @apply relative pr-0;
+    }
+  }
+
+  &--label {
+    @apply absolute top-0 left-0 block w-full h-[40px] whitespace-nowrap;
+    @apply flex items-center justify-start px-2 py-2 cursor-pointer select-none;
+    z-index: 2;
+
+    svg {
+      @apply absolute w-[10px] h-auto right-2 top-1/2 -translate-y-1/2;
+      transition: transform 180ms ease-out;
+    }
+
+    &.open {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &--options {
+    @apply relative left-0 h-0;
+    @apply pt-[40px] w-full overflow-hidden;
+    transition: height 250ms ease-out;
+
+    &.open {
+      @apply h-[var(--dropdown-height)];
+    }
+
+    p {
+      @apply relative h-[24px] px-2;
+      @apply cursor-pointer select-none;
+
+      &:hover {
+        @apply text-[var(--purple)];
+      }
+
+      &:last-child {
+        @apply pb-2;
+      }
+    }
+  }
+}

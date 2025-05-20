@@ -1,6 +1,6 @@
 import ArticleBlock from "@/app/components/globals/article-block";
 import { Button } from "@/app/components/globals/button";
-import Dropdown from "@/app/components/globals/dropdown";
+import ListDropdown from "@/app/components/globals/list-dropdown";
 import { Blok, ButtonType } from "@/libs/types/const";
 import _uniq from "lodash/uniq";
 import { useMemo, useState } from "react";
@@ -54,14 +54,40 @@ export default function AllArticles({ articles }: AllArticlesProps) {
   return (
     <section className="allArticles">
       <div className="filterBar">
+        {/* 
         <span className="filter-label">Filter</span>
+*/}
 
+        <ListDropdown
+          placeholder="Filter"
+          options={[]}
+          selected={""}
+          onSelect={() => {}}
+          readonly
+        />
+
+        <ListDropdown
+          placeholder="Topic"
+          options={topics}
+          selected={topic}
+          onSelect={(selected) => setTopic(selected)}
+        />
+
+        <ListDropdown
+          placeholder="Sort"
+          options={["Newest", "Oldest"]}
+          selected={sort}
+          onSelect={(selected) => setSort(selected)}
+        />
+
+        {/*
         <Dropdown
           placeholder="Topic"
           options={topics}
           selected={topic}
           onSelect={(selected) => setTopic(selected)}
         />
+        
 
         <Dropdown
           placeholder="Sort"
@@ -69,6 +95,7 @@ export default function AllArticles({ articles }: AllArticlesProps) {
           selected={sort}
           onSelect={(selected) => setSort(selected)}
         />
+        */}
       </div>
 
       <div className="grid layout-grid">

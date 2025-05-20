@@ -1,7 +1,14 @@
 @use "@/styles/_functions.scss" as *;
 @use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
 
 .article-header {
+  @apply pt-[var(--spacer-small)];
+
+  @include desktop {
+    @apply pt-[var(--spacer-mid)];
+  }
+
   .inner {
     display: flex;
     flex-direction: column;
@@ -13,6 +20,7 @@
       width: auto;
       margin: 0;
       padding-bottom: 16px;
+      grid-column: 1 / -1;
     }
 
     img {

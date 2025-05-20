@@ -4,9 +4,9 @@
 .dropdown {
   position: relative;
   z-index: 5;
-  --transition-duration: 500ms;
+  --transition-duration: 150ms;
   --transition-easing: ease-out;
-  transition: width 0.5s ease-out, height 0.5s ease-out;
+  transition: width 250ms ease-out, height 250ms ease-out;
   border-radius: 6px;
   border: 1px solid rgba(238, 238, 238, 0.15);
   display: flex;
@@ -15,12 +15,13 @@
   width: auto;
   height: 40px;
   overflow: clip;
-  background-color: #1A1A1A;
+  background-color: #1a1a1a;
+
   @include p-n;
 
   &:where([data-theme="light"] *) {
     border-color: rgba(26, 26, 26, 0.15);
-    background-color: #EEE;
+    background-color: #eee;
   }
 
   .toggle {
@@ -68,7 +69,7 @@
     pointer-events: none;
     transition: height 0.5s ease-out;
     height: auto;
-    max-height: 160px;
+    // max-height: 160px;
     overflow: clip;
 
     @include mobile {
@@ -79,7 +80,7 @@
   }
 
   &.open {
-    height: 200px;
+    height: var(--dropdown-height);
 
     .options {
       pointer-events: all;

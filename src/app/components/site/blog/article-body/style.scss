@@ -1,5 +1,6 @@
 @use "@/styles/_functions.scss" as *;
 @use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
 
 .article-body {
   .socialLinks {
@@ -45,7 +46,8 @@
       margin: 24px 0;
     }
 
-    a, p {
+    a,
+    p {
       @include p-n;
     }
 

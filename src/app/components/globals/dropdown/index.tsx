@@ -1,31 +1,48 @@
-'use client'
+"use client";
 
-import './style.scss'
-import { useOutsideClickEvent } from '@studio-freight/hamo'
-import cn from 'clsx'
-import { Dispatch, SetStateAction, useRef, useState } from 'react'
+import { useOutsideClickEvent } from "@studio-freight/hamo";
+import cn from "clsx";
+import { Dispatch, SetStateAction, useRef, useState } from "react";
+import "./style.scss";
 
 type DropdownProps = {
-  placeholder: string
-  options: string[]
-  selected: string
-  onSelect: Dispatch<SetStateAction<string>>
-}
+  placeholder: string;
+  options: string[];
+  selected: string;
+  readonly?: boolean;
+  onSelect: Dispatch<SetStateAction<string>>;
+};
 
-export default function Dropdown({ placeholder, options, selected, onSelect } : DropdownProps) {
-  const [open, setOpen] = useState(false)
+export default function Dropdown({
+  placeholder,
+  options,
+  selected,
+  readonly,
+  onSelect,
+}: DropdownProps) {
+  const [open, setOpen] = useState(false);
 
-  const el = useRef(null)
+  const el = useRef(null);
   useOutsideClickEvent(el, () => {
-    setOpen(false)
-  })
+    setOpen(false);
+  });
 
   return (
-    <div className={cn("dropdown", open && "open")} ref={el}>
+    <div
+      className={cn("dropdown", open && "open", readonly && "readonly")}
+      ref={el}
+      style={
+        {
+          "--dropdown-height": `${
+            40 + options.length * 23 + options.length * 6
+          }px`,
+        } as React.CSSProperties
+      }
+    >
       <button
-        className={cn("toggle", 'label-s')}
+        className={cn("toggle", "label-s")}
         onClick={() => {
-          setOpen(!open)
+          setOpen(!open);
         }}
       >
         <span>{selected || placeholder}</span>
@@ -61,11 +78,11 @@ export default function Dropdown({ placeholder, options, selected, onSelect } : 
       <div className="options" data-lenis-prevent>
         {options.map((option, i) => (
           <button
-            className={cn("option", 'label-s')}
+            className={cn("option", "label-s")}
             key={i}
             onClick={() => {
-              onSelect(option)
-              setOpen(false)
+              onSelect(option);
+              setOpen(false);
             }}
           >
             {option}
@@ -73,5 +90,5 @@ export default function Dropdown({ placeholder, options, selected, onSelect } : 
         ))}
       </div>
     </div>
-  )
+  );
 }
