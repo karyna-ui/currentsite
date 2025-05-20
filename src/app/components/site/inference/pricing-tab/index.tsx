@@ -9,11 +9,6 @@ import "./style.scss";
 import ButtonRender from "@/app/components/globals/button-render";
 import { useEffect } from "react";
 
-type Tab = {
-  type: "calculator" | "pricing";
-  blok: Blok;
-};
-
 type Props = {
   blok: Blok
 }
