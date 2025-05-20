@@ -1,0 +1,72 @@
+@use "@/styles/_functions.scss" as *;
+
+.pricing-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 84px;
+  padding: 0 24px;
+
+  .table {
+    display: flex;
+    padding: 0 112px;
+    border-top: 1px solid rgba(238, 238, 238, 0.25);
+
+ 
+
+    .tier {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+    
+      li {
+        padding: 20px 0;
+        border-top: 1px solid rgba(238, 238, 238, 0.25);
+
+        &:first-child {
+          border-top: none;
+        }
+
+        img {
+          width: 14px;
+          height: 14px;
+          position: relative;
+          z-index: 3;
+        }
+      }
+    }
+
+    .tier-2 {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+        height: calc(100% + 24px);
+        background-color: rgba(238, 238, 238, 0.10);
+        border: 1px solid rgba(238, 238, 238, 0.25);
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        width: 100%;
+        pointer-events: none;
+        opacity: 0.4;
+        z-index: -1;
+      }
+
+      li {
+        padding-left: 75px;
+        padding-right: 30px;
+      }
+    }
+
+    .tier-3 {
+      li {
+        padding-left: 65px;
+      }
+    }
+  }
+}
