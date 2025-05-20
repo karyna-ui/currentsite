@@ -1,11 +1,11 @@
 @use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
 
 .blog-featured {
-  padding-top: 171px;
   grid-template-rows: auto 24px auto;
 
   @include mobile {
-    padding-top: 152px;
+    @apply pt-[var(--spacer-mid)];
   }
 
   h1 {
