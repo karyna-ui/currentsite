@@ -1,0 +1,206 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.pricing-table {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 84px;
+  padding: 120px 24px 160px;
+
+  table {
+    width: 100%;
+    tr {
+      width: 90%;
+      border-top: 1px solid rgba(238, 238, 238, 0.25);
+
+      &:last-of-type {
+        td {
+          &:nth-of-type(3) {
+            position: relative;
+            &::after {
+              content: '';
+              position: absolute;
+              height: 2px;
+              bottom: 0;
+              left: 0;
+              width: 100%;
+
+              background: linear-gradient(
+                90deg,
+                #35de9c 0%,
+                #5527de 16.67%,
+                #ed3234 33.33%,
+                #e7b044 50%,
+                #fff727 66.67%,
+                #ffffff 83.33%,
+                #35de9c 100%
+              );
+              background-size: 200% 100%;
+              animation: gradient 20s linear infinite;
+            }
+          }
+        }
+      }
+
+      &:first-of-type {
+        width: 100%;
+        border-top: none;
+
+        th {
+          padding: 28px 50px 65px 75px;
+          text-align: left;
+          font-size: 20px !important;
+          @include h1;
+
+          &:nth-of-type(3) {
+            position: relative;
+
+            &::before {
+              content: "";
+              background-color: rgba(238, 238, 238, 0.10);
+              border: 1px solid rgba(238, 238, 238, 0.25);
+              border-bottom-right-radius: 16px;
+              border-bottom-left-radius: 16px;
+              border-top: none;
+              position: absolute;
+              top: 0;
+              left: -1px;
+              height: 73px;
+              width: calc(100% + 2px);
+            }
+
+            &::after {
+              content: '';
+              position: absolute;
+              height: 2px;
+              top: 0;
+              left: 0;
+              width: 100%;
+
+              background: linear-gradient(
+                90deg,
+                #35de9c 0%,
+                #5527de 16.67%,
+                #ed3234 33.33%,
+                #e7b044 50%,
+                #fff727 66.67%,
+                #ffffff 83.33%,
+                #35de9c 100%
+              );
+              background-size: 200% 100%;
+              animation: gradient 20s linear infinite;
+            }
+          }
+        }
+      }
+
+      &:nth-of-type(2) {
+        td {
+          &:nth-child(3) {
+            position: relative;
+
+            &::before {
+              content: "";
+              background-color: rgba(238, 238, 238, 0.10);
+              border: 1px solid rgba(238, 238, 238, 0.25);
+              border-top-right-radius: 16px;
+              border-top-left-radius: 16px;
+              border-bottom: none;
+              position: absolute;
+              top: -24px;
+              left: -1px;
+              height: 24px;
+              width: calc(100% + 2px);
+            }
+          }
+        }
+      }
+    }
+
+    td {
+      padding: 20px 50px 20px 75px;
+      max-width: 25vw;
+
+      &:nth-child(3) {
+        background-color: rgba(238, 238, 238, 0.10);
+        border-right: 1px solid rgba(238, 238, 238, 0.25);
+        border-left: 1px solid rgba(238, 238, 238, 0.25);
+      }
+
+      @include p-n;
+    }
+  }
+
+  .table {
+    display: flex;
+    padding: 0 112px;
+    border-top: 1px solid rgba(238, 238, 238, 0.25);
+
+ 
+
+    .tier {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+    
+      li {
+        padding: 20px 0;
+        border-top: 1px solid rgba(238, 238, 238, 0.25);
+
+        &:first-child {
+          border-top: none;
+        }
+
+        img {
+          width: 14px;
+          height: 14px;
+          position: relative;
+          z-index: 3;
+        }
+      }
+    }
+
+    .tier-2 {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+        height: calc(100% + 24px);
+        background-color: rgba(238, 238, 238, 0.10);
+        border: 1px solid rgba(238, 238, 238, 0.25);
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        width: 100%;
+        pointer-events: none;
+        opacity: 0.4;
+        z-index: -1;
+      }
+
+      li {
+        padding-left: 75px;
+        padding-right: 30px;
+      }
+    }
+
+    .tier-3 {
+      li {
+        padding-left: 65px;
+      }
+    }
+  }
+}

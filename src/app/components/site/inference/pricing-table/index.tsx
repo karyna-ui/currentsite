@@ -1,0 +1,101 @@
+import { Blok } from "@/libs/types/const"
+import "./style.scss"
+import { TitleBlok } from "@/app/components/common/title-blok"
+import ButtonRender from "@/app/components/globals/button-render"
+import { Label } from "@/app/components/globals/label"
+
+type PricingTableProps = {
+  blok: Blok
+}
+
+const Check = () => {
+  return (
+    <img src="/images/svgs/check.svg"/>
+  )
+}
+
+const X = () => {
+  return (
+    <img src="/images/svgs/x.svg" />
+  )
+}
+
+export default function PricingTable({ blok }: PricingTableProps) {
+  return (
+    <section className="pricing-table">
+      <TitleBlok
+        centered
+        eyebrow={blok.eyebrow}
+        title={blok.title}
+        text={blok.text}
+      />
+      <table>
+        <tr>
+          <th></th>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <th key={i} className="h3">
+              
+              {item.title}
+            </th>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>Rate Limit</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.rate_limit}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>ip address limit</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.ip_address_limit}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>access to ai models</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.access_to_ai_models}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>pricing model</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.pricing_model}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>dedicated support</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.dedicated_support ? item.dedicated_support : <X/>}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>dedicated instances</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.dedicated_instances ? <Check/> : <X/>}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>fine tuning services</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.fine_tuning_services ? <Check/> : <X/>}</td>
+          ))}
+        </tr>
+        <tr>
+          <td><Label>full control over data</Label></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>{item.full_control_over_data ? <Check/> : <X/>}</td>
+          ))}
+        </tr>
+        <tr>
+          <td></td>
+          {blok.tiers.map((item: Blok, i: number) => (
+            <td key={i}>
+              <ButtonRender buttons={item.button}/>
+            </td>
+          ))}
+        </tr>
+      </table>
+    </section>
+  )
+}

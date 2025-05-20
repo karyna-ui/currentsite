@@ -16,7 +16,6 @@ import { HomeList } from "@/app/components/site/home/list";
 import { HomeServices } from "@/app/components/site/home/services";
 import { HomeStats } from "@/app/components/site/home/stats";
 import Availability from "@/app/components/site/inference/availability";
-import Pricing from "@/app/components/site/inference/pricing";
 import PricingModels from "@/app/components/site/inference/pricing-models";
 import Comparison from "@/app/components/site/marketplace/comparison";
 import TabList from "@/app/components/site/marketplace/tab-list";
@@ -27,6 +26,7 @@ import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
 import { MarketplaceHero } from "@/app/components/site/marketplace/hero";
 import { InferenceHero } from "@/app/components/site/inference/hero";
 import { PricingTab } from "@/app/components/site/inference/pricing-tab";
+import PricingTable from "@/app/components/site/inference/pricing-table";
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
@@ -49,7 +49,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "marketplace-comparison": Comparison,
   "pricing-models": PricingModels,
   availability: Availability,
-  pricing: Pricing,
+  "pricing-table": PricingTable,
   smbs: SMBs,
   "about-team-new": Team,
   "about-investors": Investors,
