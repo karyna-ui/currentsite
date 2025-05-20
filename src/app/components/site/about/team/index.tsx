@@ -38,6 +38,43 @@ export function Team({ blok }: TeamProps) {
     */
   }, []);
 
+  function insertPlaceholders(items: any[]): any[] {
+    const result = [...items]
+    const ROW_SIZE = 5
+
+    const insertionPattern = [
+      [2],       // Row 1
+      [0, 2],    // Row 2
+      [0],       // Row 3
+      [4],       // Row 4
+    ]
+
+    let row = 0
+    let offset = 0
+
+    while (true) {
+      const patternForRow = insertionPattern[row % insertionPattern.length]
+      const rowStartIndex = row * ROW_SIZE + offset
+
+      let insertsThisRow = 0
+
+      for (let i = 0; i < patternForRow.length; i++) {
+        const relativeInsertIndex = patternForRow[i]
+        const absoluteIndex = rowStartIndex + relativeInsertIndex + insertsThisRow
+
+        if (absoluteIndex > result.length) return result
+
+        result.splice(absoluteIndex, 0, null)
+        offset++
+        insertsThisRow++
+      }
+
+      row++
+    }
+  }
+
+  const team = insertPlaceholders(blok.team_members)
+
   return (
     <section className="about-team">
       <div className="layout-grid">
@@ -56,10 +93,10 @@ export function Team({ blok }: TeamProps) {
         </div>
       </div>
       <div className="about-team__members">
-        {blok.team_members.map((item: Blok, index: number) => {
-          // if (index === 3 || index === 6) {
-          //   return <div className="member-item" key={index}></div>;
-          // }
+        {team.map((item: Blok, index: number) => {
+          if (item === null) {
+            return <div className="member-item" key={index}></div>;
+          }
           return (
             <div
               ref={(el) => {
