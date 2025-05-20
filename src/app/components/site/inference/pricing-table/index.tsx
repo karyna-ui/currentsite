@@ -2,7 +2,7 @@ import { Blok } from "@/libs/types/const"
 import "./style.scss"
 import { TitleBlok } from "@/app/components/common/title-blok"
 import ButtonRender from "@/app/components/globals/button-render"
-import { VectorGraphic } from "@/app/components/globals/vector-graphic"
+import { Label } from "@/app/components/globals/label"
 
 type PricingTableProps = {
   blok: Blok
@@ -33,53 +33,56 @@ export default function PricingTable({ blok }: PricingTableProps) {
         <tr>
           <th></th>
           {blok.tiers.map((item: Blok, i: number) => (
-            <th key={i}>{item.title}</th>
+            <th key={i} className="h3">
+              
+              {item.title}
+            </th>
           ))}
         </tr>
         <tr>
-          <td>rate limit</td>
+          <td><Label>Rate Limit</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.rate_limit}</td>
           ))}
         </tr>
         <tr>
-          <td>ip address limit</td>
+          <td><Label>ip address limit</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.ip_address_limit}</td>
           ))}
         </tr>
         <tr>
-          <td>access to ai models</td>
+          <td><Label>access to ai models</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.access_to_ai_models}</td>
           ))}
         </tr>
         <tr>
-          <td>pricing model</td>
+          <td><Label>pricing model</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.pricing_model}</td>
           ))}
         </tr>
         <tr>
-          <td>dedicated support</td>
+          <td><Label>dedicated support</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.dedicated_support ? item.dedicated_support : <X/>}</td>
           ))}
         </tr>
         <tr>
-          <td></td>
+          <td><Label>dedicated instances</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.dedicated_instances ? <Check/> : <X/>}</td>
           ))}
         </tr>
         <tr>
-          <td>fine tuning services</td>
+          <td><Label>fine tuning services</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.fine_tuning_services ? <Check/> : <X/>}</td>
           ))}
         </tr>
         <tr>
-          <td>full control over data</td>
+          <td><Label>full control over data</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.full_control_over_data ? <Check/> : <X/>}</td>
           ))}
