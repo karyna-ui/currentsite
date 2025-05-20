@@ -22,7 +22,7 @@ export default function useStoryblokStory({
   slug,
   options = {},
 }: UseStoryblokStoryOptions) {
-  const { startLoading, stopLoading } = useLoader();
+  const { stopLoading } = useLoader();
   const [story, setStory] = useState<StoryblokStoryResponse["data"] | null>(
     null
   );
@@ -30,9 +30,9 @@ export default function useStoryblokStory({
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
-    async function fetchStory() {
-      startLoading();
+    setLoading(true);
 
+    async function fetchStory() {
       try {
         setLoading(true);
         const storyblokApi = getStoryblokApi();
