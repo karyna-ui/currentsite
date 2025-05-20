@@ -76,6 +76,8 @@ export function GLPixelReveal({
       if (!isIntersectingRef.current || !imageShader.uniforms.u_texture.value)
         return;
 
+      if (debug) console.log(imageShader.uniforms.u_progress.value);
+
       const image = imageShader.uniforms.u_texture.value.image;
       imageShader.uniforms.u_size.value = image
         ? image.width / image.height

@@ -117,15 +117,11 @@ float random(vec2 co) {
 }
 
 void main() {
-    // Animate pixelation size: big blocks at start, fine at the end
-    
+ 
     float minBlocksY = 0.0;   // Big pixels at start
     float maxBlocksY = 80.0;  // Sharp image at end
-
     float rawStep = mix(64.0, 8.0, u_progress);
-
-    // Snap to nearest lower multiple of 4
-    float stepSize = floor(rawStep / 1.0) * 1.0;
+    float stepSize = floor(rawStep / 0.1) * 0.1;
 
     float blockCount = u_resolution.y / stepSize;
     vec2 pixelSize = vec2(u_resolution.y / u_resolution.x, 1.0) / blockCount;
@@ -139,7 +135,9 @@ void main() {
 
     // Compute row-based progress + chaos
     float baseY = u_direction == -1.0 ? 1.0 - (pixelCoord.y / blocksY) : pixelCoord.y / blocksY;
-    float chaos = random(pixelCoord) * 0.1;       // Up to 10% delay jitter
+
+    float multiplier = u_progress < 1. ? 0.1 : 0.;
+    float chaos = random(pixelCoord) * multiplier;       // Up to 10% delay jitter
     float revealThreshold = baseY + chaos;
 
     // Discard if not revealed yet
@@ -158,60 +156,11 @@ void main() {
     vec2 imageCoord = floor(imageUV / imagePixelSize);
     vec2 snappedImageUV = imageCoord * imagePixelSize + imagePixelSize * 0.5;
 
-    // Use full-res UV when fully revealed
-    
+
     if (u_progress >= 1.0) {
         snappedImageUV = imageUV;
     }
 
     vec4 color = texture2D(u_texture, snappedImageUV);
-    
-    /*
-    // --- NEW GLITCH EFFECT: split into bands and move horizontally ---
-    float bandHeight = 1.0 / 8.0;
-    int bandIndex = int(floor(v_uv.y / bandHeight));
-    float bandOffset;
-    
-    if (bandIndex == 0) {
-        bandOffset = (random(vec2(0.1, 0.0)) - 0.5) * u_strength;
-    } else if (bandIndex == 1) {
-        bandOffset = (random(vec2(0.2, 1.0)) - 0.5) * u_strength;
-    } else if (bandIndex == 2) {
-        bandOffset = (random(vec2(0.3, 2.0)) - 0.5) * u_strength;
-    } else if (bandIndex == 3) {
-        bandOffset = (random(vec2(0.4, 3.0)) - 0.5) * u_strength;
-    } else if (bandIndex == 4) {
-        bandOffset = (random(vec2(0.5, 4.0)) - 0.5) * u_strength;
-    } else if (bandIndex == 5) {
-        bandOffset = (random(vec2(0.6, 5.0)) - 0.5) * u_strength;
-    } else if (bandIndex == 6) {
-        bandOffset = (random(vec2(0.7, 6.0)) - 0.5) * u_strength;
-    } else {
-        bandOffset = (random(vec2(0.8, 7.0)) - 0.5) * u_strength;
-    }
-    
-    // Create RGB split based on band offset and strength
-    vec2 redUV = snappedImageUV + vec2(bandOffset * 2.5, 0.0);
-    vec2 greenUV = snappedImageUV + vec2(bandOffset, 0.0);
-    vec2 blueUV = snappedImageUV + vec2(bandOffset * 1.5, 0.0);
-    
-    // Clamp UVs so we don't sample outside texture
-    redUV.x = clamp(redUV.x, 0.0, 1.0);
-    greenUV.x = clamp(greenUV.x, 0.0, 1.0);
-    blueUV.x = clamp(blueUV.x, 0.0, 1.0);
-
-
-    float r = texture2D(u_texture, redUV).r;
-    float g = texture2D(u_texture, greenUV).g;
-    float b = texture2D(u_texture, blueUV).b;
-    float a = texture2D(u_texture, greenUV).a;
-    
-    // Combine channels into final color
-    vec4 color = vec4(r, g, b, a);
-
-    // You can keep your border radius call here if you want:
-    // color = getBorderRadius(color, v_uv, u_radius);
-    */
-
     gl_FragColor = color;
 }
