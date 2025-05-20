@@ -4,6 +4,10 @@
 .home-hero {
   @apply relative mt-0;
 
+  @include desktop {
+    min-height: 850px;
+  }
+
   > .layout-grid {
     @apply relative pt-[var(--spacer-small)];
   }

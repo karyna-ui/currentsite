@@ -16,6 +16,10 @@ main.page-home {
   @apply relative mt-[var(--spacer-min)];
   padding-bottom: 90px;
 
+  @include desktop {
+    padding: 100px 0 300px;
+  }
+
   &__marquee {
     @apply relative flex flex-col gap-2;
 
