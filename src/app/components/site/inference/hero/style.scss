@@ -4,6 +4,10 @@
 .inference-hero {
   @apply relative mt-0;
 
+  @include desktop {
+    min-height: 816px;
+  }
+
   &__wrapper {
     @apply relative -mt-[30vw];
 
