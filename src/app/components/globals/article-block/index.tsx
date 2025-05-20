@@ -4,15 +4,21 @@ import { Blok } from "@/libs/types/const";
 import cn from "clsx";
 import { format } from "fecha";
 import { useMemo } from "react";
+import { ContentReveal } from "../../common/animations/content-reveal";
 import StoryblokMedia from "../storyblok-media";
 import "./style.scss";
 
 type ArticleBlockProps = {
   blok: Blok;
   size?: number;
+  priority?: boolean;
 };
 
-export default function ArticleBlock({ blok, size = 0 }: ArticleBlockProps) {
+export default function ArticleBlock({
+  blok,
+  size = 0,
+  priority = false,
+}: ArticleBlockProps) {
   const article = blok.content;
   // console.log(article)
 
@@ -23,19 +29,24 @@ export default function ArticleBlock({ blok, size = 0 }: ArticleBlockProps) {
   }, [blok]);
 
   return (
-    <A
-      href={`/blog/${blok.slug}`}
-      className={cn(
-        "articleBlock",
-        size === 1 && "sizeOne",
-        size === 2 && "sizeTwo"
-      )}
-    >
-      <StoryblokMedia blok={article.thumbnail[0]} />
+    <ContentReveal trigger>
+      <A
+        href={`/blog/${blok.slug}`}
+        className={cn(
+          "articleBlock",
+          size === 1 && "sizeOne",
+          size === 2 && "sizeTwo"
+        )}
+      >
+        <div className="articleBlock__media">
+          <StoryblokMedia blok={article.thumbnail[0]} priority={priority} />
+        </div>
 
-      <h6 className="h6">{article.title}</h6>
-
-      <p className="p-l">{formattedDate}</p>
-    </A>
+        <div className="articleBlock__content">
+          <h6 className="t-h4">{article.title}</h6>
+          <p className="p-m">{formattedDate}</p>
+        </div>
+      </A>
+    </ContentReveal>
   );
 }

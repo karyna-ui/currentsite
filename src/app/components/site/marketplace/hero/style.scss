@@ -3,24 +3,23 @@
 @reference "tailwindcss";
 
 .marketplace-hero {
-  @apply relative mt-0;
-  padding-top: 100px;
-  padding-bottom: 200px;
-  min-height: 950px;
+  @apply relative mt-0 pb-[var(--spacer-small)];
 
   > .layout-grid {
-    @apply relative pt-[var(--spacing-16)];
+    @apply relative;
+
+    @include desktop {
+      @apply py-[var(--spacer-small)];
+    }
   }
 
   &__wrapper {
-
     @include desktop {
       @apply mt-0;
     }
   }
-  
+
   .eyebrow {
-    @include tH3;
     white-space: nowrap;
     margin-bottom: 16px;
     grid-column: 1 / -1;
@@ -40,10 +39,11 @@
 
     span {
       @apply w-full whitespace-nowrap col-span-full;
+      line-height: 1cap;
 
       @include desktop {
         &:last-child {
-          @apply col-start-2;
+          // @apply col-start-2;
         }
       }
 
@@ -52,21 +52,8 @@
       }
 
       &:nth-child(2) {
-        @apply text-center;
+        @apply text-left;
         z-index: 20;
-
-        @include desktop {
-          @apply text-left;
-        }
-      }
-
-      &:nth-child(3) {
-        @apply text-right;
-
-        @include desktop {
-          @apply text-left;
-          mask-image: linear-gradient(to right, black, transparent 100%);
-        }
       }
     }
   }
@@ -91,19 +78,7 @@
     }
   }
 
-  &__arrows {
-    @apply hidden;
-
-    @include desktop {
-      @apply col-start-16 block col-span-1;
-      @apply text-[62px] font-bold;
-
-      span {
-        @apply relative block scale-y-[-1];
-      }
-    }
-  }
-
+  /*
   .gl-image {
     @apply relative w-[120vw] aspect-[1];
     z-index: 10;
@@ -122,6 +97,16 @@
 
     img {
       @apply w-full h-full object-contain object-bottom;
+    }
+  }
+    */
+
+  .gl-image {
+    @apply relative aspect-square;
+
+    @include desktop {
+      @apply absolute left-[35vw] top-0 w-[55vw] max-w-[1024px];
+      @apply -translate-y-[var(--header-height)];
     }
   }
 }

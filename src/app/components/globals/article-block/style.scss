@@ -7,6 +7,12 @@
   align-items: flex-start;
   grid-template-rows: auto auto 1fr;
 
+  &:hover {
+    .t-h4 {
+      text-decoration: underline;
+    }
+  }
+
   @include mobile {
     gap: 8px;
 
@@ -23,7 +29,7 @@
   img {
     width: 100%;
     height: 192px;
-    border-radius: 12px;
+
     overflow: hidden;
 
     @include mobile {
@@ -35,13 +41,36 @@
     opacity: 0.5;
   }
 
+  .articleBlock__content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 420px;
+    text-wrap: balance;
+  }
+
+  .articleBlock__media {
+    position: relative;
+    grid-row: span 2;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
   &.sizeOne {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr;
 
-    img {
+    .articleBlock__media {
+      position: relative;
       grid-row: span 2;
+      width: 100%;
+      aspect-ratio: 16 / 8.96;
+      overflow: hidden;
+      border-radius: 12px;
     }
+
     p {
       grid-column: 2;
       grid-row: 2;
@@ -58,12 +87,23 @@
   &.sizeTwo {
     grid-template-columns: columns(1) 1fr;
 
-    img {
+    .articleBlock__media {
+      position: relative;
       grid-column: 1 / span 2;
       grid-row: 1;
       width: 100%;
-      height: 392px;
+      aspect-ratio: 16 / 9.24;
+      overflow: hidden;
+      border-radius: 12px;
     }
+
+    img {
+      position: absolute;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover;
+    }
+
     h6 {
       grid-column: 2;
       grid-row: 2;
@@ -76,10 +116,9 @@
 
     @include mobile {
       grid-template-columns: 1fr;
-      padding-bottom: 48px;;
+      padding-bottom: 48px;
 
       img {
-        height: 200px;
         grid-column: 1;
       }
       h6 {

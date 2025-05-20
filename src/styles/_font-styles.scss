@@ -104,3 +104,10 @@
   line-height: 1;
   @include size-font(20px, 28px, 28px);
 }
+
+@mixin tH4 {
+  font-family: var(--font-geist);
+  font-weight: 400;
+  line-height: 1;
+  @include size-font(14px, 20px, 20px);
+}

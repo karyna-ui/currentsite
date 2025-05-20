@@ -98,24 +98,26 @@ export function Testimonials({ blok }: TestimonialsProps) {
             </div>
           </div>
 
-          <div className="footer-item current">
-            <BtnIcon onClick={goToPrevStep} disabled={!canGoToPrevStep}>
-              <Arrow />
-            </BtnIcon>
-            <div className="footer-item__counter">
-              {Array.from({ length: blok?.testimonials.length }).map(
-                (_, index) => (
-                  <span
-                    className={current === index + 1 ? "active" : ""}
-                    key={index}
-                  />
-                )
-              )}
+          {blok?.testimonials.length > 1 && (
+            <div className="footer-item current">
+              <BtnIcon onClick={goToPrevStep} disabled={!canGoToPrevStep}>
+                <Arrow />
+              </BtnIcon>
+              <div className="footer-item__counter">
+                {Array.from({ length: blok?.testimonials.length }).map(
+                  (_, index) => (
+                    <span
+                      className={current === index + 1 ? "active" : ""}
+                      key={index}
+                    />
+                  )
+                )}
+              </div>
+              <BtnIcon onClick={goToNextStep} flip disabled={!canGoToNextStep}>
+                <Arrow />
+              </BtnIcon>
             </div>
-            <BtnIcon onClick={goToNextStep} flip disabled={!canGoToNextStep}>
-              <Arrow />
-            </BtnIcon>
-          </div>
+          )}
         </div>
       </div>
     </section>

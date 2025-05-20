@@ -8,12 +8,13 @@ interface IconCardProps {
   svg: string;
   title: string;
   link?: string | boolean;
+  className?: string;
 }
 
-export function IconCard({ svg, title, link = "#" }: IconCardProps) {
+export function IconCard({ svg, title, link = "#", className }: IconCardProps) {
   return (
     <ContentReveal trigger>
-      <div className="icon-card border-gray">
+      <div className={`icon-card border-gray ${className}`}>
         <A href={link}>
           <div className="icon-card--icon border-gray">
             <VectorGraphic svg={svg} />

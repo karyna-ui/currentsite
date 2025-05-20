@@ -1,14 +1,11 @@
 "use client";
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
-import Squares from "@/app/components/common/utils/squares";
+import ButtonRender from "@/app/components/globals/button-render";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
-import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
-import gsap from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
-import ButtonRender from "@/app/components/globals/button-render";
 
 interface MarketplaceProps {
   blok: Blok;
@@ -17,11 +14,6 @@ interface MarketplaceProps {
 export function MarketplaceHero({ blok }: MarketplaceProps) {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useLenis(({ scroll }) => {
-    const $span = titleRef.current?.querySelector(".line:last-child");
-    if ($span) gsap.set($span, { x: -scroll / 10 });
-  });
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -46,8 +38,8 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
       />
 
       <div className="marketplace-hero__wrapper layout-grid">
-        <Squares bottom />
-        <span className="eyebrow">{blok.eyebrow}</span>
+        {/* <Squares bottom /> */}
+        <span className="eyebrow t-h3 text-gray">{blok.eyebrow}</span>
         <h1
           ref={titleRef}
           className="display marketplace-hero__title layout-grid-inner"
@@ -75,12 +67,9 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
           <div>
             <p className="p-m">{blok?.text}</p>
             <div className="flex gap-4 items-center">
-              <ButtonRender buttons={blok.buttons}/>
+              <ButtonRender buttons={blok.buttons} />
             </div>
           </div>
-        </div>
-        <div className="marketplace-hero__arrows">
-          <span>↗↗</span>
         </div>
       </div>
     </section>

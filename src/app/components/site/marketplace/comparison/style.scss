@@ -2,6 +2,17 @@
 @reference "tailwindcss";
 
 .marketplace-comparison {
+  @apply relative;
+
+  &--background {
+    @apply absolute inset-0 w-full h-full;
+    // @apply bg-gradient-to-b from-[var(--black)]/0 via-[var(--black)] to-[var(--black)]/0;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--black)]/0 via-[var(--black)]/10 to-[var(--black)]/0;
+    }
+  }
+
   &__wrapper {
     @apply col-span-full;
 
@@ -37,6 +48,10 @@
       .item {
         @apply flex items-center col-span-full h-[48px];
         @apply border-b-1;
+
+        &:not(:first-child) {
+          @apply backdrop-blur-md;
+        }
       }
     }
 
@@ -63,6 +78,14 @@
 
     .layout-grid-inner {
       gap: 0 !important;
+    }
+  }
+
+  .gl-image {
+    @apply absolute w-[65vw] left-[-15%] top-[25vw] aspect-square;
+
+    @include desktop {
+      @apply absolute left-[4%] top-0 w-[30vw];
     }
   }
 }

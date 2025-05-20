@@ -1,7 +1,8 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-main.page-home {
+main.page-home,
+main.page-marketplace {
   @include large {
     .home-testimonials {
       @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--darkgray)]/10;

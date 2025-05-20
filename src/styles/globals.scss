@@ -82,6 +82,10 @@ h1,
   @include font-styles.tH3;
 }
 
+.t-h4 {
+  @include font-styles.tH4;
+}
+
 .hl,
 u,
 strong {

@@ -3,18 +3,29 @@ import { ContentReveal } from "@/app/components/common/animations/content-reveal
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
-import "./style.scss";
+import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { Blok } from "@/libs/types/const";
+import "./style.scss";
 
 type ComparisonProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export default function Comparison({ blok } : ComparisonProps) {
+export default function Comparison({ blok }: ComparisonProps) {
   return (
     <section className="marketplace-comparison">
-      <img src={blok.image.filename}/>
-      <div className="layout-grid">  
+      <div className="marketplace-comparison--background" />
+
+      {blok.image?.filename && (
+        <GLPixelReveal
+          options={{
+            texture: blok.image.filename.replace("https://a", "https://a2"),
+            contain: true,
+          }}
+        />
+      )}
+
+      <div className="layout-grid">
         <Squares top />
         <div className="marketplace-comparison__wrapper layout-grid-inner">
           <TitleBlok
@@ -48,25 +59,29 @@ export default function Comparison({ blok } : ComparisonProps) {
               <div className="marketplace-comparison__wrapper__grid ">
                 <ContentReveal trigger>
                   <div className="item item__header layout-grid-inner border-gray">
-                    {blok.table.thead.slice(1).map((item: Blok, index: number) => (
-                      <div key={index}>
-                        <Label>{item.value}</Label>
-                      </div>
-                    ))}
+                    {blok.table.thead
+                      .slice(1)
+                      .map((item: Blok, index: number) => (
+                        <div key={index}>
+                          <Label>{item.value}</Label>
+                        </div>
+                      ))}
                   </div>
                 </ContentReveal>
                 {blok.table.tbody.map((row: Blok, row_i: number) => (
                   <ContentReveal trigger key={row_i}>
                     <div className="item layout-grid-inner border-gray">
                       {row.body.slice(1)?.map((item: Blok, index: number) => {
-                        const className = !item.value.length ? "na" : ""
-                        const content = !item.value.length ? "Not Available" : item.value
+                        const className = !item.value.length ? "na" : "";
+                        const content = !item.value.length
+                          ? "Not Available"
+                          : item.value;
 
                         return (
                           <div key={index}>
                             <label className={className}>{content}</label>
                           </div>
-                        )
+                        );
                       })}
                     </div>
                   </ContentReveal>

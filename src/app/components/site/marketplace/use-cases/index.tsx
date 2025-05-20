@@ -34,6 +34,7 @@ export default function UseCases({ blok }: UseCasesProps) {
             {quotes.map((item: Blok, index: number) => (
               <li key={index} onClick={() => setCurrentIndex(index)}>
                 <IconCard
+                  className={currentIndex === index ? "active" : ""}
                   svg={item.icon[0].image.filename}
                   title={item.title}
                   link={false}

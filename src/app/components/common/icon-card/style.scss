@@ -3,8 +3,13 @@
 
 .icon-card {
   @apply relative w-full rounded-[8px];
-  @apply border-1;
+  @apply border-1 cursor-pointer;
 
+  &.active {
+    @apply pointer-events-none;
+  }
+
+  &.active,
   &:hover {
     @apply bg-[var(--purple)];
 
@@ -17,7 +22,7 @@
     }
 
     p {
-      @apply text-[var(--white)];
+      @apply text-[var(--white)] pointer-events-none;
     }
   }
 

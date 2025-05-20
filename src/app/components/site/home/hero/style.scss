@@ -5,7 +5,7 @@
   @apply relative mt-0;
 
   > .layout-grid {
-    @apply relative pt-[var(--spacing-16)];
+    @apply relative pt-[var(--spacer-small)];
   }
 
   &__wrapper {
@@ -21,6 +21,7 @@
 
     span {
       @apply w-full whitespace-nowrap col-span-full;
+      line-height: 1cap;
 
       @include desktop {
         &:last-child {
