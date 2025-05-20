@@ -2,6 +2,10 @@
 @reference "tailwindcss";
 
 .smbs {
+  @include desktop {
+    padding: 150px 0;
+  }
+
   .title-blok {
     @apply mx-auto;
 

@@ -2,6 +2,10 @@
 @reference "tailwindcss";
 
 .about-values {
+  @include desktop {
+    padding-bottom: 100px;
+  }
+
   &__wrapper {
     @apply py-[var(--spacer-min)];
 
@@ -103,7 +107,7 @@
 
     @include desktop {
       @apply absolute left-0 top-0 w-[45vw] aspect-square;
-      @apply -translate-x-[20%] -translate-y-[25%];
+      @apply -translate-x-[20%] -translate-y-[15%];
     }
   }
 }

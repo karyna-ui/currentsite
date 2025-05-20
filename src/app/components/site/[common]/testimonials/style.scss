@@ -25,6 +25,11 @@ main.page-marketplace {
 }
 
 .home-testimonials {
+
+  @include desktop {
+    padding-top: 160px;
+  }
+
   &__title {
     @apply col-span-full;
 

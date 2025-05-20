@@ -2,6 +2,10 @@
 @reference "tailwindcss";
 
 .marketplace-use-cases {
+  @include desktop {
+    padding-bottom: 200px;
+  }
+
   &__title,
   &__wrapper {
     @apply col-span-full;

@@ -2,6 +2,10 @@
 @reference "tailwindcss";
 
 .marketplace-ds {
+  @include desktop {
+    margin-top: 200px;
+  }
+
   &__wrapper {
     @apply relative col-span-full rounded-[12px] min-h-[300px] bg-[var(--white)];
     @apply border-1 flex flex-col justify-center items-center;
