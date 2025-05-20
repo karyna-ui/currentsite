@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
 
@@ -118,20 +119,6 @@ export function Team({ blok }: TeamProps) {
                       contain: false,
                     }}
                   />
-
-                  {/*
-                  <ContentReveal trigger>
-                    {item.image.filename && (
-                      <Image
-                        src={item.image.filename}
-                        alt={item.name}
-                        width={1024}
-                        height={1024}
-                      />
-                    )}
-                  
-                  </ContentReveal>
-                  */}
                 </div>
               </div>
               <div className="member-item__content">
