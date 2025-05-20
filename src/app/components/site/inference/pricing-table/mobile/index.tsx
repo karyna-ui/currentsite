@@ -4,6 +4,7 @@ import { TitleBlok } from "@/app/components/common/title-blok"
 import { Blok } from "@/libs/types/const"
 import { Label } from "@/app/components/globals/label"
 import './style.scss'
+import ButtonRender from "@/app/components/globals/button-render"
 
 type Props = {
   blok: Blok
@@ -42,40 +43,43 @@ export default function Mobile({ blok }: Props) {
       </div>
       <div className="tier-wrapper">
         {blok.tiers.map((item: Blok, i: number) => (
-          <ul className={`tier ${active === i && "active"}`} key={i} >
-            <li>
-              <Label>rate limit</Label>
-              <span>{item.rate_limit}</span>
-            </li>
-            <li>
-              <Label>ip address limit</Label>
-              <span>{item.ip_address_limit}</span>
-            </li>
-            <li>
-              <Label>access to ai models</Label>
-              <span>{item.access_to_ai_models}</span>
-            </li>
-            <li>
-              <Label>pricing model</Label>
-              <span>{item.pricing_model}</span>
-            </li>
-            <li>
-              <Label>dedicated support</Label>
-              <span>{item.dedicated_support ? item.dedicated_support : <X/>}</span>
-            </li>
-            <li>
-              <Label>dedicated instances</Label>
-              <span>{item.dedicated_instances ? <Check/> : <X/>}</span>
-            </li>
-            <li>
-              <Label>fine-tuning services</Label>
-              <span>{item.fine_tuning_services ? <Check/> : <X/>}</span>
-            </li>
-            <li>
-              <Label>full control over your data</Label>
-              <span>{item.full_control_over_data ? <Check/> : <X/>}</span>
-            </li>
-          </ul>
+          <div className={`tier ${active === i && "active"}`} >
+            <ul className="tier-list" key={i} >
+              <li>
+                <Label>rate limit</Label>
+                <span>{item.rate_limit}</span>
+              </li>
+              <li>
+                <Label>ip address limit</Label>
+                <span>{item.ip_address_limit}</span>
+              </li>
+              <li>
+                <Label>access to ai models</Label>
+                <span>{item.access_to_ai_models}</span>
+              </li>
+              <li>
+                <Label>pricing model</Label>
+                <span>{item.pricing_model}</span>
+              </li>
+              <li>
+                <Label>dedicated support</Label>
+                <span>{item.dedicated_support ? item.dedicated_support : <X/>}</span>
+              </li>
+              <li>
+                <Label>dedicated instances</Label>
+                <span>{item.dedicated_instances ? <Check/> : <X/>}</span>
+              </li>
+              <li>
+                <Label>fine-tuning services</Label>
+                <span>{item.fine_tuning_services ? <Check/> : <X/>}</span>
+              </li>
+              <li>
+                <Label>full control over your data</Label>
+                <span>{item.full_control_over_data ? <Check/> : <X/>}</span>
+              </li>
+            </ul>
+            <ButtonRender buttons={item.button}/>
+          </div>
         ))}
       </div>
     </section>
