@@ -2,6 +2,7 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import "./style.scss";
 import { Blok } from "@/libs/types/const";
+import { IconLink } from "@/app/components/common/icon-link";
 
 type InferenceAvailabilityProps = {
   blok: Blok
@@ -19,6 +20,7 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
         <div className="logo-grid">
           <div>
             <div className="logo-grid--item border-gray"></div>
+           
             <div
               className="logo-grid--item bg-gray"
               style={{
@@ -55,6 +57,11 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
               <VectorGraphic svg={blok.logos[3]?.filename} />
             </div>
           </div>
+        </div>
+        <div className="inference-availability__links">
+          {blok.stats?.map((item: Blok, i: number) => (
+            <IconLink blok={item} key={item._uid} delay={i * 1} />
+          ))}
         </div>
       </div>
     </section>
