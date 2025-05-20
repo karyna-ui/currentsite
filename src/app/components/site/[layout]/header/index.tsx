@@ -26,7 +26,7 @@ export function Header() {
 
   const { toggleTheme } = useContext(ThemeContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { nav_pages, button_links } = story?.content ?? {};
+  const { nav_pages, button_links, large_links } = story?.content ?? {};
   const navButtons = useRef<unknown[]>([]);
   const extraButtons = useRef<unknown[]>([]);
   const linkButtons = useRef<unknown[]>([]);
@@ -148,26 +148,22 @@ export function Header() {
               ))}
             </div>
             <div className="extra">
-              <Button
-                ref={(el) => {
-                  extraButtons.current[0] = el;
-                }}
-                label="GPU Marketplace"
-                type={ButtonType.GRAY}
-                icon="/images/svgs/gpu.svg"
-                href="/marketplace"
-                small
-              />
-              <Button
-                ref={(el) => {
-                  extraButtons.current[1] = el;
-                }}
-                label="GPU Marketplace"
-                type={ButtonType.PURPLE}
-                icon="/images/svgs/gpu.svg"
-                href="/marketplace"
-                small
-              />
+              {large_links?.map((item: Blok, i: number) => {
+                console.log(item)
+                return (
+                  <Button
+                    key={i}
+                    ref={(el) => {
+                      extraButtons.current[i] = el;
+                    }}
+                    label={item.text}
+                    type={ButtonType.GRAY}
+                    icon="/images/svgs/gpu.svg"
+                    href={item.url.url}
+                    small
+                  />
+                )
+              })}
               <div
                 ref={(el) => {
                   extraButtons.current[2] = el;
