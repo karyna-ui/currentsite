@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Blok } from '@/libs/types/const'
 import './style.scss'
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
+import Quote from '../quote'
 
 const ShareButton = () => {
   const [copied, setCopied] = useState(false)
@@ -42,7 +43,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
 
   if (!article) return
 
-  console.log(article.body)
+  console.log(article)
 
   return (
     <>
@@ -52,7 +53,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
         <div className="socialLinks">
           <div className="sticky">
             {socialLinks.map((link: Blok) => (
-              <A key={link._uid}>{link.text}</A>
+              <A key={link._uid} href={link.url.url}><span>{link.text}</span></A>
             ))}
             <ShareButton />
           </div>
@@ -60,9 +61,16 @@ export function ArticleBody({ article }: ArticleBodyProps) {
 
         <div className="body">
           {article.body.map((blok: Blok, i: number) => {
+            console.log(blok)
             switch(blok.component) {
               case "content-block":
                 return <StoryblokRichText blok={blok.content} key={i}/>
+
+              case "quote":
+                return <Quote 
+                  key={i} 
+                  blok={blok}
+                />
             }
           })}
         </div>

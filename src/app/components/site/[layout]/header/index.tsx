@@ -149,7 +149,6 @@ export function Header() {
             </div>
             <div className="extra">
               {large_links?.map((item: Blok, i: number) => {
-                console.log(item)
                 return (
                   <Button
                     key={i}

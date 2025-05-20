@@ -16,8 +16,6 @@ export default function Blog() {
 
   const articles = useAllBlogPosts();
 
-  //console.log("STORY: ", articles)
-
   return (
     <main className="page-blog-index">
       <Featured

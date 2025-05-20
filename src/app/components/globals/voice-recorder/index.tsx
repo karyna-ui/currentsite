@@ -59,7 +59,6 @@ export function VoiceRecorder({
         });
 
         const data = await res.json();
-        // console.log("Transcript:", data.text);
         if (data.text) {
           setText(data.text);
         }

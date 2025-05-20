@@ -1,0 +1,29 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.quote-wrapper {
+  width: 100%;
+  border-left: 1px solid var(--color-purple);
+  padding-left: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  p.quote {
+    margin: 0;
+    font-size: 20px;
+    font-family: var(--font-geist-sans);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+
+    span {
+      font-family: var(--font-kh);
+      font-size: 12px;
+    }
+  }
+}

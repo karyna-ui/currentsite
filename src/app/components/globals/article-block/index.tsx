@@ -20,7 +20,6 @@ export default function ArticleBlock({
   priority = false,
 }: ArticleBlockProps) {
   const article = blok.content;
-  // console.log(article)
 
   const formattedDate = useMemo(() => {
     if (!article?.date) return;

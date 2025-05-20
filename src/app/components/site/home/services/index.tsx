@@ -11,7 +11,6 @@ type HomeServicesProps = {
 };
 
 export function HomeServices({ blok }: HomeServicesProps) {
-  console.log(blok);
   return (
     <section className="home-services">
       <div className="layout-block">

@@ -24,7 +24,6 @@ export function Footer() {
   useEffect(() => {
     const elements = items.current.filter(Boolean);
     if (elements.length > 0) {
-      console.log(elements);
       gsap.set(elements, { y: "100%" });
       gsap.to(elements, {
         y: 0,
