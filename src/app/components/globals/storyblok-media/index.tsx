@@ -1,16 +1,9 @@
+import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import React from "react";
 
 interface StoryblokMediaProps {
-  blok: {
-    image?: {
-      filename: string;
-      alt?: string;
-    };
-    video?: {
-      filename: string;
-    };
-  };
+  blok: Blok
   priority?: boolean;
 }
 

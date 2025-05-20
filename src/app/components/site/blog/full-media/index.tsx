@@ -2,9 +2,11 @@ import { Blok } from "@/libs/types/const"
 import "./style.scss"
 import StoryblokMedia from "@/app/components/globals/storyblok-media"
 
-export default function FullBleedMedia({ blok }) {
+type Props = {
+  blok: Blok
+}
 
-  console.log(blok)
+export default function FullBleedMedia({ blok }: Props) {
 
   return (
     <div className="fullBleedMedia">
