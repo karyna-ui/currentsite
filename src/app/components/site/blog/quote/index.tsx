@@ -9,7 +9,7 @@ export default function Quote({ blok }: Props) {
 
   return (
     <div className="quote-wrapper">
-      <p className="quote">"{blok.quote}"</p>
+      <p className="quote">&quot;{blok.quote}&quot;</p>
       <div className="row">
         <span>{blok.author}</span>
         <span>{blok.author_info}</span>
