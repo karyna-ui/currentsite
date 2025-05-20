@@ -2,6 +2,10 @@
 @reference "tailwindcss";
 
 .about-investors {
+  @include desktop {
+    margin: 144px 0;
+  }
+  
   &__content {
     @apply flex flex-col justify-center items-center text-center gap-2;
     @apply w-full col-start-2 col-span-6 py-[var(--spacer-small)];

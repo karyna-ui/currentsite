@@ -2,6 +2,10 @@
 @reference "tailwindcss";
 
 .about-vision {
+  @include desktop {
+    margin-top: 160px;
+  }
+
   &__wrapper {
     @apply py-[var(--spacer-min)];
 
