@@ -1,148 +1,84 @@
 "use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
-import { ButtonType } from "@/libs/types/const";
+import { Blok, ButtonType } from "@/libs/types/const";
 import clsx from "clsx";
 import { useState } from "react";
 import { Button } from "../../../globals/button";
 import { Label } from "../../../globals/label";
-import { VectorGraphic } from "../../../globals/vector-graphic";
 import "./style.scss";
+import ButtonRender from "@/app/components/globals/button-render";
 
-export default function TabList() {
-  const [isDemand, setIsDemand] = useState(true);
+type Props = {
+  blok: Blok
+}
+
+export default function TabList({ blok }: Props) {
+  const [active, setActive] = useState(0);
+
+  const tab = blok.tabs[active]
 
   return (
     <section className="marketplace-ds">
       <div className="layout-grid">
         <div className="marketplace-ds__wrapper border-gray">
           <div className="marketplace-ds__tab">
-            <Button
-              small
-              label="Demand"
-              type={isDemand ? ButtonType.TINY_PURPLE : ButtonType.TINY_BLACK}
-              callback={() => setIsDemand(true)}
-            />
-            <Button
-              small
-              label="Supply"
-              type={isDemand ? ButtonType.TINY_BLACK : ButtonType.TINY_PURPLE}
-              callback={() => setIsDemand(false)}
-            />
+            {blok.tabs.map((item: Blok, i: number) => (
+              <Button
+                key={i}
+                small
+                label={item.tab}
+                type={active == i ? ButtonType.TINY_PURPLE : ButtonType.TINY_BLACK}
+                callback={() => setActive(i)}
+              />
+            ))}
           </div>
 
           <TitleBlok
-            eyebrow={isDemand ? "Demand" : "Supply"}
-            title={{
-              content: [
-                {
-                  type: "text",
-                  text: isDemand ? "Rent and " : "Share and ",
-                },
-                {
-                  type: "text",
-                  marks: [{ type: "underline" }],
-                  text: isDemand ? "Accelerate" : "Earn",
-                },
-              ],
-            }}
-            text={
-              isDemand
-                ? "Boost your AI projects with high-performance GPUs at affordable rates."
-                : "Monetize your idle compute and earn more with flexible payment options."
-            }
+            eyebrow={tab.eyebrow}
+            title={tab.title}
+            text={tab.text}
           />
 
-          {isDemand && (
-            <div className="marketplace-ds__content border-gray">
-              <div className="d-cards-wrapper border-gray">
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div className="card bg-gray" key={index}>
-                    <Label contrast>
-                      {(index + 1).toString().padStart(2, "0")}
-                    </Label>
-                    <p className="p-m">
-                      Maximize flexibility with our pay-as-you-go plans
-                    </p>
-                  </div>
+          <div className="marketplace-ds__content border-gray">
+            <div className="d-cards-wrapper border-gray">
+              {tab.stats?.map((item: Blok, index: number) => (
+                <div className="card bg-gray" key={index}>
+                  <Label contrast>
+                    {(index + 1).toString().padStart(2, "0")}
+                  </Label>
+                  <p className="p-m">{item.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="d-list-wrapper">
+              <div className="row title border-gray">
+                {tab.table.thead.map((item: Blok, i: number) => (
+                  <Label key={i}>{item.value}</Label>
                 ))}
               </div>
-              <div className="d-list-wrapper">
-                <div className="row title border-gray">
-                  <Label>GPU Type</Label>
-                  <Label>Prices Start From (per GPU hour)</Label>
-                </div>
 
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div className="row item border-gray" key={index}>
-                    <div>
-                      <VectorGraphic
-                        className="svg-fill"
-                        svg="/images/svgs/brands/nvidia.svg"
-                      />
-                      <p className="p-s">H100 SXM</p>
-                    </div>
-                    <p className={clsx("caption", index === 2 && "na")}>
-                      {index === 2 ? "N/A" : "$1.50 / HR"}
-                    </p>
+              {tab.table.tbody.map((item: Blok, index: number) => (
+                <div className="row item border-gray" key={index}>
+                  <div>
+                    {/* <VectorGraphic
+                      className="svg-fill"
+                      svg="/images/svgs/brands/nvidia.svg"
+                    /> */}
+                    <p className="p-s">{item.body[0].value}</p>
                   </div>
-                ))}
-
-                <div className="row actions border-gray">
-                  <Button small label="Rent GPU" type={ButtonType.PURPLE} />
-                  <p className="p-s text-gray">
-                    Note: Pricing is refreshed weekly based on the best
-                    available rates from suppliers on our platform.
+                  <p className={clsx("caption", item.body[1].value === "N/A" && "na")}>
+                    {item.body[1].value}
                   </p>
                 </div>
+              ))}
+
+              <div className="row actions border-gray">
+                <ButtonRender buttons={tab.button}/>
+                <p className="p-s text-gray">{tab.disclaimer}</p>
               </div>
             </div>
-          )}
-
-          {!isDemand && (
-            <div className="marketplace-ds__content border-gray">
-              <div className="d-cards-wrapper border-gray">
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div className="card bg-gray" key={index}>
-                    <Label contrast>
-                      {(index + 1).toString().padStart(2, "0")}
-                    </Label>
-                    <p className="p-m">
-                      Maximize flexibility with our pay-as-you-go plans
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="d-list-wrapper supply">
-                <div className="row title border-gray">
-                  <Label>GPU Type</Label>
-                  <Label>Max Rental Payment*</Label>
-                  <Label>Idle Reward</Label>
-                </div>
-
-                {Array.from({ length: 4 }).map((_, index) => (
-                  <div className="row item border-gray" key={index}>
-                    <div>
-                      <VectorGraphic
-                        className="svg-fill"
-                        svg="/images/svgs/brands/nvidia.svg"
-                      />
-                      <p className="p-s">H100 SXM</p>
-                    </div>
-                    <p className={clsx("caption")}>$1.50 / HR</p>
-                    <p className={clsx("caption")}>320 points/hour</p>
-                  </div>
-                ))}
-
-                <div className="row actions border-gray">
-                  <Button small label="Rent GPU" type={ButtonType.PURPLE} />
-                  <p className="p-s text-gray">
-                    Note: Pricing is refreshed weekly based on the best
-                    available rates from suppliers on our platform.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          </div>
+          
         </div>
       </div>
     </section>
