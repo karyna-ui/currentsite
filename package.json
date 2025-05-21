@@ -9,10 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@mdx-js/loader": "^3.1.0",
+    "@mdx-js/react": "^3.1.0",
+    "@next/mdx": "^15.3.2",
     "@react-three/fiber": "^9.1.2",
     "@storyblok/react": "^4.6.0",
     "@studio-freight/hamo": "^0.6.33",
     "@types/lodash": "^4.17.16",
+    "@types/mdx": "^2.0.13",
     "@types/three": "^0.176.0",
     "@uidotdev/usehooks": "^2.4.1",
     "clsx": "^2.1.1",
@@ -23,7 +27,7 @@
     "lodash": "^4.17.21",
     "mic-recorder-to-mp3": "^2.2.2",
     "mitt": "^3.0.1",
-    "next": "15.3.1",
+    "next": "^15.3.2",
     "openai": "^4.98.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

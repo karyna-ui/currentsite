@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
+import createMDX from '@next/mdx'
+
+const withMDX = createMDX({
+  extension: /\.(md|mdx)$/,
+})
 
 const nextConfig: NextConfig = {
   appDir: true,
   devIndicators: false,
+  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",
   },
@@ -40,4 +46,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withMDX(nextConfig);
