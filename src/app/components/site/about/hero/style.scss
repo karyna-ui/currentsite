@@ -21,7 +21,12 @@
   }
 
   &__title {
-    @apply col-span-full;
+    grid-column: 1 / -1;
+    row-gap: 0;
+    
+    @include desktop {
+      grid-column: 2 / span 14;
+    }
 
     span {
       @apply w-full whitespace-nowrap col-span-full;
@@ -61,7 +66,8 @@
     @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
 
     @include desktop {
-      @apply col-span-6 max-w-[420px] -mt-[var(--spacer-small)];
+      @apply max-w-[420px] -mt-[var(--spacer-small)];
+      grid-column: 2 / span 6;
     }
 
     > div {
