@@ -21,23 +21,23 @@ export function Team({ blok }: TeamProps) {
   const teamsRef = useRef<HTMLDivElement[]>([]);
   const [bioActive, setBioActive] = useState<null | number>(null)
 
-  useEffect(() => {
-    // gsap.set(teamsRef.current, { opacity: 0 });
-    /*
-    teamsRef.current.forEach((member, _index) => {
-      gsap.to(member, {
-        opacity: 1,
-        duration: 1,
-        ease: "power2.in",
-        delay: _index * 0.05,
-        scrollTrigger: {
-          trigger: member,
-          start: `top 90%`,
-        },
-      });
-    });
-    */
-  }, []);
+  // useEffect(() => {
+  //   // gsap.set(teamsRef.current, { opacity: 0 });
+  //   /*
+  //   teamsRef.current.forEach((member, _index) => {
+  //     gsap.to(member, {
+  //       opacity: 1,
+  //       duration: 1,
+  //       ease: "power2.in",
+  //       delay: _index * 0.05,
+  //       scrollTrigger: {
+  //         trigger: member,
+  //         start: `top 90%`,
+  //       },
+  //     });
+  //   });
+  //   */
+  // }, []);
 
   function insertPlaceholders(items: any[]): any[] {
     const result = [...items]
