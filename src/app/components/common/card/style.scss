@@ -50,10 +50,37 @@
     }
 
     .properties {
-      //@apply grid grid-cols-3 gap-1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
 
-      > div {
-        @apply flex flex-col col-span-2;
+      .property {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 24px;
+
+        &:first-child {
+          padding-left: 0;
+          border-right: 1px solid rgba(26, 26, 26, 0.15);
+
+          &:where([data-theme="dark"] *) {
+            border-color: rgba(238, 238, 238, 0.15);
+          }
+        }
+
+        &:last-child {
+          padding-right: 0;
+          border-left: 1px solid rgba(26, 26, 26, 0.15);
+
+          &:where([data-theme="dark"] *) {
+            border-color: rgba(238, 238, 238, 0.15);
+          }
+        }
+
+        .p-s {
+          font-weight: 600;
+          white-space: nowrap;
+        }
 
         @include desktop {
           @apply col-span-6;
