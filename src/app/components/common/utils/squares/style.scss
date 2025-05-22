@@ -10,7 +10,7 @@
     &::before,
     &::after {
       content: "";
-      @apply absolute w-[3px] h-[4.5px] bg-[var(--color-primary)];
+      @apply absolute w-[5px] h-[7px] bg-[var(--color-primary)];
     }
 
     &::before {

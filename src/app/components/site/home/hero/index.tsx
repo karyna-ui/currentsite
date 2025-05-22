@@ -37,11 +37,8 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
       <GLPixelReveal
         options={{
-          texture: "/textures/placeholder.webp",
-          //heatMap: "/textures/placeholder-heat.webp",
+          texture: blok.image.filename.replace("https://a", "https://a2"),
           contain: true,
-          //dynamic: true,
-          //radius: 0.5,
         }}
       />
 
