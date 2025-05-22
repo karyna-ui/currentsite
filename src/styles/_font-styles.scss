@@ -50,9 +50,24 @@
   font-family: var(--font-kh);
   line-height: 0.9;
   letter-spacing: 1%;
-  text-transform: uppercase;
   font-weight: 400;
   @include size-font(32px, 56px, 56px, true);
+}
+
+@mixin h2 {
+  font-family: var(--font-kh);
+  line-height: 1.0;
+  letter-spacing: 1%;
+  font-weight: 400px;
+  @include size-font(28px, 40px 40px, true);
+}
+
+@mixin h3 {
+  font-family: var(--font-kh);
+  line-height: 1.0;
+  letter-spacing: 1%;
+  font-weight: 400;
+  @include size-font(18px, 20px, 20px, true);
 }
 
 @mixin p-n {
@@ -93,21 +108,21 @@
 
 @mixin tH2 {
   font-family: var(--font-geist);
-  font-weight: 900;
+  font-weight: 500;
   line-height: 1;
   @include size-font(32px, 56px, 56px);
 }
 
 @mixin tH3 {
   font-family: var(--font-geist);
-  font-weight: 900;
-  line-height: 1;
+  font-weight: 500;
+  line-height: 1.10;
   @include size-font(20px, 28px, 28px);
 }
 
 @mixin tH4 {
   font-family: var(--font-geist);
-  font-weight: 400;
-  line-height: 1;
+  font-weight: 500;
+  line-height: 1.05;
   @include size-font(14px, 20px, 20px);
 }

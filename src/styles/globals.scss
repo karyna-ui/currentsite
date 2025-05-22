@@ -54,6 +54,14 @@ h1,
   @include font-styles.h1;
 }
 
+.h2 {
+  @include font-styles.h2;
+}
+
+.h3 {
+  @include font-styles.h3;
+}
+
 .p-n {
   @include font-styles.p-n;
 }
