@@ -46,16 +46,33 @@
   }
 
   &__list {
+    
+
     &__blok {
+     
       @apply col-span-full;
+
       @include desktop {
-        @apply relative col-start-7 col-span-10;
+        @apply relative col-start-7 col-span-9;
+      }
+
+      .layout-grid-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 32px;
+        
+        @include desktop {
+          grid-template-columns: 1fr 1fr;
+          column-gap: 32px;
+          row-gap: 64px;
+        }
       }
 
       .value-item {
-        @apply relative col-span-full py-2;
+        @apply relative py-2;
         @apply border-t-1 border-t-[var(--darkgray)]/15;
         @apply flex flex-col gap-2;
+        grid-column: span 1;
 
         &::before {
           content: "";
@@ -69,10 +86,6 @@
           &::before {
             @apply bg-[var(--purple)];
           }
-        }
-
-        @include desktop {
-          @apply col-span-8;
         }
 
         .t-h3 {
@@ -98,6 +111,7 @@
 
       @include desktop {
         @apply mt-0 mb-[var(--spacer-small)];
+        font-size: 20px;
       }
     }
   }
