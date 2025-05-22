@@ -6,7 +6,6 @@
 
   &--background {
     @apply absolute inset-0 w-full h-full;
-    // @apply bg-gradient-to-b from-[var(--black)]/0 via-[var(--black)] to-[var(--black)]/0;
 
     &:where([data-theme="dark"] *) {
       @apply bg-gradient-to-b from-[var(--black)]/0 via-[var(--black)]/10 to-[var(--black)]/0;
@@ -46,7 +45,7 @@
       @apply col-span-4;
 
       .item {
-        @apply flex items-center col-span-full h-[48px];
+        @apply flex items-center col-span-full h-[70px];
         @apply border-b-1;
 
         &:not(:first-child) {
@@ -61,7 +60,7 @@
 
     &__grid {
       .item {
-        @apply grid grid-cols-10 items-center justify-center h-[48px];
+        @apply grid grid-cols-10 items-center justify-center h-[70px];
         @apply border-b-1;
 
         > div {
@@ -70,7 +69,7 @@
 
         &:not(.item__header) {
           label:not(.na) {
-            @apply text-[var(--purple)];
+            @apply text-[var(--lightpurple)];
           }
         }
       }
@@ -82,10 +81,10 @@
   }
 
   .gl-image {
-    @apply absolute w-[65vw] left-[-15%] top-[25vw] aspect-square;
+    @apply absolute w-[65vw] left-[-15%] top-[35vw] aspect-square;
 
     @include desktop {
-      @apply absolute left-[4%] top-0 w-[30vw];
+      @apply absolute left-[4%] top-0 w-[28vw];
     }
   }
 }
