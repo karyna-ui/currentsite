@@ -39,7 +39,7 @@ export function GLImage({ options, debug }: GLImageProps) {
     const imageShader = shader.clone();
 
     imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
-    imageShader.uniforms.u_radius.value = options.radius || 1.25;
+    imageShader.uniforms.u_radius.value = options.radius || 1;
     imageShader.uniforms.u_heatmap.value = options.heatMap ? true : false;
     imageShader.uniforms.u_contain.value = !options.contain ? false : true;
     imageShader.uniforms.u_texture.value = loader.load(options.texture);

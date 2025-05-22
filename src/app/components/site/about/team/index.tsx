@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
+import { GLBackground } from "@/app/components/three/background";
 
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { A } from "@/app/components/globals/a-div";
@@ -78,6 +79,7 @@ export function Team({ blok }: TeamProps) {
 
   return (
     <section className="about-team">
+      
       <div className="layout-grid">
         <Squares top />
         <div className="about-team__title">
@@ -94,9 +96,12 @@ export function Team({ blok }: TeamProps) {
         </div>
       </div>
       <div className="about-team__members">
+
         {team.map((item: Blok, index: number) => {
           if (item === null) {
-            return <div className="member-item" key={index}></div>;
+            return <div className="member-item empty" key={index}>
+                <GLBackground />
+            </div>;
           }
           return (
             <div

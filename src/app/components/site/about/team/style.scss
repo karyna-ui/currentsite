@@ -21,6 +21,7 @@
   }
 
   &__members {
+    position: relative;
     @apply flex flex-wrap px-1 mt-[var(--spacer-small)];
 
     @include desktop {
@@ -31,9 +32,16 @@
       }
     }
 
+    .gl-background {
+      @include desktop {
+        top: 0;
+      }
+    }
+
     .member-item {
       @apply w-full h-auto border-t border-t-[var(--darkgray)]/15 p-1;
       @apply flex flex-col gap-2;
+      position: relative;
 
       &:where([data-theme="dark"] *) {
         @apply border-t-[var(--lightgray)]/15;
@@ -111,26 +119,6 @@
 
       &__content {
         // @apply mt-auto;
-
-        > .p-m {
-          @media screen and (min-width: 600px) and (max-width: 959px) {
-            font-size: 2.3vw;
-          }
-
-          @include large {
-            font-size: 1.4vw;
-          }
-        }
-
-        > .p-s {
-          @media screen and (min-width: 600px) and (max-width: 959px) {
-            font-size: 1.8vw;
-          }
-
-          @include large {
-            font-size: 1.2vw;
-          }
-        }
 
         &__actions {
           @apply flex flex-row items-center gap-1 mt-2;
