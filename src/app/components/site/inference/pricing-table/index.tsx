@@ -46,49 +46,49 @@ export default function PricingTable({ blok }: PricingTableProps) {
           ))}
         </tr>
         <tr>
-          <td><Label>Rate Limit</Label></td>
+          <td><Label readonly>Rate Limit</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.rate_limit}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>ip address limit</Label></td>
+          <td><Label readonly>ip address limit</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.ip_address_limit}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>access to ai models</Label></td>
+          <td><Label readonly>access to ai models</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.access_to_ai_models}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>pricing model</Label></td>
+          <td><Label readonly>pricing model</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.pricing_model}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>dedicated support</Label></td>
+          <td><Label readonly>dedicated support</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.dedicated_support ? item.dedicated_support : <X/>}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>dedicated instances</Label></td>
+          <td><Label readonly>dedicated instances</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.dedicated_instances ? <Check/> : <X/>}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>fine tuning services</Label></td>
+          <td><Label readonly>fine tuning services</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.fine_tuning_services ? <Check/> : <X/>}</td>
           ))}
         </tr>
         <tr>
-          <td><Label>full control over data</Label></td>
+          <td><Label readonly>full control over data</Label></td>
           {blok.tiers.map((item: Blok, i: number) => (
             <td key={i}>{item.full_control_over_data ? <Check/> : <X/>}</td>
           ))}
