@@ -162,11 +162,11 @@
 
   .pin {
     @apply absolute p-[10px] left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2;
-    width: calc(100% - 20px);
-    height: calc(100% - 20px);
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
 
     > div {
-      @apply absolute w-[3px] h-[4.5px];
+      @apply absolute w-[2.66px] h-[4px];
 
       &:nth-child(1) {
         @apply left-0 top-0;
@@ -188,6 +188,7 @@
 
     span {
       @apply relative inline-block whitespace-nowrap;
+      font-size: 14px;
 
       &:nth-child(1) {
         @apply relative w-full h-full;
