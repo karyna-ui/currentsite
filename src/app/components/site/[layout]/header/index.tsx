@@ -158,7 +158,7 @@ export function Header() {
                     label={item.text}
                     type={ButtonType.GRAY}
                     icon="/images/svgs/gpu.svg"
-                    href={item.url.url}
+                    href={resolveLink(item.url)}
                     small
                   />
                 )
