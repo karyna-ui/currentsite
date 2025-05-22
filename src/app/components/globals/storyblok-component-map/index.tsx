@@ -41,7 +41,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "home-services-new": HomeServices,
   "home-stats": HomeStats,
   "home-testimonials-new": Testimonials,
-  "home-faq": Faq,
+  "faq-section": Faq,
   "end-page": EndPage,
   "tab-list": TabList,
   "use-cases": UseCases,
