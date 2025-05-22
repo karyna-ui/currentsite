@@ -5,6 +5,7 @@ export enum ButtonType {
   PURPLE = "purple",
   TINY_PURPLE = "tiny-purple",
   TINY_BLACK = "tiny-black",
+  WHITE = 'white'
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

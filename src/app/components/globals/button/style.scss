@@ -116,6 +116,14 @@
     }
   }
 
+  &.white {
+    @apply bg-[var(--color-white)] text-[var(--color-black)];
+
+    .pin div {
+      @apply bg-[var(--color-orange)];
+    }
+  }
+
   &.tiny-purple {
     @apply px-2 border-[var(--lightgray)]/10;
     @include desktop {
