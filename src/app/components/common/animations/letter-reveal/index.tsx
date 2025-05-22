@@ -35,6 +35,7 @@ export function LetterReveal({
       type: "words, chars",
       wordsClass: "word",
       charsClass: "char",
+      tag: "span"
     });
 
     // gsap.set(s.words, { opacity: 0.05 });
