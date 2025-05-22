@@ -13,6 +13,7 @@
 
   &__wrapper {
     @apply flex flex-col col-span-full;
+    overflow: clip;
 
     @include large {
       @apply relative grid w-full;
@@ -48,6 +49,12 @@
       top: 50%;
       position: relative;
       transform: translateY(-50%);
+
+      @include mobile {
+        top: unset;
+        bottom: 0;
+        transform: unset;
+      }
 
       @include large {
         @apply col-start-10 col-span-7 p-0;
