@@ -2,16 +2,25 @@
 @reference "tailwindcss";
 
 .title-blok {
-  @apply flex flex-col items-start align-bottom gap-2 max-w-[600px];
+  @apply flex flex-col items-start align-bottom max-w-[600px];
 
   &--centered {
     label {
       @apply flex justify-center w-full;
+      margin-bottom: 16px;
     }
 
     .t-h2,
     .p-n {
       @apply text-center;
+    }
+
+    .t-h2 {
+      margin-bottom: 16px;
+    }
+
+    .p-n {
+      margin-bottom: 24px;
     }
 
     .title-blok__actions {
