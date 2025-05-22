@@ -19,7 +19,7 @@ interface AudioProps extends HTMLAttributes<HTMLElement> {
 
 export function AudioSection({ blok, ...props }: AudioProps) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [percentRead, setPercentRead] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
   const playRef = useRef<HTMLDivElement>(null);
@@ -27,11 +27,13 @@ export function AudioSection({ blok, ...props }: AudioProps) {
   const progressRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
   const sectionRef = useRef<HTMLElement | null>(null)
-  const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
+  const [audio, setAudio] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
 
   let progress = 0;
 
-  const speakText = async (text: string) => {
+  const generateAudio = async (text: string) => {
+    setLoading(true)
     const res = await fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -45,7 +47,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
 
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
-    setAudio(new Audio(url))
+    setAudio(url)
   };
 
   const play = () => {
@@ -57,17 +59,12 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     }
   };
 
-  const mute = () => {
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-
-    if (!audioRef.current) return;
-    if (nextMuted) {
-      audioRef.current.muted = true;
-    } else {
-      audioRef.current.muted = false;
+  useEffect(() => {
+    console.log(audioRef.current)
+    if (audioRef.current) {
+      audioRef.current.muted = isMuted;
     }
-  };
+  }, [isMuted, audio])
 
   const onPlay = () => {
     setIsPlaying(true);
@@ -89,10 +86,17 @@ export function AudioSection({ blok, ...props }: AudioProps) {
   };
 
   useEffect(() => {
+    if (!audio) {
+      generateAudio(blok.caption)
+    } else {
+      setLoading(false)
+    }
+  }, [audio])
+
+  useEffect(() => {
     if (!audioRef.current) return;
 
     const audio = audioRef.current;
-    setIsMuted(false);
 
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
@@ -144,7 +148,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               <span>{blok.title}</span>
             </LetterReveal>
           </p>
-          <div className="audio__wrapper__actions">
+          {!loading && <div className="audio__wrapper__actions">
             <div
               className={clsx("icon play", { active: isPlaying })}
               ref={playRef}
@@ -159,22 +163,23 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               />
             </div>
             <div
-              className={clsx("icon volume", { active: isMuted })}
+              className={clsx("icon volume", { active: !isMuted })}
               ref={volumeRef}
-              onClick={mute}
+              onClick={() => setIsMuted(val => !val)}
             >
               <VectorGraphic svg="/images/svgs/audio-volume.svg" />
             </div>
             <div className="bar">
-              <audio ref={audioRef} preload="auto">
-                <source src={blok.audio_file.filename} type="audio/mpeg" />
+              <audio ref={audioRef} preload="auto" muted={isMuted}>
+                {audio && <source src={audio} type="audio/mpeg"/>}
               </audio>
               <div ref={progressRef} className="bar__progress">
                 <div className="bar__progress--head" />
               </div>
             </div>
             <p className="caption">{Math.round(percentRead)}% read</p>
-          </div>
+          </div>}
+          {loading && <p>Loading...</p>}
         </div>
         <div className="line"/>
         <div className="audio__wrapper__content">

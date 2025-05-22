@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { Audio } from "@/app/components/common/audio";
+import { AudioSection } from "@/app/components/common/audio";
 import { EndPage } from "@/app/components/common/end-page";
 import { Faq } from "@/app/components/site/[common]/faq";
 import { Features } from "@/app/components/site/[common]/features";
@@ -54,7 +54,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "about-team-new": Team,
   "about-investors": Investors,
   "about-vision": Vision,
-  "about-audio": Audio,
+  "about-audio": AudioSection,
   "about-careers": Join,
   "about-hero": AboutHero,
   "content-block": StoryblokRichText,
