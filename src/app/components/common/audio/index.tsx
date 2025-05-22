@@ -8,13 +8,16 @@ import { Label } from "../../globals/label";
 import { VectorGraphic } from "../../globals/vector-graphic";
 import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
+import gsap, { ScrollTrigger } from 'gsap/all'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
   blok: Blok;
 }
 
-export function Audio({ blok, ...props }: AudioProps) {
+export function AudioSection({ blok, ...props }: AudioProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [percentRead, setPercentRead] = useState(0);
@@ -23,7 +26,27 @@ export function Audio({ blok, ...props }: AudioProps) {
   const volumeRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const [audio, setAudio] = useState<HTMLAudioElement | null>(null)
+
   let progress = 0;
+
+  const speakText = async (text: string) => {
+    const res = await fetch("/api/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, voice: blok.ai_voice }),
+    });
+
+    if (!res.ok) {
+      console.error("TTS failed");
+      return;
+    }
+
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    setAudio(new Audio(url))
+  };
 
   const play = () => {
     if (!audioRef.current) return;
@@ -83,8 +106,36 @@ export function Audio({ blok, ...props }: AudioProps) {
     };
   }, [update]);
 
+  useEffect(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      }
+    })
+
+    tl.fromTo(sectionRef.current, {
+      backgroundPosition: "50% 0%"
+    }, {
+      backgroundPosition: "50% 100%"
+    })
+
+    return () => {
+      tl.kill()
+    }
+  }, [])
+
   return (
-    <section className="audio  layout-grid-large" {...props}>
+    <section 
+      className="audio layout-grid-large" 
+      style={{
+        backgroundImage: `url(${blok.background.filename})`
+      }}
+      ref={sectionRef}
+      {...props}
+    >
       <div className="audio__wrapper layout-grid-inner">
         <div className="audio__wrapper__media">
           <Label fixed>{blok.eyebrow}</Label>
@@ -122,9 +173,10 @@ export function Audio({ blok, ...props }: AudioProps) {
                 <div className="bar__progress--head" />
               </div>
             </div>
-            <p className="caption">{percentRead.toFixed(1)}% read</p>
+            <p className="caption">{Math.round(percentRead)}% read</p>
           </div>
         </div>
+        <div className="line"/>
         <div className="audio__wrapper__content">
           <p
             ref={captionRef}
