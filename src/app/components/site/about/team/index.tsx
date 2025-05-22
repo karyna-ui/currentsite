@@ -10,7 +10,7 @@ import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { GLImage } from "@/app/components/three/image";
 import { Blok } from "@/libs/types/const";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import "./style.scss";
 
 type TeamProps = {
