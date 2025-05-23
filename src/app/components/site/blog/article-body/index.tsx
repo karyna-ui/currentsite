@@ -29,7 +29,7 @@ const ShareButton = () => {
     }
   }, [copied])
 
-  return <button onClick={onShareClick}>{copied ? 'Copied' : 'Share'}</button>
+  return <A onClick={onShareClick}>{copied ? 'Copied' : 'Share'}</A>
 }
 
 type ArticleBodyProps = {
@@ -72,7 +72,7 @@ export function ArticleBody({ article, recircData }: ArticleBodyProps) {
                 />
 
               case "full-bleed-media":
-                return <FullBleedMedia blok={blok}/>
+                return <FullBleedMedia blok={blok} key={i}/>
             }
           })}
         </div>
