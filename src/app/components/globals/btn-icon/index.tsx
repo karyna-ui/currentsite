@@ -4,12 +4,13 @@ interface BtnIconProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   flip?: boolean;
   children?: React.ReactNode;
   disabled?: boolean;
+  className?: string;
 }
 
-export function BtnIcon({ children, flip, disabled, ...props }: BtnIconProps) {
+export function BtnIcon({ children, flip, disabled, className, ...props }: BtnIconProps) {
   return (
     <button
-      className={`btn-icon ${flip ? "flip" : ""} ${disabled ? "disabled" : ""}`}
+      className={`btn-icon ${className} ${flip ? "flip" : ""} ${disabled ? "disabled" : ""}`}
       type="button"
       {...props}
     >

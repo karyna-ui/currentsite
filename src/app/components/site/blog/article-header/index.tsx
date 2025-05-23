@@ -7,6 +7,8 @@ import { Blok } from "@/libs/types/const";
 import cn from "clsx";
 import { format } from "fecha";
 import { useMemo } from "react";
+import { BtnIcon } from "@/app/components/globals/btn-icon";
+import { Arrow } from "@/app/components/globals/svg/arrow";
 
 type ArticleHeaderProps = {
   article: Blok;
@@ -32,7 +34,9 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
 
         <div className="metadata">
           <A className={cn("indexLink", "desktop-only")} href="/blog">
-            {/* <ChevronSVG /> */}
+            <BtnIcon flip>
+              <Arrow />
+            </BtnIcon>
             <span className="label-s">Back to Blog</span>
           </A>
 

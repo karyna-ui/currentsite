@@ -26,9 +26,7 @@
     display: flex;
     gap: 4px;
 
-    button:first-child svg {
-      transform: scaleX(-1);
-    }
+ 
     button:not(.active) {
       opacity: 0.5;
     }
