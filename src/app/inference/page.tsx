@@ -1,3 +1,5 @@
+"use client";
+
 import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-map";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
 
