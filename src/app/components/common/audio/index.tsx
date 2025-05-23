@@ -175,7 +175,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               </div>
               <div className="bar">
                 <audio ref={audioRef} preload="auto" muted={isMuted}>
-                  {audio && <source src={audio} type="audio/mpeg" />}
+                  {audio && <source src={audio} type="audio/ogg; codecs=opus" />}
                 </audio>
                 <div ref={progressRef} className="bar__progress">
                   <div className="bar__progress--head" />

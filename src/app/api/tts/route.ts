@@ -14,14 +14,15 @@ export async function POST(req: NextRequest) {
     model: "tts-1",
     voice: voice,
     input: text,
+    response_format: "opus"
   });
 
   const audioBuffer = Buffer.from(await response.arrayBuffer());
 
   return new NextResponse(audioBuffer, {
     headers: {
-      "Content-Type": "audio/mpeg",
-      "Content-Disposition": "inline; filename=\"speech.mp3\"",
+      "Content-Type": "audio/ogg; codecs=opus",
+      "Content-Disposition": "inline; filename=\"speech.opus\"",
     },
   });
 }
