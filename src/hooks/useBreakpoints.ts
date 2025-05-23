@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useState } from "react";
 import { useWindowSize } from "usehooks-ts";
 function useBreakpoints(threshold = 800): boolean {

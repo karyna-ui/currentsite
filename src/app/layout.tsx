@@ -33,11 +33,9 @@ export default function RootLayout({
               className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
             >
               <ThreeWrapper />
-
               <Header />
               <Wrapper>{children}</Wrapper>
               <Footer />
-
               <PageTransition />
             </body>
           </html>

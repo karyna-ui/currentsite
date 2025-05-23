@@ -16,4 +16,3 @@ export default function StoryblokProvider({
 }) {
   return children;
 }
-
