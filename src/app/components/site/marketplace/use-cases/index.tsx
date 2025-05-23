@@ -6,7 +6,7 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./style.scss";
 
 type UseCasesProps = {
@@ -17,10 +17,6 @@ export default function UseCases({ blok }: UseCasesProps) {
   const { quotes } = blok ?? {};
 
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    console.log(currentIndex);
-  }, [currentIndex]);
 
   return (
     <section className="marketplace-use-cases">

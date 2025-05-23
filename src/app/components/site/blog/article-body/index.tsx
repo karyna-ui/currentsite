@@ -72,7 +72,6 @@ export function ArticleBody({ article }: ArticleBodyProps) {
                 />
 
               case "full-bleed-media":
-                console.log(blok)
                 return <FullBleedMedia blok={blok}/>
             }
           })}

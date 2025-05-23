@@ -23,15 +23,18 @@
 
   &__media {
     @apply relative flex flex-col items-center justify-between overflow-hidden  p-2;
-    @apply col-span-full w-full aspect-[3/4] rounded-[12px] bg-white;
+    @apply col-span-full w-full aspect-[3/4] rounded-[12px];
+    background-size: 100% 105%;
+    background-repeat: no-repeat;
+    background-position: 50% -50%;
 
     img {
       @apply absolute w-full h-full object-cover object-bottom;
     }
 
-    &:where([data-theme="dark"] *) {
-      @apply bg-[var(--black)];
-    }
+    // &:where([data-theme="dark"] *) {
+    //   @apply bg-[var(--black)];
+    // }
 
     @include desktop {
       @apply aspect-[16/9] p-4;
@@ -117,12 +120,19 @@
           .a-div {
             @apply relative block backdrop-blur-md;
             @apply text-[var(--lightgray)];
+            background-color: #ffffff26;
+            @apply border-1 border-[var(--lightgray)]/25 leading-none rounded-[8px];
+            overflow: clip;
+            cursor: pointer;
           }
 
           span {
             @apply relative block bg-[var(--purple)]/50 text-[12px];
-            @apply rounded-[8px] whitespace-nowrap px-2 py-1;
-            @apply border-1 border-[var(--lightgray)]/25 leading-none;
+            @apply  whitespace-nowrap;
+            padding: 0 12px;
+            height: 32px;
+            display: grid;
+            place-items: center;
           }
         }
       }

@@ -60,7 +60,6 @@ export function AudioSection({ blok, ...props }: AudioProps) {
   };
 
   useEffect(() => {
-    console.log(audioRef.current)
     if (audioRef.current) {
       audioRef.current.muted = isMuted;
     }

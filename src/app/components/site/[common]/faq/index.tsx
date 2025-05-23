@@ -1,15 +1,16 @@
 "use client";
 
-import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { A } from "@/app/components/globals/a-div";
 import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import "./style.scss";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
+import gsap, { ScrollTrigger } from 'gsap/all'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function Faq() {
 
@@ -21,8 +22,6 @@ export function Faq() {
   });
 
   const { content: blok } = story ?? {}
-
-  console.log(blok)
 
   const [text, setText] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -65,17 +64,34 @@ export function Faq() {
     }
   }, [text]);
 
+  useEffect(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".home-faq__media",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true
+      }
+    })
+
+    tl.to(".home-faq__media", {
+      backgroundPosition: "50% 100%"
+    })
+
+    return () => {
+      tl.kill()
+    }
+  }, [])
+
   return (
     <section className="home-faq">
       <div className="layout-grid-large">
-        <div className="home-faq__media">
-          <Image
-            src={blok?.image.filename}
-            alt="FAQ"
-            width={1920}
-            height={810}
-          />
-
+        <div 
+          className="home-faq__media"
+          style={{
+            backgroundImage: `url(${blok?.image.filename})`
+          }}
+        >
           <div className="home-faq__media--title">
             <p className="h1">
               <LetterReveal trigger>
@@ -111,11 +127,9 @@ export function Faq() {
             <div className="item__holder">
               <div className="item__holder--list">
                 {blok?.options?.map((item: Blok, i: number) => (
-                  <ContentReveal key={i} trigger>
-                    <A href={false} onClick={() => setText(item.text)}>
-                      <span>{item.text}</span>
-                    </A>
-                  </ContentReveal>
+                  <A href={false} onClick={() => setText(item.text)} key={i}>
+                    <span>{item.text}</span>
+                  </A>
                 ))}
               </div>
             </div>

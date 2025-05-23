@@ -18,8 +18,6 @@ export default function Article() {
 
   const { content } = story ?? {}
 
-  console.log("CONTENT: ", content)
-
   if (!content) return null
 
   // let recircData = []
