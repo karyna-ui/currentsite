@@ -26,7 +26,7 @@ export function Header() {
 
   const { toggleTheme } = useContext(ThemeContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { nav_pages, button_links, large_links } = story?.content ?? {};
+  const { nav_pages, button_links, large_links, menu_links } = story?.content ?? {};
   const navButtons = useRef<unknown[]>([]);
   const extraButtons = useRef<unknown[]>([]);
   const linkButtons = useRef<unknown[]>([]);
@@ -136,16 +136,7 @@ export function Header() {
           <nav className={clsx("header__nav", { active: isMenuOpen })}>
             <div className="header__nav__overlay" onClick={onMenuClick} />
             <div className="menu">
-              <Button
-                ref={(el) => {
-                  navButtons.current[0] = el;
-                }}
-                label="Homepage"
-                type={ButtonType.GRAY}
-                small
-                href="/"
-              />
-              {nav_pages?.map((item: Blok, i: number) => (
+              {menu_links?.map((item: Blok, i: number) => (
                 <Button
                   key={i}
                   ref={(el) => {
@@ -167,7 +158,7 @@ export function Header() {
                       extraButtons.current[i] = el;
                     }}
                     label={item.text}
-                    type={ButtonType.GRAY}
+                    type={i === 0 ? ButtonType.GRAY : ButtonType.PURPLE}
                     icon="/images/svgs/gpu.svg"
                     href={resolveLink(item.url)}
                     big
