@@ -18,36 +18,34 @@ export function HomeStats({ blok }: HomeStatsProps) {
     <section className="home-stats">
       <div className="layout-grid-large">
         <Squares bottom />
-        <ContentReveal trigger>
-          <div
-            data-gsap={JSON.stringify({ x: 0, y: "10%" })}
-            className="home-stats__media"
-            style={{
-              backgroundImage: `url(${blok.image[0].image.filename})`,
-            }}
-          >
-            <div className="home-stats__media__content">
-              <p className="h1">{blok.title}</p>
-              <Button
-                label={blok.button[0].link[0].text}
-                href={blok.button[0].link[0].url}
-                type={
-                  ButtonType[blok.button[0].type as keyof typeof ButtonType]
-                }
-              />
-            </div>
+
+        <div
+          data-gsap={JSON.stringify({ x: 0, y: "10%" })}
+          className="home-stats__media"
+          style={{
+            backgroundImage: `url(${blok.image[0].image.filename})`,
+          }}
+        >
+          <div className="home-stats__media__content">
+            <p className="h1">{blok.title}</p>
+            <Button
+              label={blok.button[0].link[0].text}
+              href={blok.button[0].link[0].url}
+              type={ButtonType[blok.button[0].type as keyof typeof ButtonType]}
+            />
           </div>
-        </ContentReveal>
+        </div>
+
         <div className="home-stats__list">
           {blok.cards.map((card: Blok, i: number) => (
             <ContentReveal trigger key={i}>
               <div
                 data-gsap={JSON.stringify({ x: 0, y: "30%" })}
-                className="home-stats__list--item layout-grid-inner"
+                className="home-stats__list--item layout-grid-inner border-gray"
               >
                 <div className="home-stats__list--item--content">
-                  <p className="t-h3">{card.title}</p>
-                  <p className="p-n">{card.text}</p>
+                  <p className="t-h3 variable">{card.title}</p>
+                  <p className="p-n variable">{card.text}</p>
                 </div>
                 <div className="home-stats__list--item--image">
                   <div>

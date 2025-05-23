@@ -4,7 +4,12 @@
 main.page-home {
   .home-stats {
     &:where([data-theme="dark"] *) {
-      @apply bg-gradient-to-b from-[var(--black)] to-[var(--darkgray)];
+      background: linear-gradient(
+        180deg,
+        var(--black) 0%,
+        var(--darkgray) 20%,
+        var(--darkgray) 100%
+      );
 
       &::before {
         content: "";
@@ -15,7 +20,7 @@ main.page-home {
 }
 
 .home-stats {
-  @apply col-span-full;
+  @apply col-span-full mx-auto;
 
   .layout-grid-large {
     @apply pb-[var(--spacer-min)];
@@ -26,7 +31,7 @@ main.page-home {
   }
 
   &__media {
-    @apply relative col-span-full aspect-[4/5] bg-black rounded-[12px];
+    @apply relative col-span-full aspect-[7/8] bg-black rounded-[12px];
     @apply flex items-end p-3 will-change-transform;
 
     @include large {
@@ -37,8 +42,8 @@ main.page-home {
       @apply flex flex-col gap-2;
 
       .h1 {
-        @apply text-[var(--lightgray)];
-        max-width: 80%;
+        @apply text-[var(--white)];
+        max-width: 90%;
       }
     }
   }
@@ -52,14 +57,14 @@ main.page-home {
 
     &--item {
       @apply relative grid-cols-8 w-full h-[120px] rounded-[12px] py-1;
-      @apply border-1 border-[var(--darkgray)]/15 will-change-transform;
+      @apply border-1 will-change-transform bg-white;
 
       @include large {
         @apply h-1/4;
       }
 
       &:where([data-theme="dark"] *) {
-        @apply border-[var(--lightgray)]/15;
+        @apply bg-[var(--lightgray)]/5;
       }
 
       &--content {
