@@ -112,19 +112,15 @@ export function Footer() {
               href={resolveLink(item.url)}
               key={i}
             >
-              <label>{item.text}</label>
+              <span className="caption">{item.text}</span>
             </A>
           ))}
         </div>
         <div className="footer--links">
-          <A href="/">
-            <label>© Hyperbolic 2025</label>
-          </A>
+          <span className="caption">© Hyperbolic 2025</span>
         </div>
         <div className="footer--links">
-          <A href="/">
-            <label>tagline hyperbolic</label>
-          </A>
+          <span className="caption">tagline hyperbolic</span>
         </div>
       </div>
       <div>
