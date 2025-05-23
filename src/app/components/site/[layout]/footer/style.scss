@@ -60,7 +60,7 @@
           }
 
           span {
-            @apply relative;
+            @apply relative px-[4px];
             color: var(--purple) !important;
 
             .char {
@@ -121,7 +121,7 @@
       to bottom,
       black,
       transparent,
-      transparent 180%
+      transparent 220%
     );
     @apply left-1/2 mt-[var(--spacer-min)];
     @apply translate-y-[18%] opacity-30;
@@ -131,9 +131,9 @@
     }
 
     @include desktop {
-      font-size: 16vw;
+      font-size: 16.6vw;
       @apply mt-[var(--spacer-small)];
-      @apply translate-y-[30%];
+      @apply translate-y-[20%];
     }
   }
 }

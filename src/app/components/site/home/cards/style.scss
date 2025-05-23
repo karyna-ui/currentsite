@@ -3,15 +3,15 @@
 
 main.page-home {
   .home-cards-section__background {
-    @apply bg-gradient-to-b from-[var(--gray)] to-[var(--lightgray)];
+    @apply bg-gradient-to-b from-[#bbbbbb] via-[#bbbbbb] to-[#bbbbbb]/0 opacity-25;
 
     &::before {
       content: "";
-      @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[var(--gray)];
+      @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[#bbbbbb] opacity-25;
     }
 
     &:where([data-theme="dark"] *) {
-      @apply bg-gradient-to-b from-[var(--black)] to-[var(--darkgray)];
+      @apply bg-gradient-to-b from-[var(--black)] via-[var(--black)] to-[var(--darkgray)];
 
       &::before {
         content: "";
