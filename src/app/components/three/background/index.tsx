@@ -4,6 +4,7 @@ import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
 import Tempus from "tempus";
 import { Mesh, UniformsUtils, Vector2 } from "three";
+import { lerp } from "three/src/math/MathUtils.js";
 import fragmentShader from "./glsl/fragment.glsl";
 import vertexShader from "./glsl/vertex.glsl";
 import "./style.scss";
@@ -73,7 +74,11 @@ export function GLBackground({
 
       // Update velocity uniform
 
-      imageShader.uniforms.u_velocity.value = normalizedVelocity;
+      imageShader.uniforms.u_velocity.value = lerp(
+        imageShader.uniforms.u_velocity.value,
+        normalizedVelocity,
+        0.1
+      );
       imageShader.uniforms.u_mouseN.value.copy(mouseN);
     };
 

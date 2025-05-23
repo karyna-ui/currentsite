@@ -23,7 +23,6 @@ float noise(vec2 p) {
     float d = hash(i + vec2(1.0, 1.0));
 
     vec2 u = f * f * (3.0 - 2.0 * f);
-
     return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
@@ -41,17 +40,21 @@ void main() {
     float alpha = h < 0.55 - (.05 * u_velocity) ? 0.0 : mix(0.015, 0.085, hash(cellId + 42.0));
 
     // Base noise
-    float n = noise(cellId * 2.5 + vec2(u_time * 0.0015));
-
+    float n = noise(cellId * .5 + vec2(u_time * 0.0015));
+  
     // Distance to mouse (UV space, not aspect corrected)
     float d = distance(v_uv, u_mouseN);
 
     // Smooth influence around mouse
-    float boost = smoothstep(1. * u_velocity, 0.0, d);  
+    float boost = smoothstep(1. * u_velocity, 0.0, d * 2.);  
 
     // Boost noise value near mouse
     n += boost * 0.5; 
     n = clamp(n, 0.2, 1.0); 
+
+    if(boost > 0.) {
+        alpha += noise(vec2(n * .45 * u_velocity));
+    }
 
     vec3 squareColor = vec3(gray * n);
     vec3 bgColor = vec3(0.0);
