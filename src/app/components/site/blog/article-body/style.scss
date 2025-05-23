@@ -3,9 +3,9 @@
 @reference "tailwindcss";
 
 .article-body {
+  position: relative;
   .socialLinks {
     grid-column: 1 / span 2;
-    position: relative;
 
     .sticky {
       position: sticky;
@@ -27,6 +27,8 @@
         }
 
         &:hover {
+          color: var(--color-contrast) !important;
+
           &::after {
             @apply opacity-15;
           }
@@ -35,15 +37,6 @@
             content: "";
             @apply relative w-[5px] h-[7px] top-[2px] bg-[var(--lightgray)]/15;
             flex: 0 0 5px;
-          }
-
-          span {
-            @apply relative;
-            color: var(--purple) !important;
-
-            .char {
-              color: var(--purple) !important;
-            }
           }
         }
 
@@ -82,7 +75,19 @@
 
     strong {
       color: inherit;
-      @include p-n;
+      @include p-m;
+    }
+
+    h1 {
+      @include h1;
+    }
+
+    h2 {
+      @include h2;
+    }
+
+    h3 {
+      @include h3;
     }
   }
 }

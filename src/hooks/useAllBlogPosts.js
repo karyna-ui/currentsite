@@ -6,11 +6,15 @@ const PER_PAGE = 100
 const fetchBlogPostsByPage = async (page) => {
   const storyblokApi = getStoryblokApi();
 
+  const isForceDraft = process.env.NEXT_PUBLIC_FORCE_STORYBLOK_DRAFT === 'true'
+  const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published'
+
   const { data } = await storyblokApi.get('cdn/stories', {
     starts_with: 'blog/',
     is_startpage: false,
     page,
     per_page: PER_PAGE,
+    version
   })
   return data.stories
 }

@@ -23,6 +23,8 @@
     "@uidotdev/usehooks": "^2.4.1",
     "clsx": "^2.1.1",
     "dotenv": "^16.5.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-react": "^8.6.0",
     "fecha": "^4.2.3",
     "gsap": "file:vendors/gsap-bonus.tgz",
     "hamo": "^1.0.0-dev.6",
