@@ -109,7 +109,7 @@
         @apply cursor-pointer h-[11px];
 
         span {
-          @apply relative flex h-auto;
+          @apply relative flex h-auto pointer-events-none;
           @apply transition-all duration-300 ease-in-out;
         }
 
