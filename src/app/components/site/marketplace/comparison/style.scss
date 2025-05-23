@@ -6,9 +6,10 @@
 
   &--background {
     @apply absolute inset-0 w-full h-full;
+    z-index: -1;
 
     &:where([data-theme="dark"] *) {
-      @apply bg-gradient-to-b from-[var(--black)]/0 via-[var(--black)]/10 to-[var(--black)]/0;
+      @apply bg-gradient-to-b from-transparent via-black to-transparent;
     }
   }
 
@@ -84,7 +85,7 @@
     @apply absolute w-[65vw] left-[-15%] top-[35vw] aspect-square;
 
     @include desktop {
-      @apply absolute left-[4%] top-0 w-[28vw];
+      @apply absolute left-[2%] top-[5%] w-[30vw];
     }
   }
 }
