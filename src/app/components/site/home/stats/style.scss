@@ -46,11 +46,15 @@ main.page-home {
     }
 
     &__content {
-      @apply relative flex flex-col gap-2;
+      @apply relative flex flex-col gap-[24px];
 
       .h1 {
         @apply text-[var(--white)];
         max-width: 90%;
+      }
+
+      .a-div {
+        @apply flex;
       }
     }
   }
