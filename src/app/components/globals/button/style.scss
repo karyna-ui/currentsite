@@ -60,7 +60,7 @@
 .button {
   @apply relative flex flex-col items-center justify-center px-4 rounded-[6px] h-[40px];
   @apply font-semibold text-sm select-none cursor-pointer overflow-hidden;
-  @apply backdrop-blur-[10px];
+  @apply backdrop-blur-[10px] border border-transparent;
 
   &.icon {
     @apply gap-[16px];
@@ -176,7 +176,7 @@
     height: calc(100% - 12px);
 
     > div {
-      @apply absolute w-[2.66px] h-[4px];
+      @apply absolute w-[3px] h-[4px];
 
       &:nth-child(1) {
         @apply left-0 top-0;
