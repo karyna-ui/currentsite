@@ -70,7 +70,11 @@
 
         &:not(.item__header) {
           label:not(.na) {
-            @apply text-[var(--lightpurple)];
+            @apply text-[var(--purple)];
+
+            &:where([data-theme="dark"] *) {
+              @apply text-[var(--purplebright)];
+            }
           }
         }
       }
