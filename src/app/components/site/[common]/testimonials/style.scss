@@ -79,7 +79,7 @@ main.page-marketplace {
 
   &__list {
     @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
-    @apply p-[12px] bg-[var(--lightgray)];
+    @apply p-[12px] pb-0 bg-[var(--lightgray)];
 
     &:where([data-theme="dark"] *) {
       @apply bg-[var(--darkgray)];
@@ -91,7 +91,7 @@ main.page-marketplace {
 
     &--media {
       @apply relative flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
-      @apply border-1 border-[var(--darkgray)]/15 p-[4px];
+      @apply border-1 border-[var(--darkgray)]/15 p-[8px];
       @apply bg-[var(--lightgray)];
 
       img {
@@ -143,12 +143,12 @@ main.page-marketplace {
       }
 
       .logo-wrapper {
-        @apply block w-auto h-[36px] my-2;
+        @apply block w-auto my-[40px];
 
         img {
           position: relative;
           height: 100% !important;
-          width: auto !important;
+          width: clamp(48px, 20%, 96px) !important;
         }
       }
 
