@@ -35,7 +35,7 @@ export function LetterReveal({
       type: "words, chars",
       wordsClass: "word",
       charsClass: "char",
-      tag: "span"
+      tag: "span",
     });
 
     // gsap.set(s.words, { opacity: 0.05 });
@@ -48,7 +48,7 @@ export function LetterReveal({
         ? {
             trigger: elementRef.current,
             start: "top 90%",
-            end: "bottom 70%",
+            end: "bottom 78%",
             scrub: true,
           }
         : null,

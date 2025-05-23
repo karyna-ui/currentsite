@@ -64,7 +64,7 @@ export function ContentReveal({
             scrollTrigger: {
               trigger: elementRef.current,
               start: `top ${95 - delay * 3}%`,
-              end: `bottom ${75 - delay * 3}%`,
+              end: `bottom ${80 - delay * 3}%`,
               scrub: true,
             },
           }

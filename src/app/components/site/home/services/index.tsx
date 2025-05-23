@@ -39,9 +39,9 @@ export function HomeServices({ blok }: HomeServicesProps) {
                   </LetterReveal>
                 </p>
                 <p className="p-s">
-                  <LetterReveal trigger>
+                  <ContentReveal trigger>
                     <span>{card.text}</span>
-                  </LetterReveal>
+                  </ContentReveal>
                 </p>
               </div>
             </div>

@@ -7,7 +7,7 @@
   @apply pt-8 bg-[var(--white)];
 
   @include desktop {
-    @apply pt-0 aspect-[16/9];
+    @apply pt-0 aspect-[2.18];
   }
 
   &:where([data-theme="dark"] *) {
@@ -112,7 +112,8 @@
 
     &__wrapper {
       @apply relative rounded-[12px] w-full h-full overflow-hidden;
-      @apply border-1  border-[var(--darkgray)]/15;
+      @apply flex items-center justify-center;
+      @apply border-1 border-[var(--darkgray)]/15;
       display: grid;
       place-items: center;
       background-color: var(--lightgray);
@@ -126,6 +127,14 @@
         @apply object-contain object-center;
         width: 100% !important;
         height: auto !important;
+      }
+
+      .squares {
+        left: 50%;
+        top: 50%;
+        width: calc(100% - var(--spacing-16));
+        height: calc(100% - var(--spacing-16));
+        transform: translate(-50%, -50%);
       }
     }
   }
@@ -205,6 +214,14 @@
         @apply object-contain object-center;
         width: 100% !important;
         height: auto !important;
+      }
+
+      .squares {
+        left: 50%;
+        top: 50%;
+        width: calc(100% - var(--spacing-16));
+        height: calc(100% - var(--spacing-16));
+        transform: translate(-50%, -50%);
       }
     }
   }

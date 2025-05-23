@@ -4,6 +4,7 @@ import { Blok } from "@/libs/types/const";
 import { forwardRef } from "react";
 import { Label } from "../../globals/label";
 import StoryblokMedia from "../../globals/storyblok-media";
+import Squares from "../utils/squares";
 import "./style.scss";
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {
@@ -53,6 +54,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
               {theme === "dark" && (
                 <StoryblokMedia blok={blok?.media_dark?.[0]} />
               )}
+              <Squares top bottom />
             </div>
           </div>
         </div>
@@ -76,6 +78,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
               {theme === "dark" && (
                 <StoryblokMedia blok={blok?.media_dark?.[0]} />
               )}
+              <Squares top bottom />
             </div>
           </div>
         </div>
