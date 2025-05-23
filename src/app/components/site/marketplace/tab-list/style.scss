@@ -2,6 +2,9 @@
 @reference "tailwindcss";
 
 .marketplace-ds {
+  max-width: 1920px;
+  margin: 0 auto;
+
   @include desktop {
     margin-top: 200px;
   }
@@ -35,7 +38,7 @@
     }
 
     .d-cards-wrapper {
-      @apply flex flex-nowrap h-fit p-4 gap-2;
+      @apply flex flex-nowrap h-full p-4 gap-2;
       @apply overflow-x-auto snap-x snap-mandatory;
 
       @include xlarge {
@@ -158,7 +161,7 @@
         }
 
         &.actions {
-          @apply border-none my-[var(--spacer-min)] mx-auto;
+          @apply border-none my-[var(--spacer-min)] mx-auto items-start;
           width: calc(100% - var(--spacer-min));
 
           @include xlarge {
@@ -168,6 +171,10 @@
 
           .p-s {
             @apply text-[11px] text-balance;
+          }
+
+          .a-div {
+            width: auto;
           }
         }
 

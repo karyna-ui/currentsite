@@ -79,7 +79,7 @@ export default function TabList({ blok }: Props) {
               ))}
 
               <div className="row actions border-gray border-gray--strong">
-                <ButtonRender buttons={tab.button} />
+                <ButtonRender buttons={tab.button} tiny />
                 <p className="p-s text-gray">{tab.disclaimer}</p>
               </div>
             </div>
