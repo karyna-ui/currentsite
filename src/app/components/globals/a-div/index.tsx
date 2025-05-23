@@ -1,5 +1,7 @@
+import { useLoader } from "@/hooks/useLoader";
 import clsx from "clsx";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { forwardRef, HTMLAttributes } from "react";
 
 type LinkProps = {
@@ -17,9 +19,21 @@ export const A = forwardRef<
   HTMLAnchorElement | HTMLDivElement | HTMLLinkElement,
   LinkProps
 >(({ href, noNewTab = false, children, className, ...rest }, ref) => {
+  const { startLoading } = useLoader();
+  const pathname = usePathname();
   if (typeof href === "string") {
     const isAbsolute = !noNewTab && (isMailOrTel(href) || isAbsoluteLink(href));
     const isAnchor = isAnchorLink(href);
+
+    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (href && pathname !== href) {
+        e.preventDefault();
+        startLoading();
+        setTimeout(() => {
+          window.location.href = href;
+        }, 300);
+      }
+    };
 
     if (isAbsolute) {
       return (
@@ -54,6 +68,7 @@ export const A = forwardRef<
         ref={ref as React.Ref<HTMLAnchorElement>}
         className={clsx("a-div has-link cursor-pointer", className)}
         href={href}
+        onClick={handleClick}
         {...rest}
       >
         {children}

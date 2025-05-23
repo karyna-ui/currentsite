@@ -80,15 +80,18 @@ export function Faq() {
         />
 
         <div className="home-faq__media">
-          <Parallax>
-            <Image
-              className="home-faq__media--image"
-              src={blok?.image.filename}
-              alt={blok?.title}
-              width={2000}
-              height={1000}
-            />
-          </Parallax>
+          {blok?.image && (
+            <Parallax>
+              <Image
+                className="home-faq__media--image"
+                src={blok?.image.filename}
+                alt={blok?.title}
+                width={2000}
+                height={1000}
+              />
+            </Parallax>
+          )}
+
           <div className="home-faq__media--title">
             <p className="h1">
               <LetterReveal trigger>

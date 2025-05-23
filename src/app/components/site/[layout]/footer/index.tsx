@@ -22,13 +22,15 @@ export function Footer() {
   items.current = [];
 
   useEffect(() => {
+    if (!story) return;
+
     const elements = items.current.filter(Boolean);
     if (elements.length > 0) {
       gsap.set(elements, { y: "100%" });
       gsap.to(elements, {
         y: 0,
         duration: 0.5,
-        eass: "power1.inOut",
+        ease: "power1.inOut",
         stagger: 0.05,
         scrollTrigger: {
           trigger: elements[0],
