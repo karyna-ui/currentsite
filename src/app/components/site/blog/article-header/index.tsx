@@ -34,15 +34,15 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
 
         <div className="metadata">
           <A className={cn("indexLink", "desktop-only")} href="/blog">
-            <BtnIcon flip>
+            <BtnIcon>
               <Arrow />
             </BtnIcon>
-            <span className="label-s">Back to Blog</span>
+            <Label>Back to Blog</Label>
           </A>
 
-          <p className="label-s">Written by {article.author}</p>
+          <Label>Written by {article.author}</Label>
 
-          <p className="label-s">{formattedDate}</p>
+          <Label>{formattedDate}</Label>
         </div>
 
         <StoryblokMedia blok={article.thumbnail[0]} />

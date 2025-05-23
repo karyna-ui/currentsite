@@ -79,20 +79,22 @@
       align-items: center;
       margin-top: 73px;
 
+      .label {
+        &::before {
+          display: none;
+        }
+      }
+
       .indexLink {
         display: flex;
         align-items: center;
         gap: 8px;
         margin-right: auto;
-
-        svg {
-          width: 16px;
-          height: 16px;
-          transform: scaleX(-1);
-        }
       }
-      :last-child {
+      
+      .label:last-child {
         text-align: right;
+        margin-left: auto;
       }
 
       @include mobile {
