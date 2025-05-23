@@ -12,6 +12,8 @@ interface ScrambleTextProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
   trigger?: boolean;
   readonly?: boolean;
+  delay?: number;
+  label?: string;
 }
 
 const ScrambleTextContext = createContext<{
@@ -28,6 +30,8 @@ export function ScrambleText({
   children,
   trigger = false,
   readonly = false,
+  delay = 0,
+  label,
   ...props
 }: ScrambleTextProps) {
   const elementRef = useRef<HTMLElement>(null);
@@ -37,8 +41,9 @@ export function ScrambleText({
 
     const t = gsap.to(elementRef.current, {
       duration: 1,
+      delay: delay,
       scrambleText: {
-        text: elementRef.current?.textContent || "",
+        text: label || elementRef.current?.textContent || "",
         chars: SYMBOLS,
         tweenLength: true,
         speed: 1,
