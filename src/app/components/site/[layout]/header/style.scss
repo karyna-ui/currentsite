@@ -27,11 +27,11 @@
   }
 
   .overlay {
-    @apply fixed top-0 left-0 w-full h-full bg-[var(--lightgray)]/98 opacity-0 pointer-events-none;
+    @apply fixed top-0 left-0 w-full h-full bg-[#eeeeee]/90 opacity-0 pointer-events-none;
     @apply transition-all duration-300 ease-out;
 
     &:where([data-theme="dark"] *) {
-      @apply bg-[var(--darkgray)]/98;
+      @apply bg-[#242424]/80;
     }
 
     &.active {
@@ -57,7 +57,7 @@
   }
 
   .theme-toggle {
-    @apply absolute bottom-4 flex items-center justify-between gap-[4px] w-[64px] h-[32px] rounded-[32px];
+    @apply absolute bottom-[24px] flex items-center justify-between gap-[4px] w-[64px] h-[32px] rounded-[32px];
     @apply border-1 px-[12px] backdrop-blur-[10px];
 
     @include desktop {
@@ -78,7 +78,7 @@
       @apply rounded-[32px] transition-all duration-300 ease-in-out;
 
       &:where([data-theme="dark"] *) {
-        @apply left-0 translate-x-[11px];
+        @apply left-0 translate-x-[11px] bg-[var(--purplebright)];
       }
     }
   }
@@ -147,10 +147,10 @@
   }
 
   &__nav {
-    @apply fixed flex flex-col items-center gap-[4px] top-0 right-0 w-full h-full pointer-events-none;
+    @apply fixed flex flex-col items-center gap-[8px] top-0 right-0 w-full h-full pointer-events-none;
 
     @include desktop {
-      @apply right-0 flex flex-row items-start justify-end pt-[8px] pr-[68px];
+      @apply right-0 flex flex-row items-start justify-end pt-[8px] pr-[72px];
       z-index: 10;
     }
 
@@ -171,7 +171,7 @@
     }
 
     > div {
-      @apply flex flex-col items-center gap-[4px];
+      @apply flex flex-col items-center gap-[8px];
 
       &.menu {
         @apply w-full max-w-[320px] order-2;
@@ -179,10 +179,18 @@
         @include desktop {
           @apply w-auto order-1 mt-[76px];
         }
+
+        .button {
+          span {
+            @include desktop {
+              font-size: 16px !important;
+            }
+          }
+        }
       }
 
       &.extra {
-        @apply order-1 mt-[76px];
+        @apply order-1 mt-[88px];
         width: calc(100% - 32px);
 
         @include desktop {

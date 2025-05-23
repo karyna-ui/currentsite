@@ -11,6 +11,7 @@ import "./style.scss";
 type ButtonProps = {
   label: string;
   type?: ButtonType;
+  big?: boolean;
   small?: boolean;
   tiny?: boolean;
   href?: string;
@@ -29,6 +30,7 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
       type = ButtonType.PRIMARY,
       small = false,
       tiny = false,
+      big = false,
       icon,
       callback,
       className,
@@ -130,7 +132,7 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
               <VectorGraphic svg={icon} />
             </div>
           )}
-          <div className="content">
+          <div className={clsx("content", big && "big")}>
             <span ref={textRefNormal}>{label}</span>
             <span ref={textRefHover}>{label}</span>
           </div>

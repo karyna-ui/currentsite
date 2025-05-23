@@ -170,7 +170,7 @@ export function Header() {
                     type={ButtonType.GRAY}
                     icon="/images/svgs/gpu.svg"
                     href={resolveLink(item.url)}
-                    small
+                    big
                   />
                 );
               })}

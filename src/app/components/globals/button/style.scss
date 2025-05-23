@@ -15,7 +15,7 @@
 [data-theme="light"] {
   .button {
     &.primary {
-      @apply bg-[var(--color-purple)] text-[var(--color-white)];
+      @apply bg-[var(--purple)] text-[var(--color-white)];
 
       .pin div {
         @apply bg-[var(--lightpurple)];
@@ -41,6 +41,8 @@
     }
 
     &.purple {
+      @apply bg-[var(--purple)];
+
       .icon {
         .vector-graphic {
           @apply bg-white;
@@ -61,7 +63,7 @@
   @apply backdrop-blur-[10px];
 
   &.icon {
-    @apply gap-1;
+    @apply gap-[16px];
     height: 124px !important;
 
     .content {
@@ -109,7 +111,7 @@
 
   &.tiny-purple,
   &.purple {
-    @apply bg-[var(--color-purple)] text-[var(--color-white)];
+    @apply bg-[var(--purple)] text-[var(--color-white)];
 
     .pin div {
       @apply bg-[var(--color-lightpurple)];
@@ -193,6 +195,15 @@
 
   .content {
     @apply relative w-full h-full overflow-hidden;
+
+    &.big {
+      span {
+        font-size: 16px;
+        @include desktop {
+          font-size: 20px;
+        }
+      }
+    }
 
     span {
       @apply relative inline-block whitespace-nowrap;
