@@ -21,7 +21,7 @@ type ButtonProps = {
 
 // let isCancelled = false;
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+export const Button = forwardRef<HTMLDivElement, ButtonProps>(
   (
     {
       label,
@@ -93,8 +93,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     }, []);
 
     return (
-      <A href={href} className={className}>
-        <button
+      <A
+        role="button"
+        href={href}
+        className={className}
+        tabIndex={href ? undefined : 0}
+      >
+        <div
           ref={ref}
           className={clsx(
             "button",
@@ -129,7 +134,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             <span ref={textRefNormal}>{label}</span>
             <span ref={textRefHover}>{label}</span>
           </div>
-        </button>
+        </div>
       </A>
     );
   }

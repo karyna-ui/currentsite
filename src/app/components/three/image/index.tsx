@@ -104,7 +104,7 @@ export function GLImage({ options, debug }: GLImageProps) {
       imageShader.uniforms.u_velocity.value = lerp(
         imageShader.uniforms.u_velocity.value,
         isHoverRef.current || options.dynamic ? normalizedVelocity : 0,
-        0.1
+        0.07
       );
     };
 

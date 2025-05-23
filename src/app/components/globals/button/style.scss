@@ -197,6 +197,7 @@
     span {
       @apply relative inline-block whitespace-nowrap;
       font-size: 14px;
+      letter-spacing: -0.42px;
 
       &:nth-child(1) {
         @apply relative w-full h-full;

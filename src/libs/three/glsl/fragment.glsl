@@ -131,11 +131,12 @@ void main() {
         float dist = distance(pixelatedUV, mousePos);
         float radius = u_radius * u_velocity;
         float mask = step(dist, radius);    
-        
+
+    
         // Apply noise to create more interesting pixelated effect
         float noise = fract(sin(dot(pixelatedUV, vec2(12.9898, 78.233))) * 43758.5453);
-        mask *= step(0.12 * u_velocity, noise); // Add some random holes in the mask
-        
+        mask *= step(0.2 * u_velocity, noise); // Add some random holes in the mask
+
         color = mix(color, heatMap, mask);
         
         // Apply displacement to affected areas

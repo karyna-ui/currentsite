@@ -93,7 +93,7 @@ export function Header() {
     <header ref={overlayRef} className="header">
       <div className={clsx("overlay", { active: isMenuOpen })} />
       <div className="header__gradient" />
-      <div className="layout-block">
+      <div className="header__wrapper">
         <div>
           <A href="/">
             <Logo />
