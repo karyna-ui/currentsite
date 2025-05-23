@@ -1,11 +1,17 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-.about-investors {
-  @include desktop {
-    margin: 144px 0;
+.page-about {
+  &:where([data-theme="dark"] *) {
+    .about-investors {
+      @apply bg-gradient-to-b from-[#1A1A1A]/0 to-black;
+    }
   }
-  
+}
+
+.about-investors {
+  @apply my-0 mt-[var(--spacer-small)] pb-[var(--spacer-small)];
+
   &__content {
     @apply flex flex-col justify-center items-center text-center gap-2;
     @apply w-full col-start-2 col-span-6 py-[var(--spacer-small)];

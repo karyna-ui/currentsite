@@ -117,13 +117,15 @@
   font-family: var(--font-geist);
   font-weight: 500;
   line-height: 1;
-  @include size-font(32px, 56px, 56px);
+  letter-spacing: -1%;
+  @include size-font(32px, 48px, 48px);
 }
 
 @mixin tH3 {
   font-family: var(--font-geist);
   font-weight: 500;
   line-height: 1.1;
+  letter-spacing: -1%;
   @include size-font(20px, 28px, 28px);
 
   &.variable {
@@ -137,5 +139,6 @@
   font-family: var(--font-geist);
   font-weight: 500;
   line-height: 1.05;
+  letter-spacing: -3%;
   @include size-font(14px, 20px, 20px);
 }

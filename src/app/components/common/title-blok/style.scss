@@ -3,10 +3,10 @@
 
 .title-blok {
   @apply flex flex-col items-start align-bottom max-w-[600px];
-  @apply gap-[22px];
+  //@apply gap-[22px];
 
   @include desktop {
-    @apply gap-[26px];
+    //@apply gap-[26px];
   }
 
   &--centered {
@@ -20,14 +20,6 @@
       @apply text-center;
     }
 
-    .t-h2 {
-      margin-bottom: 16px;
-    }
-
-    .p-n {
-      margin-bottom: 24px;
-    }
-
     .title-blok__actions {
       @apply flex justify-center w-full;
     }
@@ -35,10 +27,12 @@
 
   .t-h2 {
     @apply text-balance;
+    margin-bottom: 16px;
   }
 
   .p-n {
     @apply text-[var(--dark)];
+    margin-bottom: 24px;
 
     &:where([data-theme="dark"] *) {
       @apply text-[var(--gray)];
@@ -50,6 +44,6 @@
   }
 
   &__actions {
-    @apply flex items-center gap-3;
+    @apply flex items-center;
   }
 }

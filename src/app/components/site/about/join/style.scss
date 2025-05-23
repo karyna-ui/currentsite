@@ -1,37 +1,60 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+.page-about {
+  &:where([data-theme="dark"] *) {
+    .about-join {
+      @apply bg-black;
+
+      &::before {
+        @apply bg-black;
+      }
+    }
+  }
+}
+
 .about-join {
+  @apply my-0 pt-[var(--spacer-small)] bg-[var(--lightgray)];
+
+  &::before {
+    content: "";
+    @apply absolute bottom-0 left-0 w-full h-[var(--spacer-small)];
+    @apply bg-[var(--lightgray)] translate-y-full;
+  }
+
   &__media {
-    @apply w-full aspect-[5/3] col-span-full rounded-[12px] bg-black;
+    @apply w-full aspect-[5/3] col-span-full rounded-[12px];
+    @apply overflow-hidden;
 
     @include xlarge {
       @apply aspect-[4/5] col-span-8;
     }
 
     img {
-      width: 100%;
-      height: 100%;
+      @apply relative w-full h-full;
+      @apply will-change-transform;
+      background-position: top center;
+      transform: translateY(-10%);
     }
   }
 
   &__content {
     @apply w-full col-span-full rounded-[12px];
-    @apply bg-[var(--white)] p-2 mt-2;
+    @apply bg-[var(--white)] p-4;
 
     &:where([data-theme="dark"] *) {
       @apply bg-[var(--darkgray)];
     }
 
     @include xlarge {
-      @apply col-start-9 col-span-8 p-0;
+      @apply grid-cols-8 col-start-9 col-span-8 p-0;
     }
 
     .layout-block {
       @apply flex flex-col col-span-full gap-4;
 
       @include xlarge {
-        @apply col-start-2 col-span-12 py-[var(--spacer-mid)];
+        @apply col-start-2 col-span-6 py-[var(--spacer-mid)];
       }
 
       .title-blok {
