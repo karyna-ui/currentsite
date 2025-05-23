@@ -30,13 +30,14 @@
     }
 
     &__text {
-      @apply flex flex-col gap-2;
+      @apply flex flex-col;
 
       @include desktop {
         @apply col-start-2 col-span-5;
       }
 
       .p-n {
+        margin-top: 16px;
         @apply text-[var(--darkgray)];
 
         &:where([data-theme="dark"] *) {
@@ -53,6 +54,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
+      margin-top: 32px;
 
       .property {
         display: flex;
