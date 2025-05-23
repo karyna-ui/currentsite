@@ -85,6 +85,7 @@ export function Three() {
       const scrollDelta = previousScroll - scroll;
       scrollOffset.current.y = window.scrollY;
 
+      // updateItemPositions();
       updateStrength(scrollDelta, dt);
       updateUniforms(dt, scroll);
       updateCanvasPosition();

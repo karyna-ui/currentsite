@@ -143,8 +143,12 @@
 
 .feature {
   @apply relative grid-cols-14 w-full h-auto;
-  @apply pt-2  border-t-1 border-b-1 border-[var(--darkgray)]/15;
+  @apply pt-2 border-t-1 border-b-1 border-[var(--darkgray)]/15;
   //@apply bg-[var(--lightgray)];
+
+  @include desktop {
+    @apply pt-0 aspect-[16/6];
+  }
 
   &:where([data-theme="dark"] *) {
     @apply border-[var(--lightgray)]/15;
@@ -153,10 +157,6 @@
 
   &[data-feature="true"] {
     @apply pt-0 rounded-[12px] border-1 border-[var(--darkgray)]/15;
-  }
-
-  @include desktop {
-    @apply pt-0 aspect-[16/6];
   }
 
   &__index {
@@ -193,7 +193,7 @@
 
   &__image {
     @apply col-span-full h-full py-2;
-    @apply aspect-[16/9];
+    @apply aspect-auto;
 
     @include desktop {
       @apply col-start-8 col-span-7 pl-0 aspect-auto;

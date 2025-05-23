@@ -40,7 +40,7 @@ export function HomeCards({ blok }: HomeCardsProps) {
         triggerRef.current = null;
       }
 
-      gsap.set(cards, { y: "0%", opacity: 1, z: 0 });
+      gsap.set(cards, { y: "0%", opacity: 1, scale: 1, z: 0 });
       return;
     }
 

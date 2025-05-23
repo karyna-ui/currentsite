@@ -2,9 +2,7 @@
 @reference "tailwindcss";
 
 .marketplace-use-cases {
-  @include desktop {
-    padding-bottom: 200px;
-  }
+  @apply pb-[var(--spacer-small)];
 
   &__title,
   &__wrapper {
