@@ -27,8 +27,12 @@
   table {
     width: 100%;
     tr {
-      width: 90%;
+      width: 100%;
       border-top: 1px solid rgba(238, 238, 238, 0.25);
+
+      &:where([data-theme="light"] *) {
+        border-top: 1px solid rgba(26, 26, 26, 0.15);
+      }
 
       &:last-of-type {
         td {
@@ -64,13 +68,21 @@
         border-top: none;
 
         th {
-          padding: 28px 50px 65px 75px;
+          padding: 28px 50px 65px 50px;
           text-align: left;
           font-size: 20px !important;
           @include h1;
 
           &:nth-of-type(3) {
             position: relative;
+
+            &:where([data-theme="light"] *) {
+              &::before {
+                content: '';
+                z-index: -1;
+                background-color: var(--color-white) !important;
+              }
+            }
 
             &::before {
               content: "";
@@ -116,6 +128,15 @@
           &:nth-child(3) {
             position: relative;
 
+            &:where([data-theme="light"] *) {
+              &::before {
+                content: '';
+                z-index: -1;
+                background-color: var(--color-white) !important;
+              }
+            }
+
+
             &::before {
               content: "";
               background-color: rgba(238, 238, 238, 0.1);
@@ -135,13 +156,22 @@
     }
 
     td {
-      padding: 20px 50px 20px 75px;
-      max-width: 25vw;
+      padding: 20px 50px 20px 50px;
+
+      &:first-child {
+        box-sizing: border-box;
+        width: min-content;
+        padding: 20px;
+      }
 
       &:nth-child(3) {
         background-color: rgba(238, 238, 238, 0.1);
         border-right: 1px solid rgba(238, 238, 238, 0.25);
         border-left: 1px solid rgba(238, 238, 238, 0.25);
+
+        &:where([data-theme="light"] *) {
+          background-color: var(--color-white) !important;
+        }
       }
 
       @include p-n;
