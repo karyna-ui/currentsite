@@ -128,12 +128,57 @@
 
           span {
             @apply relative block bg-[var(--purple)]/50 text-[12px];
-            @apply  whitespace-nowrap;
+            @apply whitespace-nowrap;
             padding: 0 12px;
             height: 32px;
             display: grid;
             place-items: center;
           }
+        }
+      }
+    }
+  }
+
+  .glitchy-labels {
+    z-index: 5;
+    label {
+      &:nth-child(1) {
+        @apply top-[25vw] left-[4vw];
+
+        @include desktop {
+          @apply top-[10%] left-[10%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[30vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[20%] right-[5%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[40vw] left-[17vw];
+
+        @include desktop {
+          @apply top-[70%] left-[80%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[90vw] left-[10vw];
+
+        @include desktop {
+          @apply top-[62%] left-[15%];
+        }
+      }
+
+      &:nth-child(5) {
+        @apply top-[100vw] right-[5vw];
+
+        @include desktop {
+          @apply top-[70%] right-[45%];
         }
       }
     }

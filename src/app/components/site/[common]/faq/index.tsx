@@ -2,26 +2,26 @@
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { A } from "@/app/components/globals/a-div";
+import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
+import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
+import gsap, { ScrollTrigger } from "gsap/all";
 import { useEffect, useState } from "react";
 import "./style.scss";
-import useStoryblokStory from "@/hooks/useStoryblokStory";
-import gsap, { ScrollTrigger } from 'gsap/all'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 export function Faq() {
-
   const { story } = useStoryblokStory({
     slug: "global-faq-section",
     options: {
-      resolve_relations: ["faq-section.ai_context"]
-    }
+      resolve_relations: ["faq-section.ai_context"],
+    },
   });
 
-  const { content: blok } = story ?? {}
+  const { content: blok } = story ?? {};
 
   const [text, setText] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -70,26 +70,36 @@ export function Faq() {
         trigger: ".home-faq__media",
         start: "top bottom",
         end: "bottom top",
-        scrub: true
-      }
-    })
+        scrub: true,
+      },
+    });
 
     tl.to(".home-faq__media", {
-      backgroundPosition: "50% 100%"
-    })
+      backgroundPosition: "50% 100%",
+    });
 
     return () => {
-      tl.kill()
-    }
-  }, [])
+      tl.kill();
+    };
+  }, []);
 
   return (
     <section className="home-faq">
       <div className="layout-grid-large">
-        <div 
+        <GlitchyLabels
+          content={[
+            "Inference",
+            "Gpu rental",
+            "ai workload",
+            "fine-tuning",
+            "training",
+          ]}
+        />
+
+        <div
           className="home-faq__media"
           style={{
-            backgroundImage: `url(${blok?.image.filename})`
+            backgroundImage: `url(${blok?.image.filename})`,
           }}
         >
           <div className="home-faq__media--title">
