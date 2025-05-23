@@ -2,6 +2,7 @@
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
+import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
@@ -33,8 +34,16 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
   return (
     <section className="home-hero">
+      <GlitchyLabels
+        content={[
+          "Inference",
+          "Gpu rental",
+          "ai workload",
+          "fine-tuning",
+          "training",
+        ]}
+      />
       <GLBackground />
-
       <GLPixelReveal
         options={{
           texture: blok.image.filename.replace("https://a", "https://a2"),

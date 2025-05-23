@@ -27,8 +27,8 @@ float noise(vec2 p) {
 }
 
 void main() {
-    float squareSize = 0.0075 / u_aspect; 
-    float paddingSize =  0.0075 / u_aspect; 
+    float squareSize = 0.005 / u_aspect; 
+    float paddingSize =  0.005 / u_aspect; 
     float cellSize = squareSize + paddingSize;
 
     vec2 correctedUV = vec2(v_uv.x, v_uv.y / u_aspect);
@@ -37,7 +37,7 @@ void main() {
 
     float gray = mix(0.1, 0.8, hash(cellId));
     float h = hash(cellId);
-    float alpha = h < 0.55 - (.05 * u_velocity) ? 0.0 : mix(0.1, 0.2, hash(cellId + 42.0));
+    float alpha = h < 0.55 - (.05 * u_velocity) ? 0.0 : mix(0.05, 0.1, hash(cellId + 42.0));
 
     // Base noise
     float n = noise(cellId * 2.5 + vec2(u_time * 0.0015));

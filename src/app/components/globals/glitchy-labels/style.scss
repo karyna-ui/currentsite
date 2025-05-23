@@ -1,0 +1,10 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.glitchy-labels {
+  @apply absolute top-0 left-0 w-full h-full pointer-events-none;
+
+  label {
+    @apply absolute;
+  }
+}
