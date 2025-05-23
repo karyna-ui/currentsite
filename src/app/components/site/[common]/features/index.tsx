@@ -10,6 +10,7 @@ import "./style.scss";
 export function Features({ blok }: { blok: Blok }) {
   return (
     <section className="home-features">
+      <div className="home-features__background" />
       <div className="home-features__marquee">
         {blok?.logos &&
           [...Array(2)].map((_, i) => (

@@ -4,10 +4,12 @@
 
 main.page-home {
   .home-features {
-    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--gray)];
+    &__background {
+      @apply bg-gradient-to-b from-[#bbbbbb]/0 to-[#bbbbbb] opacity-25;
 
-    &:where([data-theme="dark"] *) {
-      @apply from-[var(--darkgray)] to-[var(--black)];
+      &:where([data-theme="dark"] *) {
+        @apply from-[var(--darkgray)] to-[var(--black)];
+      }
     }
   }
 }
@@ -15,6 +17,11 @@ main.page-home {
 .home-features {
   @apply relative mt-[var(--spacer-min)];
   padding-bottom: 90px;
+
+  &__background {
+    @apply absolute top-0 left-0 w-full h-full;
+    z-index: -1;
+  }
 
   @include desktop {
     //padding: 100px 0 300px;
