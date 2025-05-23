@@ -2,42 +2,44 @@
 import { IconLink } from "@/app/components/common/icon-link";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import { Button } from "@/app/components/globals/button";
+import ButtonRender from "@/app/components/globals/button-render";
 import { Label } from "@/app/components/globals/label";
 import { Blok, ButtonType } from "@/libs/types/const";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./style.scss";
-import ButtonRender from "@/app/components/globals/button-render";
-import { useEffect } from "react";
 
 type Props = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
- /* Formula: Base Rate * (width/1024) * (height/1024) * (steps/25)
+/* Formula: Base Rate * (width/1024) * (height/1024) * (steps/25)
   Base Rate: $0.01 for 1024x1024 pixels with 25 steps.*/
 
-const calculatePrice = (rate: number, width: number, height: number, steps: number) => {
-  return rate * (width / 1024) * (height / 1024) * (steps / 25)
-}
+const calculatePrice = (
+  rate: number,
+  width: number,
+  height: number,
+  steps: number
+) => {
+  return rate * (width / 1024) * (height / 1024) * (steps / 25);
+};
 
 export function PricingTab({ blok }: Props) {
   const [activeTab, setActiveTab] = useState(0);
-  const [width, setWidth] = useState(1024)
-  const [height, setHeight] = useState(1024)
-  const [steps, setSteps] = useState(25)
-  const [price, setPrice] = useState(0)
+  const [width, setWidth] = useState(1024);
+  const [height, setHeight] = useState(1024);
+  const [steps, setSteps] = useState(25);
+  const [price, setPrice] = useState(0);
 
   useEffect(() => {
-    const baseRate = Number(blok.tabs[activeTab].base_rate)
+    const baseRate = Number(blok.tabs[activeTab].base_rate);
 
-    if (!baseRate) return 
+    if (!baseRate) return;
 
-    const newPrice = calculatePrice(baseRate, width, height, steps)
+    const newPrice = calculatePrice(baseRate, width, height, steps);
 
-    setPrice(newPrice)
-  }, [width, height, steps, setPrice, activeTab, blok])
-
- 
+    setPrice(newPrice);
+  }, [width, height, steps, setPrice, activeTab, blok]);
 
   return (
     <section className="inference__pricing-tab layout-grid ">
@@ -66,7 +68,7 @@ export function PricingTab({ blok }: Props) {
         <div className="inference__pricing-tab__columns layout-grid border-gray">
           <div className="type">
             {blok.tabs[activeTab].links.map((item: Blok, i: number) => (
-              <IconLink blok={item} key={i} />
+              <IconLink blok={item} key={i} simple big />
             ))}
           </div>
           <div className="inner border-gray">
@@ -89,7 +91,7 @@ export function PricingTab({ blok }: Props) {
                           className="bg-gray"
                           value={width}
                           type="number"
-                          onChange={e => setWidth(Number(e.target.value))}
+                          onChange={(e) => setWidth(Number(e.target.value))}
                         />
                       </div>
                     </div>
@@ -101,7 +103,7 @@ export function PricingTab({ blok }: Props) {
                           placeholder="1024"
                           className="bg-gray"
                           value={height}
-                          onChange={e => setHeight(Number(e.target.value))}
+                          onChange={(e) => setHeight(Number(e.target.value))}
                         />
                       </div>
                     </div>
@@ -125,7 +127,7 @@ export function PricingTab({ blok }: Props) {
                           placeholder="25"
                           className="bg-gray"
                           value={steps}
-                          onChange={e => setSteps(Number(e.target.value))}
+                          onChange={(e) => setSteps(Number(e.target.value))}
                         />
                       </div>
                     </div>
@@ -143,27 +145,38 @@ export function PricingTab({ blok }: Props) {
             {!Number(blok.tabs[activeTab].base_rate) && (
               <div className="pricing">
                 <div className="pricing__header layout-grid-inner text-gray border-gray">
-                  {blok.tabs[activeTab].table.thead.map((item: Blok, i: number) => (
-                    <Label key={i}>{item.value}</Label>
-                  ))}
+                  {blok.tabs[activeTab].table.thead.map(
+                    (item: Blok, i: number) => (
+                      <Label key={i}>{item.value}</Label>
+                    )
+                  )}
                 </div>
                 <div className="pricing__body">
-                  {blok.tabs[activeTab].table.tbody.map((item: Blok, i: number) => (
-                    <div key={i} className="pricing__body__grid layout-grid-inner border-gray">
-                      <div className="grid-item">
-                        <p className="p-s">{item.body[0].value}</p>
+                  {blok.tabs[activeTab].table.tbody.map(
+                    (item: Blok, i: number) => (
+                      <div
+                        key={i}
+                        className="pricing__body__grid layout-grid-inner border-gray"
+                      >
+                        <div className="grid-item">
+                          <p className="p-s">{item.body[0].value}</p>
+                        </div>
+                        <div className="grid-item">
+                          <label>{item.body[1].value}</label>
+                        </div>
                       </div>
-                      <div className="grid-item">
-                        <label>{item.body[1].value}</label>
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  )}
                 </div>
               </div>
             )}
             <div className="row">
-              <ButtonRender buttons={blok.tabs[activeTab].button}/>
-              <p className="p-t text-gray">{blok.tabs[activeTab].disclaimer}</p>
+              <div>
+                <ButtonRender buttons={blok.tabs[activeTab].button} tiny />
+                <p className="p-t text-gray">
+                  {blok.tabs[activeTab].disclaimer}
+                </p>
+              </div>
             </div>
           </div>
         </div>

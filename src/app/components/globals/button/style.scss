@@ -85,6 +85,14 @@
     @apply h-[56px] text-base;
   }
 
+  &.tiny {
+    @apply h-[40px];
+
+    @include desktop {
+      @apply h-[40px];
+    }
+  }
+
   &.small {
     @include desktop {
       @apply h-[48px];

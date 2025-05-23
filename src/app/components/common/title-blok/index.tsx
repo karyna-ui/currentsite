@@ -2,9 +2,9 @@
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
+import ButtonRender from "../../globals/button-render";
 import { Label } from "../../globals/label";
 import { LetterReveal } from "../animations/letter-reveal";
-import ButtonRender from "../../globals/button-render";
 import "./style.scss";
 
 interface TitleBlokProps {
@@ -40,7 +40,7 @@ export function TitleBlok({
         </LetterReveal>
       </p>
       <div className="title-blok__actions">
-        <ButtonRender buttons={buttons}/>
+        <ButtonRender buttons={buttons} />
       </div>
     </div>
   );

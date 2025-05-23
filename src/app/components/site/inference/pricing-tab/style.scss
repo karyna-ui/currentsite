@@ -3,13 +3,17 @@
 @reference "tailwindcss";
 
 .inference__pricing-tab {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 720px;
+
   .tabs {
     @apply absolute w-[100vw] top-0 left-1/2 px-4;
     @apply flex justify-start items-center gap-1;
     @apply -translate-x-1/2 -translate-y-1/2 overflow-x-auto;
     @apply max-w-[100vw];
 
-    @include desktop {
+    @include large {
       @apply justify-center;
     }
 
@@ -28,7 +32,7 @@
       @apply bg-black;
     }
 
-    @include desktop {
+    @include large {
       @apply col-span-14 col-start-2;
       @apply grid-cols-14;
     }
@@ -50,46 +54,54 @@
     @apply w-full col-span-full;
     @apply border-t;
 
-    @include desktop {
+    @include large {
       @apply grid-cols-14;
     }
 
     .type {
-      @apply col-span-full p-2;
+      @apply col-span-full;
+      @apply px-[32px] py-[48px];
 
-      @include desktop {
-        @apply p-4 col-span-5;
+      @include large {
+        @apply px-[48px] py-[64px] col-span-5;
       }
     }
 
     .inner {
       @apply col-span-full pb-[var(--spacer-small)] border-t;
 
-      @include desktop {
+      @include large {
         @apply col-span-9 border-l border-t-[none];
       }
 
       .row {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
+        @apply grid grid-cols-8 p-4;
+        flex-direction: column;
+        align-items: center;
+
+        @include xlarge {
+          @apply pt-4;
+        }
+
+        > div {
+          @apply flex flex-col justify-center items-center col-span-full;
+          @apply gap-2;
+
+          @include large {
+            @apply items-start;
+          }
+
+          @include xlarge {
+            @apply flex-row justify-between col-span-7;
+          }
+        }
 
         p {
+          @apply text-center px-4;
           max-width: 336px;
-        }
 
-        @include desktop {
-          @apply p-4;
-        }
-
-        @include mobile {
-          flex-direction: column;
-          align-items: center;
-          gap: 24px;
-
-          p {
-            text-align: center;
-            width: 90%;
+          @include large {
+            @apply text-left px-0;
           }
         }
       }
@@ -101,7 +113,7 @@
     &__header {
       @apply flex flex-col gap-1 p-2 border-b;
 
-      @include desktop {
+      @include large {
         @apply p-4;
       }
 
@@ -116,20 +128,20 @@
       &__form {
         @apply w-full p-2;
 
-        @include desktop {
-          @apply grid-cols-9 p-4;
+        @include large {
+          @apply grid-cols-9 p-4 pb-0;
         }
 
         > div {
           @apply col-span-full my-1;
 
           &.full {
-            @include desktop {
+            @include large {
               @apply col-span-8;
             }
           }
 
-          @include desktop {
+          @include large {
             @apply col-span-4;
           }
         }
@@ -157,7 +169,7 @@
         }
 
         .form-input {
-          @apply flex flex-col gap-1;
+          @apply flex flex-col gap-[12px];
 
           &.actions {
             @apply flex-col justify-center items-center;
@@ -167,6 +179,14 @@
             @apply w-full appearance-none rounded-[8px] focus:outline-none;
             @apply h-[40px] px-2;
             @include p-s;
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+              margin: 0;
+            }
+
+            -moz-appearance: textfield;
           }
         }
       }
@@ -176,31 +196,52 @@
   .pricing {
     &__header {
       @apply col-span-full gap-1 border-b;
-      @apply grid grid-cols-8;
+      @apply grid grid-cols-8 px-4;
       display: grid !important;
 
       @include desktop {
+        @apply grid-cols-16;
+      }
+
+      @include large {
         @apply grid-cols-9;
       }
     }
 
     label {
       @apply col-span-4;
+
+      @include desktop {
+        @apply col-span-8;
+      }
+
+      @include large {
+        @apply col-span-4;
+      }
     }
 
     &__body {
       @apply px-4;
-      &__grid {
-        @apply h-[40px] grid col-span-full items-center border-b-1;
 
-        @include desktop {
-          @apply grid-cols-9;
+      &__grid {
+        @apply h-[48px] grid col-span-full items-center border-b-1;
+
+        @include large {
+          @apply h-[60px] grid-cols-9;
         }
       }
     }
 
     .grid-item {
       @apply col-span-4;
+
+      @include desktop {
+        @apply col-span-8;
+      }
+
+      @include large {
+        @apply col-span-4;
+      }
     }
   }
 }

@@ -1,13 +1,18 @@
-import { Blok } from "@/libs/types/const"
-import { Button } from "../button"
-import { Link } from "../link"
-import { ButtonType } from "@/libs/types/const"
+import { Blok, ButtonType } from "@/libs/types/const";
+import { Button } from "../button";
+import { Link } from "../link";
 
 type ButtonRenderProps = {
-  buttons: Blok[] | undefined
-}
+  buttons: Blok[] | undefined;
+  small?: boolean;
+  tiny?: boolean;
+};
 
-export default function ButtonRender({ buttons }: ButtonRenderProps) {
+export default function ButtonRender({
+  buttons,
+  small,
+  tiny,
+}: ButtonRenderProps) {
   return (
     <>
       {buttons?.map((item: Blok, index: number) => {
@@ -24,9 +29,11 @@ export default function ButtonRender({ buttons }: ButtonRenderProps) {
             href={item.link[0].url.url}
             label={item.link[0].text}
             type={ButtonType[item.type as keyof typeof ButtonType]}
+            small={small}
+            tiny={tiny}
           />
         );
       })}
     </>
-  )
+  );
 }

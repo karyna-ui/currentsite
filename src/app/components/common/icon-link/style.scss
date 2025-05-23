@@ -2,16 +2,20 @@
 @reference "tailwindcss";
 
 .icon-link {
-  @apply flex items-start gap-2 mb-2 cursor-pointer;
+  @apply flex items-start gap-2 mb-2;
 
   @include desktop {
     @apply mb-0;
   }
 
-  &:hover {
-    .hl {
-      // @apply underline;
-      text-decoration: underline !important;
+  &:not(.icon-link--simple) {
+    @apply cursor-pointer;
+
+    &:hover {
+      .hl {
+        // @apply underline;
+        text-decoration: underline !important;
+      }
     }
   }
 
@@ -39,7 +43,8 @@
     @apply relative flex flex-col gap-1;
 
     .p-s {
-      @apply text-[var(--darkgray)];
+      @apply text-[var(--darkgray)] text-balance;
+      max-width: 360px;
 
       @include desktop {
         @apply text-balance;

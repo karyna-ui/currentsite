@@ -12,6 +12,7 @@ type ButtonProps = {
   label: string;
   type?: ButtonType;
   small?: boolean;
+  tiny?: boolean;
   href?: string;
   icon?: string;
   className?: string;
@@ -27,6 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       href,
       type = ButtonType.PRIMARY,
       small = false,
+      tiny = false,
       icon,
       callback,
       className,
@@ -94,7 +96,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <A href={href} className={className}>
         <button
           ref={ref}
-          className={clsx("button", type, small && "small", icon && "icon")}
+          className={clsx(
+            "button",
+            type,
+            small && "small",
+            tiny && "tiny",
+            icon && "icon"
+          )}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
           onClick={callback ? () => callback() : undefined}
