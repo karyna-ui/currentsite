@@ -3,6 +3,11 @@
 
 .title-blok {
   @apply flex flex-col items-start align-bottom max-w-[600px];
+  @apply gap-[22px];
+
+  @include desktop {
+    @apply gap-[26px];
+  }
 
   &--centered {
     label {
