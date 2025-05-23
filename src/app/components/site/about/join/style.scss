@@ -33,6 +33,7 @@
     img {
       @apply relative w-full h-full;
       @apply will-change-transform;
+      background-size: cover;
       background-position: top center;
       transform: translateY(-10%);
     }
@@ -54,7 +55,7 @@
       @apply flex flex-col col-span-full gap-4;
 
       @include xlarge {
-        @apply col-start-2 col-span-6 py-[var(--spacer-mid)];
+        @apply col-start-2 col-span-6 py-[5.1vw];
       }
 
       .title-blok {
