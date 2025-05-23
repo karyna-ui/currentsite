@@ -137,7 +137,7 @@ export function PricingTab({ blok }: Props) {
 
                         <div className="form-price__content layout-grid-inner">
                           <span className="h4">Estimated price</span>
-                          <p className="p-n">${price}/image</p>
+                          <p className="p-n">${price.toFixed(4)}/image</p>
                         </div>
                       </div>
                     </div>
