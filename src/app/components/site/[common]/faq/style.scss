@@ -28,8 +28,10 @@
     background-repeat: no-repeat;
     background-position: 50% -50%;
 
-    img {
-      @apply absolute w-full h-full object-cover object-bottom;
+    &--image {
+      @apply absolute inset-0 w-full h-full object-contain object-bottom;
+      @apply will-change-transform;
+      transform: translateY(10%);
     }
 
     // &:where([data-theme="dark"] *) {
@@ -37,7 +39,7 @@
     // }
 
     @include desktop {
-      @apply aspect-[16/9] p-4;
+      @apply aspect-[1.98] p-4;
     }
 
     &--title {
