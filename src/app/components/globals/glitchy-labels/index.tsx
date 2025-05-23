@@ -37,7 +37,7 @@ export default function GlitchyLabels({ content }: GlitchyLabelsProps) {
           gsap.to(el, {
             opacity: 1,
             delay: Math.random() * 0.25,
-            duration: 0.5,
+            duration: Math.random() * 0.5 + 0.5,
             ease: RoughEase.config({
               strength: 3,
               points: 12,
