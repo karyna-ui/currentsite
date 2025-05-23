@@ -77,15 +77,16 @@ main.page-home {
   }
 
   &__links {
-    > * {
-      @apply col-span-full;
+    @apply mx-auto;
+    max-width: var(--max-width);
 
-      @media screen and (min-width: 600px) {
-        @apply col-span-4;
-      }
+    .layout-grid {
+      > * {
+        @apply col-span-full;
 
-      @include wide {
-        @apply max-w-[1920px] mx-auto;
+        @media screen and (min-width: 600px) {
+          @apply col-span-4;
+        }
       }
     }
   }

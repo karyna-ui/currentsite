@@ -35,10 +35,12 @@ export function Features({ blok }: { blok: Blok }) {
           </LetterReveal>
         </div>
       </div>
-      <div className="home-features__links layout-grid">
-        {blok.links?.map((item: Blok, i: number) => (
-          <IconLink blok={item} key={item._uid} delay={i * 1} />
-        ))}
+      <div className="home-features__links">
+        <div className="layout-grid">
+          {blok.links?.map((item: Blok, i: number) => (
+            <IconLink blok={item} key={item._uid} delay={i * 1} />
+          ))}
+        </div>
       </div>
     </section>
   );
