@@ -26,22 +26,28 @@ export function TitleBlok({
 }: TitleBlokProps) {
   return (
     <div className={clsx("title-blok", { "title-blok--centered": centered })}>
-      {eyebrow ? <Label>{eyebrow}</Label> : null}
-      <span className={small ? "t-h3" : "t-h2"}>
-        <LetterReveal trigger>
-          <span>
-            <StoryblokRichText blok={title} />
-          </span>
-        </LetterReveal>
-      </span>
-      <p className="p-n">
-        <LetterReveal trigger>
-          <span>{text}</span>
-        </LetterReveal>
-      </p>
-      <div className="title-blok__actions">
-        <ButtonRender buttons={buttons} />
-      </div>
+      {eyebrow && <Label>{eyebrow}</Label>}
+      {title && (
+        <span className={small ? "t-h3" : "t-h2"}>
+          <LetterReveal trigger>
+            <span>
+              <StoryblokRichText blok={title} />
+            </span>
+          </LetterReveal>
+        </span>
+      )}
+      {text && (
+        <p className="p-n">
+          <LetterReveal trigger>
+            <span>{text}</span>
+          </LetterReveal>
+        </p>
+      )}
+      {buttons && buttons.length > 0 && (
+        <div className="title-blok__actions">
+          <ButtonRender buttons={buttons} />
+        </div>
+      )}
     </div>
   );
 }
