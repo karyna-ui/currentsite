@@ -11,8 +11,8 @@ const { storyblokApi } = storyblokInit({
   },
 });
 
-const version = process.env.NODE_ENV === 'production' ? 'published' : 'draft';
-console.log("VERSION: ", version)
+const isForceDraft = process.env.FORCE_STORYBLOK_DRAFT === 'true'
+const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published'
 
 const fetchContextBlocks = async () => {
   const res = await storyblokApi?.get("cdn/stories", {

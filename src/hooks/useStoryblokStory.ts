@@ -18,7 +18,8 @@ interface StoryblokStoryResponse {
   [key: string]: any;
 }
 
-const version = process.env.NODE_ENV === 'production' ? 'published' : 'draft';
+const isForceDraft = process.env.FORCE_STORYBLOK_DRAFT === 'true'
+const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published'
 
 export default function useStoryblokStory({
   slug,
