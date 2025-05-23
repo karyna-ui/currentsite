@@ -12,10 +12,10 @@
 
 .home-list-section {
   > .layout-block {
-    @apply py-[var(--spacer-min)];
+    @apply my-[var(--spacer-min)];
 
     @include desktop {
-      @apply pt-0 pb-[var(--spacer-small)];
+      @apply pt-0 mb-[var(--spacer-small)];
     }
   }
 }
@@ -73,12 +73,8 @@
     }
 
     .feature {
-      @apply relative col-span-full translate-y-0 -mt-[15vw];
-
-      @include mobile {
-        @apply border-t-0;
-      }
-
+      @apply relative col-span-full translate-y-0;
+      // -mt-[15vw]
       @include desktop {
         @apply mt-0;
       }

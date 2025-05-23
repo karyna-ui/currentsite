@@ -29,6 +29,9 @@ main.page-marketplace {
 .home-testimonials {
   @include desktop {
     // padding-top: 160px;
+    @include desktop {
+      margin-top: var(--spacer-large);
+    }
   }
 
   &__title {
