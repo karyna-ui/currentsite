@@ -4,6 +4,7 @@
 main.page-home,
 main.page-marketplace {
   @include large {
+    /*
     .home-testimonials {
       @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--darkgray)]/10;
 
@@ -21,20 +22,58 @@ main.page-marketplace {
         }
       }
     }
+      */
   }
 }
 
 .home-testimonials {
-
   @include desktop {
     padding-top: 160px;
   }
 
   &__title {
     @apply col-span-full;
+    @apply flex items-center justify-center;
 
     @include desktop {
       @apply col-start-6 col-span-6;
+    }
+
+    .title-blok {
+      @apply w-full text-center;
+      max-width: 370px;
+
+      > * {
+        @apply w-full text-center;
+      }
+    }
+  }
+
+  &__hidden-image {
+    @apply hidden;
+
+    @include large {
+      @apply relative w-full flex justify-end col-span-3;
+    }
+
+    > div {
+      @apply absolute left-0 bottom-0 w-full h-full;
+      @apply bg-gradient-to-b from-[#242424]/0 to-[#242424] opacity-5;
+      @apply rounded-[12px] overflow-hidden;
+
+      left: calc(var(--layout-margin) * -1);
+      width: calc(100% + var(--layout-columns-gap) * 2.5);
+      height: calc(100% - var(--spacer-small) * 1);
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-gradient-to-b from-[var(--lightgray)]/0 to-[var(--lightgray)];
+      }
+    }
+
+    &.right {
+      > div {
+        left: calc(var(--layout-margin) * 0);
+      }
     }
   }
 
@@ -93,7 +132,8 @@ main.page-marketplace {
       @apply col-span-full;
 
       @include large {
-        @apply col-start-8 col-span-9;
+        @apply col-start-7 col-span-9;
+        @apply pl-[48px];
       }
 
       @media (min-width: 960px) and (max-width: 1719px) {
@@ -162,7 +202,7 @@ main.page-marketplace {
         @apply flex items-center justify-between col-span-full;
 
         @include large {
-          @apply col-start-4 col-span-10;
+          @apply col-start-4 col-span-10 px-[12px];
         }
       }
 
@@ -170,7 +210,7 @@ main.page-marketplace {
         @apply hidden;
 
         @include large {
-          @apply flex flex-col col-start-4 col-span-10 mb-2;
+          @apply flex flex-col col-start-4 col-span-10 mb-2 px-[12px];
         }
 
         .p-s {

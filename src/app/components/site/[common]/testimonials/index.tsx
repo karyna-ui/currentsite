@@ -25,10 +25,18 @@ export function Testimonials({ blok }: TestimonialsProps) {
       <div className="layout-grid">
         <Squares top />
         <div className="home-testimonials__title">
-          <TitleBlok centered eyebrow={blok?.eyebrow} title={blok?.title} />
+          <TitleBlok
+            centered
+            eyebrow={blok?.eyebrow}
+            title={blok?.title}
+            small
+          />
         </div>
       </div>
       <div className="layout-grid">
+        <div className="home-testimonials__hidden-image">
+          <div></div>
+        </div>
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
             <div className="home-testimonials__list--media" key={current}>
@@ -62,13 +70,16 @@ export function Testimonials({ blok }: TestimonialsProps) {
             </div>
           </div>
         </div>
+        <div className="home-testimonials__hidden-image right">
+          <div></div>
+        </div>
       </div>
       <div className="home-testimonials__footer__wrapper layout-block">
         <div className="home-testimonials__footer layout-grid-inner">
           <div className="layout-grid-inner col-span-full">
             <div className="footer-item prev">
               {canGoToPrevStep && (
-                <p className="p-s opacity-50" key={current}>
+                <p className="p-m opacity-50" key={current}>
                   <LetterReveal>
                     <span>{blok?.testimonials[current - 2].name}</span>
                   </LetterReveal>
@@ -90,7 +101,7 @@ export function Testimonials({ blok }: TestimonialsProps) {
             </div>
 
             <div className="footer-item next">
-              <p className="p-s opacity-50">
+              <p className="p-m opacity-50">
                 <LetterReveal>
                   <span>{blok?.testimonials[current]?.name}</span>
                 </LetterReveal>
