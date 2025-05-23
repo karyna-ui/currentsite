@@ -1,0 +1,17 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+
+.slider {
+  &.is-draggable {
+    cursor: grab;
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
+}
+
+.container {
+  display: flex;
+  max-width: unset;
+}

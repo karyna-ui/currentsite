@@ -3,7 +3,7 @@
 import { A } from '@/app/components/globals/a-div'
 import cn from 'clsx'
 import { useEffect, useMemo, useState } from 'react'
-// import { Recirc } from '../recirc'
+import { Recirc } from '../recirc'
 import { Blok } from '@/libs/types/const'
 import './style.scss'
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
@@ -37,7 +37,7 @@ type ArticleBodyProps = {
   recircData?: Blok[]
 }
 
-export function ArticleBody({ article }: ArticleBodyProps) {
+export function ArticleBody({ article, recircData }: ArticleBodyProps) {
   const socialLinks = useMemo(() => {
     return article.social_links?.content?.social_links || []
   }, [article])
@@ -78,7 +78,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
         </div>
       </article>
 
-      {/* <Recirc items={recircData} /> */}
+      <Recirc items={recircData} />
     </>
   )
 }
