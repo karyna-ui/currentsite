@@ -114,7 +114,7 @@ export function Team({ blok }: TeamProps) {
             >
               <div className="member-item__image">
                 <div className={`bio ${bioActive === index && "active"}`}>
-                  <p>{item.bio}</p>
+                  <p className="p-s">{item.bio}</p>
                 </div>
                 <div>
                   <GLImage
