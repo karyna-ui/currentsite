@@ -27,7 +27,7 @@ export default function Investors({ blok }: InvestorsProps) {
         </div>
       </div>
       <div className="about-investors__marquee">
-        <Marquee repeat={2}>
+        <Marquee repeat={4}>
           {blok.logos?.map((logo: Blok, i: number) => (
             <VectorGraphic className="svg-fill" svg={logo.filename} key={i} />
           ))}
