@@ -9,6 +9,7 @@ import './style.scss'
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
 import Quote from '../quote'
 import FullBleedMedia from '../full-media'
+import Signup from '../signup'
 
 const ShareButton = () => {
   const [copied, setCopied] = useState(false)
@@ -73,6 +74,9 @@ export function ArticleBody({ article, recircData }: ArticleBodyProps) {
 
               case "full-bleed-media":
                 return <FullBleedMedia blok={blok} key={i}/>
+
+              case "newsletter-signup":
+                return <Signup key={i}/>
             }
           })}
         </div>
