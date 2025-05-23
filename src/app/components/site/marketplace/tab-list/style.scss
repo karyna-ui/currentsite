@@ -50,6 +50,10 @@
         @apply grid-cols-3;
       }
 
+      @include mobile {
+        height: min-content;
+      }
+
       .card-ds {
         @apply snap-center w-full aspect-square rounded-[8px] p-2;
         @apply flex flex-col justify-between gap-2 max-h-[200px];
@@ -70,6 +74,10 @@
 
       @include xlarge {
         @apply w-auto grow-1;
+      }
+
+      @include mobile {
+        overflow-x: scroll;
       }
 
       &.supply {
@@ -117,6 +125,16 @@
         @apply w-full flex justify-between items-center h-[54px];
         @apply border-b-1;
 
+        @include mobile {
+          width: max-content;
+          gap: 20px;
+
+          > * {
+            flex-shrink: 0;
+            width: 200px !important;
+          }
+        }
+
         > * {
           &:nth-child(1) {
             @apply w-3/5;
@@ -149,6 +167,11 @@
 
           @include xlarge {
             width: calc(100% - var(--spacer-mid));
+          }
+
+          @include mobile {
+            width: max-content;
+            padding-inline: 16px;
           }
 
           > div {
