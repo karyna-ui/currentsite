@@ -89,11 +89,36 @@
         @apply flex mr-1 gap-4;
       }
 
+      &.hide {
+        a {
+          @apply pointer-events-none;
+
+          span {
+            @apply translate-y-[12px];
+          }
+        }
+      }
+
       a {
-        @apply cursor-pointer;
+        @apply relative select-none overflow-hidden;
+        @apply flex items-center justify-center;
+        @apply cursor-pointer h-[11px];
+
+        span {
+          @apply relative flex h-auto;
+          @apply transition-all duration-300 ease-in-out;
+        }
+
+        @for $i from 2 through 5 {
+          &:nth-child(#{$i}) {
+            span {
+              transition-delay: #{($i - 1) * 0.05}s;
+            }
+          }
+        }
 
         &:hover {
-          label {
+          > span {
             text-decoration: underline !important;
           }
         }

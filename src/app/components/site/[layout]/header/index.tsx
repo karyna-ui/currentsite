@@ -32,6 +32,7 @@ export function Header() {
   const linkButtons = useRef<unknown[]>([]);
   const tl = useRef<GSAPTimeline | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const [scrollValue, setScrollValue] = useState(0);
 
   const onMenuClick = () => {
     const next = !isMenuOpen;
@@ -40,6 +41,12 @@ export function Header() {
     tl.current?.[next ? "play" : "reverse"]();
     lenis?.[next ? "stop" : "start"]();
   };
+
+  const onScroll = ({ scroll }: { scroll: number }) => {
+    setScrollValue(scroll);
+  };
+
+  useLenis(onScroll);
 
   useEffect(() => {
     if (isMenuOpen) {
@@ -94,7 +101,11 @@ export function Header() {
         </div>
         <div>
           <div className="actions opacity-100">
-            <div className="nav-links">
+            <div
+              className={clsx("nav-links", {
+                hide: scrollValue > 80,
+              })}
+            >
               {nav_pages?.map((item: Blok, i: number) => (
                 <A
                   key={i}
@@ -103,7 +114,7 @@ export function Header() {
                   }}
                   href={resolveLink(item.url)}
                 >
-                  <label>{item.text}</label>
+                  <span className="caption">{item.text}</span>
                 </A>
               ))}
             </div>
@@ -161,7 +172,7 @@ export function Header() {
                     href={resolveLink(item.url)}
                     small
                   />
-                )
+                );
               })}
               <div
                 ref={(el) => {

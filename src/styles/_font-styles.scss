@@ -57,7 +57,7 @@
 
 @mixin h2 {
   font-family: var(--font-kh);
-  line-height: 1.0;
+  line-height: 1;
   letter-spacing: 1%;
   font-weight: 400px;
   @include size-font(28px, 40px 40px, true);
@@ -65,7 +65,7 @@
 
 @mixin h3 {
   font-family: var(--font-kh);
-  line-height: 1.0;
+  line-height: 1;
   letter-spacing: 1%;
   font-weight: 400;
   @include size-font(18px, 20px, 20px, true);
@@ -117,7 +117,7 @@
 @mixin tH3 {
   font-family: var(--font-geist);
   font-weight: 500;
-  line-height: 1.10;
+  line-height: 1.1;
   @include size-font(20px, 28px, 28px);
 }
 
