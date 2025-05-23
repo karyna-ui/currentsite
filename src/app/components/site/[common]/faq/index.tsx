@@ -1,6 +1,7 @@
 "use client";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
+import { Parallax } from "@/app/components/common/animations/parallax";
 import { A } from "@/app/components/globals/a-div";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
@@ -8,6 +9,7 @@ import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 import gsap, { ScrollTrigger } from "gsap/all";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import "./style.scss";
 
@@ -64,25 +66,6 @@ export function Faq() {
     }
   }, [text]);
 
-  useEffect(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".home-faq__media",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-
-    tl.to(".home-faq__media", {
-      backgroundPosition: "50% 100%",
-    });
-
-    return () => {
-      tl.kill();
-    };
-  }, []);
-
   return (
     <section className="home-faq">
       <div className="layout-grid-large">
@@ -96,12 +79,16 @@ export function Faq() {
           ]}
         />
 
-        <div
-          className="home-faq__media"
-          style={{
-            backgroundImage: `url(${blok?.image.filename})`,
-          }}
-        >
+        <div className="home-faq__media">
+          <Parallax>
+            <Image
+              className="home-faq__media--image"
+              src={blok?.image.filename}
+              alt={blok?.title}
+              width={2000}
+              height={1000}
+            />
+          </Parallax>
           <div className="home-faq__media--title">
             <p className="h1">
               <LetterReveal trigger>
