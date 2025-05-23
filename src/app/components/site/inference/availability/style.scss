@@ -3,7 +3,7 @@
 
 .inference-availability {
   @include desktop {
-    padding: 100px 0;
+    @apply mt-0;
   }
 
   &__wrapper {

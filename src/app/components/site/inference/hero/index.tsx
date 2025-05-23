@@ -1,5 +1,7 @@
 "use client";
 import Squares from "@/app/components/common/utils/squares";
+import ButtonRender from "@/app/components/globals/button-render";
+import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
@@ -7,7 +9,6 @@ import { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useRef } from "react";
 import "./style.scss";
-import ButtonRender from "@/app/components/globals/button-render";
 
 interface InferenceHeroProps {
   blok: Blok;
@@ -36,13 +37,22 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
   return (
     <section className="inference-hero">
       <GLBackground />
-
       <GLPixelReveal
         className="gl-image--left"
         options={{
           texture: blok.image_left.filename,
           contain: true,
         }}
+      />
+
+      <GlitchyLabels
+        content={[
+          "one click model hosting",
+          "serverless",
+          "lastest models",
+          "dedicated hosting",
+          "Open AICompatible",
+        ]}
       />
 
       <div className="inference-hero__wrapper layout-grid">
@@ -61,8 +71,8 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
               Start in minutes with low-latency, pay-as-you-go serverless
               inference.
             </p>
-            <div className="flex gap-4 items-center">            
-              <ButtonRender buttons={blok.buttons}/>
+            <div className="flex gap-4 items-center">
+              <ButtonRender buttons={blok.buttons} />
             </div>
           </div>
         </div>

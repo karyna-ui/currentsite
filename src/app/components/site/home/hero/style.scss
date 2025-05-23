@@ -81,8 +81,9 @@
     @apply hidden;
 
     @include desktop {
+      font-family: var(--font-kh);
       @apply col-start-16 block col-span-1;
-      @apply text-[62px] font-bold;
+      @apply text-[63px];
 
       span {
         @apply relative block scale-y-[-1];

@@ -118,7 +118,7 @@ void main() {
 
         vec2 mousePos = u_mouseN;
         //float pixelSize = 0.05; // Size of each pixel cell
-        float pixelSize = 0.025 / u_aspect; 
+        float pixelSize = 0.0125 / u_aspect; 
         float cellSize = pixelSize;
 
         vec2 pixelatedUV = floor(imageUV / cellSize) * cellSize;

@@ -1,5 +1,7 @@
 "use client";
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
+import ButtonRender from "@/app/components/globals/button-render";
+import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
@@ -7,7 +9,6 @@ import type { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
-import ButtonRender from "@/app/components/globals/button-render";
 
 interface AboutHeroProps {
   blok: Blok;
@@ -32,8 +33,11 @@ export function AboutHero({ blok }: AboutHeroProps) {
 
   return (
     <section className="about-hero">
-      <GLBackground />
+      <GlitchyLabels
+        content={["Ecosystem", "AI Innovation", "Open", "Accelerate"]}
+      />
 
+      <GLBackground />
       <GLPixelReveal
         options={{
           texture: blok.image.filename.replace(
@@ -71,9 +75,9 @@ export function AboutHero({ blok }: AboutHeroProps) {
         </h1>
         <div className="about-hero__content">
           <div>
-            <p className="p-m">{blok?.text}</p>
+            <p className="p-m text-gray">{blok?.text}</p>
             <div className="flex gap-4 items-center">
-              <ButtonRender buttons={blok.buttons}/>
+              <ButtonRender buttons={blok.buttons} />
             </div>
           </div>
         </div>

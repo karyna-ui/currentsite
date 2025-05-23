@@ -3,10 +3,7 @@
 
 .inference-hero {
   @apply relative mt-0;
-
-  @include desktop {
-    min-height: 816px;
-  }
+  @apply pt-[var(--spacer-small)];
 
   &__wrapper {
     @apply relative -mt-[30vw];
@@ -18,6 +15,17 @@
 
   &__title {
     @apply col-span-full;
+
+    text-shadow: 0 0 70px rgba(255, 255, 255, 1);
+
+    &:where([data-theme="dark"] *) {
+      text-shadow: 0 0 70px rgba(0, 0, 0, 1);
+    }
+
+    span {
+      white-space: nowrap;
+      line-height: 1cap;
+    }
 
     span {
       @apply col-span-full;
@@ -36,7 +44,7 @@
       &:nth-child(3) {
         @apply col-start-3;
         @include desktop {
-          @apply col-start-5;
+          @apply col-start-6;
         }
       }
     }
@@ -47,7 +55,7 @@
     @apply col-span-full;
 
     @include desktop {
-      @apply col-span-5 col-start-7;
+      @apply col-span-6 col-start-6;
     }
 
     > div {
@@ -65,9 +73,11 @@
 
   .gl-image {
     @apply relative w-full aspect-square;
-    @apply -translate-y-[52px];
+
+    max-width: 640px;
 
     &--left {
+      @apply -translate-y-[118px];
       @include desktop {
         @apply absolute w-[45vw] top-0 left-0;
         @apply -translate-x-[5vw];
@@ -76,10 +86,55 @@
     }
 
     &--right {
-      @apply col-span-full;
+      @apply col-span-full -mt-[15vw];
+      @apply translate-x-[28%];
       @include desktop {
-        @apply absolute w-[35vw] bottom-0 right-0;
-        @apply translate-x-[2vw];
+        @apply absolute w-[35vw] bottom-0 right-0 mt-0;
+        @apply translate-x-[28%];
+      }
+    }
+  }
+
+  .glitchy-labels {
+    label {
+      &:nth-child(1) {
+        @apply top-[8vw] left-[10vw];
+
+        @include desktop {
+          @apply top-[6%] left-[30%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[70vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[20%] right-[5%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[160vw] left-[5vw];
+
+        @include desktop {
+          @apply top-[10%] left-[60%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[210vw] left-[20vw];
+
+        @include desktop {
+          @apply top-[62%] left-[10%];
+        }
+      }
+
+      &:nth-child(5) {
+        @apply top-[10vw] right-[5vw];
+
+        @include desktop {
+          @apply top-[85%] right-[25%];
+        }
       }
     }
   }

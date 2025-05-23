@@ -1,6 +1,8 @@
 "use client";
 import { ScrambleText } from "@/app/components/common/animations/scramble-text";
+import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
+import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
 import type { Blok } from "@/libs/types/const";
@@ -25,18 +27,18 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
 
   return (
     <section className="marketplace-hero">
-      <GLBackground />
-
-      <GLImage
-        options={{
-          texture: "/textures/gpu-outlined.webp",
-          heatMap: "/textures/gpu-heatmap.webp",
-          contain: false,
-          dynamic: true,
-          radius: 0.75,
-        }}
+      <GlitchyLabels
+        content={[
+          "Bulk Rentals",
+          "High-Performance",
+          "Clusters",
+          "NVIDIA GPUs",
+        ]}
       />
 
+      <GLBackground />
+
+      <Squares bottom />
       <div className="marketplace-hero__wrapper layout-grid">
         {/* <Squares bottom /> */}
         <span className="eyebrow t-h3 text-gray">{blok.eyebrow}</span>
@@ -72,6 +74,16 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
           </div>
         </div>
       </div>
+
+      <GLImage
+        options={{
+          texture: "/textures/gpu-outlined.webp",
+          heatMap: "/textures/gpu-heatmap.webp",
+          contain: false,
+          dynamic: true,
+          radius: 0.75,
+        }}
+      />
     </section>
   );
 }

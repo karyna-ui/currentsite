@@ -6,11 +6,7 @@
   @apply relative mt-0 pb-[var(--spacer-small)];
 
   > .layout-grid {
-    @apply relative;
-
-    @include desktop {
-      @apply py-[var(--spacer-small)];
-    }
+    @apply relative pt-[var(--spacer-small)];
   }
 
   &__wrapper {
@@ -103,10 +99,47 @@
 
   .gl-image {
     @apply relative aspect-square;
+    @apply -mt-[13vh];
 
     @include desktop {
-      @apply absolute left-[35vw] top-0 w-[55vw] max-w-[1024px];
+      @apply absolute left-[35vw] top-0 w-[55vw] mt-0 max-w-[1024px];
       @apply -translate-y-[var(--header-height)];
+    }
+  }
+
+  .glitchy-labels {
+    label {
+      &:nth-child(1) {
+        @apply top-[8vw] left-[60vw];
+
+        @include desktop {
+          @apply top-[10%] left-[40%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[70vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[20%] right-[5%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[100vw] left-[17vw];
+
+        @include desktop {
+          @apply top-[70%] left-[80%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[120vw] left-[50vw];
+
+        @include desktop {
+          @apply top-[82%] left-[30%];
+        }
+      }
     }
   }
 }

@@ -5,6 +5,11 @@
   @apply absolute top-0 left-0 w-full h-full pointer-events-none;
 
   label {
-    @apply absolute;
+    @apply absolute w-[120px] items-start;
+    white-space: normal;
+
+    &::before {
+      @apply translate-y-[2px];
+    }
   }
 }
