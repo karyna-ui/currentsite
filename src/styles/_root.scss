@@ -9,6 +9,7 @@
   --cyan: #40ffdd;
   --purple: #5b25d4;
   --orange: #ff8400;
+  --purplebright: #756ef7;
   --lightpurple: #8040ff;
   --black: #000000;
   --white: #ffffff;
@@ -79,5 +80,5 @@
 [data-theme="dark"] {
   --color-primary: var(--color-white);
   --color-secondary: var(--color-darkgray);
-  --color-contrast: var(--color-lightpurple);
+  --color-contrast: var(--purplebright);
 }

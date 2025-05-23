@@ -2,6 +2,7 @@
 import { A } from "@/app/components/globals/a-div";
 import { Label } from "@/app/components/globals/label";
 import { Marquee } from "@/app/components/globals/marquee";
+import NewsletterSignup from "@/app/components/globals/newsletter-signup";
 import { Logo } from "@/app/components/globals/svg/logo";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { Blok } from "@/libs/types/const";
@@ -9,7 +10,6 @@ import { resolveLink } from "@/utils/resolveLink";
 import gsap from "gsap/all";
 import { useEffect, useRef } from "react";
 import "./style.scss";
-import NewsletterSignup from "@/app/components/globals/newsletter-signup";
 
 export function Footer() {
   const { story } = useStoryblokStory({
@@ -99,7 +99,7 @@ export function Footer() {
         </div>
         <div className="footer--item">
           <Label fixed>newsletter</Label>
-          <NewsletterSignup/>
+          <NewsletterSignup />
         </div>
       </div>
       <div className="layout-grid my-4">
