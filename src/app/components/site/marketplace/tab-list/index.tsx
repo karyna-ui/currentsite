@@ -73,6 +73,7 @@ export default function TabList({ blok }: Props) {
                         "caption",
                         item.value === "N/A" && "na"
                       )}
+                      key={i}
                     >
                       {item.value}
                     </p>
