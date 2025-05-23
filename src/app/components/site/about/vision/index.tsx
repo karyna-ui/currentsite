@@ -23,7 +23,7 @@ export function Vision({ blok }: VisionProps) {
       <Squares top />
       <div className="about-vision__wrapper layout-grid">
         <div className="about-vision__wrapper--media"></div>
-        <div className="about-vision__wrapper--bar"></div>
+        <div className="about-vision__wrapper--bar border-gray"></div>
         <div className="about-vision__wrapper--content">
           <TitleBlok
             eyebrow={blok.eyebrow}

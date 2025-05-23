@@ -26,13 +26,9 @@
 
       @include large {
         @apply block col-span-1 col-start-7;
-        @apply relative left-0 top-0 w-[20px] h-full;
-        @apply -translate-x-[var(--layout-gap)] rounded-[12px];
-        @apply border-l-1 border-l-[var(--darkgray)]/15;
-
-        &:where([data-theme="dark"] *) {
-          @apply border-l-[var(--lightgray)]/15;
-        }
+        @apply relative left-0 top-0 w-[16px] h-full;
+        @apply -translate-x-[var(--layout-gap)] rounded-l-[8px];
+        @apply border border-r-0;
       }
     }
 
