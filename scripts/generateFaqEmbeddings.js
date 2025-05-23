@@ -1,7 +1,7 @@
-import { storyblokInit, apiPlugin } from "@storyblok/js";
-import OpenAI from "openai";
-import fs from "fs/promises";
+import { apiPlugin, storyblokInit } from "@storyblok/js";
 import 'dotenv/config';
+import fs from "fs/promises";
+import OpenAI from "openai";
 
 const { storyblokApi } = storyblokInit({
   accessToken: process.env.NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN,
@@ -11,7 +11,7 @@ const { storyblokApi } = storyblokInit({
   },
 });
 
-const isForceDraft = process.env.FORCE_STORYBLOK_DRAFT === 'true'
+const isForceDraft = process.env.NEXT_PUBLIC_FORCE_STORYBLOK_DRAFT === 'true'
 const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published'
 
 const fetchContextBlocks = async () => {
