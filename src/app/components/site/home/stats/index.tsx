@@ -1,5 +1,6 @@
 "use client";
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
+import { Parallax } from "@/app/components/common/animations/parallax";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
@@ -22,10 +23,15 @@ export function HomeStats({ blok }: HomeStatsProps) {
         <div
           data-gsap={JSON.stringify({ x: 0, y: "10%" })}
           className="home-stats__media"
-          style={{
-            backgroundImage: `url(${blok.image[0].image.filename})`,
-          }}
         >
+          <Parallax>
+            <div
+              className="home-stats__media__image"
+              style={{
+                backgroundImage: `url(${blok.image[0].image.filename})`,
+              }}
+            />
+          </Parallax>
           <div className="home-stats__media__content">
             <p className="h1">{blok.title}</p>
             <Button

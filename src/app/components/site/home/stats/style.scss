@@ -31,15 +31,22 @@ main.page-home {
   }
 
   &__media {
-    @apply relative col-span-full aspect-[7/8] bg-black rounded-[12px];
-    @apply flex items-end p-3 will-change-transform;
+    @apply relative col-span-full aspect-[7/8] rounded-[12px];
+    @apply flex items-end p-3;
 
     @include large {
       @apply col-span-8 p-4;
     }
 
+    &__image {
+      @apply absolute top-0 left-0 w-full h-full bg-cover rounded-[12px];
+      @apply will-change-transform;
+      background-position: top center;
+      transform: translateY(-10%);
+    }
+
     &__content {
-      @apply flex flex-col gap-2;
+      @apply relative flex flex-col gap-2;
 
       .h1 {
         @apply text-[var(--white)];
