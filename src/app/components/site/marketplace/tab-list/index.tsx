@@ -1,48 +1,46 @@
 "use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
+import ButtonRender from "@/app/components/globals/button-render";
 import { Blok, ButtonType } from "@/libs/types/const";
 import clsx from "clsx";
 import { useState } from "react";
 import { Button } from "../../../globals/button";
 import { Label } from "../../../globals/label";
 import "./style.scss";
-import ButtonRender from "@/app/components/globals/button-render";
 
 type Props = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
 export default function TabList({ blok }: Props) {
   const [active, setActive] = useState(0);
 
-  const tab = blok.tabs[active]
+  const tab = blok.tabs[active];
 
   return (
     <section className="marketplace-ds">
       <div className="layout-grid">
-        <div className="marketplace-ds__wrapper border-gray">
+        <div className="marketplace-ds__wrapper border-gray border-gray--strong">
           <div className="marketplace-ds__tab">
             {blok.tabs.map((item: Blok, i: number) => (
               <Button
                 key={i}
                 small
                 label={item.tab}
-                type={active == i ? ButtonType.TINY_PURPLE : ButtonType.TINY_BLACK}
+                type={
+                  active == i ? ButtonType.TINY_PURPLE : ButtonType.TINY_BLACK
+                }
                 callback={() => setActive(i)}
               />
             ))}
           </div>
 
-          <TitleBlok
-            eyebrow={tab.eyebrow}
-            title={tab.title}
-            text={tab.text}
-          />
+          <TitleBlok eyebrow={tab.eyebrow} title={tab.title} text={tab.text} />
 
-          <div className="marketplace-ds__content border-gray">
-            <div className="d-cards-wrapper border-gray">
+          <div className="marketplace-ds__content border-gray border-gray--strong">
+            <div className="d-cards-wrapper border-gray border-gray--strong">
               {tab.stats?.map((item: Blok, index: number) => (
-                <div className="card bg-gray" key={index}>
+                <div className="card-ds bg-gray" key={index}>
                   <Label contrast>
                     {(index + 1).toString().padStart(2, "0")}
                   </Label>
@@ -51,14 +49,17 @@ export default function TabList({ blok }: Props) {
               ))}
             </div>
             <div className="d-list-wrapper">
-              <div className="row title border-gray">
+              <div className="row title border-gray border-gray--strong">
                 {tab.table.thead.map((item: Blok, i: number) => (
                   <Label key={i}>{item.value}</Label>
                 ))}
               </div>
 
               {tab.table.tbody.map((item: Blok, index: number) => (
-                <div className="row item border-gray" key={index}>
+                <div
+                  className="row item border-gray border-gray--strong"
+                  key={index}
+                >
                   <div>
                     {/* <VectorGraphic
                       className="svg-fill"
@@ -66,19 +67,23 @@ export default function TabList({ blok }: Props) {
                     /> */}
                     <p className="p-s">{item.body[0].value}</p>
                   </div>
-                  <p className={clsx("caption", item.body[1].value === "N/A" && "na")}>
+                  <p
+                    className={clsx(
+                      "caption",
+                      item.body[1].value === "N/A" && "na"
+                    )}
+                  >
                     {item.body[1].value}
                   </p>
                 </div>
               ))}
 
-              <div className="row actions border-gray">
-                <ButtonRender buttons={tab.button}/>
+              <div className="row actions border-gray border-gray--strong">
+                <ButtonRender buttons={tab.button} />
                 <p className="p-s text-gray">{tab.disclaimer}</p>
               </div>
             </div>
           </div>
-          
         </div>
       </div>
     </section>

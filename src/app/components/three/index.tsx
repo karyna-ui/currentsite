@@ -19,7 +19,7 @@ export function Three() {
   const lenis = useLenis();
   const resolution = useRef(new Vector2(window.innerWidth, window.innerHeight));
   const scrollOffset = useRef(new Vector2(0, 0));
-  const padding = 0;
+  const padding = 0.25;
   let strength = 0;
   let previousScroll = 0;
 

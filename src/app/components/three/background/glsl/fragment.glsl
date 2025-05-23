@@ -2,6 +2,7 @@ uniform float u_aspect;
 uniform float u_time;
 uniform float u_velocity;
 uniform vec2 u_mouseN;
+uniform float u_full;
 
 varying vec2 v_uv;
 
@@ -56,7 +57,12 @@ void main() {
     vec3 bgColor = vec3(0.0);
 
     if (cellPos.x < squareSize && cellPos.y < squareSize) {
-        gl_FragColor = vec4(squareColor, alpha * v_uv.y * 2.);
+        if(u_full == 1.) {
+            gl_FragColor = vec4(squareColor, alpha);
+        } else {
+            gl_FragColor = vec4(squareColor, alpha * v_uv.y * 2.);
+        }
+
     } else {
         gl_FragColor = vec4(bgColor, 0.0);
     }

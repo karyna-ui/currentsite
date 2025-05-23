@@ -38,7 +38,7 @@ export default function Comparison({ blok }: ComparisonProps) {
           <div className="grid-container layout-grid-inner">
             <div className="marketplace-comparison__wrapper__list ">
               <ContentReveal trigger>
-                <div className="item item__header layout-grid-inner border-gray">
+                <div className="item item__header layout-grid-inner ">
                   <div>
                     <Label>{blok.table.thead[0].value}</Label>
                   </div>

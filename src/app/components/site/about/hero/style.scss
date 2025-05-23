@@ -3,10 +3,7 @@
 
 .about-hero {
   @apply relative mt-0;
-
-  @include desktop {
-    min-height: 970px;
-  }
+  @apply pb-[var(--spacer-small)];
 
   > .layout-grid {
     @apply relative pt-[var(--spacing-16)];
@@ -112,7 +109,7 @@
     top: calc(-1 * var(--header-height));
 
     @include desktop {
-      @apply absolute left-1/2 -translate-x-1/2 w-[905px] h-auto aspect-[1/1];
+      @apply absolute left-1/2 -translate-x-1/2 w-[805px] h-auto aspect-[1/1];
     }
 
     img {
@@ -142,7 +139,7 @@
         @apply top-[90vw] left-[13vw];
 
         @include desktop {
-          @apply top-[58%] left-[85%];
+          @apply top-[38%] left-[85%];
         }
       }
 
@@ -150,7 +147,7 @@
         @apply top-[170vw] left-[10vw];
 
         @include desktop {
-          @apply top-[62%] left-[30%];
+          @apply top-[78%] left-[30%];
         }
       }
     }

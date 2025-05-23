@@ -9,9 +9,13 @@ import vertexShader from "./glsl/vertex.glsl";
 import "./style.scss";
 interface BackgroundProps {
   className?: string;
+  full?: boolean;
 }
 
-export function GLBackground({ className = "" }: BackgroundProps) {
+export function GLBackground({
+  className = "",
+  full = false,
+}: BackgroundProps) {
   const dom = useRef<HTMLDivElement>(null);
 
   const { geometry, ready, items, scene, shader } = useThreeReady();
@@ -19,6 +23,7 @@ export function GLBackground({ className = "" }: BackgroundProps) {
   imageShader.fragmentShader = fragmentShader;
   imageShader.vertexShader = vertexShader;
   imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
+  imageShader.uniforms.u_full = { value: full ? 1 : 0 };
 
   useEffect(() => {
     if (!ready) return;

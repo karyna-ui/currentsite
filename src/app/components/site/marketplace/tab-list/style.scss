@@ -39,7 +39,7 @@
       @apply overflow-x-auto snap-x snap-mandatory;
 
       @include xlarge {
-        @apply w-1/2 grid grid-cols-2 gap-[var(--layout-columns-gap)] p-2;
+        @apply w-1/2 grid grid-cols-2 gap-[var(--layout-columns-gap)] p-[24px];
         @apply border-r-1;
       }
 
@@ -47,13 +47,13 @@
         @apply grid-cols-3;
       }
 
-      .card {
-        @apply snap-center w-full aspect-square rounded-[12px] p-2;
+      .card-ds {
+        @apply snap-center w-full aspect-square rounded-[8px] p-2;
         @apply flex flex-col justify-between gap-2 max-h-[200px];
         flex: 0 0 90%;
 
         @include xlarge {
-          @apply p-3 gap-4;
+          @apply p-[24px] gap-4;
         }
 
         .p-m {

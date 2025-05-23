@@ -55,6 +55,14 @@ section {
   &:where([data-theme="dark"] *) {
     @apply border-[var(--lightgray)]/15;
   }
+
+  &--strong {
+    @apply border-[var(--darkgray)]/15;
+
+    &:where([data-theme="dark"] *) {
+      @apply border-[var(--lightgray)]/25;
+    }
+  }
 }
 
 .svg-fill {
