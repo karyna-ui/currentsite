@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import OpenAI from 'openai';
+import type { ChatCompletionMessageParam } from 'openai/resources/chat';
 import embeddings from '@/../public/faq-embeddings.json';
 import { cosineSimilarity } from '@/utils/cosineSimilarity';
 import 'dotenv/config';
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
 
   const context = ranked.map(c => c.content).join('\n\n');
 
-  const messages = [
+  const messages: ChatCompletionMessageParam[] = [
     {
       role: 'system',
       content: 'You are an AI assistant that answers questions based on company documentation.',
