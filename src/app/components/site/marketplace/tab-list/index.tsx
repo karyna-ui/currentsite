@@ -67,14 +67,16 @@ export default function TabList({ blok }: Props) {
                     /> */}
                     <p className="p-s">{item.body[0].value}</p>
                   </div>
-                  <p
-                    className={clsx(
-                      "caption",
-                      item.body[1].value === "N/A" && "na"
-                    )}
-                  >
-                    {item.body[1].value}
-                  </p>
+                  {item.body.slice(1).map((item: Blok, i: number) => (
+                    <p
+                      className={clsx(
+                        "caption",
+                        item.value === "N/A" && "na"
+                      )}
+                    >
+                      {item.value}
+                    </p>
+                  ))}
                 </div>
               ))}
 
