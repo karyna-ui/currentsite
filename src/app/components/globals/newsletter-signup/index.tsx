@@ -1,6 +1,5 @@
 "use client"
 
-
 import "./style.scss"
 import { useState,  useCallback, useEffect } from "react"
 import { BtnIcon } from "../btn-icon"
@@ -14,8 +13,10 @@ export default function NewsletterSignup() {
 
   const submitForm = useCallback(
     async (data: FormData) => {
+      console.log(data)
       try {
         const email = data.get('email')
+        console.log(email)
 
         const res = await fetch('/api/newsletter', {
           method: 'POST',
@@ -51,7 +52,7 @@ export default function NewsletterSignup() {
 
   return (
     <div className="wrapper">
-      <label>{error || label}</label>
+      <label>{(success && "Successfully Subscribed") || error || label}</label>
       <form 
         className="row"
         action={(data) => {
@@ -59,7 +60,7 @@ export default function NewsletterSignup() {
           submitForm(data)
         }}
       >
-        <input placeholder="john.doe@gmail.com"/>
+        <input name="email" placeholder="john.doe@gmail.com"/>
         <BtnIcon type="submit"><Arrow/></BtnIcon>
       </form>
     </div>
