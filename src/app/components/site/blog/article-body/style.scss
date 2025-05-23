@@ -3,9 +3,9 @@
 @reference "tailwindcss";
 
 .article-body {
+  position: relative;
   .socialLinks {
     grid-column: 1 / span 2;
-    position: relative;
 
     .sticky {
       position: sticky;
