@@ -35,12 +35,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
                 <div className="properties layout-grid-inner">
                   {blok?.stats.map(
                     (stat: { title: string; text: string }, i: number) => (
-                      <>
-                        <div key={i} className="property">
-                          <span className="p-s">{stat.title}</span>
-                          <span className="mono">{stat.text}</span>
-                        </div>
-                      </>
+                      <div key={i} className="property">
+                        <span className="p-s">{stat.title}</span>
+                        <span className="mono">{stat.text}</span>
+                      </div>
                     )
                   )}
                 </div>

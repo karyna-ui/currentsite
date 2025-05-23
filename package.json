@@ -2,11 +2,13 @@
   "name": "nextjs-boilerplate",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "generate-faq-embeddings": "node scripts/generateFaqEmbeddings.js"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
@@ -20,6 +22,7 @@
     "@types/three": "^0.176.0",
     "@uidotdev/usehooks": "^2.4.1",
     "clsx": "^2.1.1",
+    "dotenv": "^16.5.0",
     "fecha": "^4.2.3",
     "gsap": "file:vendors/gsap-bonus.tgz",
     "hamo": "^1.0.0-dev.6",
@@ -34,12 +37,13 @@
     "storyblok-js-client": "^6.10.11",
     "tempus": "^1.0.0-dev.10",
     "three": "^0.176.0",
+    "ts-node": "^10.9.2",
     "usehooks-ts": "^3.1.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.4",
-    "@types/node": "^20",
+    "@types/node": "^22.15.21",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

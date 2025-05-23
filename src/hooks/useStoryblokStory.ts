@@ -18,6 +18,8 @@ interface StoryblokStoryResponse {
   [key: string]: any;
 }
 
+const version = process.env.NODE_ENV === 'production' ? 'published' : 'draft';
+
 export default function useStoryblokStory({
   slug,
   options = {},
@@ -37,7 +39,7 @@ export default function useStoryblokStory({
         setLoading(true);
         const storyblokApi = getStoryblokApi();
         const { data } = await storyblokApi.get(`cdn/stories/${slug}`, {
-          version: "draft",
+          version,
           ...options,
         });
         setStory(data.story);
