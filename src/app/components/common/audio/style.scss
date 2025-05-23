@@ -28,7 +28,7 @@
       @apply col-span-full flex flex-col gap-2 p-3;
 
       @include large {
-        @apply col-span-8 gap-4 p-0;
+        @apply col-start-2 col-span-7 gap-4 p-0;
       }
     }
 
@@ -36,16 +36,28 @@
       height: 100%;
       width: 1px;
       opacity: 0.25;
-      background: linear-gradient(to bottom, rgba(238, 238, 238, 0.00) 0%, #EEE 15%, #EEE 85%, rgba(238, 238, 238, 0.00) 100%);
-    
+      background: linear-gradient(
+        to bottom,
+        rgba(238, 238, 238, 0) 0%,
+        #eee 15%,
+        #eee 85%,
+        rgba(238, 238, 238, 0) 100%
+      );
+
       @include mobile {
         display: none;
       }
     }
 
     &__content {
-      @apply col-span-full p-3 overflow-hidden h-[425px];
-      mask-image: linear-gradient(to bottom, transparent, black, transparent);
+      @apply col-span-8 p-3 overflow-hidden h-[425px];
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black,
+        black,
+        transparent
+      );
       top: 50%;
       position: relative;
       transform: translateY(-50%);
@@ -57,7 +69,7 @@
       }
 
       @include large {
-        @apply col-start-10 col-span-7 p-0;
+        @apply col-start-10 col-span-6 p-0;
       }
 
       p {

@@ -2,15 +2,15 @@
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 
+import gsap, { ScrollTrigger } from "gsap/all";
 import React, { HTMLAttributes, useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import { Label } from "../../globals/label";
 import { VectorGraphic } from "../../globals/vector-graphic";
 import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
-import gsap, { ScrollTrigger } from 'gsap/all'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
@@ -26,14 +26,14 @@ export function AudioSection({ blok, ...props }: AudioProps) {
   const volumeRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
-  const sectionRef = useRef<HTMLElement | null>(null)
-  const [audio, setAudio] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [audio, setAudio] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   let progress = 0;
 
   const generateAudio = async (text: string) => {
-    setLoading(true)
+    setLoading(true);
     const res = await fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -47,7 +47,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
 
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
-    setAudio(url)
+    setAudio(url);
   };
 
   const play = () => {
@@ -63,7 +63,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     if (audioRef.current) {
       audioRef.current.muted = isMuted;
     }
-  }, [isMuted, audio])
+  }, [isMuted, audio]);
 
   const onPlay = () => {
     setIsPlaying(true);
@@ -86,11 +86,11 @@ export function AudioSection({ blok, ...props }: AudioProps) {
 
   useEffect(() => {
     if (!audio) {
-      generateAudio(blok.caption)
+      generateAudio(blok.caption);
     } else {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [audio])
+  }, [audio]);
 
   useEffect(() => {
     if (!audioRef.current) return;
@@ -116,25 +116,29 @@ export function AudioSection({ blok, ...props }: AudioProps) {
         start: "top bottom",
         end: "bottom top",
         scrub: true,
-      }
-    })
+      },
+    });
 
-    tl.fromTo(sectionRef.current, {
-      backgroundPosition: "50% 0%"
-    }, {
-      backgroundPosition: "50% 100%"
-    })
+    tl.fromTo(
+      sectionRef.current,
+      {
+        backgroundPosition: "50% 0%",
+      },
+      {
+        backgroundPosition: "50% 100%",
+      }
+    );
 
     return () => {
-      tl.kill()
-    }
-  }, [])
+      tl.kill();
+    };
+  }, []);
 
   return (
-    <section 
-      className="audio layout-grid-large" 
+    <section
+      className="audio layout-grid-large"
       style={{
-        backgroundImage: `url(${blok.background.filename})`
+        backgroundImage: `url(${blok.background.filename})`,
       }}
       ref={sectionRef}
       {...props}
@@ -147,44 +151,46 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               <span>{blok.title}</span>
             </LetterReveal>
           </p>
-          {!loading && <div className="audio__wrapper__actions">
-            <div
-              className={clsx("icon play", { active: isPlaying })}
-              ref={playRef}
-              onClick={play}
-            >
-              <VectorGraphic
-                svg={
-                  isPlaying
-                    ? "/images/svgs/audio-pause.svg"
-                    : "/images/svgs/audio-play.svg"
-                }
-              />
-            </div>
-            <div
-              className={clsx("icon volume", { active: !isMuted })}
-              ref={volumeRef}
-              onClick={() => setIsMuted(val => !val)}
-            >
-              <VectorGraphic svg="/images/svgs/audio-volume.svg" />
-            </div>
-            <div className="bar">
-              <audio ref={audioRef} preload="auto" muted={isMuted}>
-                {audio && <source src={audio} type="audio/mpeg"/>}
-              </audio>
-              <div ref={progressRef} className="bar__progress">
-                <div className="bar__progress--head" />
+          {!loading && (
+            <div className="audio__wrapper__actions">
+              <div
+                className={clsx("icon play", { active: isPlaying })}
+                ref={playRef}
+                onClick={play}
+              >
+                <VectorGraphic
+                  svg={
+                    isPlaying
+                      ? "/images/svgs/audio-pause.svg"
+                      : "/images/svgs/audio-play.svg"
+                  }
+                />
               </div>
+              <div
+                className={clsx("icon volume", { active: !isMuted })}
+                ref={volumeRef}
+                onClick={() => setIsMuted((val) => !val)}
+              >
+                <VectorGraphic svg="/images/svgs/audio-volume.svg" />
+              </div>
+              <div className="bar">
+                <audio ref={audioRef} preload="auto" muted={isMuted}>
+                  {audio && <source src={audio} type="audio/mpeg" />}
+                </audio>
+                <div ref={progressRef} className="bar__progress">
+                  <div className="bar__progress--head" />
+                </div>
+              </div>
+              <p className="caption">{Math.round(percentRead)}% read</p>
             </div>
-            <p className="caption">{Math.round(percentRead)}% read</p>
-          </div>}
-          {loading && <p>Loading...</p>}
+          )}
+          {loading && <p className="animate-pulse">Loading...</p>}
         </div>
-        <div className="line"/>
+        <div className="line" />
         <div className="audio__wrapper__content">
           <p
             ref={captionRef}
-            className="p-m"
+            className="p-m "
             dangerouslySetInnerHTML={{
               __html: blok.caption.replace(/\n/g, "<br/>") || "",
             }}

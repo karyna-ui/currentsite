@@ -134,8 +134,11 @@ export function PricingTab({ blok }: Props) {
                     <div className="full">
                       <div className="form-price bg-gray border-gray">
                         <div className="form-price--gradient" />
-                        <label>Estimated price</label>
-                        <p className="p-s">${price}/image</p>
+
+                        <div className="form-price__content layout-grid-inner">
+                          <span className="h4">Estimated price</span>
+                          <p className="p-n">${price}/image</p>
+                        </div>
                       </div>
                     </div>
                   </div>

@@ -71,7 +71,7 @@
       @apply col-span-full pb-[var(--spacer-small)] border-t;
 
       @include large {
-        @apply col-span-9 border-l border-t-[none];
+        @apply col-span-9 border-l border-t-0;
       }
 
       .row {
@@ -149,6 +149,15 @@
         .form-price {
           @apply relative p-3 flex items-center justify-between gap-2;
           @apply rounded-b-[16px] border;
+
+          &__content {
+            @apply w-full grid-cols-8;
+
+            .h4,
+            p {
+              @apply col-span-4;
+            }
+          }
 
           &--gradient {
             @apply absolute top-0 left-0 w-full h-[2px];

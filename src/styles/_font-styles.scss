@@ -95,6 +95,18 @@
   }
 }
 
+@mixin h4 {
+  font-family: var(--font-kh);
+  line-height: 1;
+  letter-spacing: 1%;
+  font-weight: 400;
+  @include size-font(16px, 16px, 16px, true);
+
+  strong {
+    font-weight: 400;
+  }
+}
+
 @mixin p-n {
   font-family: var(--font-geist);
   font-weight: 400;
