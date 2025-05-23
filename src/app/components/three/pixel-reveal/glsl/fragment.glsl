@@ -120,8 +120,8 @@ void main() {
  
     float minBlocksY = 0.0;   // Big pixels at start
     float maxBlocksY = 80.0;  // Sharp image at end
-    float rawStep = mix(64.0, 8.0, u_progress);
-    float stepSize = floor(rawStep / 0.1) * 0.1;
+    float rawStep = mix(32.0, 2.0, u_progress);
+    float stepSize = floor(rawStep / 0.1) * .1;
 
     float blockCount = u_resolution.y / stepSize;
     vec2 pixelSize = vec2(u_resolution.y / u_resolution.x, 1.0) / blockCount;
@@ -136,7 +136,7 @@ void main() {
     // Compute row-based progress + chaos
     float baseY = u_direction == -1.0 ? 1.0 - (pixelCoord.y / blocksY) : pixelCoord.y / blocksY;
 
-    float multiplier = u_progress < 1. ? 0.1 : 0.;
+    float multiplier = u_progress < 1. ? 0.001 : 0.;
     float chaos = random(pixelCoord) * multiplier;       // Up to 10% delay jitter
     float revealThreshold = baseY + chaos;
 

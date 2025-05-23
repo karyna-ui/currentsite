@@ -35,9 +35,9 @@ void main() {
     vec2 cellId = floor(correctedUV / cellSize);
     vec2 cellPos = mod(correctedUV, vec2(cellSize));
 
-    float gray = mix(0.1, 0.8, hash(cellId));
+    float gray = mix(0.0, 0.8, hash(cellId));
     float h = hash(cellId);
-    float alpha = h < 0.55 - (.05 * u_velocity) ? 0.0 : mix(0.05, 0.1, hash(cellId + 42.0));
+    float alpha = h < 0.55 - (.05 * u_velocity) ? 0.0 : mix(0.015, 0.085, hash(cellId + 42.0));
 
     // Base noise
     float n = noise(cellId * 2.5 + vec2(u_time * 0.0015));

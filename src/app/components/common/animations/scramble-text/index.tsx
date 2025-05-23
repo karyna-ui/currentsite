@@ -14,6 +14,11 @@ interface ScrambleTextProps extends HTMLAttributes<HTMLElement> {
   readonly?: boolean;
   delay?: number;
   label?: string;
+  symbols?: string;
+  tweenLength?: boolean;
+  rightToLeft?: boolean;
+  revealDelay?: number;
+  speed?: number;
 }
 
 const ScrambleTextContext = createContext<{
@@ -24,7 +29,8 @@ const ScrambleTextContext = createContext<{
   setIsRevealed: () => {},
 });
 
-const SYMBOLS = " %&_#{}- 0192837465 ";
+const DEFAULT_SYMBOLS = " %&_#{}- 0192837465 ";
+//const DEFAULT_SYMBOLS = " ABC DEF GHI JKLM NOPQ RSTU VW XYZ ";
 
 export function ScrambleText({
   children,
@@ -32,6 +38,11 @@ export function ScrambleText({
   readonly = false,
   delay = 0,
   label,
+  symbols = DEFAULT_SYMBOLS,
+  tweenLength = true,
+  rightToLeft = false,
+  revealDelay = 0.1,
+  speed = 1,
   ...props
 }: ScrambleTextProps) {
   const elementRef = useRef<HTMLElement>(null);
@@ -44,10 +55,12 @@ export function ScrambleText({
       delay: delay,
       scrambleText: {
         text: label || elementRef.current?.textContent || "",
-        chars: SYMBOLS,
-        tweenLength: true,
-        speed: 1,
-        delimiter: " ",
+        chars: symbols,
+        tweenLength,
+        speed,
+        delimiter: "",
+        revealDelay,
+        rightToLeft,
       },
       scrollTrigger: trigger
         ? {

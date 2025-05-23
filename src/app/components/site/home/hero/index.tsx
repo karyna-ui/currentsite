@@ -62,7 +62,12 @@ export function HomeHero({ blok }: HomeHeroProps) {
               return (
                 <span key={i}>
                   <span key={index}>
-                    <ScrambleText>
+                    <ScrambleText
+                      symbols="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                      tweenLength={true}
+                      speed={3}
+                      revealDelay={0.015}
+                    >
                       <span>{item.text_items[index].text}</span>
                     </ScrambleText>
                   </span>
