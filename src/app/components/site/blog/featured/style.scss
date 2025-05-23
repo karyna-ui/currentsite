@@ -2,6 +2,7 @@
 @reference "tailwindcss";
 
 .blog-featured {
+  margin-top: 138px;
   grid-template-rows: auto 24px auto;
 
   @include mobile {
