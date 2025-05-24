@@ -51,7 +51,7 @@
 
         @include desktop {
           @apply text-left;
-          // mask-image: linear-gradient(to right, black, transparent 100%);
+          mask-image: linear-gradient(to right, black, transparent 100%);
         }
       }
     }
@@ -93,6 +93,7 @@
 
   .gl-image {
     @apply relative w-[120vw] -left-[10vw] aspect-[1];
+    z-index: 10;
 
     @include desktop {
       @apply absolute left-1/2 -translate-x-1/4 w-auto h-full aspect-[1/1];

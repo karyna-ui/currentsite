@@ -57,6 +57,10 @@
   strong {
     font-weight: 400;
   }
+
+  @include wide {
+    font-size: clamp(128px, 10vw, 256px);
+  }
 }
 
 @mixin h1 {

@@ -3,7 +3,11 @@
 @reference "tailwindcss";
 
 .marketplace-hero {
-  @apply relative mt-0 pb-[var(--spacer-small)];
+  @apply relative mt-0;
+
+  @include desktop {
+    @apply pb-[var(--spacer-small)];
+  }
 
   > .layout-grid {
     @apply relative pt-[var(--spacer-small)];
@@ -123,7 +127,7 @@
       }
 
       &:nth-child(2) {
-        @apply top-[70vw] right-[4vw];
+        @apply top-[85vw] right-[4vw];
 
         @include desktop {
           @apply top-[20%] right-[5%];
