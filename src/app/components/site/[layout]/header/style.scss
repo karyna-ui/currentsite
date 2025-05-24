@@ -11,18 +11,22 @@
 }
 
 .header {
-  @apply fixed top-0 left-0 w-full h-[56px];
+  @apply fixed top-0 left-0 w-full;
   @apply flex items-center justify-between z-[50];
+  @apply h-0;
 
+  /*
   @include desktop {
     @apply h-[62px];
   }
+  */
 
   &__wrapper {
-    @apply w-full flex items-center justify-between pt-[2px] px-[12px];
+    @apply relative w-full flex items-center justify-between pt-[2px] px-[12px];
+    @apply h-0 top-[30px];
 
     @include desktop {
-      @apply px-[16px];
+      @apply px-[16px] top-[32px];
     }
   }
 
@@ -85,6 +89,7 @@
 
   .actions {
     @apply flex items-center gap-[4px];
+    @apply h-0;
 
     .nav-links {
       @apply hidden  items-center gap-2;

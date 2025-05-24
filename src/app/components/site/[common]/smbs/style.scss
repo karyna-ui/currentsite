@@ -15,7 +15,11 @@
   }
 
   &__wrapper {
-    @apply border-t-1 mt-4;
+    @apply border-t-1 mt-[48px];
+
+    @include desktop {
+      @apply mt-[96px];
+    }
 
     > div {
       @apply flex items-end justify-start col-span-full gap-2;
