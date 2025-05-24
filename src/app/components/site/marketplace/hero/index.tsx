@@ -41,7 +41,7 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
       <Squares bottom />
       <div className="marketplace-hero__wrapper layout-grid">
         {/* <Squares bottom /> */}
-        <span className="eyebrow t-h3 text-gray">{blok.eyebrow}</span>
+        <span className="eyebrow t-h3">{blok.eyebrow}</span>
         <h1
           ref={titleRef}
           className="display marketplace-hero__title layout-grid-inner"

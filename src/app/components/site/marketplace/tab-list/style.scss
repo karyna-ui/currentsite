@@ -118,7 +118,7 @@
       }
 
       .row {
-        @apply w-full flex justify-between items-center h-[54px];
+        @apply w-full flex justify-start items-center h-[54px];
         @apply border-b-1;
 
         @include mobile {
@@ -150,23 +150,46 @@
         }
 
         &.title {
-          @apply items-center px-[16px];
+          @apply items-center w-full px-[16px];
+          min-width: max-content;
 
           @include xlarge {
             @apply px-[24px];
           }
+
+          > * {
+            flex: 1;
+            padding-right: 10px;
+          }
+
+          label {
+            white-space: normal;
+            // max-width: 160px;
+            align-self: center;
+
+            &::before {
+              transform: translate(0, 0) !important;
+            }
+          }
         }
 
         &.item {
-          @apply mx-auto;
-          width: calc(100% - var(--spacer-min));
+          @apply mx-auto w-full px-[16px];
+          min-width: max-content;
+
+          > * {
+            flex: 1;
+            padding-right: 10px;
+          }
+
+          // width: calc(100% - var(--spacer-min));
 
           @include xlarge {
-            width: calc(100% - var(--spacer-mid));
+            @apply mx-auto px-[24px];
+            // width: calc(100% - var(--spacer-mid));
           }
 
           @include mobile {
-            width: max-content;
             padding-inline: 16px;
           }
 
@@ -174,13 +197,23 @@
             @apply flex items-center gap-2;
           }
 
-          .na {
-            @apply opacity-50;
+          .caption {
+            &:not(.na) {
+              @apply text-[var(--purple)];
+
+              &:where([data-theme="dark"] *) {
+                @apply text-[var(--purplebright)];
+              }
+            }
+
+            &.na {
+              @apply opacity-50;
+            }
           }
         }
 
         &.actions {
-          @apply border-none my-[var(--spacer-min)] mx-auto items-start;
+          @apply border-none my-[var(--spacer-min)] gap-[16px] mx-auto items-start;
           width: calc(100% - var(--spacer-min));
 
           @include xlarge {

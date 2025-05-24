@@ -19,6 +19,11 @@
     white-space: nowrap;
     margin-bottom: 16px;
     grid-column: 1 / -1;
+    @apply text-[var(--darkgray-65)];
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+    }
 
     @include desktop {
       grid-column: 2 / span 2;
