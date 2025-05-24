@@ -28,7 +28,7 @@
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: 0.72px;
-  @include size-font(12px, 12px, 12px);
+  @include size-font(12px, 12px, 12px, false);
 
   strong {
     font-weight: 400;
@@ -39,7 +39,7 @@
   font-family: var(--font-mono);
   font-weight: 400;
   line-height: 1;
-  @include size-font(12px, 12px, 12px);
+  @include size-font(12px, 12px, 12px, false);
 
   strong {
     font-weight: 400;
@@ -115,7 +115,7 @@
   font-family: var(--font-geist);
   font-weight: 400;
   line-height: 1.3;
-  @include size-font(14px, 16px, 16px);
+  @include size-font(14px, 16px, 16px, false);
 
   strong {
     font-weight: 400;
@@ -133,7 +133,7 @@
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: -1%;
-  @include size-font(16px, 20px, 20px);
+  @include size-font(16px, 20px, 20px, false);
 
   strong {
     font-weight: 500;
@@ -144,10 +144,14 @@
   font-family: var(--font-geist);
   font-weight: 400;
   line-height: 1.3;
-  @include size-font(14px, 14px, 14px);
+  @include size-font(14px, 14px, 14px, false);
 
   strong {
     font-weight: 400;
+  }
+
+  @include wide {
+    font-size: clamp(14px, 4vw, 20px);
   }
 }
 
@@ -155,7 +159,7 @@
   font-family: var(--font-geist);
   font-weight: 400;
   line-height: 1.3;
-  @include size-font(11px, 11px, 11px);
+  @include size-font(11px, 11px, 11px, false);
 
   strong {
     font-weight: 400;
@@ -166,7 +170,7 @@
   font-family: var(--font-geist);
   font-weight: 400;
   line-height: 1.1;
-  @include size-font(24px, 28px, 28px);
+  @include size-font(24px, 28px, 28px, false);
 
   strong {
     font-weight: 400;
@@ -178,10 +182,14 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: -1%;
-  @include size-font(32px, 48px, 48px);
+  @include size-font(32px, 48px, 48px, false);
 
   strong {
     font-weight: 500;
+  }
+
+  @include wide {
+    font-size: clamp(48px, 4vw, 80px);
   }
 }
 
@@ -190,17 +198,23 @@
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -1%;
-  @include size-font(20px, 28px, 28px);
+  @include size-font(20px, 28px, 28px, false);
 
   strong {
     font-weight: 500;
   }
 
+  @include wide {
+    font-size: clamp(28px, 4vw, 56px);
+  }
+
+  /*
   &.variable {
     @include wide {
       font-size: 2.25vw;
     }
   }
+    */
 }
 
 @mixin tH4 {
