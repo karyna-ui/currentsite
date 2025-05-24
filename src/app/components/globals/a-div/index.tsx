@@ -1,7 +1,8 @@
 import { useLoader } from "@/hooks/useLoader";
 import clsx from "clsx";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+
 import { forwardRef, HTMLAttributes } from "react";
 
 type LinkProps = {
@@ -20,6 +21,8 @@ export const A = forwardRef<
   LinkProps
 >(({ href, noNewTab = false, children, className, ...rest }, ref) => {
   const { startLoading } = useLoader();
+  const router = useRouter();
+
   const pathname = usePathname();
   if (typeof href === "string") {
     const isAbsolute = !noNewTab && (isMailOrTel(href) || isAbsoluteLink(href));
@@ -30,7 +33,7 @@ export const A = forwardRef<
         e.preventDefault();
         startLoading();
         setTimeout(() => {
-          window.location.href = href;
+          router.push(href);
         }, 300);
       }
     };
