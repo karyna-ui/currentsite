@@ -44,7 +44,7 @@
     }
 
     .vector-graphic {
-      @apply w-[16px] h-[16px] bg-[var(--purple)];
+      @apply w-[24px] h-[24px] bg-[var(--purple)];
 
       &:where([data-theme="dark"] *) {
         @apply bg-[var(--white)];
