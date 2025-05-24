@@ -2,15 +2,15 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
-import { Blok } from "@/libs/types/const";
 
 type SmbProps = {
-  blok: Blok
-}
+  blok: Blok;
+};
 
-export default function SMBs({ blok } : SmbProps) {
+export default function SMBs({ blok }: SmbProps) {
   return (
     <section className="smbs">
       <div className="layout-block">

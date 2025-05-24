@@ -33,7 +33,12 @@
 
     .media {
       @apply w-[96px] h-[96px] rounded-[8px] overflow-hidden mt-2;
+      @apply bg-[var(--darkgray)]/5;
       flex: 0 0 96px;
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-[var(--lightgray)]/5;
+      }
 
       @include desktop {
         @apply w-[144px] h-[144px];
