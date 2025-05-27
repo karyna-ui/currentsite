@@ -146,7 +146,7 @@ main.page-marketplace {
       }
 
       .logo-wrapper {
-        @apply block w-auto my-[40px];
+        @apply flex justify-end w-auto my-[40px];
 
         img {
           position: relative;

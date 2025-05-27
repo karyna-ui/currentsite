@@ -72,7 +72,9 @@ export default function Comparison({ blok }: ComparisonProps) {
                   <ContentReveal trigger key={row_i}>
                     <div className="item layout-grid-inner border-gray">
                       {row.body.slice(1)?.map((item: Blok, index: number) => {
-                        const className = !item.value.length ? "na" : "";
+                        const className = !item.value.length
+                          ? "na text-gray"
+                          : "";
                         const content = !item.value.length
                           ? "Not Available"
                           : item.value;
