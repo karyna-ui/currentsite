@@ -11,9 +11,21 @@
 }
 
 .header {
-  @apply fixed top-0 left-0 w-full;
+  @apply fixed h-0 top-0 left-0 w-full;
   @apply flex items-center justify-between z-[50];
-  @apply h-0;
+  @apply bg-gradient-to-b;
+
+  &::before {
+    content: "";
+    @apply absolute w-full h-[54px] top-0 left-0;
+    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--lightgray)]/0;
+  }
+
+  &:where([data-theme="dark"] *) {
+    &::before {
+      @apply from-[var(--darkgray)]  to-[var(--darkgray)]/0;
+    }
+  }
 
   /*
   @include desktop {

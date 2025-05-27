@@ -207,7 +207,9 @@
 
     span {
       @apply relative inline-block whitespace-nowrap;
+      font-family: var(--font-geist);
       font-size: 14px;
+      font-weight: 600;
       letter-spacing: -0.42px;
 
       &:nth-child(1) {

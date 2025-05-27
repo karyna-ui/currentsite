@@ -11,6 +11,7 @@ import "./style.scss";
 interface GLPixelRevealOptions {
   texture: string;
   contain?: boolean;
+  dynamic?: boolean;
 }
 
 interface GLPixelRevealProps {
@@ -67,6 +68,7 @@ export function GLPixelReveal({
       x: 0,
       y: 0,
       top: 0,
+      dynamic: options.dynamic,
     });
 
     mesh.frustumCulled = false;

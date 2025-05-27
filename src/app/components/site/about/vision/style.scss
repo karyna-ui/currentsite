@@ -45,13 +45,23 @@
     }
   }
 
-  .gl-image {
-    @apply relative w-full aspect-square;
-    @apply -translate-x-[12%];
+  /*
+  .gl-helper {
+    @apply relative block;
+  }
+    */
 
-    @include desktop {
-      @apply absolute left-0 top-0 w-[45vw] aspect-square;
-      @apply -translate-x-[20%] -translate-y-[25%];
+  .gl-helper {
+    @apply relative w-full aspect-square;
+    @apply -left-[10vw];
+
+    @include large {
+      @apply absolute w-[45vw] aspect-square;
+      @apply -left-[10vw] -top-[15vw];
+    }
+
+    .gl-image {
+      @apply absolute left-0 top-0 w-full h-full;
     }
   }
 }

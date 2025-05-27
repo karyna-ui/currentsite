@@ -2,7 +2,7 @@
 import { useMousePosition } from "@/hooks/useMouse";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useLenis } from "@/libs/lenis";
-import threeStore from "@/libs/three/store";
+import threeStore, { iItem } from "@/libs/three/store";
 import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import { Camera, Scene, Vector2, WebGLRenderer } from "three";
@@ -50,9 +50,21 @@ export function Three() {
     }
   };
 
-  const updateItemPositions = () => {
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
+  const updateItemPositions = (item: iItem | undefined) => {
+    if (!item) {
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const rect = item.dom.getBoundingClientRect();
+
+        item.width = rect.width;
+        item.height = rect.height;
+        item.x = rect.left + scrollOffset.current.x;
+        item.y = rect.top + scrollOffset.current.y;
+
+        item.shader.uniforms.u_domWH.value.set(item.width, item.height);
+        item.shader.uniforms.u_aspect.value = rect.width / rect.height;
+      }
+    } else {
       const rect = item.dom.getBoundingClientRect();
 
       item.width = rect.width;
@@ -86,6 +98,13 @@ export function Three() {
       scrollOffset.current.y = window.scrollY;
 
       // updateItemPositions();
+
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].dynamic) {
+          updateItemPositions(items[i]);
+        }
+      }
+
       updateStrength(scrollDelta, dt);
       updateUniforms(dt, scroll);
       updateCanvasPosition();

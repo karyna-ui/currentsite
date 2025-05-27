@@ -15,7 +15,7 @@ import {
 import fragmentShader from "./glsl/fragment.glsl";
 import vertexShader from "./glsl/vertex.glsl";
 
-interface iItem {
+export interface iItem {
   dom: HTMLElement;
   mesh: Mesh;
   shader: ShaderMaterial;
@@ -24,6 +24,7 @@ interface iItem {
   x: number;
   y: number;
   top: number;
+  dynamic?: boolean;
 }
 
 interface ThreeStoreType {
