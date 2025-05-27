@@ -35,7 +35,9 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
               <VectorGraphic svg={blok.icon.filename} />
             </div>
             <div className="icon-link__text">
-              <p className="p-m hl">{link.text}</p>
+              <p className="p-m hl">
+                <span>{link.text}</span>
+              </p>
               <p className="p-s">{blok.text}</p>
             </div>
           </A>

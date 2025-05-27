@@ -31,8 +31,8 @@ main.page-home {
   }
 
   &__background {
-    @apply absolute top-0 left-0 w-full h-full  -mt-[var(--spacer-small)];
-    height: calc(100% + var(--spacer-small));
+    @apply absolute top-0 left-0 w-full h-full  -mt-[var(--spacer-medium)];
+    height: calc(100% + var(--spacer-medium));
     z-index: -1;
   }
 

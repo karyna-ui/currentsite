@@ -11,10 +11,27 @@
   &:not(.icon-link--simple) {
     @apply cursor-pointer;
 
+    .hl {
+      position: relative;
+
+      span {
+        @apply relative;
+
+        &::after {
+          content: "";
+          @apply absolute left-0 top-full w-0 h-[1px] bg-[var(--purplebright)];
+          @apply transition-all duration-300;
+        }
+      }
+    }
+
     &:hover {
       .hl {
-        // @apply underline;
-        text-decoration: underline !important;
+        span {
+          &::after {
+            width: 100%;
+          }
+        }
       }
     }
   }

@@ -126,7 +126,7 @@ export function Three() {
 
       scrollOffset.current.y = window.scrollY;
 
-      updateItemPositions();
+      updateItemPositions(undefined);
     }
   };
 
