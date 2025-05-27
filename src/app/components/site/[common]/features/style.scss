@@ -16,7 +16,7 @@ main.page-home {
 
 .home-features {
   @apply relative mt-[var(--spacer-min)];
-  padding-bottom: 90px;
+  // padding-bottom: 90px;
 
   &__background {
     @apply absolute top-0 left-0 w-full h-full;

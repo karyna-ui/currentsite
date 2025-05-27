@@ -13,6 +13,12 @@
   @apply relative overflow-hidden flex items-center justify-center w-[40px] h-[40px] rounded-[8px];
   @apply border-1 border-[var(--darkgray)]/15 cursor-pointer;
 
+  &:not(.small) {
+    @include desktop {
+      @apply w-[48px] h-[48px];
+    }
+  }
+
   &.disabled {
     @apply opacity-20 pointer-events-none;
   }
@@ -25,10 +31,6 @@
     content: "";
     @apply absolute w-full h-full bg-[var(--darkgray)]/15;
     @apply opacity-0;
-  }
-
-  @include desktop {
-    @apply w-[48px] h-[48px];
   }
 
   &:where([data-theme="dark"] *) {

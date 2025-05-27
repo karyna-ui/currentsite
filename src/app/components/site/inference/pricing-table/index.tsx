@@ -24,7 +24,7 @@ export default function PricingTable({ blok }: PricingTableProps) {
   if (!isDesktop) return <Mobile blok={blok} />;
 
   return (
-    <section className="pricing-table">
+    <section className="pricing-table layout-block">
       <TitleBlok
         centered
         eyebrow={blok.eyebrow}

@@ -67,7 +67,7 @@ main.page-home {
     }
 
     &--item {
-      @apply relative grid-cols-8 w-full h-[120px] rounded-[12px] py-1;
+      @apply relative grid-cols-8 w-full h-auto rounded-[12px] py-1;
       @apply border-1 will-change-transform bg-white;
 
       @include large {

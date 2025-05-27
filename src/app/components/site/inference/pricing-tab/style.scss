@@ -4,8 +4,8 @@
 
 .inference__pricing-tab {
   max-width: var(--max-width);
-  margin: 0 auto;
   min-height: 720px;
+  margin: var(--spacer-large) auto;
 
   .tabs {
     @apply absolute w-[100vw] top-0 left-1/2 px-4;

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { ButtonHTMLAttributes } from "react";
 import "./style.scss";
 interface BtnIconProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -5,12 +6,24 @@ interface BtnIconProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode;
   disabled?: boolean;
   className?: string;
+  small?: boolean;
 }
 
-export function BtnIcon({ children, flip, disabled, className, ...props }: BtnIconProps) {
+export function BtnIcon({
+  children,
+  flip,
+  disabled,
+  className,
+  small,
+  ...props
+}: BtnIconProps) {
   return (
     <button
-      className={`btn-icon ${className} ${flip ? "flip" : ""} ${disabled ? "disabled" : ""}`}
+      className={clsx("btn-icon", className, {
+        flip,
+        disabled,
+        small,
+      })}
       type="button"
       {...props}
     >

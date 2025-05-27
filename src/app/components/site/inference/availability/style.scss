@@ -38,10 +38,11 @@
   }
 
   .logo-grid {
-    @apply flex flex-col gap-1  col-span-full;
+    @apply flex flex-col gap-1 col-span-full;
+    @apply mt-[var(--spacer-small)];
 
     @include desktop {
-      @apply col-start-7 col-span-8;
+      @apply col-start-7 col-span-8 mt-0;
     }
 
     > div {
