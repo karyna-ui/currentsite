@@ -57,10 +57,6 @@
   strong {
     font-weight: 400;
   }
-
-  @include wide {
-    font-size: clamp(128px, 10vw, 256px);
-  }
 }
 
 @mixin h1 {
@@ -149,10 +145,6 @@
   strong {
     font-weight: 400;
   }
-
-  @include wide {
-    font-size: clamp(14px, 4vw, 20px);
-  }
 }
 
 @mixin p-t {
@@ -187,10 +179,6 @@
   strong {
     font-weight: 500;
   }
-
-  @include wide {
-    font-size: clamp(48px, 4vw, 80px);
-  }
 }
 
 @mixin tH3 {
@@ -204,17 +192,11 @@
     font-weight: 500;
   }
 
-  @include wide {
-    font-size: clamp(28px, 4vw, 56px);
-  }
-
-  /*
   &.variable {
     @include wide {
       font-size: 2.25vw;
     }
   }
-    */
 }
 
 @mixin tH4 {
