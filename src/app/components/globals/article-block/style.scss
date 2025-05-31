@@ -39,10 +39,20 @@
   }
   h6 {
     font-size: 20px;
+
+    @include mobile {
+      font-size: 16px;
+      order: 2;
+    }
   }
   p {
     opacity: 0.5;
     font-size: 16px;
+
+    @include mobile {
+      order: 1;
+      font-size: 14px;
+    }
   }
 
   .articleBlock__content {
