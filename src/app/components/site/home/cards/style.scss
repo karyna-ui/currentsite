@@ -66,11 +66,10 @@ main.page-home {
     }
 
     &__wrapper {
-      @apply sticky top-0 col-span-full;
-      transform-style: preserve-3d;
-      perspective: 1000px;
-
-      // @apply not-first:absolute not-first:opacity-0 not-first:pointer-events-none;
+      @apply col-span-full;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
 
       @include desktop {
         @apply col-span-14 col-start-2;
@@ -78,18 +77,10 @@ main.page-home {
     }
 
     .card {
-      @apply relative col-span-full translate-y-0 my-2;
-      //opacity: 1 !important;
-      //transform: translate3d(0, 0, 0) !important;
+      @apply relative col-span-full translate-y-0;
 
       @include desktop {
         @apply my-0;
-        //opacity: inherit;
-        //transform: inherit;
-
-        &:not(:first-child) {
-          @apply absolute top-0 left-0 translate-y-full pointer-events-none;
-        }
       }
     }
   }

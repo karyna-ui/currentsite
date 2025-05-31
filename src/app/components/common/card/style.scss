@@ -16,10 +16,6 @@
 
   &__index {
     @apply absolute top-0 left-0 p-2;
-
-    @include desktop {
-      @apply hidden;
-    }
   }
 
   &__content {
