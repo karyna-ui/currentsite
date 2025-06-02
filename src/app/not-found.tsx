@@ -9,7 +9,7 @@ export default function NotFound({}) {
       <GLBackground />
       
       <h1>404</h1>
-      <p className="p-m">Sorry, we couldn't find the page you were looking for.</p>
+      <p className="p-m">Sorry, we couldn&apos;t find the page you were looking for.</p>
       <Button
         label="Return Home"
         type={ButtonType.PURPLE}
