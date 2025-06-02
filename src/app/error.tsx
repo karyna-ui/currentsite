@@ -1,3 +1,5 @@
+"use client"
+
 import { ButtonType } from "@/libs/types/const";
 import { Button } from "./components/globals/button";
 import '@/styles/not-found.scss'
