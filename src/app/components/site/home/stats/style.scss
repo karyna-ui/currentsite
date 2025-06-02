@@ -31,8 +31,14 @@ main.page-home {
   }
 
   &__media {
-    @apply relative col-span-full aspect-[7/8] rounded-[12px];
+    @apply relative col-span-full rounded-[12px];
     @apply flex items-end p-3;
+    height: 100%;
+
+    @include mobile {
+      @apply aspect-[7/8];
+      height: auto;
+    }
 
     @include large {
       @apply col-span-8 p-4;
@@ -80,9 +86,14 @@ main.page-home {
 
       &--content {
         @apply flex flex-col justify-center ml-2 gap-1 col-span-6;
+        grid-row: 1;
 
         @include large {
           @apply col-start-2 col-span-4 ml-0;
+        }
+
+        @include mobile {
+          @apply col-span-5;
         }
 
         .t-h3 {
@@ -91,7 +102,9 @@ main.page-home {
       }
 
       &--image {
-        @apply relative flex items-center justify-end col-start-7 col-span-2;
+        @apply relative flex items-center justify-end col-span-3 aspect-square;
+        justify-self: end;
+        grid-row: 1;
 
         > div {
           @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;

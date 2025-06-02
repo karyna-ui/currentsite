@@ -172,8 +172,8 @@ export function Header() {
                 className="theme-toggle border-gray cursor-pointer"
                 onClick={toggleTheme}
               >
-                <VectorGraphic svg="/images/svgs/light-icon.svg" />
                 <VectorGraphic svg="/images/svgs/dark-icon.svg" />
+                <VectorGraphic svg="/images/svgs/light-icon.svg" />
                 <div className="toggle-handle" />
               </div>
             </div>
