@@ -143,7 +143,7 @@ export function Header() {
                     navButtons.current[i + 1] = el;
                   }}
                   label={item.text}
-                  type={ButtonType.GRAY}
+                  type={resolveLink(item.url).includes(pathname) ? ButtonType.PURPLE : ButtonType.GRAY}
                   small
                   href={resolveLink(item.url)}
                 />
