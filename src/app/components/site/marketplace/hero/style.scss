@@ -7,6 +7,7 @@
 
   @include desktop {
     @apply pb-[var(--spacer-small)];
+    margin-bottom: 300px;
   }
 
   > .layout-grid {
