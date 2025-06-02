@@ -76,7 +76,7 @@
   line-height: 1;
   letter-spacing: 1%;
   font-weight: 400px;
-  @include size-font(28px, 40px 40px, true);
+  @include size-font(28px, 40px 40px, false);
 
   strong {
     font-weight: 400;

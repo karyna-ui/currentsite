@@ -29,7 +29,7 @@ export function Values({ blok }: ValuesProps) {
       <div className="about-values__list layout-grid">
         <Squares top />
         <div className="about-values__list__blok">
-          <p className="t-h3 title">
+          <p className="h2 title">
             <LetterReveal trigger>
               <span>{blok.title}</span>
             </LetterReveal>

@@ -158,7 +158,7 @@ export function Header() {
                       extraButtons.current[i] = el;
                     }}
                     label={item.text}
-                    type={i === 0 ? ButtonType.GRAY : ButtonType.PURPLE}
+                    type={pathname === resolveLink(item.url) ? ButtonType.PURPLE : ButtonType.GRAY}
                     icon="/images/svgs/gpu.svg"
                     href={resolveLink(item.url)}
                     big
