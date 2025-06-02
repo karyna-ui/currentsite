@@ -5,7 +5,7 @@ import { GLBackground } from "@/app/components/three/background";
 
 export default function NotFound({}) {
   return (
-    <main className="not-found">
+    <main className="error">
       <GLBackground />
       
       <h1>404</h1>
