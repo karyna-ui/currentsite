@@ -1,0 +1,44 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.theme-toggle {
+  @apply absolute bottom-[24px] flex items-center justify-between gap-[8px] w-[76px] h-[32px] rounded-[32px];
+  @apply border-1 px-[12px] backdrop-blur-[10px];
+  border-color: rgba(238, 238, 238, 0.15);
+
+  button {
+    cursor: pointer;
+  }
+
+  @include desktop {
+    @apply relative bottom-[inherit];
+  }
+
+  .vector-graphic {
+    @apply relative w-[12px] h-[12px] bg-[var(--lightgray)];
+    opacity: 0.25;
+  }
+
+  .toggle-handle {
+    @apply absolute top-1/2 -translate-y-1/2 w-[15px] h-[15px] bg-[var(--purple)];
+    @apply will-change-transform;
+    @apply rounded-[32px] transition-all duration-300 ease-in-out;
+    left: 0;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--purplebright)];
+    }
+
+    &.light {
+      left: calc(100% - 23px)
+    }
+    &.dark {
+      left: calc(50% - 6px);
+    }
+    &.system {
+      left: 10px;
+    }
+  }
+
+ 
+}

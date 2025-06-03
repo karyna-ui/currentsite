@@ -1,7 +1,6 @@
 "use client";
 import { A } from "@/app/components/globals/a-div";
 import { Label } from "@/app/components/globals/label";
-import { Marquee } from "@/app/components/globals/marquee";
 import NewsletterSignup from "@/app/components/globals/newsletter-signup";
 import { Logo } from "@/app/components/globals/svg/logo";
 import useStoryblokStory from "@/hooks/useStoryblokStory";
@@ -10,6 +9,7 @@ import { resolveLink } from "@/utils/resolveLink";
 import gsap from "gsap/all";
 import { useEffect, useRef } from "react";
 import "./style.scss";
+import ThemeToggle from "../theme-toggle";
 
 export function Footer() {
   const { story } = useStoryblokStory({
@@ -41,6 +41,7 @@ export function Footer() {
     }
     return () => {};
   }, [story]);
+
 
   return (
     <footer className="footer">
@@ -124,12 +125,11 @@ export function Footer() {
         <div className="footer--links">
           <span className="caption">Democratize AI</span>
         </div>
+        <ThemeToggle/>
       </div>
       <div>
         <div className="footer--copyright">
-          <Marquee repeat={2}>
-            <span>hyperbolic</span>
-          </Marquee>
+          <span>hyperbolic</span>
         </div>
       </div>
     </footer>

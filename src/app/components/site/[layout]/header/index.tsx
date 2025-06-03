@@ -4,8 +4,7 @@ import { A } from "@/app/components/globals/a-div";
 import { Button } from "@/app/components/globals/button";
 import { Logo } from "@/app/components/globals/svg/logo";
 import { Menu } from "@/app/components/globals/svg/menu";
-import { VectorGraphic } from "@/app/components/globals/vector-graphic";
-import { ThemeContext } from "@/hooks/ThemeProvider";
+
 import useStoryblokStory from "@/hooks/useStoryblokStory";
 import { useLenis } from "@/libs/lenis";
 import { Blok, ButtonType } from "@/libs/types/const";
@@ -13,7 +12,7 @@ import { resolveLink } from "@/utils/resolveLink";
 import clsx from "clsx";
 import gsap from "gsap/all";
 import { usePathname } from "next/navigation";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
 export function Header() {
@@ -24,7 +23,7 @@ export function Header() {
   const pathname = usePathname();
   const lenis = useLenis();
 
-  const { toggleTheme } = useContext(ThemeContext);
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { nav_pages, button_links, large_links, menu_links } = story?.content ?? {};
   const navButtons = useRef<unknown[]>([]);
@@ -165,17 +164,6 @@ export function Header() {
                   />
                 );
               })}
-              <div
-                ref={(el) => {
-                  extraButtons.current[2] = el;
-                }}
-                className="theme-toggle border-gray cursor-pointer"
-                onClick={toggleTheme}
-              >
-                <VectorGraphic svg="/images/svgs/dark-icon.svg" />
-                <VectorGraphic svg="/images/svgs/light-icon.svg" />
-                <div className="toggle-handle" />
-              </div>
             </div>
           </nav>
         </div>

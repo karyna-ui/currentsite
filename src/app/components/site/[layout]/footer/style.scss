@@ -3,8 +3,10 @@
 
 .footer {
   @apply relative w-full h-auto bg-[var(--black)];
-  @apply rounded-[12px] mt-[var(--spacer-small)];
+  @apply mt-[var(--spacer-small)];
   overflow: hidden;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
 
   &--logo {
     @apply flex items-center justify-center py-[var(--spacer-mid)];
@@ -14,6 +16,17 @@
     @apply relative flex flex-col justify-between col-span-full rounded-[8px];
     @apply border-1 border-[var(--lightgray)]/15;
     @apply p-2;
+
+    .wrapper {
+      button {
+        @apply border-1 border-[var(--lightgray)]/15;
+      }
+      svg {
+        path {
+          fill: var(--white);
+        }
+      }
+    }
 
     * {
       color: var(--white) !important;
@@ -79,10 +92,19 @@
   &--links {
     @apply flex items-center gap-2;
     @apply col-span-full;
+    color: var(--white);
 
     &:nth-child(1) {
       @include desktop {
         @apply col-span-8;
+      }
+
+      @include mobile {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0px;
       }
     }
 
@@ -90,11 +112,24 @@
       @include desktop {
         @apply col-start-9 col-span-4;
       }
+
+      @include mobile {
+        grid-row: 1;
+      }
     }
 
     &:nth-child(3) {
       @include desktop {
-        @apply justify-end col-start-13 col-span-4;
+        @apply col-start-13 col-span-4;
+        display: flex;
+        justify-content: space-between;
+        grid-row: 1;
+      }
+
+      @include mobile {
+        grid-column: 5 / -1;
+        grid-row: 1;
+        justify-self: flex-end;
       }
     }
 
@@ -124,7 +159,7 @@
       transparent 220%
     );
     @apply left-1/2 mt-[var(--spacer-min)];
-    @apply translate-y-[18%] opacity-30;
+    @apply translate-y-[10%] opacity-30;
 
     span {
       @apply text-[var(--lightgray)];
@@ -133,7 +168,21 @@
     @include desktop {
       font-size: 16.6vw;
       @apply mt-[var(--spacer-small)];
-      @apply translate-y-[20%];
+      @apply translate-y-[10%];
     }
+  }
+}
+
+.theme-toggle {
+  @include mobile {
+    grid-row: 2;
+    grid-column: 5 / -1;
+    justify-self: flex-end;
+  }
+
+  @include desktop {
+    grid-row: 1;
+    grid-column: 16 / -1;
+    justify-self: flex-end;
   }
 }

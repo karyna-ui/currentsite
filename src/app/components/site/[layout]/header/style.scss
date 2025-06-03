@@ -72,33 +72,6 @@
     animation: gradient 20s linear infinite;
   }
 
-  .theme-toggle {
-    @apply absolute bottom-[24px] flex items-center justify-between gap-[4px] w-[64px] h-[32px] rounded-[32px];
-    @apply border-1 px-[12px] backdrop-blur-[10px];
-
-    @include desktop {
-      @apply relative bottom-[inherit];
-    }
-
-    .vector-graphic {
-      @apply relative w-[12px] h-[12px] bg-[var(--darkgray)];
-
-      &:where([data-theme="dark"] *) {
-        @apply bg-[var(--gray)];
-      }
-    }
-
-    .toggle-handle {
-      @apply absolute top-1/2 -translate-y-1/2 w-[15px] h-[15px] bg-[var(--purple)];
-      @apply left-0 translate-x-[36px] will-change-transform;
-      @apply rounded-[32px] transition-all duration-300 ease-in-out;
-
-      &:where([data-theme="dark"] *) {
-        @apply left-0 translate-x-[11px] bg-[var(--purplebright)];
-      }
-    }
-  }
-
   .actions {
     @apply flex items-center gap-[4px];
     @apply h-0;
