@@ -20,6 +20,7 @@ export default function SMBs({ blok }: SmbProps) {
           eyebrow={blok.eyebrow}
           title={blok.title}
           text={blok.text}
+          buttons={blok.buttons}
         />
       </div>
       <div className="smbs__wrapper layout-grid border-gray">

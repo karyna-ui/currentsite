@@ -143,7 +143,7 @@ export function Header() {
                     navButtons.current[i + 1] = el;
                   }}
                   label={item.text}
-                  type={ButtonType.GRAY}
+                  type={resolveLink(item.url).includes(pathname) ? ButtonType.PURPLE : ButtonType.GRAY}
                   small
                   href={resolveLink(item.url)}
                 />
@@ -158,7 +158,7 @@ export function Header() {
                       extraButtons.current[i] = el;
                     }}
                     label={item.text}
-                    type={i === 0 ? ButtonType.GRAY : ButtonType.PURPLE}
+                    type={pathname === resolveLink(item.url) ? ButtonType.PURPLE : ButtonType.GRAY}
                     icon="/images/svgs/gpu.svg"
                     href={resolveLink(item.url)}
                     big
@@ -172,8 +172,8 @@ export function Header() {
                 className="theme-toggle border-gray cursor-pointer"
                 onClick={toggleTheme}
               >
-                <VectorGraphic svg="/images/svgs/light-icon.svg" />
                 <VectorGraphic svg="/images/svgs/dark-icon.svg" />
+                <VectorGraphic svg="/images/svgs/light-icon.svg" />
                 <div className="toggle-handle" />
               </div>
             </div>

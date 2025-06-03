@@ -50,9 +50,8 @@
 
       mask-image: linear-gradient(
         to left,
-        black,
-        transparent 80%,
-        transparent 120%
+        black 40%,
+        transparent 60%
       );
     }
 
@@ -65,7 +64,7 @@
       }
 
       .vector-graphic {
-        @apply h-[40px] w-auto aspect-16/9 bg-[var(--black)];
+        @apply h-[55px] w-auto aspect-16/9 bg-[var(--black)];
 
         &:where([data-theme="dark"] *) {
           @apply bg-[var(--white)];

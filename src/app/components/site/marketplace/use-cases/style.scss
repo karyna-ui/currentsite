@@ -35,7 +35,6 @@
     }
 
     p {
-      max-width: 640px;
       @apply text-balance;
 
       &.display {
@@ -53,12 +52,13 @@
       @apply flex items-end gap-3 mt-6;
 
       @include xlarge {
-        @apply mt-auto;
+        @apply mt-6;
       }
 
       &--image {
         @apply relative w-[112px] aspect-[3/4] rounded-[8px] mt-auto p-1;
         @apply border-1;
+        filter: grayscale(100%);
 
         img {
           @apply relative w-full h-full object-cover rounded-[4px];

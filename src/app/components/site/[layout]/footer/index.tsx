@@ -122,7 +122,7 @@ export function Footer() {
           <span className="caption">© Hyperbolic 2025</span>
         </div>
         <div className="footer--links">
-          <span className="caption">tagline hyperbolic</span>
+          <span className="caption">Democratize AI</span>
         </div>
       </div>
       <div>

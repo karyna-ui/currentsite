@@ -52,6 +52,12 @@
         &:not(:first-child) {
           @apply backdrop-blur-md;
         }
+
+        @include mobile {
+          &:not(:first-child) {
+            @apply border-r-1;
+          }
+        }
       }
     }
 
@@ -63,6 +69,10 @@
       .item {
         @apply grid grid-cols-10 items-center justify-center h-[70px];
         @apply border-b-1;
+
+        @include mobile {
+          padding-left: 20px;
+        }
 
         > div {
           @apply col-span-2;

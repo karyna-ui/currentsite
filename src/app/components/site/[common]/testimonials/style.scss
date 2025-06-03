@@ -1,31 +1,6 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-main.page-home,
-main.page-marketplace {
-  @include large {
-    /*
-    .home-testimonials {
-      @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--darkgray)]/10;
-
-      &::before {
-        content: "";
-        @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[var(--lightgray)];
-      }
-
-      &:where([data-theme="dark"] *) {
-        @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--lightgray)]/10;
-
-        &::before {
-          content: "";
-          @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[var(--darkgray)];
-        }
-      }
-    }
-      */
-  }
-}
-
 .home-testimonials {
   @include desktop {
     // padding-top: 160px;
@@ -152,6 +127,14 @@ main.page-marketplace {
           position: relative;
           height: 100% !important;
           width: clamp(48px, 20%, 96px) !important;
+
+          &:where([data-theme="light"] *) {
+            filter: brightness(0) invert(0);
+          }
+
+          &:where([data-theme="dark"] *) {
+            filter: brightness(0) invert(1);
+          }
         }
       }
 

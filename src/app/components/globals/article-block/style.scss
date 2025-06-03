@@ -10,6 +10,10 @@
   &:hover {
     .t-h4 {
       text-decoration: underline;
+
+      @include mobile {
+        text-decoration: none;
+      }
     }
   }
 
@@ -37,8 +41,26 @@
       border-radius: 8px;
     }
   }
+  h6 {
+    font-size: 20px;
+
+    @include mobile {
+      font-size: 16px;
+      order: 2;
+    }
+
+    &:where([data-theme="light"] *) {
+      color: #1a1a1a;
+    }
+  }
   p {
     opacity: 0.5;
+    font-size: 16px;
+
+    @include mobile {
+      order: 1;
+      font-size: 14px;
+    }
   }
 
   .articleBlock__content {

@@ -26,13 +26,28 @@ export default function ListDropdown({
     setOpen(false);
   });
 
+  const optionEls = options
+    .filter((option) => option !== selected)
+    .map((option) => (
+      <p
+        className="p-n"
+        key={option}
+        onClick={() => {
+          onSelect(option);
+          setOpen(false);
+        }}
+      >
+        {option}
+      </p>
+    ))
+
   return (
     <div
       className={clsx("list-dropdown border-gray", readonly && "readonly")}
       ref={el}
       style={
         {
-          "--dropdown-height": `${40 + 8 + options.length * 24}px`,
+          "--dropdown-height": `${40 + 8 + (options.length - 1) * 24}px`,
         } as React.CSSProperties
       }
     >
@@ -73,18 +88,7 @@ export default function ListDropdown({
 
       {!readonly && (
         <div className={clsx("list-dropdown--options", open && "open")}>
-          {options.map((option) => (
-            <p
-              className="p-n"
-              key={option}
-              onClick={() => {
-                onSelect(option);
-                setOpen(false);
-              }}
-            >
-              {option}
-            </p>
-          ))}
+          {optionEls} 
         </div>
       )}
     </div>

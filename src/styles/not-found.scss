@@ -1,0 +1,31 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+
+.error {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;  
+  padding: 16px;
+
+  h1 {
+    @include display;
+    margin-bottom: 48px;
+
+    @include mobile {
+      font-size: 100px;
+    }
+  }
+
+  p {
+    margin-bottom: 24px;
+    max-width: 500px;
+    text-align: center;
+
+    @include mobile {
+      max-width: 300px;
+    }
+  }
+}

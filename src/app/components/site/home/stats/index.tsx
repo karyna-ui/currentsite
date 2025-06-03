@@ -50,8 +50,8 @@ export function HomeStats({ blok }: HomeStatsProps) {
                 className="home-stats__list--item layout-grid-inner border-gray"
               >
                 <div className="home-stats__list--item--content">
-                  <p className="t-h3 variable">{card.title}</p>
-                  <p className="p-n variable">{card.text}</p>
+                  <p className="t-h3">{card.title}</p>
+                  <p className="p-n">{card.text}</p>
                 </div>
                 <div className="home-stats__list--item--image">
                   <div>
