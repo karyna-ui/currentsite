@@ -1,4 +1,5 @@
 "use client";
+
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
 import Tempus from "tempus";
@@ -6,6 +7,7 @@ import { Mesh, UniformsUtils, Vector2 } from "three";
 import { clamp, lerp } from "three/src/math/MathUtils.js";
 import { useIntersectionObserver } from "usehooks-ts";
 import "./style.scss";
+
 interface GLImageOptions {
   texture: string;
   heatMap?: string;
@@ -13,6 +15,7 @@ interface GLImageOptions {
   dynamic?: boolean;
   radius?: number;
   hover?: boolean;
+  autoplay?: boolean;
 }
 
 interface GLImageProps {
@@ -25,10 +28,7 @@ export function GLImage({ options, debug }: GLImageProps) {
   const isMouseHoverRef = useRef(false);
   const dom = useRef<HTMLDivElement>(null);
   const { loader, ready, scene, geometry, shader, items } = useThreeReady();
-  const { isIntersecting, ref } = useIntersectionObserver({
-    threshold: 0,
-  });
-
+  const { isIntersecting, ref } = useIntersectionObserver({ threshold: 0 });
   const isIntersectingRef = useRef(isIntersecting);
 
   useEffect(() => {
@@ -36,27 +36,29 @@ export function GLImage({ options, debug }: GLImageProps) {
   }, [isIntersecting]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !dom.current) return;
 
     const imageShader = shader.clone();
-
     imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
+
+    // Initialize uniforms
     imageShader.uniforms.u_radius.value = options.radius || 1;
-    imageShader.uniforms.u_heatmap.value = options.heatMap ? true : false;
-    imageShader.uniforms.u_contain.value = !options.contain ? false : true;
+    imageShader.uniforms.u_heatmap.value = !!options.heatMap;
+    imageShader.uniforms.u_contain.value = !!options.contain;
     imageShader.uniforms.u_texture.value = loader.load(options.texture);
     if (options.heatMap) {
       imageShader.uniforms.u_gradient.value = loader.load(options.heatMap);
     }
 
-    // imageShader.uniforms.u_gradient.value = threeStore.gradient;
-    const rect = dom.current?.getBoundingClientRect();
-    imageShader.uniforms.u_size.value = rect ? rect.width / rect.height : 1;
+    const rect = dom.current.getBoundingClientRect();
+    imageShader.uniforms.u_size.value = rect.width / rect.height;
 
     const mesh = new Mesh(geometry, imageShader);
+    mesh.frustumCulled = false;
+    scene?.add(mesh);
 
     items.push({
-      dom: dom.current as HTMLElement,
+      dom: dom.current,
       mesh,
       shader: imageShader,
       width: 1,
@@ -66,49 +68,60 @@ export function GLImage({ options, debug }: GLImageProps) {
       top: 0,
     });
 
-    mesh.frustumCulled = false;
-    scene?.add(mesh);
-
+    // Animation and interaction
+    const mouse = new Vector2();
+    const mouseN = new Vector2();
+    const tmpMouse = new Vector2();
     let hoverLerp = 0;
 
-    const mouse = new Vector2(0, 0);
-    const mouseN = new Vector2(0, 0);
-    const tmpMouse = new Vector2(0, 0);
-    // const resetMouse = new Vector2(0, 0);
+    let lastMouseMove = Date.now();
+    let autoplayTime = 0;
+    const autoplayOffset = Math.random() * Math.PI * 2;
+
+    const onMouseMove = (e: MouseEvent) => {
+      lastMouseMove = Date.now();
+      imageShader.uniforms.u_mouseP.value.set(e.clientX, e.clientY);
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+
     const update = () => {
-      const max = options.hover ? (isMouseHoverRef.current ? 1 : 0) : 1;
-      hoverLerp = lerp(hoverLerp, max, 0.1);
+      const now = Date.now();
+      const idle = options.autoplay && now - lastMouseMove > 2000;
+
+      if (idle && dom.current) {
+        autoplayTime += 0.016; // Approx 60fps
+        const rect = dom.current.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const r = Math.min(rect.width, rect.height) * 0.25;
+
+        const t = autoplayTime + autoplayOffset;
+        const x = cx + r * Math.sin(t);
+        const y = cy + r * Math.sin(t) * Math.cos(t); // figure 8
+
+        imageShader.uniforms.u_mouseP.value.set(x, y);
+      }
+
+      const maxHover = options.hover ? (isMouseHoverRef.current ? 1 : 0) : 1;
+      hoverLerp = lerp(hoverLerp, maxHover, 0.1);
+
       mouse.copy(imageShader.uniforms.u_mouseP.value);
-      // Get the element and its bounding rectangle
-      const element = dom.current;
-      if (!element) return;
 
-      const rect = element.getBoundingClientRect();
-      const localX = Math.min(
-        Math.max((mouse.x - rect.left) / rect.width, 0),
-        1
-      );
-      const localY = Math.min(
-        Math.max(1 - (mouse.y - rect.top) / rect.height, 0),
-        1
-      );
+      if (!dom.current) return;
+      const rect = dom.current.getBoundingClientRect();
+      const localX = clamp((mouse.x - rect.left) / rect.width, 0, 1);
+      const localY = clamp(1 - (mouse.y - rect.top) / rect.height, 0, 1);
 
-      tmpMouse.set(clamp(localX, 0, 1), clamp(localY, 0, 1));
+      tmpMouse.set(localX, localY);
       mouseN.lerp(tmpMouse, 0.05);
 
-      // Calculate mouse velocity
-      const prevMousePos = imageShader.uniforms.u_mouseN.value.clone();
-      const velocity = mouseN.distanceTo(prevMousePos) * hoverLerp;
-
-      // Normalize velocity to a 0-1 range
-      // Using a threshold to cap the maximum velocity
+      const prev = imageShader.uniforms.u_mouseN.value.clone();
+      const velocity = mouseN.distanceTo(prev) * hoverLerp;
       const maxVelocity = 0.015;
       const normalizedVelocity = Math.min(velocity / maxVelocity, 1);
 
-      // Update velocity uniform
-
       imageShader.uniforms.u_mouseN.value.copy(mouseN);
-
       imageShader.uniforms.u_velocity.value = lerp(
         imageShader.uniforms.u_velocity.value,
         isHoverRef.current || options.dynamic ? normalizedVelocity : 0,
@@ -120,6 +133,7 @@ export function GLImage({ options, debug }: GLImageProps) {
 
     return () => {
       unsubscribe?.();
+      window.removeEventListener("mousemove", onMouseMove);
       imageShader.dispose();
       mesh.geometry.dispose();
       scene?.remove(mesh);

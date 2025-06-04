@@ -83,6 +83,7 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
           dynamic: true,
           radius: 0.75,
           hover: false,
+          autoplay: true,
         }}
       />
     </section>
