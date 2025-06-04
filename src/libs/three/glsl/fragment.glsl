@@ -6,6 +6,7 @@ uniform sampler2D u_texture;
 uniform sampler2D u_gradient;
 uniform vec2 u_mouseN;
 uniform float u_velocity;
+uniform float u_size;
 uniform float u_radius;
 uniform bool u_contain;
 uniform bool u_heatmap;
@@ -33,7 +34,7 @@ vec2 getContainUV() {
 
 vec2 getCoverUV() {
     vec2 uv = v_uv;
-    float planeAspect = 1.0;   // Adjust as needed or pass uniforms
+    float planeAspect = u_size;   // Adjust as needed or pass uniforms
     float textureAspect = 1.0; // Adjust as needed or pass uniforms
 
     vec2 scale = vec2(1.0);

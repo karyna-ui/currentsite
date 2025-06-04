@@ -21,6 +21,7 @@ interface GLImageProps {
 
 export function GLImage({ options, debug }: GLImageProps) {
   const isHoverRef = useRef(options.dynamic);
+  const isMouseHoverRef = useRef(false);
   const dom = useRef<HTMLDivElement>(null);
   const { loader, ready, scene, geometry, shader, items } = useThreeReady();
   const { isIntersecting, ref } = useIntersectionObserver({
@@ -36,7 +37,6 @@ export function GLImage({ options, debug }: GLImageProps) {
   useEffect(() => {
     if (!ready) return;
 
-    console.log(options);
     const imageShader = shader.clone();
 
     imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
@@ -49,7 +49,9 @@ export function GLImage({ options, debug }: GLImageProps) {
     }
 
     // imageShader.uniforms.u_gradient.value = threeStore.gradient;
-    imageShader.uniforms.u_size.value = 1;
+    const rect = dom.current?.getBoundingClientRect();
+    imageShader.uniforms.u_size.value = rect ? rect.width / rect.height : 1;
+
     const mesh = new Mesh(geometry, imageShader);
 
     items.push({
@@ -66,11 +68,13 @@ export function GLImage({ options, debug }: GLImageProps) {
     mesh.frustumCulled = false;
     scene?.add(mesh);
 
+    let hoverLerp = 0;
     const mouse = new Vector2(0, 0);
     const mouseN = new Vector2(0, 0);
     const tmpMouse = new Vector2(0, 0);
     // const resetMouse = new Vector2(0, 0);
     const update = () => {
+      hoverLerp = lerp(hoverLerp, isMouseHoverRef.current ? 1 : 0, 0.1);
       mouse.copy(imageShader.uniforms.u_mouseP.value);
       // Get the element and its bounding rectangle
       const element = dom.current;
@@ -91,7 +95,7 @@ export function GLImage({ options, debug }: GLImageProps) {
 
       // Calculate mouse velocity
       const prevMousePos = imageShader.uniforms.u_mouseN.value.clone();
-      const velocity = mouseN.distanceTo(prevMousePos);
+      const velocity = mouseN.distanceTo(prevMousePos) * hoverLerp;
 
       // Normalize velocity to a 0-1 range
       // Using a threshold to cap the maximum velocity
@@ -127,9 +131,11 @@ export function GLImage({ options, debug }: GLImageProps) {
         className="absolute inset-0"
         onMouseEnter={() => {
           isHoverRef.current = true;
+          isMouseHoverRef.current = true;
         }}
         onMouseLeave={() => {
           isHoverRef.current = false;
+          isMouseHoverRef.current = false;
         }}
       />
     </div>
