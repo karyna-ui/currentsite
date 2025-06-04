@@ -26,10 +26,16 @@ const getRecircData = async (currentId: string, topic: string) => {
   return data.stories
 }
 
-export default async function Article({ params }: { params: { slug: string}}) {
+interface PageProps {
+  params: Promise<{ slug: string }>
+}
+
+
+export default async function Article({ params }: PageProps) {
+  const { slug } = await params
 
   const story = await getStoryblokStory({
-    slug: `blog/${params.slug}`,
+    slug: `blog/${slug}`,
     options: {
       resolve_links: 'url',
       resolve_relations: ['article.social_links']

@@ -13,10 +13,8 @@ export default function NewsletterSignup() {
 
   const submitForm = useCallback(
     async (data: FormData) => {
-      console.log(data);
       try {
         const email = data.get("email");
-        console.log(email);
 
         const res = await fetch("/api/newsletter", {
           method: "POST",

@@ -8,7 +8,7 @@ import { useContext, useState, useEffect } from "react";
 type TypeOptions = "dark" | "light" | "system"
 
 export default function ThemeToggle() {
-  const { setTheme, theme } = useContext(ThemeContext);
+  const { setTheme } = useContext(ThemeContext);
   const [type, setType] = useState<TypeOptions | null>(null)
 
   const getSystemSetting = () => {

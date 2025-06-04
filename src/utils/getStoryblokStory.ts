@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getStoryblokApi } from "@storyblok/react";
 import { initStoryblok } from "./initStoryblok";
 

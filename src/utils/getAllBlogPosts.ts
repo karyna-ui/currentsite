@@ -1,8 +1,10 @@
+
 import { getStoryblokApi } from "@storyblok/react";
 import { initStoryblok } from "./initStoryblok";
+import { Blok } from "@/libs/types/const";
 const PER_PAGE = 100;
 
-export async function getAllBlogPosts(page = 1): Promise<any[]> {
+export async function getAllBlogPosts(page = 1): Promise<Blok[]> {
   initStoryblok()
   const storyblokApi = getStoryblokApi();
 

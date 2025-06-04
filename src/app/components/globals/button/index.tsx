@@ -1,4 +1,5 @@
 "use client";
+
 import { ButtonType } from "@/libs/types/const";
 import { TDuration, TEase } from "@/libs/types/gsap";
 import clsx from "clsx";
@@ -27,7 +28,7 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
     {
       label,
       href,
-      type = ButtonType.PRIMARY,
+      type = ButtonType.PURPLE,
       small = false,
       tiny = false,
       big = false,
