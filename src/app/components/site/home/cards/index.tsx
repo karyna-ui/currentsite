@@ -32,6 +32,7 @@ export function HomeCards({ blok }: HomeCardsProps) {
           contain: false,
           dynamic: true,
           radius: 0.75,
+          hover: false,
         }}
       />
       <div className="layout-block">

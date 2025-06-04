@@ -130,6 +130,7 @@ export function Team({ blok }: TeamProps) {
                       contain: false,
                       dynamic: true,
                       radius: 0.75,
+                      hover: true,
                     }}
                   />
                 </div>

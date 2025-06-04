@@ -12,6 +12,7 @@ interface GLImageOptions {
   contain?: boolean;
   dynamic?: boolean;
   radius?: number;
+  hover?: boolean;
 }
 
 interface GLImageProps {
@@ -69,12 +70,14 @@ export function GLImage({ options, debug }: GLImageProps) {
     scene?.add(mesh);
 
     let hoverLerp = 0;
+
     const mouse = new Vector2(0, 0);
     const mouseN = new Vector2(0, 0);
     const tmpMouse = new Vector2(0, 0);
     // const resetMouse = new Vector2(0, 0);
     const update = () => {
-      hoverLerp = lerp(hoverLerp, isMouseHoverRef.current ? 1 : 0, 0.1);
+      const max = options.hover ? (isMouseHoverRef.current ? 1 : 0) : 1;
+      hoverLerp = lerp(hoverLerp, max, 0.1);
       mouse.copy(imageShader.uniforms.u_mouseP.value);
       // Get the element and its bounding rectangle
       const element = dom.current;
