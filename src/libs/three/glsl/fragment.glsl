@@ -61,6 +61,54 @@ vec4 blendOver(vec4 A, vec4 B) {
     return vec4(outColor, outAlpha);
 }
 
+vec4 getBorderRadius(vec4 color, vec2 uv, float radius) {
+
+    // Normalize coordinates to [0,1] range
+    vec2 pos = uv;
+    
+    // Calculate distance from each corner
+    vec2 cornerDist;
+    float borderRadius = radius; // Adjust this value to control the radius
+    
+    // Bottom-left corner
+    cornerDist = pos;
+    if (cornerDist.x < borderRadius && cornerDist.y < borderRadius) {
+        float dist = distance(vec2(borderRadius), cornerDist);
+        if (dist > borderRadius) {
+            color.a = 0.0;
+        }
+    }
+    
+    // Bottom-right corner
+    cornerDist = vec2(1.0 - pos.x, pos.y);
+    if (cornerDist.x < borderRadius && cornerDist.y < borderRadius) {
+        float dist = distance(vec2(borderRadius), cornerDist);
+        if (dist > borderRadius) {
+            color.a = 0.0;
+        }
+    }
+    
+    // Top-left corner
+    cornerDist = vec2(pos.x, 1.0 - pos.y);
+    if (cornerDist.x < borderRadius && cornerDist.y < borderRadius) {
+        float dist = distance(vec2(borderRadius), cornerDist);
+        if (dist > borderRadius) {
+            color.a = 0.0;
+        }
+    }
+    
+    // Top-right corner
+    cornerDist = vec2(1.0 - pos.x, 1.0 - pos.y);
+    if (cornerDist.x < borderRadius && cornerDist.y < borderRadius) {
+        float dist = distance(vec2(borderRadius), cornerDist);
+        if (dist > borderRadius) {
+            color.a = 0.0;
+        }
+    }
+
+    return color;
+}
+
 void main() {
     vec2 imageUV = getCoverUV();
     if (u_contain) {
@@ -85,5 +133,6 @@ void main() {
         color = blendOver(color, heatMapMasked);
     }
 
-    gl_FragColor = color;
+    //gl_FragColor = color;
+    gl_FragColor = getBorderRadius(color, v_uv, 0.035);
 }
