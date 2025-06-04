@@ -4,11 +4,8 @@ import "@/styles/globals.scss";
 import type { Metadata } from "next";
 
 import { ThemeProvider } from "@/hooks/ThemeProvider";
-import StoryblokProvider from "./components/globals/storyblok-provider";
 import { Wrapper } from "./components/globals/wrapper";
 
-import { LoaderProvider } from "@/hooks/useLoader";
-import PageTransition from "./components/globals/page-transition";
 import { Footer } from "./components/site/[layout]/footer";
 import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
@@ -24,23 +21,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <StoryblokProvider>
-      <LoaderProvider>
-        <ThemeProvider>
-          <html lang="en" data-theme="dark">
-            <GSAP scrollTrigger={true} />
-            <body
-              className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
-            >
-              <ThreeWrapper />
-              <Header />
-              <Wrapper>{children}</Wrapper>
-              <Footer />
-              <PageTransition />
-            </body>
-          </html>
-        </ThemeProvider>
-      </LoaderProvider>
-    </StoryblokProvider>
+    <ThemeProvider>
+      <html lang="en" data-theme="dark">
+        <GSAP scrollTrigger={true} />
+        <body
+          className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
+        >
+          <ThreeWrapper />
+          <Header />
+          <Wrapper>{children}</Wrapper>
+          <Footer />
+        </body>
+      </html>
+    </ThemeProvider>
   );
 }

@@ -9,7 +9,7 @@ import "./style.scss";
 
 export function Menu({
   callback,
-  active,
+  active = false,
 }: {
   callback: () => void;
   active: boolean;

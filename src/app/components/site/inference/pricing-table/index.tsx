@@ -1,3 +1,4 @@
+"use client"
 import { TitleBlok } from "@/app/components/common/title-blok";
 import ButtonRender from "@/app/components/globals/button-render";
 import { Label } from "@/app/components/globals/label";

@@ -1,11 +1,8 @@
-"use client";
-import useStoryblokStory from "@/hooks/useStoryblokStory";
 import StoryBlokComponentMap from "./components/globals/storyblok-component-map";
+import { getStoryblokStory } from "@/utils/getStoryblokStory";
 
-export default function Home() {
-  const { story } = useStoryblokStory({
-    slug: "home-page-new",
-  });
+export default async function Home() {
+ const story = await getStoryblokStory({ slug: "home-page-new" });
 
   return (
     <main className="page-home">

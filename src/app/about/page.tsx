@@ -1,11 +1,9 @@
-"use client"
-
-import useStoryblokStory from "@/hooks/useStoryblokStory";
 import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-map";
+import { getStoryblokStory } from "@/utils/getStoryblokStory";
 
-export default function About() {
+export default async function About() {
 
-  const { story } = useStoryblokStory({
+  const story = await getStoryblokStory({
     slug: "about-new",
   });
 

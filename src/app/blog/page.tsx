@@ -1,12 +1,11 @@
-"use client";
 
 import AllArticles from "@/app/components/site/blog/all-articles";
 import Featured from "@/app/components/site/blog/featured";
-import useAllBlogPosts from "@/hooks/useAllBlogPosts";
-import useStoryblokStory from "@/hooks/useStoryblokStory";
+import { getStoryblokStory } from "@/utils/getStoryblokStory";
+import { getAllBlogPosts } from "@/utils/getAllBlogPosts";
 
-export default function Blog() {
-  const { story } = useStoryblokStory({
+export default async function Blog() {
+  const story = await getStoryblokStory({
     slug: "blog",
     options: {
       resolve_links: "url",
@@ -14,7 +13,7 @@ export default function Blog() {
     },
   });
 
-  const articles = useAllBlogPosts();
+  const articles = await getAllBlogPosts();
 
   return (
     <main className="page-blog-index">

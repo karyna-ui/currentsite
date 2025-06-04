@@ -180,6 +180,10 @@
       &.menu {
         @apply w-full max-w-[320px] order-2;
 
+        .a-div .button {
+           opacity: 0;
+        }
+
         @include desktop {
           @apply w-auto order-1 mt-[76px];
         }
@@ -196,6 +200,10 @@
       &.extra {
         @apply order-1 mt-[88px];
         width: calc(100% - 32px);
+        
+        .a-div .button {
+           opacity: 0;
+        }
 
         @include desktop {
           @apply w-auto order-2 mt-0;

@@ -44,6 +44,20 @@ const nextConfig: NextConfig = {
     });
     return config;
   },
+  async redirects() {
+    return [
+      {
+        source: '/home-page-new',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/about-new',
+        destination: '/about',
+        permanent: true,
+      },
+    ]
+  },
 };
 
 export default withMDX(nextConfig);

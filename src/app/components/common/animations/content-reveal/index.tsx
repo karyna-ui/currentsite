@@ -1,3 +1,5 @@
+"use client"
+
 import { TDuration, TEase } from "@/libs/types/gsap";
 import gsap from "gsap/all";
 import React, {

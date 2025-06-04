@@ -1,3 +1,4 @@
+"use client"
 import ArticleBlock from "@/app/components/globals/article-block";
 import { Button } from "@/app/components/globals/button";
 import ListDropdown from "@/app/components/globals/list-dropdown";

@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-//import { AudioSection } from "@/app/components/common/audio";
+import { AudioSection } from "@/app/components/common/audio";
 import { EndPage } from "@/app/components/common/end-page";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
-// import { Faq } from "@/app/components/site/[common]/faq";
+import { Faq } from "@/app/components/site/[common]/faq";
 import { Features } from "@/app/components/site/[common]/features";
 import SMBs from "@/app/components/site/[common]/smbs";
 import { Testimonials } from "@/app/components/site/[common]/testimonials";
@@ -28,21 +28,21 @@ import { MarketplaceHero } from "@/app/components/site/marketplace/hero";
 import TabList from "@/app/components/site/marketplace/tab-list";
 import UseCases from "@/app/components/site/marketplace/use-cases";
 
-import dynamic from "next/dynamic";
+// import dynamic from "next/dynamic";
 
-const AudioSection = dynamic(
-  () => import("@/app/components/common/audio").then((mod) => mod.AudioSection),
-  {
-    ssr: false,
-  }
-);
+// const AudioSection = dynamic(
+//   () => import("@/app/components/common/audio").then((mod) => mod.AudioSection),
+//   {
+//     ssr: false,
+//   }
+// );
 
-const Faq = dynamic(
-  () => import("@/app/components/site/[common]/faq").then((mod) => mod.Faq),
-  {
-    ssr: false,
-  }
-);
+// const Faq = dynamic(
+//   () => import("@/app/components/site/[common]/faq").then((mod) => mod.Faq),
+//   {
+//     ssr: false,
+//   }
+// );
 
 import type { Blok } from "@/libs/types/const";
 import type { FC } from "react";
