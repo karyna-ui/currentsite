@@ -27,8 +27,8 @@ export function HomeCards({ blok }: HomeCardsProps) {
       <div className="home-cards-section__background" />
       <GLImage
         options={{
-          texture: "/textures/gpu-outlined.webp",
-          heatMap: "/textures/gpu-heatmap.webp",
+          texture: "/textures/gpu-outlined.png",
+          heatMap: "/textures/gpu-heatmap.png",
           contain: false,
           dynamic: true,
           radius: 0.75,

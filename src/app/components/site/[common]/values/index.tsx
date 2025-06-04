@@ -3,8 +3,8 @@ import { ContentReveal } from "@/app/components/common/animations/content-reveal
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
-import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { Blok } from "@/libs/types/const";
+import Image from "next/image";
 import "./style.scss";
 
 type ValuesProps = {
@@ -18,12 +18,14 @@ export function Values({ blok }: ValuesProps) {
   return (
     <section className="about-values">
       {blok.image?.filename && (
-        <GLPixelReveal
-          options={{
-            texture: blok.image.filename.replace("https://a", "https://a2"),
-            contain: true,
-          }}
-        />
+        <div className="gl-image">
+          <Image
+            src={blok.image.filename.replace("https://a", "https://a2")}
+            alt="Hero image"
+            width={1024}
+            height={1024}
+          />
+        </div>
       )}
 
       <div className="about-values__list layout-grid">

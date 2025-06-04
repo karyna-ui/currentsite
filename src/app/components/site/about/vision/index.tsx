@@ -1,10 +1,10 @@
 "use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import useBreakpoints from "@/hooks/useBreakpoints";
 import { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import "./style.scss";
 
@@ -39,15 +39,14 @@ export function Vision({ blok }: VisionProps) {
   return (
     <section className="about-vision">
       <div ref={elementRef} className="gl-helper">
-        <GLPixelReveal
-          options={{
-            dynamic: true,
-            texture: blok.image.filename.replace(
-              "https://a-us.storyblok.com",
-              "https://a2-us.storyblok.com"
-            ),
-          }}
-        />
+        <div className="gl-image">
+          <Image
+            src={blok.image.filename.replace("https://a", "https://a2")}
+            alt="Hero image"
+            width={1024}
+            height={1024}
+          />
+        </div>
       </div>
       <Squares top />
       <div className="about-vision__wrapper layout-grid">

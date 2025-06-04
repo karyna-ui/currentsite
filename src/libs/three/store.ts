@@ -1,7 +1,6 @@
 import mitt from "mitt";
 import {
   Camera,
-  DoubleSide,
   Mesh,
   PlaneGeometry,
   Scene,
@@ -43,7 +42,7 @@ const threeStore: ThreeStoreType = {
   scene: null,
   camera: null,
   renderer: null,
-  geometry: new PlaneGeometry(1, 1, 1, 1),
+  geometry: new PlaneGeometry(1, 1),
   shader: new ShaderMaterial({
     uniforms: {
       u_contain: { value: true },
@@ -72,7 +71,6 @@ const threeStore: ThreeStoreType = {
     },
     vertexShader: vertexShader,
     fragmentShader: fragmentShader,
-    side: DoubleSide,
     transparent: true,
     depthTest: false,
   }),

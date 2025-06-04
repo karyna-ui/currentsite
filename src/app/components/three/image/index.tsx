@@ -36,6 +36,7 @@ export function GLImage({ options, debug }: GLImageProps) {
   useEffect(() => {
     if (!ready) return;
 
+    console.log(options);
     const imageShader = shader.clone();
 
     imageShader.uniforms = UniformsUtils.clone(shader.uniforms);

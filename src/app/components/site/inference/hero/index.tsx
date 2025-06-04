@@ -3,10 +3,10 @@ import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
-import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
 import { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
+import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
 
@@ -37,13 +37,15 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
   return (
     <section className="inference-hero">
       <GLBackground />
-      <GLPixelReveal
-        className="gl-image--left"
-        options={{
-          texture: blok.image_left.filename,
-          contain: true,
-        }}
-      />
+
+      <div className="gl-image gl-image--left">
+        <Image
+          src={blok.image_left.filename.replace("https://a", "https://a2")}
+          alt="Hero image"
+          width={1024}
+          height={1024}
+        />
+      </div>
 
       <GlitchyLabels
         content={[
@@ -76,13 +78,15 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
             </div>
           </div>
         </div>
-        <GLPixelReveal
-          className="gl-image--right"
-          options={{
-            texture: blok.image_right.filename,
-            contain: true,
-          }}
-        />
+
+        <div className="gl-image gl-image--right">
+          <Image
+            src={blok.image_right.filename.replace("https://a", "https://a2")}
+            alt="Hero image"
+            width={1024}
+            height={1024}
+          />
+        </div>
       </div>
     </section>
   );

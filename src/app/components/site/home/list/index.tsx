@@ -3,8 +3,8 @@
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { Blok } from "@/libs/types/const";
+import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
 
@@ -31,15 +31,8 @@ export function HomeList({ blok }: HomeListProps) {
               buttons={blok.buttons}
             />
           </div>
-          <GLPixelReveal
-            options={{
-              texture: "/textures/butterfly.png",
-              contain: true,
-            }}
-          />
 
-          {/*
-          <div ref={imageRef} className="gl-image">
+          <div className="gl-image">
             <Image
               src="/textures/butterfly.png"
               alt="placeholder"
@@ -48,7 +41,6 @@ export function HomeList({ blok }: HomeListProps) {
               draggable={false}
             />
           </div>
-          */}
         </div>
 
         <div ref={wrapperRef} className="home-list">

@@ -3,10 +3,10 @@ import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
-import { GLPixelReveal } from "@/app/components/three/pixel-reveal";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
@@ -38,16 +38,15 @@ export function AboutHero({ blok }: AboutHeroProps) {
       />
 
       <GLBackground />
-      <GLPixelReveal
-        options={{
-          texture: blok.image.filename.replace(
-            "https://a-us.storyblok.com",
-            "https://a2-us.storyblok.com"
-          ),
 
-          contain: true,
-        }}
-      />
+      <div className="gl-image">
+        <Image
+          src={blok.image.filename.replace("https://a", "https://a2")}
+          alt="Hero image"
+          width={1024}
+          height={1024}
+        />
+      </div>
 
       <div className="about-hero__wrapper layout-grid">
         <h1

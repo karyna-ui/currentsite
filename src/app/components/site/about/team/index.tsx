@@ -119,9 +119,17 @@ export function Team({ blok }: TeamProps) {
                 <div>
                   <GLImage
                     options={{
-                      texture: item.image.filename,
-                      heatMap: item.heat_map.filename,
+                      texture: item.image.filename.replace(
+                        "https://a",
+                        "https://a2"
+                      ),
+                      heatMap: item.heat_map.filename.replace(
+                        "https://a",
+                        "https://a2"
+                      ),
                       contain: false,
+                      dynamic: true,
+                      radius: 0.75,
                     }}
                   />
                 </div>

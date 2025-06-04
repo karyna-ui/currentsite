@@ -45,15 +45,6 @@ export function HomeHero({ blok }: HomeHeroProps) {
       />
       <GLBackground />
 
-      {/*
-      <GLPixelReveal
-        options={{
-          texture: blok.image.filename.replace("https://a", "https://a2"),
-          contain: true,
-        }}
-      />
-      */}
-
       <div className="gl-image">
         <Image
           src={blok.image.filename.replace("https://a", "https://a2")}
