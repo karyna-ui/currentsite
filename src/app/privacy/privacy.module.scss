@@ -1,6 +1,28 @@
+@use "@/styles/_font-styles.scss" as *;
+
 .privacyPage {
   margin-top: 100px;
   padding: 0 40px;
+
+  h1 {
+    @include h1;
+  }
+
+  h2 {
+    @include h2;
+  }
+
+  h3 {
+    @include h3;
+  }
+
+  h4 {
+    @include h4;
+  }
+
+  p, li {
+    @include p-m;
+  }
 }
 
 .privacyPage p {
@@ -37,3 +59,4 @@
 .privacyPage ul ol {
   list-style-type: lower-latin;
 }
+

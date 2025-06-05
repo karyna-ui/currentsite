@@ -3,7 +3,7 @@
 import "./style.scss"
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { ThemeContext } from "@/hooks/ThemeProvider";
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState } from "react";
 
 type TypeOptions = "dark" | "light" | "system"
 
@@ -16,9 +16,9 @@ export default function ThemeToggle() {
     return darkModePreferred ? "dark" : "light"
   }
 
-  const getTheme = () => {
-    return localStorage.getItem("theme") || null
-  }
+  // const getTheme = () => {
+  //   return localStorage.getItem("theme") || null
+  // }
 
   const toggleTheme = (type: TypeOptions) => {
     setType(type)
