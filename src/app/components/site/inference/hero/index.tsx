@@ -9,6 +9,7 @@ import gsap from "gsap/all";
 import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface InferenceHeroProps {
   blok: Blok;
@@ -40,6 +41,7 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
 
       <div className="gl-image gl-image--left">
         <Image
+          loader={storyblokLoader}
           src={blok.image_left.filename.replace("https://a", "https://a2")}
           alt="Hero image"
           width={1024}
@@ -81,6 +83,7 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
 
         <div className="gl-image gl-image--right">
           <Image
+            loader={storyblokLoader}
             src={blok.image_right.filename.replace("https://a", "https://a2")}
             alt="Hero image"
             width={1024}

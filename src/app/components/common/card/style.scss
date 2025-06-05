@@ -124,6 +124,12 @@
         @apply object-contain object-center;
         width: 100% !important;
         height: auto !important;
+
+        @include mobile {
+          width: 140% !important;
+          
+          max-width: unset;
+        }
       }
 
       .squares {
@@ -213,6 +219,12 @@
         @apply object-contain object-center;
         width: 100% !important;
         height: auto !important;
+
+        @include mobile {
+          width: 130% !important;
+          
+          max-width: unset;
+        }
       }
 
       .squares {

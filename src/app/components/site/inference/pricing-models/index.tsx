@@ -6,6 +6,7 @@ import Image from "next/image";
 import "./style.scss";
 import { Blok } from "@/libs/types/const";
 import { useState } from "react";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type PricingModelsProps = {
   blok: Blok
@@ -42,6 +43,7 @@ export default function PricingModels({ blok } : PricingModelsProps) {
         <div className="media">
           <div className="media__image">
             <Image
+              loader={storyblokLoader}
               src={models[currentIndex].image[0].image.filename}
               alt="Pricing models"
               width={100}

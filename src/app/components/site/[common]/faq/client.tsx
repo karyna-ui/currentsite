@@ -11,6 +11,7 @@ import gsap, { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,6 +74,7 @@ export function FaqClient({ content }: { content: Blok}) {
         {content?.image && (
           <Parallax>
             <Image
+              loader={storyblokLoader}
               className="home-faq__media--image"
               src={content?.image.filename}
               alt={content?.title}

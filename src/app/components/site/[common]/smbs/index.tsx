@@ -5,6 +5,7 @@ import Squares from "@/app/components/common/utils/squares";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type SmbProps = {
   blok: Blok;
@@ -29,6 +30,7 @@ export default function SMBs({ blok }: SmbProps) {
             <div className="border-gray">
               <div className="media">
                 <Image
+                  loader={storyblokLoader}
                   src={item.image.filename}
                   alt={item.text}
                   width={96}

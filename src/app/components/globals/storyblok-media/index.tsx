@@ -1,6 +1,7 @@
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import React from "react";
+import { storyblokLoader } from "@/libs/storyblokLoader"
 
 interface StoryblokMediaProps {
   blok: Blok
@@ -34,6 +35,7 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({
   if (hasImage) {
     return (
       <Image
+        loader={storyblokLoader}
         src={blok?.image?.filename || ""}
         alt={blok?.image?.alt || ""}
         width={800}

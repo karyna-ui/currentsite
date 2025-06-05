@@ -10,6 +10,7 @@ import gsap from "gsap/all";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface HomeHeroProps {
   blok: Blok;
@@ -47,6 +48,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
 
       <div className="gl-image">
         <Image
+          loader={storyblokLoader}
           src={blok.image.filename.replace("https://a", "https://a2")}
           alt="Hero image"
           width={1024}

@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import Image from "next/image";
 import React, { type JSX } from "react";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface Props {
   blok: any;
@@ -63,6 +64,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
     case "image":
       return (
         <Image
+          loader={storyblokLoader}
           key={index}
           src={node.attrs.src}
           alt={node.attrs.alt || ""}

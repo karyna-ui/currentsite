@@ -6,6 +6,7 @@ import { Label } from "@/app/components/globals/label";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type ValuesProps = {
   blok: Blok;
@@ -20,6 +21,7 @@ export function Values({ blok }: ValuesProps) {
       {blok.image?.filename && (
         <div className="gl-image">
           <Image
+            loader={storyblokLoader}
             src={blok.image.filename.replace("https://a", "https://a2")}
             alt="Hero image"
             width={1024}

@@ -6,6 +6,7 @@ import { Label } from "@/app/components/globals/label";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type JoinProps = {
   blok: Blok;
@@ -18,6 +19,7 @@ export default function Join({ blok }: JoinProps) {
         <div className="about-join__media">
           <Parallax>
             <Image
+              loader={storyblokLoader}
               src={blok.image.filename}
               alt="join us"
               width={700}

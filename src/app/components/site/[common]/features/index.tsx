@@ -7,6 +7,8 @@ import type { Blok } from "@/libs/types/const";
 import { StoryblokAsset } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
+
 export function Features({ blok }: { blok: Blok }) {
   return (
     <section className="home-features">
@@ -18,6 +20,7 @@ export function Features({ blok }: { blok: Blok }) {
               {(blok?.logos as StoryblokAsset[])?.map((logo, index) => (
                 <span key={index} className="home-features__marquee--item">
                   <Image
+                    loader={storyblokLoader}
                     src={logo.filename}
                     alt={logo.alt ?? "logo"}
                     width={200}

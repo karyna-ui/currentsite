@@ -8,6 +8,7 @@ import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type UseCasesProps = {
   blok: Blok;
@@ -50,6 +51,7 @@ export default function UseCases({ blok }: UseCasesProps) {
               <ContentReveal>
                 <div className="quote__author--image border-gray">
                   <Image
+                    loader={storyblokLoader}
                     src={quotes[currentIndex].image[0].image.filename}
                     alt={quotes[currentIndex].name}
                     width={100}
