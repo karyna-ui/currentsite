@@ -1,9 +1,6 @@
-import Image from "next/image";
 import './style.scss'
-import { Button } from "../../globals/button";
 import { A } from "../../globals/a-div";
 import { Arrow } from "../../globals/svg/arrow";
-import { VectorGraphic } from "../../globals/vector-graphic";
 
 export default function ModelsAsset() {
   return (
