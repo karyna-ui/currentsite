@@ -7,7 +7,7 @@ main.page-home {
 
     &::before {
       content: "";
-      @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-[#bbbbbb] opacity-25;
+      @apply absolute left-0  w-full h-[var(--spacer-small)] bg-[#bbbbbb] opacity-25;
     }
 
     &:where([data-theme="dark"] *) {
@@ -22,6 +22,9 @@ main.page-home {
 }
 
 .home-cards-section {
+  margin-top: 0;
+  padding-top: var(--spacer-medium);
+
   > .layout-block {
     @apply py-[var(--spacer-min)] -mt-[25vw];
 
@@ -31,7 +34,7 @@ main.page-home {
   }
 
   &__background {
-    @apply absolute top-0 left-0 w-full h-full  -mt-[var(--spacer-medium)];
+    @apply absolute top-0 left-0 w-full h-full  ;
     height: calc(100% + var(--spacer-medium));
     z-index: -1;
   }

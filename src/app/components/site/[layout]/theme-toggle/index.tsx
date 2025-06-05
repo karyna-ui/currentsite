@@ -8,8 +8,8 @@ import { useContext, useState, useEffect } from "react";
 type TypeOptions = "dark" | "light" | "system"
 
 export default function ThemeToggle() {
-  const { setTheme } = useContext(ThemeContext);
-  const [type, setType] = useState<TypeOptions | null>(null)
+  const { setTheme, theme } = useContext(ThemeContext);
+  const [type, setType] = useState<TypeOptions | null>(theme)
 
   const getSystemSetting = () => {
     const darkModePreferred = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -36,14 +36,14 @@ export default function ThemeToggle() {
     localStorage.setItem('theme', type)
   }
 
-  useEffect(() => {
-    const storageTheme = getTheme()
-    if (storageTheme) {
-      document.documentElement.setAttribute("data-theme", storageTheme);
+  // useEffect(() => {
+  //   const storageTheme = getTheme()
+  //   if (storageTheme) {
+  //     document.documentElement.setAttribute("data-theme", storageTheme);
 
-      toggleTheme(storageTheme as TypeOptions)
-    } 
-  }, [])
+  //     toggleTheme(storageTheme as TypeOptions)
+  //   } 
+  // }, [])
 
   return (
     <div
