@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { useContext } from "react";
 import { ContentReveal } from "../animations/content-reveal";
 import "./style.scss";
+import { resolveLink } from "@/utils/resolveLink";
 
 interface IconLinkProps {
   blok: Blok;
@@ -24,7 +25,7 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
     <>
       {!simple ? (
         <ContentReveal trigger delay={delay}>
-          <A className="icon-link" href={link.url}>
+          <A className="icon-link" href={resolveLink(link.url)}>
             <div
               className={`icon-link__icon ${
                 theme === "dark"

@@ -60,7 +60,7 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
         </div>
         <div className="inference-availability__links">
           {blok.stats?.map((item: Blok, i: number) => (
-            <IconLink blok={item} key={item._uid} delay={i * 1} />
+            <IconLink blok={item} key={item._uid} delay={i * 1} simple />
           ))}
         </div>
       </div>

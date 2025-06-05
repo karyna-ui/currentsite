@@ -13,7 +13,7 @@ type SmbProps = {
 
 export default function SMBs({ blok }: SmbProps) {
   return (
-    <section className="smbs">
+    <section className="smbs" id="smbs">
       <div className="layout-block">
         <Squares top />
         <TitleBlok
