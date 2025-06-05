@@ -21,7 +21,13 @@
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
+
+    // justify-content: space-between;
+
+    @include desktop {
+      gap: var(--spacer-small);
+      justify-content: center;
+    }
 
     @include mobile {
       flex-direction: column;
@@ -48,11 +54,7 @@
     > div {
       @apply flex flex-nowrap justify-end gap-1;
 
-      mask-image: linear-gradient(
-        to left,
-        black 40%,
-        transparent 60%
-      );
+      mask-image: linear-gradient(to left, black 40%, transparent 60%);
     }
 
     &--item {
