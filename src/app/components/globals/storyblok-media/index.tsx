@@ -40,7 +40,6 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({
         alt={blok?.image?.alt || ""}
         width={800}
         height={600}
-        quality={90}
         priority={priority}
         style={{ width: "100%", height: "auto" }}
         className="media"
