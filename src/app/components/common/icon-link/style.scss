@@ -1,6 +1,18 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .icon-link {
   @apply flex items-start gap-2 mb-2;
 
@@ -29,7 +41,7 @@
       .hl {
         span {
           &::after {
-            width: 100%;
+            // width: 100%;
           }
         }
       }
@@ -37,7 +49,20 @@
   }
 
   &__icon {
+    @apply relative overflow-hidden;
     @apply w-[36px] rounded-[4px] shrink-0 aspect-square flex justify-center items-center;
+
+    &--hover {
+      &::after {
+        animation: blink 0.5s;
+      }
+    }
+
+    &::after {
+      content: "";
+      @apply absolute left-0 top-0 w-full h-full bg-[var(--purplebright)] opacity-0;
+      z-index: -1;
+    }
 
     @include desktop {
       @apply w-[48px];
@@ -58,6 +83,7 @@
 
   &__text {
     @apply relative flex flex-col gap-1;
+    @apply pr-2;
 
     .p-s {
       @apply text-[var(--darkgray)] text-balance;

@@ -3,11 +3,12 @@ import { A } from "@/app/components/globals/a-div";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { ThemeContext } from "@/hooks/ThemeProvider";
 import { Blok } from "@/libs/types/const";
-import clsx from "clsx";
-import { useContext } from "react";
-import { ContentReveal } from "../animations/content-reveal";
-import "./style.scss";
 import { resolveLink } from "@/utils/resolveLink";
+import clsx from "clsx";
+import { useContext, useState } from "react";
+import { ContentReveal } from "../animations/content-reveal";
+import { ScrambleText } from "../animations/scramble-text";
+import "./style.scss";
 
 interface IconLinkProps {
   blok: Blok;
@@ -18,7 +19,7 @@ interface IconLinkProps {
 
 export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
   const { theme } = useContext(ThemeContext);
-
+  const [isHover, setIsHover] = useState(false);
   const link = blok.link[0];
 
   return (
@@ -28,6 +29,8 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
           <A className="icon-link" href={resolveLink(link.url)}>
             <div
               className={`icon-link__icon ${
+                isHover && "icon-link__icon--hover"
+              } ${
                 theme === "dark"
                   ? "bg-fill-dark-5 border-dark-15"
                   : "bg-lightgray border-light-15"
@@ -35,9 +38,15 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
             >
               <VectorGraphic svg={blok.icon.filename} />
             </div>
-            <div className="icon-link__text">
-              <p className="p-m hl">
-                <span>{link.text}</span>
+            <div
+              className="icon-link__text"
+              onMouseEnter={() => setIsHover(true)}
+              onMouseLeave={() => setIsHover(false)}
+            >
+              <p className="p-m hl" key={isHover ? "1" : "0"}>
+                <ScrambleText speed={1} revealDelay={0.02} tweenLength={false}>
+                  <span>{link.text}</span>
+                </ScrambleText>
               </p>
               <p className="p-s">{blok.text}</p>
             </div>

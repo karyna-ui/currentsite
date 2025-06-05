@@ -88,7 +88,9 @@
     &--right {
       @apply col-span-full -mt-[15vw];
       @apply translate-x-[28%];
+      display: none;
       @include desktop {
+        display: block;
         @apply absolute w-[35vw] bottom-0 right-0 mt-0;
         @apply translate-x-[28%];
       }
@@ -114,7 +116,7 @@
       }
 
       &:nth-child(3) {
-        @apply top-[160vw] left-[5vw];
+        @apply top-[30vw] left-[25vw];
 
         @include desktop {
           @apply top-[10%] left-[60%];
@@ -122,7 +124,7 @@
       }
 
       &:nth-child(4) {
-        @apply top-[210vw] left-[20vw];
+        @apply top-[65vw] left-[20vw];
 
         @include desktop {
           @apply top-[62%] left-[10%];
@@ -130,7 +132,7 @@
       }
 
       &:nth-child(5) {
-        @apply top-[10vw] right-[5vw];
+        @apply top-[10vw] right-[8vw];
 
         @include desktop {
           @apply top-[85%] right-[25%];

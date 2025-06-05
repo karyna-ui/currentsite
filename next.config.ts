@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ["image/avif", "image/webp"],
-    qualities: [90, 100],
+    qualities: [85],
   },
   turbopack: {
     rules: {
