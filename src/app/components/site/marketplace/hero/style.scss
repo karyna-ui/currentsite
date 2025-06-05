@@ -113,7 +113,7 @@
 
     @include desktop {
       @apply absolute left-[35vw] top-0 w-[55vw] mt-0 max-w-[1024px];
-      @apply -translate-y-[var(--header-height)];
+      @apply -translate-y-[var(--header-height)] min-w-[720px];
     }
   }
 

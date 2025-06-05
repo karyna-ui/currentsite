@@ -34,17 +34,17 @@ main.page-home {
   }
 
   &__background {
-    @apply absolute top-0 left-0 w-full h-full  ;
+    @apply absolute top-0 left-0 w-full h-full;
     height: calc(100% + var(--spacer-medium));
     z-index: -1;
   }
 
   .gl-image {
-    @apply relative w-full aspect-square -translate-x-[10vw];
+    @apply relative w-full aspect-square -translate-x-[0vw] -translate-y-[25vw];
 
     @include desktop {
-      @apply absolute top-0 left-0 w-[50vw] aspect-square;
-      @apply -translate-y-[15%] -translate-x-[5vw];
+      @apply absolute top-0 left-0 w-[40vw] aspect-square;
+      @apply -translate-y-[10%] -translate-x-[5vw] min-w-[610px];
     }
   }
 }

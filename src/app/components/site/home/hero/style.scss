@@ -92,11 +92,18 @@
   }
 
   .gl-image {
-    @apply relative w-[120vw] -left-[10vw] aspect-[1];
+    @apply relative w-[100vw] -left-[0vw] aspect-[1];
     z-index: 10;
 
+    /*
     @include desktop {
-      @apply absolute left-1/2 -translate-x-1/4 w-auto h-full aspect-[1/1];
+      @apply absolute left-1/2 -translate-x-1/4 h-full w-auto aspect-[1/1];
+      @apply max-w-[800px];
+    }
+      */
+    @include desktop {
+      @apply absolute left-[35vw] top-0 w-[55vw] mt-0 max-w-[1024px];
+      @apply -translate-y-[var(--header-height)] min-w-[720px];
     }
   }
 
@@ -127,7 +134,7 @@
       }
 
       &:nth-child(4) {
-        @apply top-[90vw] left-[10vw];
+        @apply top-[5vw] left-[30vw];
 
         @include desktop {
           @apply top-[82%] left-[30%];
@@ -135,10 +142,10 @@
       }
 
       &:nth-child(5) {
-        @apply top-[100vw] right-[5vw];
+        @apply top-[75vw] right-[5vw];
 
         @include desktop {
-          @apply top-[90%] right-[45%];
+          @apply top-[90%] right-[25%];
         }
       }
     }
