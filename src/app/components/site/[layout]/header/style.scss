@@ -197,6 +197,19 @@
         }
       }
 
+      #nav-theme-toggle {
+        opacity: 0;
+
+        @include mobile {
+          .theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+          }
+        }
+      }
+
       &.extra {
         @apply order-1 mt-[88px];
         width: calc(100% - 32px);
@@ -208,6 +221,16 @@
         @include desktop {
           @apply w-auto order-2 mt-0;
           @apply flex items-end;
+        }
+
+        .theme-toggle {
+          &:where([data-theme="light"] *) {
+            border-color: rgba(0, 0, 0, 0.2);
+
+            .vector-graphic {
+              @apply bg-[var(--black)];
+            }
+          }
         }
       }
     }

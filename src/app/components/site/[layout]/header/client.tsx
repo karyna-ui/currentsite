@@ -12,6 +12,7 @@ import gsap from "gsap/all";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
+import ThemeToggle from "../theme-toggle";
 
 export function HeaderClient({
   story
@@ -60,7 +61,7 @@ export function HeaderClient({
     });
 
     tl.current.to(
-      extraButtons.current,
+      [extraButtons.current, "#nav-theme-toggle"],
       {
         opacity: 1,
         duration: 0.5,
@@ -156,6 +157,9 @@ export function HeaderClient({
                   />
                 );
               })}
+              <div id="nav-theme-toggle">
+                <ThemeToggle/>
+              </div>
             </div>
           </nav>
         </div>
