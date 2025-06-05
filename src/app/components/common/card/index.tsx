@@ -6,6 +6,7 @@ import { Label } from "../../globals/label";
 import StoryblokMedia from "../../globals/storyblok-media";
 import Squares from "../utils/squares";
 import "./style.scss";
+import ModelsAsset from "../models-asset";
 
 interface CardProps extends React.HTMLProps<HTMLDivElement> {
   index: string;
@@ -20,6 +21,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   const { index, feature, blok, ...rest } = props;
 
   const { theme } = useTheme();
+
+  const hasMedia = (
+    blok?.media_light[0]?.image?.filename || 
+    blok?.media_dark[0]?.image?.filename || 
+    blok?.media_light[0]?.video?.filename || 
+    blok?.media_dark[0]?.video?.filename
+  )
 
   return (
     <>
@@ -48,12 +56,21 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="card__image">
             <div className="card__image__wrapper">
-              {theme === "light" && (
-                <StoryblokMedia blok={blok?.media_light?.[0]} />
-              )}
-              {theme === "dark" && (
-                <StoryblokMedia blok={blok?.media_dark?.[0]} />
-              )}
+              {hasMedia &&
+                <>
+                  {theme === "light" && (
+                    <StoryblokMedia blok={blok?.media_light?.[0]} />
+                  )}
+                  {theme === "dark" && (
+                    <StoryblokMedia blok={blok?.media_dark?.[0]} />
+                  )}
+                </>
+              }
+              {!hasMedia &&
+                <>
+                  <ModelsAsset/>
+                </>
+              }
               <Squares top bottom />
             </div>
           </div>
@@ -72,12 +89,21 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           </div>
           <div className="feature__image">
             <div className="feature__image__wrapper">
-              {theme === "light" && (
-                <StoryblokMedia blok={blok?.media_light?.[0]} />
-              )}
-              {theme === "dark" && (
-                <StoryblokMedia blok={blok?.media_dark?.[0]} />
-              )}
+              {hasMedia &&
+                <>
+                  {theme === "light" && (
+                    <StoryblokMedia blok={blok?.media_light?.[0]} />
+                  )}
+                  {theme === "dark" && (
+                    <StoryblokMedia blok={blok?.media_dark?.[0]} />
+                  )}
+                </>
+              }
+              {!hasMedia &&
+                <>
+                  <ModelsAsset/>
+                </>
+              }
               <Squares top bottom />
             </div>
           </div>
