@@ -38,9 +38,11 @@
   &--icon {
     @apply relative w-[36px] h-[36px] rounded-[8px];
     @apply flex items-center justify-center border-1;
+    flex: 0 0 36px;
 
     @include xlarge {
       @apply w-[48px] h-[48px];
+      flex: 0 0 48px;
     }
 
     .vector-graphic {

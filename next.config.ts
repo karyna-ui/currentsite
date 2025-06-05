@@ -1,14 +1,14 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import createMDX from '@next/mdx'
 
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
-})
+});
 
 const nextConfig: NextConfig = {
   appDir: true,
   devIndicators: false,
-  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
+  pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",
   },
@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
         pathname: "/**",
       },
     ],
+    formats: ["image/avif", "image/webp"],
+    qualities: [90, 100],
   },
   turbopack: {
     rules: {
@@ -47,16 +49,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/home-page-new',
-        destination: '/',
+        source: "/home-page-new",
+        destination: "/",
         permanent: true,
       },
       {
-        source: '/about-new',
-        destination: '/about',
+        source: "/about-new",
+        destination: "/about",
         permanent: true,
       },
-    ]
+    ];
   },
 };
 
