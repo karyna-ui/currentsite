@@ -1,9 +1,10 @@
 "use client";
 
+import { useTheme } from "@/hooks/ThemeProvider";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
 import Tempus from "tempus";
-import { Mesh, UniformsUtils, Vector2 } from "three";
+import { Mesh, ShaderMaterial, UniformsUtils, Vector2 } from "three";
 import { clamp, lerp } from "three/src/math/MathUtils.js";
 import { useIntersectionObserver } from "usehooks-ts";
 import "./style.scss";
@@ -16,6 +17,7 @@ interface GLImageOptions {
   radius?: number;
   hover?: boolean;
   autoplay?: boolean;
+  lightMode?: boolean;
 }
 
 interface GLImageProps {
@@ -24,28 +26,38 @@ interface GLImageProps {
 }
 
 export function GLImage({ options, debug }: GLImageProps) {
+  const { theme } = useTheme();
   const isHoverRef = useRef(options.dynamic);
   const isMouseHoverRef = useRef(false);
   const dom = useRef<HTMLDivElement>(null);
   const { loader, ready, scene, geometry, shader, items } = useThreeReady();
   const { isIntersecting, ref } = useIntersectionObserver({ threshold: 0 });
   const isIntersectingRef = useRef(isIntersecting);
+  const shaderRef = useRef<ShaderMaterial>(null);
 
   useEffect(() => {
     isIntersectingRef.current = isIntersecting;
   }, [isIntersecting]);
 
   useEffect(() => {
+    if (!options.lightMode) return;
+    if (!shaderRef.current) return;
+    shaderRef.current.uniforms.u_lightMode.value = theme === "light";
+  }, [theme]);
+
+  useEffect(() => {
     if (!ready || !dom.current) return;
 
+    // Initialize uniforms
     const imageShader = shader.clone();
+    shaderRef.current = imageShader;
     imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
 
-    // Initialize uniforms
     imageShader.uniforms.u_radius.value = options.radius || 1;
     imageShader.uniforms.u_heatmap.value = !!options.heatMap;
     imageShader.uniforms.u_contain.value = !!options.contain;
     imageShader.uniforms.u_texture.value = loader.load(options.texture);
+
     if (options.heatMap) {
       imageShader.uniforms.u_gradient.value = loader.load(options.heatMap);
     }

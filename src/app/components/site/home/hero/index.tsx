@@ -4,13 +4,12 @@ import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
+import { GLImage } from "@/app/components/three/image";
 import { useLenis } from "@/libs/lenis";
 import type { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface HomeHeroProps {
   blok: Blok;
@@ -46,6 +45,19 @@ export function HomeHero({ blok }: HomeHeroProps) {
       />
       <GLBackground />
 
+      <GLImage
+        options={{
+          texture: "/textures/gpu-outlined.png",
+          heatMap: "/textures/gpu-heatmap.png",
+          contain: false,
+          dynamic: true,
+          radius: 0.75,
+          hover: false,
+          autoplay: true,
+          lightMode: true,
+        }}
+      />
+      {/*
       <div className="gl-image">
         <Image
           loader={storyblokLoader}
@@ -55,6 +67,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
           height={1024}
         />
       </div>
+      */}
 
       <div className="home-hero__wrapper layout-grid">
         <Squares bottom />

@@ -10,6 +10,7 @@ uniform float u_size;
 uniform float u_radius;
 uniform bool u_contain;
 uniform bool u_heatmap;
+uniform bool u_lightMode;
 
 varying vec2 v_uv;
 
@@ -116,6 +117,10 @@ void main() {
     }
 
     vec4 color = texture2D(u_texture, imageUV);
+
+    if(u_lightMode) {
+        color.rgb = vec3(0.10196, 0.10196, 0.10196); // #1a1a1a
+    }
 
     if (u_heatmap) {
         vec4 heatMap = texture2D(u_gradient, imageUV);

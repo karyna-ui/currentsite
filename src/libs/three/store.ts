@@ -63,6 +63,7 @@ const threeStore: ThreeStoreType = {
       u_velocity: { value: 0 },
       u_rands: { value: new Vector4(0, 0, 0, 0) },
       u_direction: { value: 1 },
+      u_lightMode: { value: false },
       u_progress: { value: 0 },
       u_glitchFrequency: { value: 0 },
       u_glitchInterval: { value: 0 },
