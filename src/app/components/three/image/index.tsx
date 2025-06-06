@@ -58,6 +58,10 @@ export function GLImage({ options, debug }: GLImageProps) {
     imageShader.uniforms.u_contain.value = !!options.contain;
     imageShader.uniforms.u_texture.value = loader.load(options.texture);
 
+    if (options.lightMode) {
+      imageShader.uniforms.u_lightMode.value = theme === "light";
+    }
+
     if (options.heatMap) {
       imageShader.uniforms.u_gradient.value = loader.load(options.heatMap);
     }
