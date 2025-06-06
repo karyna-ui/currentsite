@@ -13,4 +13,7 @@
       @apply translate-y-[2px];
     }
   }
+  @include mobile {
+    display: none;
+  }
 }

@@ -19,8 +19,12 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
         />
         <div className="logo-grid">
           <div>
-            <div className="logo-grid--item border-gray"></div>
-           
+            <div 
+              className="logo-grid--item border-gray"
+              style={{
+                aspectRatio: "16/9",
+              }}
+            />
             <div
               className="logo-grid--item bg-gray"
               style={{
@@ -39,7 +43,12 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
             </div>
           </div>
           <div>
-            <div className="logo-grid--item border-gray"></div>
+            <div 
+              className="logo-grid--item border-gray" 
+              style={{
+                aspectRatio: "16/9",
+              }}
+            />
             <div
               className="logo-grid--item bg-gray"
               style={{

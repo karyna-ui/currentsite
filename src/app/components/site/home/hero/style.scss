@@ -67,6 +67,10 @@
     > div {
       @apply flex flex-col gap-[24px];
 
+      > div {
+        flex-wrap: wrap;
+      }
+
       p {
         @apply text-[var(--darkgray-65)];
 

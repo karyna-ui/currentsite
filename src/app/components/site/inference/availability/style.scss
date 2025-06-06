@@ -55,11 +55,21 @@
       @apply flex flex-nowrap justify-end gap-1;
 
       mask-image: linear-gradient(to left, black 40%, transparent 60%);
+
+      @include mobile {
+        mask-image: unset;
+        position: relative;
+        right: -40px;
+      }
     }
 
     &--item {
       @apply relative flex justify-center items-center;
       @apply h-[120px] px-4 rounded-[16px];
+
+      @include mobile {
+        height: 100px;
+      }
 
       &.border-gray {
         @apply w-[220px] border-1;

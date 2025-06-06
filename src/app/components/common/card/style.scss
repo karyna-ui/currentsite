@@ -214,6 +214,10 @@
         @apply border-[var(--lightgray)]/15 bg-[var(--color-black)];
       }
 
+      @include mobile {
+        min-height: 274px;
+      }
+
       video,
       img {
         @apply object-contain object-center;
