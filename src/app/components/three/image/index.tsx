@@ -8,6 +8,7 @@ import { Mesh, ShaderMaterial, UniformsUtils, Vector2 } from "three";
 import { clamp, lerp } from "three/src/math/MathUtils.js";
 import { useIntersectionObserver } from "usehooks-ts";
 import "./style.scss";
+import useBreakpoints from "@/hooks/useBreakpoints";
 
 interface GLImageOptions {
   texture: string;
@@ -34,6 +35,7 @@ export function GLImage({ options, debug }: GLImageProps) {
   const { isIntersecting, ref } = useIntersectionObserver({ threshold: 0 });
   const isIntersectingRef = useRef(isIntersecting);
   const shaderRef = useRef<ShaderMaterial>(null);
+  const isDesktop = useBreakpoints()
 
   useEffect(() => {
     isIntersectingRef.current = isIntersecting;
@@ -95,6 +97,7 @@ export function GLImage({ options, debug }: GLImageProps) {
     const autoplayOffset = Math.random() * Math.PI * 2;
 
     const onMouseMove = (e: MouseEvent) => {
+      if (!isDesktop) return
       lastMouseMove = Date.now();
       imageShader.uniforms.u_mouseP.value.set(e.clientX, e.clientY);
     };

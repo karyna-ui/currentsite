@@ -3,10 +3,7 @@ import { ContentReveal } from "@/app/components/common/animations/content-reveal
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { Blok } from "@/libs/types/const";
-import Image from "next/image";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
-import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 
 type SmbProps = {
   blok: Blok;
