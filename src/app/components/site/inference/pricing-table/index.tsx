@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import ButtonRender from "@/app/components/globals/button-render";
 import { Label } from "@/app/components/globals/label";
@@ -37,7 +37,7 @@ export default function PricingTable({ blok }: PricingTableProps) {
           <tr>
             <th></th>
             {blok.tiers.map((item: Blok, i: number) => (
-              <th key={i} className="h3">
+              <th key={i} className="h3 title">
                 {item.title}
               </th>
             ))}

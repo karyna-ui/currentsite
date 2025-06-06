@@ -135,7 +135,8 @@ export function GLImage({ options, debug }: GLImageProps) {
       const prev = imageShader.uniforms.u_mouseN.value.clone();
       const velocity = mouseN.distanceTo(prev) * hoverLerp;
       const maxVelocity = 0.015;
-      const normalizedVelocity = Math.min(velocity / maxVelocity, 1);
+      const normalizedVelocity =
+        Math.min(velocity / maxVelocity, 1) * (idle ? 2 : 1);
 
       imageShader.uniforms.u_mouseN.value.copy(mouseN);
       imageShader.uniforms.u_velocity.value = lerp(

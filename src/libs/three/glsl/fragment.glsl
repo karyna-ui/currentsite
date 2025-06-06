@@ -133,6 +133,7 @@ void main() {
 
         // Multiply heatMap alpha by mask to fade it in smoothly
         vec4 heatMapMasked = vec4(heatMap.rgb, heatMap.a * mask);
+        heatMapMasked.a *= u_velocity;
 
         // Blend heatMap over color properly respecting alpha
         color = blendOver(color, heatMapMasked);
