@@ -44,7 +44,12 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
               onMouseLeave={() => setIsHover(false)}
             >
               <p className="p-m hl" key={isHover ? "1" : "0"}>
-                <ScrambleText speed={1} revealDelay={0.02} tweenLength={false}>
+                <ScrambleText
+                  speed={1}
+                  revealDelay={0.02}
+                  tweenLength={true}
+                  symbols={link.text}
+                >
                   <span>{link.text}</span>
                 </ScrambleText>
               </p>

@@ -58,7 +58,6 @@ export function ScrambleText({
         chars: symbols,
         tweenLength,
         speed,
-        delimiter: "",
         revealDelay,
         rightToLeft,
       },
