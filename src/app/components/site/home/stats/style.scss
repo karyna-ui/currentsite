@@ -108,6 +108,11 @@ main.page-home {
 
         > div {
           @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;
+          background-color: var(--black);
+
+          &:where([data-theme="light"] *) {
+            background-color: var(--lightgray);
+          }
 
           @include mobile {
             max-height: 125px;
@@ -117,6 +122,12 @@ main.page-home {
             @apply relative top-0 left-0 w-full h-full object-cover object-center;
             width: 100% !important;
             height: 100% !important;
+            filter: brightness(100) grayscale(100%);
+            aspect-ratio: 1;
+
+            &:where([data-theme="light"] *) {
+              filter: brightness(0) grayscale(100%);
+            }
           }
         }
       }
