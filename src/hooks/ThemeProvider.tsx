@@ -16,6 +16,8 @@ export const ThemeContext = createContext<{
   setType: () => {}
 });
 
+let first = true
+
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [theme, setTheme] = useState<Theme>("dark");
   const [type, setType] = useState<Theme>("system")
@@ -30,27 +32,33 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   }
 
   useEffect(() => {
+    if (first) {
+      first = false
+      return
+    }
     switch (type) {
       case "dark":
       case "light":
         document.documentElement.setAttribute("data-theme", type);
         setTheme(type)
+        localStorage.setItem("theme", type)
         break;
 
       case "system":
         const systemTheme = getSystemSetting()
         document.documentElement.setAttribute("data-theme", systemTheme);
         setTheme(systemTheme)
+        localStorage.setItem("theme", systemTheme)
         break;
     }
-
-    localStorage.setItem('theme', theme)
-
   }, [type]);
 
   useEffect(() => {
     const storageTheme = getTheme()
+    console.log(storageTheme)
     if (storageTheme) {
+      setTheme(storageTheme as Theme)
+      setType(storageTheme as Theme)
       document.documentElement.setAttribute("data-theme", storageTheme);
     }
   }, [])
