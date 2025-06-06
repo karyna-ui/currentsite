@@ -11,11 +11,13 @@ import "./style.scss";
 interface BackgroundProps {
   className?: string;
   full?: boolean;
+  scale?: number;
 }
 
 export function GLBackground({
   className = "",
   full = false,
+  scale = 1,
 }: BackgroundProps) {
   const dom = useRef<HTMLDivElement>(null);
 
@@ -25,6 +27,7 @@ export function GLBackground({
   imageShader.vertexShader = vertexShader;
   imageShader.uniforms = UniformsUtils.clone(shader.uniforms);
   imageShader.uniforms.u_full = { value: full ? 1 : 0 };
+  imageShader.uniforms.u_scale = { value: scale };
 
   useEffect(() => {
     if (!ready) return;

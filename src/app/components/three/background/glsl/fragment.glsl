@@ -3,6 +3,7 @@ uniform float u_time;
 uniform float u_velocity;
 uniform vec2 u_mouseN;
 uniform float u_full;
+uniform float u_scale;
 
 varying vec2 v_uv;
 
@@ -27,9 +28,10 @@ float noise(vec2 p) {
 }
 
 void main() {
-    float squareSize = 0.005 / u_aspect; 
-    float paddingSize =  0.005 / u_aspect; 
+    float squareSize = 0.005 / u_aspect * u_scale; 
+    float paddingSize =  0.005 / u_aspect * u_scale; 
     float cellSize = squareSize + paddingSize;
+  
 
     vec2 correctedUV = vec2(v_uv.x, v_uv.y / u_aspect);
     vec2 cellId = floor(correctedUV / cellSize);

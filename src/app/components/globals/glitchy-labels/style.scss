@@ -6,6 +6,7 @@
 
   label {
     @apply absolute w-[120px] items-start;
+    line-height: 1 !important;
     white-space: normal;
 
     &::before {

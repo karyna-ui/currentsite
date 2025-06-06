@@ -100,7 +100,7 @@ export function Team({ blok }: TeamProps) {
           if (item === null) {
             return (
               <div className="member-item empty" key={index}>
-                <GLBackground full />
+                <GLBackground full scale={2} />
               </div>
             );
           }
