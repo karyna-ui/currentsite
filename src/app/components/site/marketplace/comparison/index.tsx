@@ -30,7 +30,7 @@ export default function Comparison({ blok }: ComparisonProps) {
       )}
 
       <div className="layout-grid">
-        <Squares top />
+        {/* <Squares top /> */}
         <div className="marketplace-comparison__wrapper layout-grid-inner">
           <TitleBlok
             centered

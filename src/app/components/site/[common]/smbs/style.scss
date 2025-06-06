@@ -49,8 +49,13 @@
         flex: 0 0 144px;
       }
 
-      img {
+      img, svg {
         @apply w-full h-full object-cover object-center;
+        filter: brightness(0) grayscale(100%);
+
+        &:where([data-theme="dark"] *) {
+          filter: brightness(100) grayscale(100%);
+        }
       }
     }
 

@@ -6,6 +6,7 @@ import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
 import { storyblokLoader } from "@/libs/storyblokLoader";
+import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 
 type SmbProps = {
   blok: Blok;
@@ -29,8 +30,8 @@ export default function SMBs({ blok }: SmbProps) {
           <ContentReveal trigger key={index} stagger={index * 0.5}>
             <div className="border-gray">
               <div className="media">
-                <Image
-                  loader={storyblokLoader}
+                {/* need to use regular img tag for svg icons */}
+                <img
                   src={item.image.filename}
                   alt={item.text}
                   width={96}
