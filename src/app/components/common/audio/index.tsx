@@ -3,6 +3,7 @@ import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 
 import gsap, { ScrollTrigger } from "gsap/all";
+import SplitText from 'gsap/SplitText'
 import React, { HTMLAttributes, useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import { Label } from "../../globals/label";
@@ -10,11 +11,20 @@ import { VectorGraphic } from "../../globals/vector-graphic";
 import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
   blok: Blok;
+}
+
+interface Chunk {
+  type: string
+  start: number
+  end: number
+  startTime: number
+  endTime: number
+  value: string
 }
 
 export function AudioSection({ blok, ...props }: AudioProps) {
@@ -27,28 +37,18 @@ export function AudioSection({ blok, ...props }: AudioProps) {
   const progressRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [audio, setAudio] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [speechMarks, setSpeechMarks] = useState<{ chunks: Chunk[]}>({ chunks: []})
 
   let progress = 0;
 
-  const generateAudio = async (text: string) => {
-    setLoading(true);
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice: blok.ai_voice }),
-    });
-
-    if (!res.ok) {
-      console.error("TTS failed");
-      return;
-    }
-
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    setAudio(url);
-  };
+  useEffect(() => {
+    fetch("/speechmarks.json")
+      .then((res) => res.json())
+      .then(json => {
+        console.log(json)
+        setSpeechMarks(json)
+      });
+  }, []);
 
   const play = () => {
     if (!audioRef.current) return;
@@ -63,7 +63,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     if (audioRef.current) {
       audioRef.current.muted = isMuted;
     }
-  }, [isMuted, audio]);
+  }, [isMuted]);
 
   const onPlay = () => {
     setIsPlaying(true);
@@ -84,13 +84,6 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     captionRef.current.style.transform = `translateY(${-progress}%)`;
   };
 
-  useEffect(() => {
-    if (!audio) {
-      generateAudio(blok.caption);
-    } else {
-      setLoading(false);
-    }
-  }, [audio]);
 
   useEffect(() => {
     if (!audioRef.current) return;
@@ -134,6 +127,41 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!speechMarks.chunks.length) return
+    const splitText = SplitText.create(captionRef.current, {
+      type: "words",
+      wordsClass: "word",
+      reduceWhiteSpace: false
+    })
+    const words = splitText.words; // array of DOM elements
+
+    // Create a timeline that’s time-scaled to audio duration
+    const tl = gsap.timeline({ paused: true });
+
+    speechMarks.chunks.forEach((chunk: Chunk, i: number) => {
+      if (chunk.type !== 'word' || !words[i]) return;
+
+      const startSec: number = chunk.startTime / 1000;
+      const durationSec = (chunk.endTime - chunk.startTime) / 1000;
+
+      tl.to(words[i], {
+        opacity: 1,
+        duration: durationSec,
+        ease: "none"
+      }, startSec);
+    });
+
+    // Sync timeline with audio time
+    const update = () => {
+      tl.time(audioRef.current?.currentTime ?? 0);
+    };
+
+    const interval = setInterval(update, 50); // update ~20fps
+
+    return () => clearInterval(interval);
+  }, [speechMarks])
+
   return (
     <section
       className="audio layout-grid-large"
@@ -151,7 +179,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               <span>{blok.title}</span>
             </LetterReveal>
           </p>
-          {!loading && (
+         
             <div className="audio__wrapper__actions">
               <div
                 className={clsx("icon play", { active: isPlaying })}
@@ -175,7 +203,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               </div>
               <div className="bar">
                 <audio ref={audioRef} preload="auto" muted={isMuted}>
-                  {audio && <source src={audio} type="audio/ogg; codecs=opus" />}
+                  <source src="/output.wav" type="audio/wav" />
                 </audio>
                 <div ref={progressRef} className="bar__progress">
                   <div className="bar__progress--head" />
@@ -183,18 +211,28 @@ export function AudioSection({ blok, ...props }: AudioProps) {
               </div>
               <p className="caption">{Math.round(percentRead)}% read</p>
             </div>
-          )}
-          {loading && <p className="animate-pulse">Loading...</p>}
+        
         </div>
         <div className="line" />
         <div className="audio__wrapper__content">
           <p
             ref={captionRef}
             className="p-m "
-            dangerouslySetInnerHTML={{
-              __html: blok.caption.replace(/\n/g, "<br/>") || "",
-            }}
-          />
+          >
+            {/* {speechMarks?.chunks.map((chunk, index) => {
+              if (chunk.type === "word") {
+                return <span key={index}>{chunk.value} </span>
+              } else {
+                console.log(chunk.type)
+              }
+            })} */}
+            {blok.caption.split('\n').map((line: string, i: number) => (
+              <React.Fragment key={i}>
+                {line}
+                <br />
+              </React.Fragment>
+            ))}
+          </p>
         </div>
       </div>
     </section>

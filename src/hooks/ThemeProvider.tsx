@@ -55,7 +55,6 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const storageTheme = getTheme()
-    console.log(storageTheme)
     if (storageTheme) {
       setTheme(storageTheme as Theme)
       setType(storageTheme as Theme)

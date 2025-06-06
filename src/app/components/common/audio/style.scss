@@ -74,6 +74,10 @@
 
       p {
         @apply relative top-1/2;
+
+        .word {
+          opacity: 0.5
+        }
       }
     }
 
