@@ -109,6 +109,10 @@ main.page-home {
         > div {
           @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;
 
+          @include mobile {
+            max-height: 125px;
+          }
+
           img {
             @apply relative top-0 left-0 w-full h-full object-cover object-center;
             width: 100% !important;

@@ -48,6 +48,10 @@
     @include desktop {
       @apply col-start-2 col-span-6 mb-[var(--spacer-small)];
     }
+
+    @include mobile {
+      grid-column: 1 / -1;
+    }
   }
 
   .gl-image {
