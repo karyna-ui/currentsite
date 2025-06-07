@@ -62,6 +62,18 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [])
 
+  const setFavicon = (theme: Theme) => {
+    const favicon: HTMLLinkElement = document.querySelector("link[rel='icon']") || document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/x-icon";
+    favicon.href = theme === "dark" ? "/favicon-dark.ico" : "/favicon-light.ico";
+    document.head.appendChild(favicon);
+  };
+
+  useEffect(() => {
+    setFavicon(theme)
+  }, [theme])
+
   return (
     <ThemeContext.Provider value={{ theme, type, setTheme, setType }}>
       {children}
