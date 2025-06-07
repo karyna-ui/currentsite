@@ -140,7 +140,9 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
         body: formData,
       });
 
+      console.log("RES: ", res)
       const audioRes = await res.blob();
+      console.log("AUDIO RES: ", audioRes)
       playAudio(audioRes);
     };
 
