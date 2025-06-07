@@ -44,9 +44,6 @@ const nextConfig: NextConfig = {
     config.module.rules.push({
       test: /\.(glsl|vs|fs|vert|frag)$/,
       use: ["raw-loader"],
-      include: [
-        path.resolve(__dirname, '../types'),
-      ],
     });
     return config;
   },

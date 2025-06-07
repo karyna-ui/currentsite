@@ -7,13 +7,10 @@ import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
-import gsap, { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
 import { storyblokLoader } from "@/libs/storyblokLoader";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function FaqClient({ content }: { content: Blok}) {
 
