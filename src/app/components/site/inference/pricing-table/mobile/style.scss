@@ -22,6 +22,7 @@
   .title-track {
     width: 100%;
     overflow-x: scroll;
+    pointer-events: none;
 
     .title-inner {
       width: min-content;
