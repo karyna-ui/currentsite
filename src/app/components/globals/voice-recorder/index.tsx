@@ -2,7 +2,7 @@
 import { Dispatch, SetStateAction, useRef, useState } from "react";
 import { Mic } from "@/app/components/globals/svg/mic";
 
-export function VoiceRecorder({ setRecording } : { setRecording: Dispatch<SetStateAction<boolean>>}) {
+export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStateAction<boolean>> }) {
   const [isActive, setIsActive] = useState(false);
   const isActiveRef = useRef(false);
   const recording = useRef(false);
@@ -14,6 +14,7 @@ export function VoiceRecorder({ setRecording } : { setRecording: Dispatch<SetSta
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playAudio = (blob: Blob) => {
+    if (!isActiveRef.current) return;
     stopAudio();
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
@@ -23,6 +24,7 @@ export function VoiceRecorder({ setRecording } : { setRecording: Dispatch<SetSta
       audioRef.current = null;
     };
   };
+
   const stopAudio = () => {
     if (audioRef.current) {
       audioRef.current.pause();
@@ -33,7 +35,7 @@ export function VoiceRecorder({ setRecording } : { setRecording: Dispatch<SetSta
 
   const stopConversation = () => {
     setIsActive(false);
-    setRecording(false)
+    setRecording(false);
     isActiveRef.current = false;
 
     if (mediaRecorder.current && recording.current) {
@@ -50,17 +52,48 @@ export function VoiceRecorder({ setRecording } : { setRecording: Dispatch<SetSta
     stopAudio();
   };
 
+  async function ensureMicrophone(): Promise<MediaStream | null> {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const hasMic = devices.some((device) => device.kind === "audioinput");
+
+      if (!hasMic) {
+        alert("No microphone detected. Please connect one to use voice chat.");
+        return null;
+      }
+    } catch (err) {
+      alert("Unable to check for microphone devices.");
+      return null;
+    }
+
+    try {
+      return await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err: any) {
+
+      if (err.name === "NotAllowedError") {
+        alert("Microphone access was denied. Please allow access in your browser settings.");
+      } else if (err.name === "NotFoundError") {
+        alert("No microphone found. Please connect one and try again.");
+      } else {
+        alert("Failed to access microphone: " + err.message);
+      }
+
+      return null;
+    }
+  }
+
   async function startConversation(): Promise<void> {
     if (isActive) {
       stopConversation();
       return;
     }
 
-    setIsActive(true);
-    setRecording(true)
-    isActiveRef.current = true;
+    const stream = await ensureMicrophone();
+    if (!stream) return;
 
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    setIsActive(true);
+    setRecording(true);
+    isActiveRef.current = true;
     streamRef.current = stream;
 
     const audioContext = new AudioContext();
