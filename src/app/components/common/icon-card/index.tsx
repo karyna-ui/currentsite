@@ -16,7 +16,7 @@ export function IconCard({ svg, title, link = "#", className }: IconCardProps) {
     <ContentReveal trigger>
       <div className={`icon-card border-gray ${className}`}>
         <A href={link}>
-          <div className="icon-card--icon border-gray">
+          <div className="icon-card-icon border-gray">
             <VectorGraphic svg={svg} />
           </div>
           <p className="p-n">{title}</p>

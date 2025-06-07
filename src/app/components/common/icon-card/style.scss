@@ -17,8 +17,12 @@
       @apply bg-[var(--white)];
     }
 
+    .icon-card-icon {
+      background-color: var(--white);
+    }
+
     .vector-graphic {
-      background: white !important;
+      background: var(--purple) !important;
     }
 
     p {
@@ -35,10 +39,15 @@
     @apply flex items-center gap-2 p-[12px];
   }
 
-  &--icon {
+  .icon-card-icon {
     @apply relative w-[36px] h-[36px] rounded-[8px];
     @apply flex items-center justify-center border-1;
     flex: 0 0 36px;
+    background-color: rgba(238, 238, 238, 0.05);
+
+    &:where([data-theme="light"] *) {
+      background-color: rgba(26, 26, 26, 0.05);
+    }
 
     @include xlarge {
       @apply w-[48px] h-[48px];
