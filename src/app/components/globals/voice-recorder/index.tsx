@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 "use client";
 import { Dispatch, SetStateAction, useRef, useState } from "react";
 import { Mic } from "@/app/components/globals/svg/mic";
@@ -61,13 +63,14 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
         alert("No microphone detected. Please connect one to use voice chat.");
         return null;
       }
-    } catch (err) {
-      alert("Unable to check for microphone devices.");
+    } catch (err: any) {
+      alert("Unable to check for microphone devices: " + err.message);
       return null;
     }
 
     try {
       return await navigator.mediaDevices.getUserMedia({ audio: true });
+
     } catch (err: any) {
 
       if (err.name === "NotAllowedError") {
