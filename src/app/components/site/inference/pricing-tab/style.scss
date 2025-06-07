@@ -152,6 +152,7 @@
 
           &__content {
             @apply w-full grid-cols-8;
+            align-items: center;
 
             .h4,
             p {
