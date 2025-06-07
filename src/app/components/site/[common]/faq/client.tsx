@@ -9,7 +9,7 @@ import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 import gsap, { ScrollTrigger } from "gsap/all";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./style.scss";
 import { storyblokLoader } from "@/libs/storyblokLoader";
 
@@ -17,46 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function FaqClient({ content }: { content: Blok}) {
 
-  const [text, setText] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const [isRecording, setRecording] = useState(false);
-
-  const speakText = async (text: string) => {
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice: content?.ai_voice }),
-    });
-
-    if (!res.ok) {
-      console.error("TTS failed");
-      setLoading(false);
-      return;
-    }
-
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const audio = new Audio(url);
-    audio.play();
-    setLoading(false);
-  };
-
-  const getResponse = async (text: string) => {
-    const res = await fetch("/api/ask", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: text }),
-    });
-
-    const data = await res.json();
-    speakText(data.answer);
-  };
-
-  useEffect(() => {
-    if (text) {
-      getResponse(text);
-    }
-  }, [text]);
 
   return (
     <>
@@ -103,9 +64,6 @@ export function FaqClient({ content }: { content: Blok}) {
           })}
         >
           <VoiceRecorder
-            setText={setText}
-            loading={loading}
-            setLoading={setLoading}
             setRecording={setRecording}
           />
         </div>
@@ -119,7 +77,7 @@ export function FaqClient({ content }: { content: Blok}) {
           <div className="item__holder">
             <div className="item__holder--list">
               {content?.options?.map((item: Blok, i: number) => (
-                <A href={false} onClick={() => setText(item.text)} key={i}>
+                <A key={i}>
                   <span>{item.text}</span>
                 </A>
               ))}

@@ -22,6 +22,7 @@
     "@types/lodash": "^4.17.16",
     "@types/mdx": "^2.0.13",
     "@types/three": "^0.176.0",
+    "@types/ws": "^8.18.1",
     "@uidotdev/usehooks": "^2.4.1",
     "clsx": "^2.1.1",
     "dotenv": "^16.5.0",
@@ -38,11 +39,13 @@
     "openai": "^4.98.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "react-use-websocket": "^4.13.0",
     "storyblok-js-client": "^6.10.11",
     "tempus": "^1.0.0-dev.10",
     "three": "^0.176.0",
     "ts-node": "^10.9.2",
-    "usehooks-ts": "^3.1.1"
+    "usehooks-ts": "^3.1.1",
+    "ws": "^8.18.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

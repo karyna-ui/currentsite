@@ -1,78 +1,143 @@
 "use client";
+import { Dispatch, SetStateAction, useRef, useState } from "react";
 import { Mic } from "@/app/components/globals/svg/mic";
-import MicRecorder from "mic-recorder-to-mp3";
-import { Dispatch, SetStateAction, useState } from "react";
 
-const recorder = new MicRecorder({ bitRate: 128 });
+export function VoiceRecorder({ setRecording } : { setRecording: Dispatch<SetStateAction<boolean>>}) {
+  const [isActive, setIsActive] = useState(false);
+  const isActiveRef = useRef(false);
+  const recording = useRef(false);
+  const mediaRecorder = useRef<MediaRecorder | null>(null);
+  const chunks = useRef<Blob[]>([]);
+  const silenceTimer = useRef<NodeJS.Timeout | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
-type VoiceRecorderProps = {
-  setText: Dispatch<SetStateAction<string | null>>;
-  loading: boolean;
-  setLoading: Dispatch<SetStateAction<boolean>>;
-  setRecording: Dispatch<SetStateAction<boolean>>;
-};
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playAudio = (blob: Blob) => {
+    stopAudio();
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    audioRef.current = audio;
+    audio.play();
+    audio.onended = () => {
+      audioRef.current = null;
+    };
+  };
+  const stopAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
+    }
+  };
 
-export function VoiceRecorder({
-  setText,
-  loading,
-  setLoading,
-  setRecording,
-}: VoiceRecorderProps) {
-  const [isRecording, setIsRecording] = useState(false);
+  const stopConversation = () => {
+    setIsActive(false);
+    setRecording(false)
+    isActiveRef.current = false;
 
-  async function hasMicrophone() {
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    return devices.some((device) => device.kind === "audioinput");
-  }
+    if (mediaRecorder.current && recording.current) {
+      mediaRecorder.current.stop();
+      recording.current = false;
+    }
 
-  const startRecording = () => {
-    hasMicrophone().then((hasMic) => {
-      if (!hasMic) {
-        alert("No Microphone found");
-      } else {
-        recorder.start().then(() => {
-          setRecording(true);
-          setIsRecording(true);
-        });
-      }
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+
+    audioContextRef.current?.close();
+    audioContextRef.current = null;
+
+    stopAudio();
+  };
+
+  async function startConversation(): Promise<void> {
+    if (isActive) {
+      stopConversation();
+      return;
+    }
+
+    setIsActive(true);
+    setRecording(true)
+    isActiveRef.current = true;
+
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    streamRef.current = stream;
+
+    const audioContext = new AudioContext();
+    audioContextRef.current = audioContext;
+
+    const source = audioContext.createMediaStreamSource(stream);
+    const analyser = audioContext.createAnalyser();
+    source.connect(analyser);
+    analyser.fftSize = 512;
+    const dataArray = new Uint8Array(analyser.fftSize);
+
+    mediaRecorder.current = new MediaRecorder(stream, {
+      mimeType: "audio/webm",
     });
-  };
 
-  const stopRecording = () => {
-    setRecording(false);
-    setLoading(true);
-    recorder
-      .stop()
-      .getMp3()
-      .then(async ([buffer]: [BlobPart[]]) => {
-        setIsRecording(false);
+    mediaRecorder.current.onstart = () => console.log("MediaRecorder started");
+    mediaRecorder.current.onerror = (e) => console.error("MediaRecorder error", e);
+    mediaRecorder.current.ondataavailable = (e) => {
+      if (e.data.size > 0) {
+        chunks.current.push(e.data);
+      }
+    };
 
-        const formData = new FormData();
-        formData.append(
-          "file",
-          new File(buffer, "audio.mp3", { type: "audio/mp3" })
-        );
+    mediaRecorder.current.onstop = async () => {
+      const audioBlob = new Blob(chunks.current, { type: "audio/webm" });
+      chunks.current = [];
 
-        const res = await fetch("/api/whisper", {
-          method: "POST",
-          body: formData,
-        });
+      if (audioBlob.size === 0) {
+        console.warn("Empty recording");
+        return;
+      }
 
-        const data = await res.json();
-        if (data.text) {
-          setText(data.text);
-        }
+      const formData = new FormData();
+      formData.append("file", new File([audioBlob], "voice.webm", { type: "audio/webm" }));
+
+      const res = await fetch("/api/voice-chat", {
+        method: "POST",
+        body: formData,
       });
-  };
+
+      const audioRes = await res.blob();
+      playAudio(audioRes);
+    };
+
+    const detectSpeech = () => {
+      analyser.getByteTimeDomainData(dataArray);
+      const max = Math.max(...dataArray);
+      const volume = Math.abs(max - 128);
+      const speakingThreshold = 20;
+
+      if (volume > speakingThreshold) {
+        stopAudio();
+
+        if (!recording.current) {
+          mediaRecorder.current?.start();
+          recording.current = true;
+        }
+
+        if (silenceTimer.current) clearTimeout(silenceTimer.current);
+        silenceTimer.current = setTimeout(() => {
+          if (recording.current) {
+            mediaRecorder.current?.stop();
+            recording.current = false;
+          }
+        }, 600);
+      }
+
+      if (isActiveRef.current) requestAnimationFrame(detectSpeech);
+    };
+
+    detectSpeech();
+  }
 
   return (
     <div>
-      <button onClick={isRecording ? stopRecording : startRecording}>
-        {loading ? (
-          <label className="animate-pulse">generating...</label>
-        ) : (
-          <Mic />
-        )}
+      <button onClick={startConversation}>
+        <Mic />
       </button>
     </div>
   );

@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import path from "path";
 
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
@@ -43,6 +44,9 @@ const nextConfig: NextConfig = {
     config.module.rules.push({
       test: /\.(glsl|vs|fs|vert|frag)$/,
       use: ["raw-loader"],
+      include: [
+        path.resolve(__dirname, '../types'),
+      ],
     });
     return config;
   },
