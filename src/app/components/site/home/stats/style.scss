@@ -129,6 +129,8 @@ main.page-home {
             aspect-ratio: 1;
             max-height: 150px;
             max-width: 150px;
+            min-height: 100px;
+            min-width: 100px;
 
             &:where([data-theme="light"] *) {
               filter: brightness(0) grayscale(100%);
