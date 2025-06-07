@@ -158,7 +158,7 @@ export function GLImage({ options, debug }: GLImageProps) {
       mesh.geometry.dispose();
       scene?.remove(mesh);
     };
-  }, [ready]);
+  }, [ready, isDesktop]);
 
   return (
     <div ref={ref} className={`gl-image ${debug ? "debug" : ""}`}>
@@ -167,10 +167,12 @@ export function GLImage({ options, debug }: GLImageProps) {
         data-options={options}
         className="absolute inset-0"
         onMouseEnter={() => {
+          if (!isDesktop) return
           isHoverRef.current = true;
           isMouseHoverRef.current = true;
         }}
         onMouseLeave={() => {
+          if (!isDesktop) return
           isHoverRef.current = false;
           isMouseHoverRef.current = false;
         }}

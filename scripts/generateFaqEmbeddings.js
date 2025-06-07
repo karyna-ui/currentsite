@@ -61,9 +61,9 @@ const generateAndSave = async () => {
     "utf-8"
   );
 
-  console.log("✅ Embeddings saved to public/faq-embeddings.json");
+  console.log("Embeddings saved to public/faq-embeddings.json");
 };
 
 generateAndSave().catch((err) => {
-  console.error("❌ Failed to generate embeddings:", err);
+  console.error("Failed to generate embeddings:", err);
 });

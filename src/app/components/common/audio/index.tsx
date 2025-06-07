@@ -45,7 +45,6 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     fetch("/speechmarks.json")
       .then((res) => res.json())
       .then(json => {
-        console.log(json)
         setSpeechMarks(json)
       });
   }, []);
@@ -222,8 +221,6 @@ export function AudioSection({ blok, ...props }: AudioProps) {
             {/* {speechMarks?.chunks.map((chunk, index) => {
               if (chunk.type === "word") {
                 return <span key={index}>{chunk.value} </span>
-              } else {
-                console.log(chunk.type)
               }
             })} */}
             {blok.caption.split('\n').map((line: string, i: number) => (
