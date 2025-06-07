@@ -9,6 +9,7 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { Blok } from "@/libs/types/const";
 import { useStep } from "usehooks-ts";
+import { GLImage } from "@/app/components/three/image";
 
 type TestimonialsProps = {
   blok?: Blok;
@@ -40,7 +41,23 @@ export function Testimonials({ blok }: TestimonialsProps) {
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
             <div className="home-testimonials__list--media" key={current}>
-              <StoryblokMedia blok={blok?.testimonials[current - 1].image[0]} />
+              <img src={blok?.testimonials[current - 1].headshot.filename}/>
+              {/* <GLImage
+                options={{
+                  texture: blok?.testimonials[current - 1].headshot.filename.replace(
+                    "https://a",
+                    "https://a2"
+                  ),
+                  heatMap: blok?.testimonials[current - 1].headshot_heatmap.filename.replace(
+                    "https://a",
+                    "https://a2"
+                  ),
+                  contain: false,
+                  dynamic: true,
+                  radius: 0.75,
+                  hover: true,
+                }}
+              /> */}
 
               <div className="block" key={current}>
                 <p className="p-m">
@@ -63,9 +80,9 @@ export function Testimonials({ blok }: TestimonialsProps) {
                 </LetterReveal>
               </p>
               <div className="logo-wrapper">
-                <StoryblokMedia
-                  blok={blok?.testimonials[current - 1].logo?.[0]}
-                />
+                {blok?.testimonials[current - 1].logo?.filename && <img
+                  src={blok?.testimonials[current - 1].logo?.filename}
+                />}
               </div>
             </div>
           </div>
