@@ -9,10 +9,12 @@ import gsap from "gsap/all";
 import { useEffect, useRef } from "react";
 import "./style.scss";
 import ThemeToggle from "../theme-toggle";
+import useBreakpoints from "@/hooks/useBreakpoints";
 
 export function FooterClient({ story }: {story: Blok}) {
 
   const items = useRef<HTMLElement[]>([]);
+  const isDesktop = useBreakpoints()
 
   items.current = [];
 
@@ -118,7 +120,7 @@ export function FooterClient({ story }: {story: Blok}) {
           <span className="caption">© Hyperbolic 2025</span>
         </div>
         <div className="footer--links">
-          <span className="caption">Democratize AI</span>
+          <span className="caption">{isDesktop ? "Democratize AI innovation" : "Democratize AI"}</span>
         </div>
         <ThemeToggle/>
       </div>

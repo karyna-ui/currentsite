@@ -30,12 +30,18 @@
       @apply aspect-[4/5] col-span-8;
     }
 
+    @include mobile {
+      aspect-ratio: 359 / 256
+      
+    }
+
     img {
       @apply relative w-full h-full;
       @apply will-change-transform;
       background-size: cover;
       background-position: top center;
       transform: translateY(-10%);
+      object-fit: cover;
     }
   }
 
