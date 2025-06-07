@@ -77,7 +77,9 @@ export default function Mobile({ blok }: Props) {
       <div className="title-track" ref={titleTrack}>
         <div ref={titleInner} className="title-inner">
           {blok.tiers.map((item: Blok, i: number) => ( 
-            <div className="tier-title" key={i} ref={(el) => tierTitles.current[i] = el}>
+            <div className="tier-title" key={i} ref={(el) => {
+              tierTitles.current[i] = el
+            }}>
               {item.title}
             </div>
           ))}
