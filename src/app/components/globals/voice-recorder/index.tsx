@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 "use client";
 import { Dispatch, SetStateAction, useRef, useState } from "react";
 import { Mic } from "@/app/components/globals/svg/mic";
