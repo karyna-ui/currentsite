@@ -6,10 +6,9 @@ import { Arrow } from "@/app/components/globals/svg/arrow";
 import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
-import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { Blok } from "@/libs/types/const";
 import { useStep } from "usehooks-ts";
-import { GLImage } from "@/app/components/three/image";
+// import { GLImage } from "@/app/components/three/image";
 
 type TestimonialsProps = {
   blok?: Blok;
