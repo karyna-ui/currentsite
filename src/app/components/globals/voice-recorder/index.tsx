@@ -16,18 +16,21 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playAudio = (blob: Blob) => {
+    console.log("PLAY AUDIO")
     if (!isActiveRef.current) return;
     stopAudio();
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
+    console.log("AUDIO: ", audio)
     audioRef.current = audio;
-    audio.play();
+    audio.play()
     audio.onended = () => {
       audioRef.current = null;
     };
   };
 
   const stopAudio = () => {
+    console.log("STOP AUDIO")
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -56,20 +59,23 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
 
   async function ensureMicrophone(): Promise<MediaStream | null> {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      try {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const hasMic = devices.some((device) => device.kind === "audioinput");
-        if (!hasMic) {
-          alert("No microphone detected. Please connect one to use voice chat.");
-          return null;
-        }
-      } catch (err) {
-        console.warn("Could not verify mic devices. Proceeding anyway.", err);
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const hasMic = devices.some((device) => device.kind === "audioinput");
+
+      if (!hasMic) {
+        alert("No microphone detected. Please connect one to use voice chat.");
+        return null;
       }
-      return stream;
     } catch (err: any) {
-      console.error("Microphone access failed:", err);
+      alert("Unable to check for microphone devices: " + err.message);
+      return null;
+    }
+
+    try {
+      return await navigator.mediaDevices.getUserMedia({ audio: true });
+
+    } catch (err: any) {
+
       if (err.name === "NotAllowedError") {
         alert("Microphone access was denied. Please allow access in your browser settings.");
       } else if (err.name === "NotFoundError") {
@@ -77,17 +83,27 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
       } else {
         alert("Failed to access microphone: " + err.message);
       }
+
       return null;
     }
   }
 
-  async function startConversation(audioContext: AudioContext, stream: MediaStream): Promise<void> {
+  async function startConversation(): Promise<void> {
+    if (isActive) {
+      stopConversation();
+      return;
+    }
+
+    const stream = await ensureMicrophone();
+    if (!stream) return;
+
     setIsActive(true);
     setRecording(true);
     isActiveRef.current = true;
-
-    audioContextRef.current = audioContext;
     streamRef.current = stream;
+
+    const audioContext = new AudioContext();
+    audioContextRef.current = audioContext;
 
     const source = audioContext.createMediaStreamSource(stream);
     const analyser = audioContext.createAnalyser();
@@ -157,22 +173,9 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
     detectSpeech();
   }
 
-  const onMicClick = async () => {
-    if (isActive) {
-      stopConversation();
-      return;
-    }
-
-    const audioContext = new AudioContext();
-    const stream = await ensureMicrophone();
-    if (!stream) return;
-
-    await startConversation(audioContext, stream);
-  };
-
   return (
     <div>
-      <button onClick={onMicClick}>
+      <button onClick={startConversation}>
         <Mic />
       </button>
     </div>
