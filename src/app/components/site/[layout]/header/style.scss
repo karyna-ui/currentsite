@@ -18,7 +18,7 @@
   &::before {
     content: "";
     @apply absolute w-full h-[54px] top-0 left-0;
-    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--lightgray)]/0;
+    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--lightgray)]/5;
   }
 
   &:where([data-theme="dark"] *) {

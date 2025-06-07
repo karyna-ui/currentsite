@@ -102,13 +102,16 @@ main.page-home {
       }
 
       &--image {
-        @apply relative flex items-center justify-end col-span-3 aspect-square;
+        @apply relative flex items-center justify-end col-span-3 ;
         justify-self: end;
         grid-row: 1;
+        box-sizing: border-box;;
 
         > div {
           @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;
           background-color: var(--black);
+          display: grid;
+          place-content: center;
 
           &:where([data-theme="light"] *) {
             background-color: var(--lightgray);
@@ -124,6 +127,8 @@ main.page-home {
             height: 100% !important;
             filter: brightness(100) grayscale(100%);
             aspect-ratio: 1;
+            max-height: 150px;
+            max-width: 150px;
 
             &:where([data-theme="light"] *) {
               filter: brightness(0) grayscale(100%);
