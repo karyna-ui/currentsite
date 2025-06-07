@@ -48,7 +48,7 @@ export default function Mobile({ blok }: Props) {
     const fromScrollWidth = tierTrack.current.scrollWidth - tierTrack.current.clientWidth;
     const toScrollWidth = titleTrack.current.scrollWidth - titleTrack.current.clientWidth;
 
-    const tl = gsap.timeline({
+    gsap.timeline({
       scrollTrigger: {
         trigger: tierInner.current,
         scroller: tierTrack.current,

@@ -7,7 +7,7 @@ export default function ModelsAsset() {
     <div className="models-asset">
       <div className="top">
         <div className="row-top">
-          <img src="/images/placeholders/andrej.png" />
+          <img src="/images/placeholders/andrej.png" alt='Andrej Karphathy' />
           <p className="name">
             Andrej Karphathy,{" "}
             <span className="title">Founding memeber | Open AI</span>
