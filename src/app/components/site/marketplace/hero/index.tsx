@@ -77,8 +77,8 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
 
       <GLImage
         options={{
-          texture: "/textures/gpu-outlined.png",
-          heatMap: "/textures/gpu-heatmap.png",
+          texture: "/textures/cluster-dark.png",
+          heatMap: "/textures/cluster-heatmap.png",
           contain: false,
           dynamic: true,
           radius: 0.75,
