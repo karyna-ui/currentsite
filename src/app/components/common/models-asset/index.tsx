@@ -12,7 +12,7 @@ export default function ModelsAsset() {
         </div>
         <p>“My favorite place to interact with the base models is a company called Hyperbolic.”</p>
         <div className="row">
-          <A href="https://studiofreight.com">Watch Video<Arrow/></A>
+          <A href="https://www.youtube.com/watch?v=7xTGNNLPyMI&t=2820s">Watch Video<Arrow/></A>
           <span className="date">Feb 2025</span>
         </div>
       </div>
