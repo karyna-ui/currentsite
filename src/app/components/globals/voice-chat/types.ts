@@ -13,7 +13,7 @@ export type HistoryItem = {
 };
 
 export type SessionUpdateCommand = {
-  type: "user_question";
+  type: "init";
 };
 
 export type InputAudioBufferAppendCommand = {

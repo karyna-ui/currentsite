@@ -68,7 +68,7 @@ export const useRealTime = ({
 
   const startSession = () => {
     const command: SessionUpdateCommand = {
-      type: "user_question",
+      type: "init",
     };
 
     sendJsonMessage(command);
