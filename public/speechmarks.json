@@ -3,7 +3,7 @@
   "start": 0,
   "end": 2017,
   "startTime": 0,
-  "endTime": 129133,
+  "endTime": 126146,
   "value": "A Berkeley professor struggling to find a sufficient machine for her research on the confidential computation of AI ( aiming to ensure user privacy isn’t compromised by companies ) A startup trying to train an AI model for their own use case, giving up after realizing how much renting machines would reduce their runway A bright developer, who had built an app similar to Perplexity using the OpenAI API, only to be forced to drastically limit users due to the API rate limit and excessive costs From vantage points within startups and academia, Hyperbolic founders Jasper Zhang and Yuchen Jin saw talented people with promising ideas not coming to fruition. Their bottleneck to progress was not a lack of talent or enthusiasm, but compute So they looked for it. It wasn’t hard to find, it just wasn’t accessible. There are over two billion1 personal computers in the world and most of them sit idle for more than 19 hours a day2 Additionally, a common situation has emerged where companies reserve machines from data centers for years, only to abandon strategies that leave their purchased resources untouched This prevalence has only been exacerbated by advancements in efficiency. Understanding the scale of underutilized GPUs was a eureka moment for me If we could make it universally possible to run AI models on consumer - grade hardware in a way that’s both performant and affordable, we could significantly increase access to supply for developers and researchers worldwide — Yuchen Jin, Hyperbolic CTO and Co - Founder Hyperbolic was founded to ensure generational breakthroughs aren’t left in the dust simply because great brain power lacks affordable computing power We believe the future of AI is collaborative and open, and we’re working to make it possible every day At Hyperbolic, we believe that we go further faster when we go together, and we’re building the definitive platform to help entrepreneurs and developers realize their AI dreams. — Jasper Zhang, Hyperbolic CEO and Co - Founder",
   "chunks": [
     {
@@ -35,22 +35,22 @@
       "start": 21,
       "end": 31,
       "startTime": 1267,
-      "endTime": 1779,
+      "endTime": 1864,
       "value": "struggling"
     },
     {
       "type": "word",
       "start": 32,
       "end": 34,
-      "startTime": 1779,
-      "endTime": 1907,
+      "startTime": 1864,
+      "endTime": 1949,
       "value": "to"
     },
     {
       "type": "word",
       "start": 35,
       "end": 39,
-      "startTime": 1907,
+      "startTime": 1949,
       "endTime": 2205,
       "value": "find"
     },
@@ -67,2567 +67,2567 @@
       "start": 42,
       "end": 52,
       "startTime": 2333,
-      "endTime": 2803,
+      "endTime": 2845,
       "value": "sufficient"
     },
     {
       "type": "word",
       "start": 53,
       "end": 60,
-      "startTime": 2803,
-      "endTime": 3229,
+      "startTime": 2845,
+      "endTime": 3315,
       "value": "machine"
     },
     {
       "type": "word",
       "start": 61,
       "end": 64,
-      "startTime": 3229,
-      "endTime": 3357,
+      "startTime": 3315,
+      "endTime": 3443,
       "value": "for"
     },
     {
       "type": "word",
       "start": 65,
       "end": 68,
-      "startTime": 3357,
-      "endTime": 3528,
+      "startTime": 3443,
+      "endTime": 3571,
       "value": "her"
     },
     {
       "type": "word",
       "start": 69,
       "end": 77,
-      "startTime": 3528,
-      "endTime": 4381,
+      "startTime": 3571,
+      "endTime": 4168,
       "value": "research"
     },
     {
       "type": "word",
       "start": 78,
       "end": 80,
-      "startTime": 4381,
-      "endTime": 4467,
+      "startTime": 4168,
+      "endTime": 4253,
       "value": "on"
     },
     {
       "type": "word",
       "start": 81,
       "end": 84,
-      "startTime": 4467,
-      "endTime": 4552,
+      "startTime": 4253,
+      "endTime": 4339,
       "value": "the"
     },
     {
       "type": "word",
       "start": 85,
       "end": 97,
-      "startTime": 4552,
-      "endTime": 5235,
+      "startTime": 4339,
+      "endTime": 4979,
       "value": "confidential"
     },
     {
       "type": "word",
       "start": 98,
       "end": 109,
-      "startTime": 5235,
-      "endTime": 5960,
+      "startTime": 4979,
+      "endTime": 5704,
       "value": "computation"
     },
     {
       "type": "word",
       "start": 110,
       "end": 112,
-      "startTime": 5960,
-      "endTime": 6131,
+      "startTime": 5704,
+      "endTime": 5832,
       "value": "of"
     },
     {
       "type": "word",
       "start": 113,
       "end": 115,
-      "startTime": 6131,
-      "endTime": 7112,
+      "startTime": 5832,
+      "endTime": 6643,
       "value": "AI"
     },
     {
       "type": "word",
       "start": 116,
       "end": 117,
-      "startTime": 7112,
-      "endTime": 7197,
+      "startTime": 6643,
+      "endTime": 6728,
       "value": "("
     },
     {
       "type": "word",
       "start": 117,
       "end": 123,
-      "startTime": 7197,
-      "endTime": 7539,
+      "startTime": 6728,
+      "endTime": 7027,
       "value": "aiming"
     },
     {
       "type": "word",
       "start": 124,
       "end": 126,
-      "startTime": 7539,
-      "endTime": 7752,
+      "startTime": 7027,
+      "endTime": 7197,
       "value": "to"
     },
     {
       "type": "word",
       "start": 127,
       "end": 133,
-      "startTime": 7752,
-      "endTime": 8264,
+      "startTime": 7197,
+      "endTime": 7624,
       "value": "ensure"
     },
     {
       "type": "word",
       "start": 134,
       "end": 138,
-      "startTime": 8264,
-      "endTime": 8520,
+      "startTime": 7624,
+      "endTime": 7880,
       "value": "user"
     },
     {
       "type": "word",
       "start": 139,
       "end": 146,
-      "startTime": 8520,
-      "endTime": 9160,
+      "startTime": 7880,
+      "endTime": 8520,
       "value": "privacy"
     },
     {
       "type": "word",
       "start": 147,
       "end": 152,
-      "startTime": 9160,
-      "endTime": 9416,
+      "startTime": 8520,
+      "endTime": 8861,
       "value": "isn’t"
     },
     {
       "type": "word",
       "start": 153,
       "end": 164,
-      "startTime": 9416,
-      "endTime": 10099,
+      "startTime": 8861,
+      "endTime": 9459,
       "value": "compromised"
     },
     {
       "type": "word",
       "start": 165,
       "end": 167,
-      "startTime": 10099,
-      "endTime": 10227,
+      "startTime": 9459,
+      "endTime": 9629,
       "value": "by"
     },
     {
       "type": "word",
       "start": 168,
       "end": 177,
-      "startTime": 10227,
-      "endTime": 10824,
+      "startTime": 9629,
+      "endTime": 10141,
       "value": "companies"
     },
     {
       "type": "word",
       "start": 177,
       "end": 178,
-      "startTime": 10824,
-      "endTime": 10980,
+      "startTime": 10141,
+      "endTime": 10255,
       "value": ")"
     },
     {
       "type": "word",
       "start": 181,
       "end": 182,
-      "startTime": 11080,
-      "endTime": 11365,
+      "startTime": 10354,
+      "endTime": 10639,
       "value": "A"
     },
     {
       "type": "word",
       "start": 183,
       "end": 190,
-      "startTime": 11365,
-      "endTime": 12048,
+      "startTime": 10639,
+      "endTime": 11194,
       "value": "startup"
     },
     {
       "type": "word",
       "start": 191,
       "end": 197,
-      "startTime": 12048,
-      "endTime": 12347,
+      "startTime": 11194,
+      "endTime": 11535,
       "value": "trying"
     },
     {
       "type": "word",
       "start": 198,
       "end": 200,
-      "startTime": 12347,
-      "endTime": 12432,
+      "startTime": 11535,
+      "endTime": 11621,
       "value": "to"
     },
     {
       "type": "word",
       "start": 201,
       "end": 206,
-      "startTime": 12432,
-      "endTime": 12859,
+      "startTime": 11621,
+      "endTime": 12005,
       "value": "train"
     },
     {
       "type": "word",
       "start": 207,
       "end": 209,
-      "startTime": 12859,
-      "endTime": 13029,
+      "startTime": 12005,
+      "endTime": 12218,
       "value": "an"
     },
     {
       "type": "word",
       "start": 210,
       "end": 212,
-      "startTime": 13029,
-      "endTime": 13456,
+      "startTime": 12218,
+      "endTime": 12645,
       "value": "AI"
     },
     {
       "type": "word",
       "start": 213,
       "end": 218,
-      "startTime": 13456,
-      "endTime": 13755,
+      "startTime": 12645,
+      "endTime": 12943,
       "value": "model"
     },
     {
       "type": "word",
       "start": 219,
       "end": 222,
-      "startTime": 13755,
-      "endTime": 13968,
+      "startTime": 12943,
+      "endTime": 13071,
       "value": "for"
     },
     {
       "type": "word",
       "start": 223,
       "end": 228,
-      "startTime": 13968,
-      "endTime": 14139,
+      "startTime": 13071,
+      "endTime": 13242,
       "value": "their"
     },
     {
       "type": "word",
       "start": 229,
       "end": 232,
-      "startTime": 14139,
-      "endTime": 14395,
+      "startTime": 13242,
+      "endTime": 13455,
       "value": "own"
     },
     {
       "type": "word",
       "start": 233,
       "end": 236,
-      "startTime": 14395,
-      "endTime": 14693,
+      "startTime": 13455,
+      "endTime": 13669,
       "value": "use"
     },
     {
       "type": "word",
       "start": 237,
       "end": 242,
-      "startTime": 14693,
-      "endTime": 15589,
+      "startTime": 13669,
+      "endTime": 14607,
       "value": "case,"
     },
     {
       "type": "word",
       "start": 243,
       "end": 249,
-      "startTime": 15589,
-      "endTime": 15931,
+      "startTime": 14607,
+      "endTime": 14991,
       "value": "giving"
     },
     {
       "type": "word",
       "start": 250,
       "end": 252,
-      "startTime": 15931,
-      "endTime": 16101,
+      "startTime": 14991,
+      "endTime": 15119,
       "value": "up"
     },
     {
       "type": "word",
       "start": 253,
       "end": 258,
-      "startTime": 16101,
-      "endTime": 16443,
+      "startTime": 15119,
+      "endTime": 15461,
       "value": "after"
     },
     {
       "type": "word",
       "start": 259,
       "end": 268,
-      "startTime": 16443,
-      "endTime": 17125,
+      "startTime": 15461,
+      "endTime": 16015,
       "value": "realizing"
     },
     {
       "type": "word",
       "start": 269,
       "end": 272,
-      "startTime": 17125,
-      "endTime": 17296,
+      "startTime": 16015,
+      "endTime": 16186,
       "value": "how"
     },
     {
       "type": "word",
       "start": 273,
       "end": 277,
-      "startTime": 17296,
-      "endTime": 17552,
+      "startTime": 16186,
+      "endTime": 16399,
       "value": "much"
     },
     {
       "type": "word",
       "start": 278,
       "end": 285,
-      "startTime": 17552,
-      "endTime": 17936,
+      "startTime": 16399,
+      "endTime": 16911,
       "value": "renting"
     },
     {
       "type": "word",
       "start": 286,
       "end": 294,
-      "startTime": 17936,
-      "endTime": 18533,
+      "startTime": 16911,
+      "endTime": 17509,
       "value": "machines"
     },
     {
       "type": "word",
       "start": 295,
       "end": 300,
-      "startTime": 18533,
-      "endTime": 18661,
+      "startTime": 17509,
+      "endTime": 17637,
       "value": "would"
     },
     {
       "type": "word",
       "start": 301,
       "end": 307,
-      "startTime": 18661,
-      "endTime": 19131,
+      "startTime": 17637,
+      "endTime": 18063,
       "value": "reduce"
     },
     {
       "type": "word",
       "start": 308,
       "end": 313,
-      "startTime": 19131,
-      "endTime": 19387,
+      "startTime": 18063,
+      "endTime": 18277,
       "value": "their"
     },
     {
       "type": "word",
       "start": 314,
       "end": 320,
-      "startTime": 19387,
-      "endTime": 19884,
+      "startTime": 18277,
+      "endTime": 18902,
       "value": "runway"
     },
     {
       "type": "word",
       "start": 323,
       "end": 324,
-      "startTime": 19984,
-      "endTime": 20269,
+      "startTime": 19002,
+      "endTime": 19287,
       "value": "A"
     },
     {
       "type": "word",
       "start": 325,
       "end": 331,
-      "startTime": 20269,
-      "endTime": 20653,
+      "startTime": 19287,
+      "endTime": 19586,
       "value": "bright"
     },
     {
       "type": "word",
       "start": 332,
       "end": 342,
-      "startTime": 20653,
-      "endTime": 21592,
+      "startTime": 19586,
+      "endTime": 20525,
       "value": "developer,"
     },
     {
       "type": "word",
       "start": 343,
       "end": 346,
-      "startTime": 21592,
-      "endTime": 21805,
+      "startTime": 20525,
+      "endTime": 20738,
       "value": "who"
     },
     {
       "type": "word",
       "start": 347,
       "end": 350,
-      "startTime": 21805,
-      "endTime": 21933,
+      "startTime": 20738,
+      "endTime": 20866,
       "value": "had"
     },
     {
       "type": "word",
       "start": 351,
       "end": 356,
-      "startTime": 21933,
-      "endTime": 22189,
+      "startTime": 20866,
+      "endTime": 21165,
       "value": "built"
     },
     {
       "type": "word",
       "start": 357,
       "end": 359,
-      "startTime": 22189,
-      "endTime": 22360,
+      "startTime": 21165,
+      "endTime": 21335,
       "value": "an"
     },
     {
       "type": "word",
       "start": 360,
       "end": 363,
-      "startTime": 22360,
-      "endTime": 22616,
+      "startTime": 21335,
+      "endTime": 21549,
       "value": "app"
     },
     {
       "type": "word",
       "start": 364,
       "end": 371,
-      "startTime": 22616,
-      "endTime": 23085,
+      "startTime": 21549,
+      "endTime": 21975,
       "value": "similar"
     },
     {
       "type": "word",
       "start": 372,
       "end": 374,
-      "startTime": 23085,
-      "endTime": 23213,
+      "startTime": 21975,
+      "endTime": 22061,
       "value": "to"
     },
     {
       "type": "word",
       "start": 375,
       "end": 385,
-      "startTime": 23213,
-      "endTime": 23896,
+      "startTime": 22061,
+      "endTime": 22786,
       "value": "Perplexity"
     },
     {
       "type": "word",
       "start": 386,
       "end": 391,
-      "startTime": 23896,
-      "endTime": 24237,
+      "startTime": 22786,
+      "endTime": 23170,
       "value": "using"
     },
     {
       "type": "word",
       "start": 392,
       "end": 395,
-      "startTime": 24237,
-      "endTime": 24365,
+      "startTime": 23170,
+      "endTime": 23341,
       "value": "the"
     },
     {
       "type": "word",
       "start": 396,
       "end": 402,
-      "startTime": 24365,
-      "endTime": 25133,
+      "startTime": 23341,
+      "endTime": 24151,
       "value": "OpenAI"
     },
     {
       "type": "word",
       "start": 403,
       "end": 407,
-      "startTime": 25133,
-      "endTime": 26115,
+      "startTime": 24151,
+      "endTime": 25517,
       "value": "API,"
     },
     {
       "type": "word",
       "start": 408,
       "end": 412,
-      "startTime": 26115,
-      "endTime": 26883,
+      "startTime": 25517,
+      "endTime": 25901,
       "value": "only"
     },
     {
       "type": "word",
       "start": 413,
       "end": 415,
-      "startTime": 26883,
-      "endTime": 26968,
+      "startTime": 25901,
+      "endTime": 25986,
       "value": "to"
     },
     {
       "type": "word",
       "start": 416,
       "end": 418,
-      "startTime": 26968,
-      "endTime": 27096,
+      "startTime": 25986,
+      "endTime": 26157,
       "value": "be"
     },
     {
       "type": "word",
       "start": 419,
       "end": 425,
-      "startTime": 27096,
-      "endTime": 27523,
+      "startTime": 26157,
+      "endTime": 26626,
       "value": "forced"
     },
     {
       "type": "word",
       "start": 426,
       "end": 428,
-      "startTime": 27523,
-      "endTime": 27608,
+      "startTime": 26626,
+      "endTime": 26754,
       "value": "to"
     },
     {
       "type": "word",
       "start": 429,
       "end": 440,
-      "startTime": 27608,
-      "endTime": 28333,
+      "startTime": 26754,
+      "endTime": 27479,
       "value": "drastically"
     },
     {
       "type": "word",
       "start": 441,
       "end": 446,
-      "startTime": 28333,
-      "endTime": 28675,
+      "startTime": 27479,
+      "endTime": 27863,
       "value": "limit"
     },
     {
       "type": "word",
       "start": 447,
       "end": 452,
-      "startTime": 28675,
-      "endTime": 29101,
+      "startTime": 27863,
+      "endTime": 28418,
       "value": "users"
     },
     {
       "type": "word",
       "start": 453,
       "end": 456,
-      "startTime": 29101,
-      "endTime": 29315,
+      "startTime": 28418,
+      "endTime": 29058,
       "value": "due"
     },
     {
       "type": "word",
       "start": 457,
       "end": 459,
-      "startTime": 29315,
-      "endTime": 29443,
+      "startTime": 29058,
+      "endTime": 29186,
       "value": "to"
     },
     {
       "type": "word",
       "start": 460,
       "end": 463,
-      "startTime": 29443,
-      "endTime": 29613,
+      "startTime": 29186,
+      "endTime": 29357,
       "value": "the"
     },
     {
       "type": "word",
       "start": 464,
       "end": 467,
-      "startTime": 29613,
-      "endTime": 30168,
+      "startTime": 29357,
+      "endTime": 29869,
       "value": "API"
     },
     {
       "type": "word",
       "start": 468,
       "end": 472,
-      "startTime": 30168,
-      "endTime": 30467,
+      "startTime": 29869,
+      "endTime": 30082,
       "value": "rate"
     },
     {
       "type": "word",
       "start": 473,
       "end": 478,
-      "startTime": 30467,
-      "endTime": 31107,
+      "startTime": 30082,
+      "endTime": 30594,
       "value": "limit"
     },
     {
       "type": "word",
       "start": 479,
       "end": 482,
-      "startTime": 31107,
-      "endTime": 31405,
+      "startTime": 30594,
+      "endTime": 30679,
       "value": "and"
     },
     {
       "type": "word",
       "start": 483,
       "end": 492,
-      "startTime": 31405,
-      "endTime": 31917,
+      "startTime": 30679,
+      "endTime": 31149,
       "value": "excessive"
     },
     {
       "type": "word",
       "start": 493,
       "end": 498,
-      "startTime": 31917,
-      "endTime": 32585,
+      "startTime": 31149,
+      "endTime": 31689,
       "value": "costs"
     },
     {
       "type": "word",
       "start": 501,
       "end": 505,
-      "startTime": 32685,
-      "endTime": 33141,
+      "startTime": 31789,
+      "endTime": 32202,
       "value": "From"
     },
     {
       "type": "word",
       "start": 506,
       "end": 513,
-      "startTime": 33141,
-      "endTime": 33610,
+      "startTime": 32202,
+      "endTime": 32629,
       "value": "vantage"
     },
     {
       "type": "word",
       "start": 514,
       "end": 520,
-      "startTime": 33610,
-      "endTime": 34037,
+      "startTime": 32629,
+      "endTime": 32970,
       "value": "points"
     },
     {
       "type": "word",
       "start": 521,
       "end": 527,
-      "startTime": 34037,
-      "endTime": 34336,
+      "startTime": 32970,
+      "endTime": 33269,
       "value": "within"
     },
     {
       "type": "word",
       "start": 528,
       "end": 536,
-      "startTime": 34336,
-      "endTime": 34848,
+      "startTime": 33269,
+      "endTime": 33824,
       "value": "startups"
     },
     {
       "type": "word",
       "start": 537,
       "end": 540,
-      "startTime": 34848,
-      "endTime": 35018,
+      "startTime": 33824,
+      "endTime": 33909,
       "value": "and"
     },
     {
       "type": "word",
       "start": 541,
       "end": 550,
-      "startTime": 35018,
-      "endTime": 36042,
+      "startTime": 33909,
+      "endTime": 35018,
       "value": "academia,"
     },
     {
       "type": "word",
       "start": 551,
       "end": 561,
-      "startTime": 36042,
-      "endTime": 36768,
+      "startTime": 35018,
+      "endTime": 35701,
       "value": "Hyperbolic"
     },
     {
       "type": "word",
       "start": 562,
       "end": 570,
-      "startTime": 36768,
-      "endTime": 37322,
+      "startTime": 35701,
+      "endTime": 36170,
       "value": "founders"
     },
     {
       "type": "word",
       "start": 571,
       "end": 577,
-      "startTime": 37322,
-      "endTime": 37877,
+      "startTime": 36170,
+      "endTime": 36640,
       "value": "Jasper"
     },
     {
       "type": "word",
       "start": 578,
       "end": 583,
-      "startTime": 37877,
-      "endTime": 38304,
+      "startTime": 36640,
+      "endTime": 37024,
       "value": "Zhang"
     },
     {
       "type": "word",
       "start": 584,
       "end": 587,
-      "startTime": 38304,
-      "endTime": 38432,
+      "startTime": 37024,
+      "endTime": 37237,
       "value": "and"
     },
     {
       "type": "word",
       "start": 588,
       "end": 594,
-      "startTime": 38432,
-      "endTime": 38858,
+      "startTime": 37237,
+      "endTime": 37578,
       "value": "Yuchen"
     },
     {
       "type": "word",
       "start": 595,
       "end": 598,
-      "startTime": 38858,
-      "endTime": 39413,
+      "startTime": 37578,
+      "endTime": 38133,
       "value": "Jin"
     },
     {
       "type": "word",
       "start": 599,
       "end": 602,
-      "startTime": 39413,
-      "endTime": 39669,
+      "startTime": 38133,
+      "endTime": 38389,
       "value": "saw"
     },
     {
       "type": "word",
       "start": 603,
       "end": 611,
-      "startTime": 39669,
-      "endTime": 40224,
+      "startTime": 38389,
+      "endTime": 38944,
       "value": "talented"
     },
     {
       "type": "word",
       "start": 612,
       "end": 618,
-      "startTime": 40224,
-      "endTime": 40693,
+      "startTime": 38944,
+      "endTime": 39370,
       "value": "people"
     },
     {
       "type": "word",
       "start": 619,
       "end": 623,
-      "startTime": 40693,
-      "endTime": 40864,
+      "startTime": 39370,
+      "endTime": 39541,
       "value": "with"
     },
     {
       "type": "word",
       "start": 624,
       "end": 633,
-      "startTime": 40864,
-      "endTime": 41546,
+      "startTime": 39541,
+      "endTime": 40181,
       "value": "promising"
     },
     {
       "type": "word",
       "start": 634,
       "end": 639,
-      "startTime": 41546,
-      "endTime": 42058,
+      "startTime": 40181,
+      "endTime": 40778,
       "value": "ideas"
     },
     {
       "type": "word",
       "start": 640,
       "end": 643,
-      "startTime": 42058,
-      "endTime": 42314,
+      "startTime": 40778,
+      "endTime": 40992,
       "value": "not"
     },
     {
       "type": "word",
       "start": 644,
       "end": 650,
-      "startTime": 42314,
-      "endTime": 42570,
+      "startTime": 40992,
+      "endTime": 41333,
       "value": "coming"
     },
     {
       "type": "word",
       "start": 651,
       "end": 653,
-      "startTime": 42570,
-      "endTime": 42698,
+      "startTime": 41333,
+      "endTime": 41461,
       "value": "to"
     },
     {
       "type": "word",
       "start": 654,
       "end": 663,
-      "startTime": 42698,
-      "endTime": 43765,
+      "startTime": 41461,
+      "endTime": 42570,
       "value": "fruition."
     },
     {
       "type": "word",
       "start": 664,
       "end": 669,
-      "startTime": 43765,
-      "endTime": 43936,
+      "startTime": 42570,
+      "endTime": 42741,
       "value": "Their"
     },
     {
       "type": "word",
       "start": 670,
       "end": 680,
-      "startTime": 43936,
-      "endTime": 44576,
+      "startTime": 42741,
+      "endTime": 43296,
       "value": "bottleneck"
     },
     {
       "type": "word",
       "start": 681,
       "end": 683,
-      "startTime": 44576,
-      "endTime": 44661,
+      "startTime": 43296,
+      "endTime": 43381,
       "value": "to"
     },
     {
       "type": "word",
       "start": 684,
       "end": 692,
-      "startTime": 44661,
-      "endTime": 45301,
+      "startTime": 43381,
+      "endTime": 43978,
       "value": "progress"
     },
     {
       "type": "word",
       "start": 693,
       "end": 696,
-      "startTime": 45301,
-      "endTime": 45472,
+      "startTime": 43978,
+      "endTime": 44234,
       "value": "was"
     },
     {
       "type": "word",
       "start": 697,
       "end": 700,
-      "startTime": 45472,
-      "endTime": 45642,
+      "startTime": 44234,
+      "endTime": 44405,
       "value": "not"
     },
     {
       "type": "word",
       "start": 701,
       "end": 702,
-      "startTime": 45642,
-      "endTime": 45728,
+      "startTime": 44405,
+      "endTime": 44490,
       "value": "a"
     },
     {
       "type": "word",
       "start": 703,
       "end": 707,
-      "startTime": 45728,
-      "endTime": 45941,
+      "startTime": 44490,
+      "endTime": 44746,
       "value": "lack"
     },
     {
       "type": "word",
       "start": 708,
       "end": 710,
-      "startTime": 45941,
-      "endTime": 46112,
+      "startTime": 44746,
+      "endTime": 44832,
       "value": "of"
     },
     {
       "type": "word",
       "start": 711,
       "end": 717,
-      "startTime": 46112,
-      "endTime": 46538,
+      "startTime": 44832,
+      "endTime": 45301,
       "value": "talent"
     },
     {
       "type": "word",
       "start": 718,
       "end": 720,
-      "startTime": 46538,
-      "endTime": 46624,
+      "startTime": 45301,
+      "endTime": 45429,
       "value": "or"
     },
     {
       "type": "word",
       "start": 721,
       "end": 732,
-      "startTime": 46624,
-      "endTime": 47605,
+      "startTime": 45429,
+      "endTime": 46496,
       "value": "enthusiasm,"
     },
     {
       "type": "word",
       "start": 733,
       "end": 736,
-      "startTime": 47605,
-      "endTime": 47989,
+      "startTime": 46496,
+      "endTime": 46752,
       "value": "but"
     },
     {
       "type": "word",
       "start": 737,
       "end": 744,
-      "startTime": 47989,
-      "endTime": 48486,
+      "startTime": 46752,
+      "endTime": 47334,
       "value": "compute"
     },
     {
       "type": "word",
       "start": 746,
       "end": 748,
-      "startTime": 48586,
-      "endTime": 49042,
+      "startTime": 47434,
+      "endTime": 47847,
       "value": "So"
     },
     {
       "type": "word",
       "start": 749,
       "end": 753,
-      "startTime": 49042,
-      "endTime": 49255,
+      "startTime": 47847,
+      "endTime": 47933,
       "value": "they"
     },
     {
       "type": "word",
       "start": 754,
       "end": 760,
-      "startTime": 49255,
-      "endTime": 49511,
+      "startTime": 47933,
+      "endTime": 48189,
       "value": "looked"
     },
     {
       "type": "word",
       "start": 761,
       "end": 764,
-      "startTime": 49511,
-      "endTime": 49682,
+      "startTime": 48189,
+      "endTime": 48359,
       "value": "for"
     },
     {
       "type": "word",
       "start": 765,
       "end": 768,
-      "startTime": 49682,
-      "endTime": 50322,
+      "startTime": 48359,
+      "endTime": 49170,
       "value": "it."
     },
     {
       "type": "word",
       "start": 770,
       "end": 772,
-      "startTime": 50322,
-      "endTime": 50493,
+      "startTime": 49170,
+      "endTime": 49341,
       "value": "It"
     },
     {
       "type": "word",
       "start": 773,
       "end": 779,
-      "startTime": 50493,
-      "endTime": 50749,
+      "startTime": 49341,
+      "endTime": 49639,
       "value": "wasn’t"
     },
     {
       "type": "word",
       "start": 780,
       "end": 784,
-      "startTime": 50749,
-      "endTime": 50962,
+      "startTime": 49639,
+      "endTime": 49853,
       "value": "hard"
     },
     {
       "type": "word",
       "start": 785,
       "end": 787,
-      "startTime": 50962,
-      "endTime": 51047,
+      "startTime": 49853,
+      "endTime": 49938,
       "value": "to"
     },
     {
       "type": "word",
       "start": 788,
       "end": 793,
-      "startTime": 51047,
-      "endTime": 51602,
+      "startTime": 49938,
+      "endTime": 50493,
       "value": "find,"
     },
     {
       "type": "word",
       "start": 794,
       "end": 796,
-      "startTime": 51602,
-      "endTime": 51730,
+      "startTime": 50493,
+      "endTime": 50663,
       "value": "it"
     },
     {
       "type": "word",
       "start": 797,
       "end": 801,
-      "startTime": 51730,
-      "endTime": 52029,
+      "startTime": 50663,
+      "endTime": 50962,
       "value": "just"
     },
     {
       "type": "word",
       "start": 802,
       "end": 808,
-      "startTime": 52029,
-      "endTime": 52285,
+      "startTime": 50962,
+      "endTime": 51303,
       "value": "wasn’t"
     },
     {
       "type": "word",
       "start": 809,
       "end": 820,
-      "startTime": 52285,
-      "endTime": 53394,
+      "startTime": 51303,
+      "endTime": 52541,
       "value": "accessible."
     },
     {
       "type": "word",
       "start": 821,
       "end": 826,
-      "startTime": 53394,
-      "endTime": 53565,
+      "startTime": 52541,
+      "endTime": 52711,
       "value": "There"
     },
     {
       "type": "word",
       "start": 827,
       "end": 830,
-      "startTime": 53565,
-      "endTime": 53735,
+      "startTime": 52711,
+      "endTime": 52839,
       "value": "are"
     },
     {
       "type": "word",
       "start": 831,
       "end": 835,
-      "startTime": 53735,
-      "endTime": 54077,
+      "startTime": 52839,
+      "endTime": 53053,
       "value": "over"
     },
     {
       "type": "word",
       "start": 836,
       "end": 848,
-      "startTime": 54077,
-      "endTime": 55186,
+      "startTime": 53053,
+      "endTime": 54119,
       "value": "two billion1"
     },
     {
       "type": "word",
       "start": 849,
       "end": 857,
-      "startTime": 55186,
-      "endTime": 55783,
+      "startTime": 54119,
+      "endTime": 54589,
       "value": "personal"
     },
     {
       "type": "word",
       "start": 858,
       "end": 867,
-      "startTime": 55783,
-      "endTime": 56381,
+      "startTime": 54589,
+      "endTime": 55186,
       "value": "computers"
     },
     {
       "type": "word",
       "start": 868,
       "end": 870,
-      "startTime": 56381,
-      "endTime": 56509,
+      "startTime": 55186,
+      "endTime": 55357,
       "value": "in"
     },
     {
       "type": "word",
       "start": 871,
       "end": 874,
-      "startTime": 56509,
-      "endTime": 56594,
+      "startTime": 55357,
+      "endTime": 55442,
       "value": "the"
     },
     {
       "type": "word",
       "start": 875,
       "end": 880,
-      "startTime": 56594,
-      "endTime": 57149,
+      "startTime": 55442,
+      "endTime": 56167,
       "value": "world"
     },
     {
       "type": "word",
       "start": 881,
       "end": 884,
-      "startTime": 57149,
-      "endTime": 57319,
+      "startTime": 56167,
+      "endTime": 56423,
       "value": "and"
     },
     {
       "type": "word",
       "start": 885,
       "end": 889,
-      "startTime": 57319,
-      "endTime": 57575,
+      "startTime": 56423,
+      "endTime": 56679,
       "value": "most"
     },
     {
       "type": "word",
       "start": 890,
       "end": 892,
-      "startTime": 57575,
-      "endTime": 57703,
+      "startTime": 56679,
+      "endTime": 56807,
       "value": "of"
     },
     {
       "type": "word",
       "start": 893,
       "end": 897,
-      "startTime": 57703,
-      "endTime": 57874,
+      "startTime": 56807,
+      "endTime": 56978,
       "value": "them"
     },
     {
       "type": "word",
       "start": 898,
       "end": 901,
-      "startTime": 57874,
-      "endTime": 58173,
+      "startTime": 56978,
+      "endTime": 57405,
       "value": "sit"
     },
     {
       "type": "word",
       "start": 902,
       "end": 906,
-      "startTime": 58173,
-      "endTime": 58514,
+      "startTime": 57405,
+      "endTime": 57874,
       "value": "idle"
     },
     {
       "type": "word",
       "start": 907,
       "end": 910,
-      "startTime": 58514,
-      "endTime": 58685,
+      "startTime": 57874,
+      "endTime": 58002,
       "value": "for"
     },
     {
       "type": "word",
       "start": 911,
       "end": 915,
-      "startTime": 58685,
-      "endTime": 58855,
+      "startTime": 58002,
+      "endTime": 58215,
       "value": "more"
     },
     {
       "type": "word",
       "start": 916,
       "end": 920,
-      "startTime": 58855,
-      "endTime": 58983,
+      "startTime": 58215,
+      "endTime": 58386,
       "value": "than"
     },
     {
       "type": "word",
       "start": 921,
       "end": 929,
-      "startTime": 58983,
-      "endTime": 59794,
+      "startTime": 58386,
+      "endTime": 59111,
       "value": "19 hours"
     },
     {
       "type": "word",
       "start": 930,
       "end": 931,
-      "startTime": 59794,
-      "endTime": 59922,
+      "startTime": 59111,
+      "endTime": 59239,
       "value": "a"
     },
     {
       "type": "word",
       "start": 932,
       "end": 936,
-      "startTime": 59922,
-      "endTime": 60633,
+      "startTime": 59239,
+      "endTime": 59950,
       "value": "day2"
     },
     {
       "type": "word",
       "start": 938,
       "end": 951,
-      "startTime": 60733,
-      "endTime": 61658,
+      "startTime": 60050,
+      "endTime": 61189,
       "value": "Additionally,"
     },
     {
       "type": "word",
       "start": 952,
       "end": 953,
-      "startTime": 61658,
-      "endTime": 61786,
+      "startTime": 61189,
+      "endTime": 61274,
       "value": "a"
     },
     {
       "type": "word",
       "start": 954,
       "end": 960,
-      "startTime": 61786,
-      "endTime": 62128,
+      "startTime": 61274,
+      "endTime": 61658,
       "value": "common"
     },
     {
       "type": "word",
       "start": 961,
       "end": 970,
-      "startTime": 62128,
-      "endTime": 62853,
+      "startTime": 61658,
+      "endTime": 62341,
       "value": "situation"
     },
     {
       "type": "word",
       "start": 971,
       "end": 974,
-      "startTime": 62853,
-      "endTime": 62981,
+      "startTime": 62341,
+      "endTime": 62511,
       "value": "has"
     },
     {
       "type": "word",
       "start": 975,
       "end": 982,
-      "startTime": 62981,
-      "endTime": 63621,
+      "startTime": 62511,
+      "endTime": 63109,
       "value": "emerged"
     },
     {
       "type": "word",
       "start": 983,
       "end": 988,
-      "startTime": 63621,
-      "endTime": 63749,
+      "startTime": 63109,
+      "endTime": 63237,
       "value": "where"
     },
     {
       "type": "word",
       "start": 989,
       "end": 998,
-      "startTime": 63749,
-      "endTime": 64432,
+      "startTime": 63237,
+      "endTime": 63749,
       "value": "companies"
     },
     {
       "type": "word",
       "start": 999,
       "end": 1006,
-      "startTime": 64432,
-      "endTime": 64858,
+      "startTime": 63749,
+      "endTime": 64261,
       "value": "reserve"
     },
     {
       "type": "word",
       "start": 1007,
       "end": 1015,
-      "startTime": 64858,
-      "endTime": 65456,
+      "startTime": 64261,
+      "endTime": 64815,
       "value": "machines"
     },
     {
       "type": "word",
       "start": 1016,
       "end": 1020,
-      "startTime": 65456,
-      "endTime": 65626,
+      "startTime": 64815,
+      "endTime": 64986,
       "value": "from"
     },
     {
       "type": "word",
       "start": 1021,
       "end": 1025,
-      "startTime": 65626,
-      "endTime": 66010,
+      "startTime": 64986,
+      "endTime": 65285,
       "value": "data"
     },
     {
       "type": "word",
       "start": 1026,
       "end": 1033,
-      "startTime": 66010,
-      "endTime": 66522,
+      "startTime": 65285,
+      "endTime": 65797,
       "value": "centers"
     },
     {
       "type": "word",
       "start": 1034,
       "end": 1037,
-      "startTime": 66522,
-      "endTime": 66736,
+      "startTime": 65797,
+      "endTime": 65967,
       "value": "for"
     },
     {
       "type": "word",
       "start": 1038,
       "end": 1044,
-      "startTime": 66736,
-      "endTime": 67589,
+      "startTime": 65967,
+      "endTime": 66821,
       "value": "years,"
     },
     {
       "type": "word",
       "start": 1045,
       "end": 1049,
-      "startTime": 67589,
-      "endTime": 67930,
+      "startTime": 66821,
+      "endTime": 67162,
       "value": "only"
     },
     {
       "type": "word",
       "start": 1050,
       "end": 1052,
-      "startTime": 67930,
-      "endTime": 68101,
+      "startTime": 67162,
+      "endTime": 67375,
       "value": "to"
     },
     {
       "type": "word",
       "start": 1053,
       "end": 1060,
-      "startTime": 68101,
-      "endTime": 68656,
+      "startTime": 67375,
+      "endTime": 67887,
       "value": "abandon"
     },
     {
       "type": "word",
       "start": 1061,
       "end": 1071,
-      "startTime": 68656,
-      "endTime": 69466,
+      "startTime": 67887,
+      "endTime": 68570,
       "value": "strategies"
     },
     {
       "type": "word",
       "start": 1072,
       "end": 1076,
-      "startTime": 69466,
-      "endTime": 69722,
+      "startTime": 68570,
+      "endTime": 68783,
       "value": "that"
     },
     {
       "type": "word",
       "start": 1077,
       "end": 1082,
-      "startTime": 69722,
-      "endTime": 69978,
+      "startTime": 68783,
+      "endTime": 69039,
       "value": "leave"
     },
     {
       "type": "word",
       "start": 1083,
       "end": 1088,
-      "startTime": 69978,
-      "endTime": 70149,
+      "startTime": 69039,
+      "endTime": 69167,
       "value": "their"
     },
     {
       "type": "word",
       "start": 1089,
       "end": 1098,
-      "startTime": 70149,
-      "endTime": 70704,
+      "startTime": 69167,
+      "endTime": 69679,
       "value": "purchased"
     },
     {
       "type": "word",
       "start": 1099,
       "end": 1108,
-      "startTime": 70704,
-      "endTime": 71344,
+      "startTime": 69679,
+      "endTime": 70277,
       "value": "resources"
     },
     {
       "type": "word",
       "start": 1109,
       "end": 1118,
-      "startTime": 71344,
-      "endTime": 72097,
+      "startTime": 70277,
+      "endTime": 70945,
       "value": "untouched"
     },
     {
       "type": "word",
       "start": 1120,
       "end": 1124,
-      "startTime": 72197,
-      "endTime": 72610,
+      "startTime": 71045,
+      "endTime": 71416,
       "value": "This"
     },
     {
       "type": "word",
       "start": 1125,
       "end": 1135,
-      "startTime": 72610,
-      "endTime": 73208,
+      "startTime": 71416,
+      "endTime": 72013,
       "value": "prevalence"
     },
     {
       "type": "word",
       "start": 1136,
       "end": 1139,
-      "startTime": 73208,
-      "endTime": 73378,
+      "startTime": 72013,
+      "endTime": 72141,
       "value": "has"
     },
     {
       "type": "word",
       "start": 1140,
       "end": 1144,
-      "startTime": 73378,
-      "endTime": 73634,
+      "startTime": 72141,
+      "endTime": 72397,
       "value": "only"
     },
     {
       "type": "word",
       "start": 1145,
       "end": 1149,
-      "startTime": 73634,
-      "endTime": 73805,
+      "startTime": 72397,
+      "endTime": 72568,
       "value": "been"
     },
     {
       "type": "word",
       "start": 1150,
       "end": 1161,
-      "startTime": 73805,
-      "endTime": 74829,
+      "startTime": 72568,
+      "endTime": 73464,
       "value": "exacerbated"
     },
     {
       "type": "word",
       "start": 1162,
       "end": 1164,
-      "startTime": 74829,
-      "endTime": 75000,
+      "startTime": 73464,
+      "endTime": 73634,
       "value": "by"
     },
     {
       "type": "word",
       "start": 1165,
       "end": 1177,
-      "startTime": 75000,
-      "endTime": 75768,
+      "startTime": 73634,
+      "endTime": 74445,
       "value": "advancements"
     },
     {
       "type": "word",
       "start": 1178,
       "end": 1180,
-      "startTime": 75768,
-      "endTime": 75853,
+      "startTime": 74445,
+      "endTime": 74616,
       "value": "in"
     },
     {
       "type": "word",
       "start": 1181,
       "end": 1192,
-      "startTime": 75853,
-      "endTime": 77005,
+      "startTime": 74616,
+      "endTime": 76024,
       "value": "efficiency."
     },
     {
       "type": "word",
       "start": 1195,
       "end": 1208,
-      "startTime": 77005,
-      "endTime": 77773,
+      "startTime": 76024,
+      "endTime": 76749,
       "value": "Understanding"
     },
     {
       "type": "word",
       "start": 1209,
       "end": 1212,
-      "startTime": 77773,
-      "endTime": 77858,
+      "startTime": 76749,
+      "endTime": 76877,
       "value": "the"
     },
     {
       "type": "word",
       "start": 1213,
       "end": 1218,
-      "startTime": 77858,
-      "endTime": 78242,
+      "startTime": 76877,
+      "endTime": 77261,
       "value": "scale"
     },
     {
       "type": "word",
       "start": 1219,
       "end": 1221,
-      "startTime": 78242,
-      "endTime": 78413,
+      "startTime": 77261,
+      "endTime": 77389,
       "value": "of"
     },
     {
       "type": "word",
       "start": 1222,
       "end": 1235,
-      "startTime": 78413,
-      "endTime": 79352,
+      "startTime": 77389,
+      "endTime": 78200,
       "value": "underutilized"
     },
     {
       "type": "word",
       "start": 1236,
       "end": 1240,
-      "startTime": 79352,
-      "endTime": 80248,
+      "startTime": 78200,
+      "endTime": 78882,
       "value": "GPUs"
     },
     {
       "type": "word",
       "start": 1241,
       "end": 1244,
-      "startTime": 80248,
-      "endTime": 80376,
+      "startTime": 78882,
+      "endTime": 79053,
       "value": "was"
     },
     {
       "type": "word",
       "start": 1245,
       "end": 1246,
-      "startTime": 80376,
-      "endTime": 80504,
+      "startTime": 79053,
+      "endTime": 79138,
       "value": "a"
     },
     {
       "type": "word",
       "start": 1247,
       "end": 1253,
-      "startTime": 80504,
-      "endTime": 81016,
+      "startTime": 79138,
+      "endTime": 79608,
       "value": "eureka"
     },
     {
       "type": "word",
       "start": 1254,
       "end": 1260,
-      "startTime": 81016,
-      "endTime": 81442,
+      "startTime": 79608,
+      "endTime": 79949,
       "value": "moment"
     },
     {
       "type": "word",
       "start": 1261,
       "end": 1264,
-      "startTime": 81442,
-      "endTime": 81570,
+      "startTime": 79949,
+      "endTime": 80120,
       "value": "for"
     },
     {
       "type": "word",
       "start": 1265,
       "end": 1267,
-      "startTime": 81570,
-      "endTime": 82025,
+      "startTime": 80120,
+      "endTime": 80574,
       "value": "me"
     },
     {
       "type": "word",
       "start": 1269,
       "end": 1271,
-      "startTime": 82125,
-      "endTime": 82538,
+      "startTime": 80674,
+      "endTime": 81045,
       "value": "If"
     },
     {
       "type": "word",
       "start": 1272,
       "end": 1274,
-      "startTime": 82538,
-      "endTime": 82666,
+      "startTime": 81045,
+      "endTime": 81173,
       "value": "we"
     },
     {
       "type": "word",
       "start": 1275,
       "end": 1280,
-      "startTime": 82666,
-      "endTime": 82794,
+      "startTime": 81173,
+      "endTime": 81301,
       "value": "could"
     },
     {
       "type": "word",
       "start": 1281,
       "end": 1285,
-      "startTime": 82794,
-      "endTime": 83008,
+      "startTime": 81301,
+      "endTime": 81514,
       "value": "make"
     },
     {
       "type": "word",
       "start": 1286,
       "end": 1288,
-      "startTime": 83008,
-      "endTime": 83093,
+      "startTime": 81514,
+      "endTime": 81599,
       "value": "it"
     },
     {
       "type": "word",
       "start": 1289,
       "end": 1300,
-      "startTime": 83093,
-      "endTime": 83776,
+      "startTime": 81599,
+      "endTime": 82239,
       "value": "universally"
     },
     {
       "type": "word",
       "start": 1301,
       "end": 1309,
-      "startTime": 83776,
-      "endTime": 84458,
+      "startTime": 82239,
+      "endTime": 82837,
       "value": "possible"
     },
     {
       "type": "word",
       "start": 1310,
       "end": 1312,
-      "startTime": 84458,
-      "endTime": 84629,
+      "startTime": 82837,
+      "endTime": 83007,
       "value": "to"
     },
     {
       "type": "word",
       "start": 1313,
       "end": 1316,
-      "startTime": 84629,
-      "endTime": 84885,
+      "startTime": 83007,
+      "endTime": 83221,
       "value": "run"
     },
     {
       "type": "word",
       "start": 1317,
       "end": 1319,
-      "startTime": 84885,
-      "endTime": 85184,
+      "startTime": 83221,
+      "endTime": 83562,
       "value": "AI"
     },
     {
       "type": "word",
       "start": 1320,
       "end": 1326,
-      "startTime": 85184,
-      "endTime": 85824,
+      "startTime": 83562,
+      "endTime": 83989,
       "value": "models"
     },
     {
       "type": "word",
       "start": 1327,
       "end": 1329,
-      "startTime": 85824,
-      "endTime": 85952,
+      "startTime": 83989,
+      "endTime": 84117,
       "value": "on"
     },
     {
       "type": "word",
       "start": 1330,
       "end": 1338,
-      "startTime": 85952,
-      "endTime": 86421,
+      "startTime": 84117,
+      "endTime": 84586,
       "value": "consumer"
     },
     {
       "type": "word",
       "start": 1338,
       "end": 1339,
-      "startTime": 86421,
-      "endTime": 86464,
+      "startTime": 84586,
+      "endTime": 84629,
       "value": "-"
     },
     {
       "type": "word",
       "start": 1339,
       "end": 1344,
-      "startTime": 86464,
-      "endTime": 86762,
+      "startTime": 84629,
+      "endTime": 84885,
       "value": "grade"
     },
     {
       "type": "word",
       "start": 1345,
       "end": 1353,
-      "startTime": 86762,
-      "endTime": 87658,
+      "startTime": 84885,
+      "endTime": 85439,
       "value": "hardware"
     },
     {
       "type": "word",
       "start": 1354,
       "end": 1356,
-      "startTime": 87658,
-      "endTime": 87872,
+      "startTime": 85439,
+      "endTime": 85525,
       "value": "in"
     },
     {
       "type": "word",
       "start": 1357,
       "end": 1358,
-      "startTime": 87872,
-      "endTime": 88000,
+      "startTime": 85525,
+      "endTime": 85610,
       "value": "a"
     },
     {
       "type": "word",
       "start": 1359,
       "end": 1362,
-      "startTime": 88000,
-      "endTime": 88298,
+      "startTime": 85610,
+      "endTime": 85781,
       "value": "way"
     },
     {
       "type": "word",
       "start": 1363,
       "end": 1369,
-      "startTime": 88298,
-      "endTime": 88554,
+      "startTime": 85781,
+      "endTime": 85994,
       "value": "that’s"
     },
     {
       "type": "word",
       "start": 1370,
       "end": 1374,
-      "startTime": 88554,
-      "endTime": 88810,
+      "startTime": 85994,
+      "endTime": 86250,
       "value": "both"
     },
     {
       "type": "word",
       "start": 1375,
       "end": 1385,
-      "startTime": 88810,
-      "endTime": 89536,
+      "startTime": 86250,
+      "endTime": 86933,
       "value": "performant"
     },
     {
       "type": "word",
       "start": 1386,
       "end": 1389,
-      "startTime": 89536,
-      "endTime": 89706,
+      "startTime": 86933,
+      "endTime": 87103,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1390,
       "end": 1401,
-      "startTime": 89706,
-      "endTime": 90730,
+      "startTime": 87103,
+      "endTime": 88085,
       "value": "affordable,"
     },
     {
       "type": "word",
       "start": 1402,
       "end": 1404,
-      "startTime": 90730,
-      "endTime": 90901,
+      "startTime": 88085,
+      "endTime": 88255,
       "value": "we"
     },
     {
       "type": "word",
       "start": 1405,
       "end": 1410,
-      "startTime": 90901,
-      "endTime": 91072,
+      "startTime": 88255,
+      "endTime": 88426,
       "value": "could"
     },
     {
       "type": "word",
       "start": 1411,
       "end": 1424,
-      "startTime": 91072,
-      "endTime": 91968,
+      "startTime": 88426,
+      "endTime": 89194,
       "value": "significantly"
     },
     {
       "type": "word",
       "start": 1425,
       "end": 1433,
-      "startTime": 91968,
-      "endTime": 92565,
+      "startTime": 89194,
+      "endTime": 89621,
       "value": "increase"
     },
     {
       "type": "word",
       "start": 1434,
       "end": 1440,
-      "startTime": 92565,
-      "endTime": 93162,
+      "startTime": 89621,
+      "endTime": 90090,
       "value": "access"
     },
     {
       "type": "word",
       "start": 1441,
       "end": 1443,
-      "startTime": 93162,
-      "endTime": 93333,
+      "startTime": 90090,
+      "endTime": 90261,
       "value": "to"
     },
     {
       "type": "word",
       "start": 1444,
       "end": 1450,
-      "startTime": 93333,
-      "endTime": 93717,
+      "startTime": 90261,
+      "endTime": 90730,
       "value": "supply"
     },
     {
       "type": "word",
       "start": 1451,
       "end": 1454,
-      "startTime": 93717,
-      "endTime": 93888,
+      "startTime": 90730,
+      "endTime": 90858,
       "value": "for"
     },
     {
       "type": "word",
       "start": 1455,
       "end": 1465,
-      "startTime": 93888,
-      "endTime": 94528,
+      "startTime": 90858,
+      "endTime": 91455,
       "value": "developers"
     },
     {
       "type": "word",
       "start": 1466,
       "end": 1469,
-      "startTime": 94528,
-      "endTime": 94656,
+      "startTime": 91455,
+      "endTime": 91583,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1470,
       "end": 1481,
-      "startTime": 94656,
-      "endTime": 95381,
+      "startTime": 91583,
+      "endTime": 92309,
       "value": "researchers"
     },
     {
       "type": "word",
       "start": 1482,
       "end": 1491,
-      "startTime": 95381,
-      "endTime": 96092,
+      "startTime": 92309,
+      "endTime": 92977,
       "value": "worldwide"
     },
     {
       "type": "word",
       "start": 1493,
       "end": 1494,
-      "startTime": 96192,
-      "endTime": 96563,
+      "startTime": 93077,
+      "endTime": 93405,
       "value": "—"
     },
     {
       "type": "word",
       "start": 1495,
       "end": 1501,
-      "startTime": 96563,
-      "endTime": 97032,
+      "startTime": 93405,
+      "endTime": 93746,
       "value": "Yuchen"
     },
     {
       "type": "word",
       "start": 1502,
       "end": 1506,
-      "startTime": 97032,
-      "endTime": 97715,
+      "startTime": 93746,
+      "endTime": 94344,
       "value": "Jin,"
     },
     {
       "type": "word",
       "start": 1507,
       "end": 1517,
-      "startTime": 97715,
-      "endTime": 98611,
+      "startTime": 94344,
+      "endTime": 95069,
       "value": "Hyperbolic"
     },
     {
       "type": "word",
       "start": 1518,
       "end": 1521,
-      "startTime": 98611,
-      "endTime": 99379,
+      "startTime": 95069,
+      "endTime": 95837,
       "value": "CTO"
     },
     {
       "type": "word",
       "start": 1522,
       "end": 1525,
-      "startTime": 99379,
-      "endTime": 99507,
+      "startTime": 95837,
+      "endTime": 96050,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1526,
       "end": 1528,
-      "startTime": 99507,
-      "endTime": 99720,
+      "startTime": 96050,
+      "endTime": 96178,
       "value": "Co"
     },
     {
       "type": "word",
       "start": 1528,
       "end": 1529,
-      "startTime": 99720,
-      "endTime": 99763,
+      "startTime": 96178,
+      "endTime": 96264,
       "value": "-"
     },
     {
       "type": "word",
       "start": 1529,
       "end": 1536,
-      "startTime": 99763,
-      "endTime": 100275,
+      "startTime": 96264,
+      "endTime": 96733,
       "value": "Founder"
     },
     {
       "type": "word",
       "start": 1538,
       "end": 1548,
-      "startTime": 100275,
-      "endTime": 101043,
+      "startTime": 96733,
+      "endTime": 97544,
       "value": "Hyperbolic"
     },
     {
       "type": "word",
       "start": 1549,
       "end": 1552,
-      "startTime": 101043,
-      "endTime": 101171,
+      "startTime": 97544,
+      "endTime": 97672,
       "value": "was"
     },
     {
       "type": "word",
       "start": 1553,
       "end": 1560,
-      "startTime": 101171,
-      "endTime": 101597,
+      "startTime": 97672,
+      "endTime": 98141,
       "value": "founded"
     },
     {
       "type": "word",
       "start": 1561,
       "end": 1563,
-      "startTime": 101597,
-      "endTime": 101725,
+      "startTime": 98141,
+      "endTime": 98312,
       "value": "to"
     },
     {
       "type": "word",
       "start": 1564,
       "end": 1570,
-      "startTime": 101725,
-      "endTime": 102152,
+      "startTime": 98312,
+      "endTime": 98738,
       "value": "ensure"
     },
     {
       "type": "word",
       "start": 1571,
       "end": 1583,
-      "startTime": 102152,
-      "endTime": 102792,
+      "startTime": 98738,
+      "endTime": 99464,
       "value": "generational"
     },
     {
       "type": "word",
       "start": 1584,
       "end": 1597,
-      "startTime": 102792,
-      "endTime": 103475,
+      "startTime": 99464,
+      "endTime": 100189,
       "value": "breakthroughs"
     },
     {
       "type": "word",
       "start": 1598,
       "end": 1604,
-      "startTime": 103475,
-      "endTime": 103816,
+      "startTime": 100189,
+      "endTime": 100488,
       "value": "aren’t"
     },
     {
       "type": "word",
       "start": 1605,
       "end": 1609,
-      "startTime": 103816,
-      "endTime": 104072,
+      "startTime": 100488,
+      "endTime": 100744,
       "value": "left"
     },
     {
       "type": "word",
       "start": 1610,
       "end": 1612,
-      "startTime": 104072,
-      "endTime": 104157,
+      "startTime": 100744,
+      "endTime": 100829,
       "value": "in"
     },
     {
       "type": "word",
       "start": 1613,
       "end": 1616,
-      "startTime": 104157,
-      "endTime": 104285,
+      "startTime": 100829,
+      "endTime": 100914,
       "value": "the"
     },
     {
       "type": "word",
       "start": 1617,
       "end": 1621,
-      "startTime": 104285,
-      "endTime": 104968,
+      "startTime": 100914,
+      "endTime": 101640,
       "value": "dust"
     },
     {
       "type": "word",
       "start": 1622,
       "end": 1628,
-      "startTime": 104968,
-      "endTime": 105352,
+      "startTime": 101640,
+      "endTime": 102024,
       "value": "simply"
     },
     {
       "type": "word",
       "start": 1629,
       "end": 1636,
-      "startTime": 105352,
-      "endTime": 105693,
+      "startTime": 102024,
+      "endTime": 102408,
       "value": "because"
     },
     {
       "type": "word",
       "start": 1637,
       "end": 1642,
-      "startTime": 105693,
-      "endTime": 105992,
+      "startTime": 102408,
+      "endTime": 102664,
       "value": "great"
     },
     {
       "type": "word",
       "start": 1643,
       "end": 1648,
-      "startTime": 105992,
-      "endTime": 106291,
+      "startTime": 102664,
+      "endTime": 103005,
       "value": "brain"
     },
     {
       "type": "word",
       "start": 1649,
       "end": 1654,
-      "startTime": 106291,
-      "endTime": 106675,
+      "startTime": 103005,
+      "endTime": 103730,
       "value": "power"
     },
     {
       "type": "word",
       "start": 1655,
       "end": 1660,
-      "startTime": 106675,
-      "endTime": 107016,
+      "startTime": 103730,
+      "endTime": 104200,
       "value": "lacks"
     },
     {
       "type": "word",
       "start": 1661,
       "end": 1671,
-      "startTime": 107016,
-      "endTime": 107571,
+      "startTime": 104200,
+      "endTime": 104754,
       "value": "affordable"
     },
     {
       "type": "word",
       "start": 1672,
       "end": 1681,
-      "startTime": 107571,
-      "endTime": 108125,
+      "startTime": 104754,
+      "endTime": 105309,
       "value": "computing"
     },
     {
       "type": "word",
       "start": 1682,
       "end": 1687,
-      "startTime": 108125,
-      "endTime": 108623,
+      "startTime": 105309,
+      "endTime": 105764,
       "value": "power"
     },
     {
       "type": "word",
       "start": 1689,
       "end": 1691,
-      "startTime": 108722,
-      "endTime": 109093,
+      "startTime": 105864,
+      "endTime": 106235,
       "value": "We"
     },
     {
       "type": "word",
       "start": 1692,
       "end": 1699,
-      "startTime": 109093,
-      "endTime": 109477,
+      "startTime": 106235,
+      "endTime": 106704,
       "value": "believe"
     },
     {
       "type": "word",
       "start": 1700,
       "end": 1703,
-      "startTime": 109477,
-      "endTime": 109562,
+      "startTime": 106704,
+      "endTime": 106789,
       "value": "the"
     },
     {
       "type": "word",
       "start": 1704,
       "end": 1710,
-      "startTime": 109562,
-      "endTime": 110031,
+      "startTime": 106789,
+      "endTime": 107216,
       "value": "future"
     },
     {
       "type": "word",
       "start": 1711,
       "end": 1713,
-      "startTime": 110031,
-      "endTime": 110159,
+      "startTime": 107216,
+      "endTime": 107387,
       "value": "of"
     },
     {
       "type": "word",
       "start": 1714,
       "end": 1716,
-      "startTime": 110159,
-      "endTime": 110714,
+      "startTime": 107387,
+      "endTime": 107813,
       "value": "AI"
     },
     {
       "type": "word",
       "start": 1717,
       "end": 1719,
-      "startTime": 110714,
-      "endTime": 110842,
+      "startTime": 107813,
+      "endTime": 107899,
       "value": "is"
     },
     {
       "type": "word",
       "start": 1720,
       "end": 1733,
-      "startTime": 110842,
-      "endTime": 111866,
+      "startTime": 107899,
+      "endTime": 108709,
       "value": "collaborative"
     },
     {
       "type": "word",
       "start": 1734,
       "end": 1737,
-      "startTime": 111866,
-      "endTime": 112079,
+      "startTime": 108709,
+      "endTime": 108795,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1738,
       "end": 1743,
-      "startTime": 112079,
-      "endTime": 112933,
+      "startTime": 108795,
+      "endTime": 109477,
       "value": "open,"
     },
     {
       "type": "word",
       "start": 1744,
       "end": 1747,
-      "startTime": 112933,
-      "endTime": 113103,
+      "startTime": 109477,
+      "endTime": 109605,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1748,
       "end": 1753,
-      "startTime": 113103,
-      "endTime": 113274,
+      "startTime": 109605,
+      "endTime": 109819,
       "value": "we’re"
     },
     {
       "type": "word",
       "start": 1754,
       "end": 1761,
-      "startTime": 113274,
-      "endTime": 113658,
+      "startTime": 109819,
+      "endTime": 110160,
       "value": "working"
     },
     {
       "type": "word",
       "start": 1762,
       "end": 1764,
-      "startTime": 113658,
-      "endTime": 113786,
+      "startTime": 110160,
+      "endTime": 110288,
       "value": "to"
     },
     {
       "type": "word",
       "start": 1765,
       "end": 1769,
-      "startTime": 113786,
-      "endTime": 113957,
+      "startTime": 110288,
+      "endTime": 110459,
       "value": "make"
     },
     {
       "type": "word",
       "start": 1770,
       "end": 1772,
-      "startTime": 113957,
-      "endTime": 114042,
+      "startTime": 110459,
+      "endTime": 110587,
       "value": "it"
     },
     {
       "type": "word",
       "start": 1773,
       "end": 1781,
-      "startTime": 114042,
-      "endTime": 114639,
+      "startTime": 110587,
+      "endTime": 111355,
       "value": "possible"
     },
     {
       "type": "word",
       "start": 1782,
       "end": 1787,
-      "startTime": 114639,
-      "endTime": 114981,
+      "startTime": 111355,
+      "endTime": 111696,
       "value": "every"
     },
     {
       "type": "word",
       "start": 1788,
       "end": 1791,
-      "startTime": 114981,
-      "endTime": 115307,
+      "startTime": 111696,
+      "endTime": 112236,
       "value": "day"
     },
     {
       "type": "word",
       "start": 1794,
       "end": 1796,
-      "startTime": 115408,
-      "endTime": 115693,
+      "startTime": 112336,
+      "endTime": 112664,
       "value": "At"
     },
     {
       "type": "word",
       "start": 1797,
       "end": 1808,
-      "startTime": 115693,
-      "endTime": 116504,
+      "startTime": 112664,
+      "endTime": 113560,
       "value": "Hyperbolic,"
     },
     {
       "type": "word",
       "start": 1809,
       "end": 1811,
-      "startTime": 116504,
-      "endTime": 116589,
+      "startTime": 113560,
+      "endTime": 113773,
       "value": "we"
     },
     {
       "type": "word",
       "start": 1812,
       "end": 1819,
-      "startTime": 116589,
-      "endTime": 116931,
+      "startTime": 113773,
+      "endTime": 114072,
       "value": "believe"
     },
     {
       "type": "word",
       "start": 1820,
       "end": 1824,
-      "startTime": 116931,
-      "endTime": 117059,
+      "startTime": 114072,
+      "endTime": 114200,
       "value": "that"
     },
     {
       "type": "word",
       "start": 1825,
       "end": 1827,
-      "startTime": 117059,
-      "endTime": 117144,
+      "startTime": 114200,
+      "endTime": 114285,
       "value": "we"
     },
     {
       "type": "word",
       "start": 1828,
       "end": 1830,
-      "startTime": 117144,
-      "endTime": 117315,
+      "startTime": 114285,
+      "endTime": 114499,
       "value": "go"
     },
     {
       "type": "word",
       "start": 1831,
       "end": 1838,
-      "startTime": 117315,
-      "endTime": 117656,
+      "startTime": 114499,
+      "endTime": 114968,
       "value": "further"
     },
     {
       "type": "word",
       "start": 1839,
       "end": 1845,
-      "startTime": 117656,
-      "endTime": 118211,
+      "startTime": 114968,
+      "endTime": 115565,
       "value": "faster"
     },
     {
       "type": "word",
       "start": 1846,
       "end": 1850,
-      "startTime": 118211,
-      "endTime": 118381,
+      "startTime": 115565,
+      "endTime": 115736,
       "value": "when"
     },
     {
       "type": "word",
       "start": 1851,
       "end": 1853,
-      "startTime": 118381,
-      "endTime": 118509,
+      "startTime": 115736,
+      "endTime": 115864,
       "value": "we"
     },
     {
       "type": "word",
       "start": 1854,
       "end": 1856,
-      "startTime": 118509,
-      "endTime": 118680,
+      "startTime": 115864,
+      "endTime": 116035,
       "value": "go"
     },
     {
       "type": "word",
       "start": 1857,
       "end": 1866,
-      "startTime": 118680,
-      "endTime": 119448,
+      "startTime": 116035,
+      "endTime": 116845,
       "value": "together,"
     },
     {
       "type": "word",
       "start": 1867,
       "end": 1870,
-      "startTime": 119448,
-      "endTime": 119661,
+      "startTime": 116845,
+      "endTime": 117016,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1871,
       "end": 1876,
-      "startTime": 119661,
-      "endTime": 119875,
+      "startTime": 117016,
+      "endTime": 117187,
       "value": "we’re"
     },
     {
       "type": "word",
       "start": 1877,
       "end": 1885,
-      "startTime": 119875,
-      "endTime": 120173,
+      "startTime": 117187,
+      "endTime": 117528,
       "value": "building"
     },
     {
       "type": "word",
       "start": 1886,
       "end": 1889,
-      "startTime": 120173,
-      "endTime": 120259,
+      "startTime": 117528,
+      "endTime": 117613,
       "value": "the"
     },
     {
       "type": "word",
       "start": 1890,
       "end": 1900,
-      "startTime": 120259,
-      "endTime": 120813,
+      "startTime": 117613,
+      "endTime": 118125,
       "value": "definitive"
     },
     {
       "type": "word",
       "start": 1901,
       "end": 1909,
-      "startTime": 120813,
-      "endTime": 121453,
+      "startTime": 118125,
+      "endTime": 118723,
       "value": "platform"
     },
     {
       "type": "word",
       "start": 1910,
       "end": 1912,
-      "startTime": 121453,
-      "endTime": 121581,
+      "startTime": 118723,
+      "endTime": 118808,
       "value": "to"
     },
     {
       "type": "word",
       "start": 1913,
       "end": 1917,
-      "startTime": 121581,
-      "endTime": 121837,
+      "startTime": 118808,
+      "endTime": 119064,
       "value": "help"
     },
     {
       "type": "word",
       "start": 1918,
       "end": 1931,
-      "startTime": 121837,
-      "endTime": 122648,
+      "startTime": 119064,
+      "endTime": 119832,
       "value": "entrepreneurs"
     },
     {
       "type": "word",
       "start": 1932,
       "end": 1935,
-      "startTime": 122648,
-      "endTime": 122733,
+      "startTime": 119832,
+      "endTime": 119917,
       "value": "and"
     },
     {
       "type": "word",
       "start": 1936,
       "end": 1946,
-      "startTime": 122733,
-      "endTime": 123416,
+      "startTime": 119917,
+      "endTime": 120600,
       "value": "developers"
     },
     {
       "type": "word",
       "start": 1947,
       "end": 1954,
-      "startTime": 123416,
-      "endTime": 123971,
+      "startTime": 120600,
+      "endTime": 121069,
       "value": "realize"
     },
     {
       "type": "word",
       "start": 1955,
       "end": 1960,
-      "startTime": 123971,
-      "endTime": 124184,
+      "startTime": 121069,
+      "endTime": 121325,
       "value": "their"
     },
     {
       "type": "word",
       "start": 1961,
       "end": 1963,
-      "startTime": 124184,
-      "endTime": 124525,
+      "startTime": 121325,
+      "endTime": 121709,
       "value": "AI"
     },
     {
       "type": "word",
       "start": 1964,
       "end": 1971,
-      "startTime": 124525,
-      "endTime": 125421,
+      "startTime": 121709,
+      "endTime": 122563,
       "value": "dreams."
     },
     {
       "type": "word",
       "start": 1972,
       "end": 1973,
-      "startTime": 125421,
-      "endTime": 125635,
+      "startTime": 122563,
+      "endTime": 122776,
       "value": "—"
     },
     {
       "type": "word",
       "start": 1974,
       "end": 1980,
-      "startTime": 125635,
-      "endTime": 126147,
+      "startTime": 122776,
+      "endTime": 123203,
       "value": "Jasper"
     },
     {
       "type": "word",
       "start": 1981,
       "end": 1987,
-      "startTime": 126147,
-      "endTime": 126915,
+      "startTime": 123203,
+      "endTime": 123843,
       "value": "Zhang,"
     },
     {
       "type": "word",
       "start": 1988,
       "end": 1998,
-      "startTime": 126915,
-      "endTime": 127683,
+      "startTime": 123843,
+      "endTime": 124696,
       "value": "Hyperbolic"
     },
     {
       "type": "word",
       "start": 1999,
       "end": 2002,
-      "startTime": 127683,
-      "endTime": 128152,
+      "startTime": 124696,
+      "endTime": 125251,
       "value": "CEO"
     },
     {
       "type": "word",
       "start": 2003,
       "end": 2006,
-      "startTime": 128152,
-      "endTime": 128280,
+      "startTime": 125251,
+      "endTime": 125421,
       "value": "and"
     },
     {
       "type": "word",
       "start": 2007,
       "end": 2009,
-      "startTime": 128280,
-      "endTime": 128408,
+      "startTime": 125421,
+      "endTime": 125549,
       "value": "Co"
     },
     {
       "type": "word",
       "start": 2009,
       "end": 2010,
-      "startTime": 128408,
-      "endTime": 128493,
+      "startTime": 125549,
+      "endTime": 125592,
       "value": "-"
     },
     {
       "type": "word",
       "start": 2010,
       "end": 2017,
-      "startTime": 128493,
-      "endTime": 129133,
+      "startTime": 125592,
+      "endTime": 126146,
       "value": "Founder"
     }
   ]
