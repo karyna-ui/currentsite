@@ -91,6 +91,7 @@ export function Three() {
     }
   };
 
+  let lastItemsLength = items.length;
   const animate = (t: number, dt: number) => {
     if (sceneRef.current && cameraRef.current) {
       const scroll = window.scrollY;
@@ -98,6 +99,11 @@ export function Three() {
       scrollOffset.current.y = window.scrollY;
 
       // updateItemPositions();
+
+      if (lastItemsLength !== items.length) {
+        lastItemsLength = items.length;
+        onResize();
+      }
 
       for (let i = 0; i < items.length; i++) {
         if (items[i].dynamic) {

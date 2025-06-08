@@ -59,9 +59,18 @@
     @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
     @apply p-[12px] pb-0 bg-[var(--lightgray)];
 
+    > .layout-grid-inner {
+      @apply grid-cols-8;
+
+      @include large {
+        @apply grid-cols-16;
+      }
+    }
+
     &:where([data-theme="dark"] *) {
       @apply bg-[var(--darkgray)];
     }
+    background: none !important;
 
     @include large {
       @apply col-start-4 col-span-10 mt-[var(--spacer-small)];
@@ -72,10 +81,17 @@
       @apply border-1 border-[var(--darkgray)]/15 p-[8px];
       @apply bg-[var(--lightgray)];
 
-      img, .gl-image {
-        @apply relative top-0 left-0 w-full h-full object-cover object-center rounded-[12px];
+      background: none !important;
+
+      img,
+      .gl-image {
+        @apply absolute top-0 left-0 w-full h-full object-cover object-center rounded-[12px];
         width: 100% !important;
         height: 100% !important;
+
+        @include large {
+          @apply relative;
+        }
       }
 
       @include large {
@@ -89,7 +105,7 @@
 
       > .block {
         @apply relative flex flex-col;
-        @apply translate-x-4 left-0;
+        @apply translate-x-[34vw] left-0;
         flex: 0 0 200px;
 
         @include large {
@@ -168,6 +184,10 @@
     }
 
     .footer-item {
+      p {
+        position: relative;
+      }
+
       &.prev,
       &.next {
         @apply hidden;

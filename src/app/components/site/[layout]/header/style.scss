@@ -43,11 +43,11 @@
   }
 
   .overlay {
-    @apply fixed top-0 left-0 w-full h-full bg-[#eeeeee]/90 opacity-0 pointer-events-none;
+    @apply fixed top-0 left-0 w-full h-full bg-[#eeeeee]/98 opacity-0 pointer-events-none;
     @apply transition-all duration-300 ease-out;
 
     &:where([data-theme="dark"] *) {
-      @apply bg-[#242424]/80;
+      @apply bg-[#242424]/99;
     }
 
     &.active {
@@ -181,7 +181,13 @@
         @apply w-full max-w-[320px] order-2;
 
         .a-div .button {
-           opacity: 0;
+          opacity: 0;
+
+          @include mobile {
+            @apply w-auto h-[48px];
+            width: 167px !important;
+            margin: 0 auto;
+          }
         }
 
         @include desktop {
@@ -213,9 +219,9 @@
       &.extra {
         @apply order-1 mt-[88px];
         width: calc(100% - 32px);
-        
+
         .a-div .button {
-           opacity: 0;
+          opacity: 0;
         }
 
         @include desktop {

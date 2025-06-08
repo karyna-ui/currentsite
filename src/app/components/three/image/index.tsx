@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "@/hooks/ThemeProvider";
+import useBreakpoints from "@/hooks/useBreakpoints";
 import { useThreeReady } from "@/hooks/useThreeReady";
 import { useEffect, useRef } from "react";
 import Tempus from "tempus";
@@ -8,7 +9,6 @@ import { Mesh, ShaderMaterial, UniformsUtils, Vector2 } from "three";
 import { clamp, lerp } from "three/src/math/MathUtils.js";
 import { useIntersectionObserver } from "usehooks-ts";
 import "./style.scss";
-import useBreakpoints from "@/hooks/useBreakpoints";
 
 interface GLImageOptions {
   texture: string;
@@ -35,7 +35,7 @@ export function GLImage({ options, debug }: GLImageProps) {
   const { isIntersecting, ref } = useIntersectionObserver({ threshold: 0 });
   const isIntersectingRef = useRef(isIntersecting);
   const shaderRef = useRef<ShaderMaterial>(null);
-  const isDesktop = useBreakpoints()
+  const isDesktop = useBreakpoints();
 
   useEffect(() => {
     isIntersectingRef.current = isIntersecting;
@@ -97,7 +97,7 @@ export function GLImage({ options, debug }: GLImageProps) {
     const autoplayOffset = Math.random() * Math.PI * 2;
 
     const onMouseMove = (e: MouseEvent) => {
-      if (!isDesktop) return
+      if (!isDesktop) return;
       lastMouseMove = Date.now();
       imageShader.uniforms.u_mouseP.value.set(e.clientX, e.clientY);
     };
@@ -157,6 +157,7 @@ export function GLImage({ options, debug }: GLImageProps) {
       imageShader.dispose();
       mesh.geometry.dispose();
       scene?.remove(mesh);
+      console.log("dispose");
     };
   }, [ready, isDesktop]);
 
@@ -167,12 +168,12 @@ export function GLImage({ options, debug }: GLImageProps) {
         data-options={options}
         className="absolute inset-0"
         onMouseEnter={() => {
-          if (!isDesktop) return
+          if (!isDesktop) return;
           isHoverRef.current = true;
           isMouseHoverRef.current = true;
         }}
         onMouseLeave={() => {
-          if (!isDesktop) return
+          if (!isDesktop) return;
           isHoverRef.current = false;
           isMouseHoverRef.current = false;
         }}

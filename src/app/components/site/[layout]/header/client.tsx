@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { A } from "@/app/components/globals/a-div";
 import { Button } from "@/app/components/globals/button";
 import { Logo } from "@/app/components/globals/svg/logo";
@@ -11,13 +11,10 @@ import clsx from "clsx";
 import gsap from "gsap/all";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import "./style.scss";
 import ThemeToggle from "../theme-toggle";
+import "./style.scss";
 
-export function HeaderClient({
-  story
-}: { story: Blok}) {
-
+export function HeaderClient({ story }: { story: Blok }) {
   const pathname = usePathname();
   const lenis = useLenis();
 
@@ -135,7 +132,15 @@ export function HeaderClient({
                     navButtons.current[i + 1] = el;
                   }}
                   label={item.text}
-                  type={(pathname === "/" ? pathname === resolveLink(item.url) : resolveLink(item.url).includes(pathname)) ? ButtonType.PURPLE : ButtonType.GRAY}
+                  type={
+                    (
+                      pathname === "/"
+                        ? pathname === resolveLink(item.url)
+                        : resolveLink(item.url).includes(pathname)
+                    )
+                      ? ButtonType.PURPLE
+                      : ButtonType.GRAY
+                  }
                   small
                   href={resolveLink(item.url)}
                 />
@@ -150,7 +155,11 @@ export function HeaderClient({
                       extraButtons.current[i] = el;
                     }}
                     label={item.text}
-                    type={pathname === resolveLink(item.url) ? ButtonType.PURPLE : ButtonType.GRAY}
+                    type={
+                      pathname === resolveLink(item.url)
+                        ? ButtonType.PURPLE
+                        : ButtonType.GRAY
+                    }
                     icon="/images/svgs/gpu.svg"
                     href={resolveLink(item.url)}
                     big
@@ -158,7 +167,7 @@ export function HeaderClient({
                 );
               })}
               <div id="nav-theme-toggle">
-                <ThemeToggle/>
+                <ThemeToggle />
               </div>
             </div>
           </nav>
