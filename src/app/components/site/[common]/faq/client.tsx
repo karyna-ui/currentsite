@@ -4,7 +4,7 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { Parallax } from "@/app/components/common/animations/parallax";
 import { A } from "@/app/components/globals/a-div";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
-import { VoiceRecorder } from "@/app/components/globals/voice-recorder";
+import { VoiceChat } from "@/app/components/globals/voice-chat";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 import Image from "next/image";
@@ -60,7 +60,7 @@ export function FaqClient({ content }: { content: Blok}) {
             "is-recording": isRecording,
           })}
         >
-          <VoiceRecorder
+          <VoiceChat
             setRecording={setRecording}
           />
         </div>

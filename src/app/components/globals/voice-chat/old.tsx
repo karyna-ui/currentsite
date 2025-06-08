@@ -16,12 +16,10 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playAudio = (blob: Blob) => {
-    console.log("PLAY AUDIO")
     if (!isActiveRef.current) return;
     stopAudio();
     const url = URL.createObjectURL(blob);
     const audio = new Audio(url);
-    console.log("AUDIO: ", audio)
     audioRef.current = audio;
     audio.play()
     audio.onended = () => {
@@ -30,7 +28,6 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
   };
 
   const stopAudio = () => {
-    console.log("STOP AUDIO")
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -140,9 +137,7 @@ export function VoiceRecorder({ setRecording }: { setRecording: Dispatch<SetStat
         body: formData,
       });
 
-      console.log("RES: ", res)
       const audioRes = await res.blob();
-      console.log("AUDIO RES: ", audioRes)
       playAudio(audioRes);
     };
 
