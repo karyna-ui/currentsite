@@ -1,5 +1,6 @@
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
+import path from "path";
 
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
