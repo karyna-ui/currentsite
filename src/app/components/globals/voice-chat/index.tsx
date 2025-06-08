@@ -11,9 +11,7 @@ import { Mic } from "../svg/mic";
 export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAction<boolean>> }) => {
   const [isRecording, setIsRecording] = useState(false);
 
-  const characterSlug = "rolypoly"
   const { startSession, addUserAudio, inputAudioBufferClear } = useRealTime({
-    character: characterSlug,
     onWebSocketOpen: () => console.log("WebSocket connection opened"),
     onWebSocketClose: () => console.log("WebSocket connection closed"),
     onWebSocketError: (event) => {
@@ -52,10 +50,6 @@ export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAct
     isRecordingRef.current = isRecording;
     stopRecordingRef.current = stopRecording;
   }, [isRecording, stopRecording]);
-
-  useEffect(() => {
-    if (isRecordingRef.current) stopRecordingRef.current();
-  }, [characterSlug]);
 
   const onToggleListening = async () => {
     if (!isRecording) {

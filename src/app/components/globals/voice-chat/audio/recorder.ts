@@ -33,6 +33,7 @@ export class Recorder {
       this.mediaStreamSource.connect(this.workletNode);
       this.workletNode.connect(this.audioContext.destination);
     } catch (_error) {
+      console.log(_error)
       this.stop();
     }
   }

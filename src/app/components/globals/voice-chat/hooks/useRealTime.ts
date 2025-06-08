@@ -1,7 +1,6 @@
 import { useCallback } from "react";
 import useWebSocket from "react-use-websocket";
 
-import type { CharacterSlug } from "../lib/character";
 import type {
   AudioClear,
   ExtensionMiddleTierToolResponse,
@@ -16,7 +15,6 @@ import type {
 } from "../types";
 
 type Parameters = {
-  character: CharacterSlug;
   enableInputAudioTranscription?: boolean;
   onWebSocketOpen?: () => void;
   onWebSocketClose?: () => void;
@@ -47,8 +45,6 @@ type Parameters = {
  * @see https://github.com/Azure-Samples/aisearch-openai-rag-audio/blob/7f685a8969e3b63e8c3ef345326c21f5ab82b1c3/app/frontend/src/hooks/useRealtime.tsx
  */
 export const useRealTime = ({
-  character,
-  enableInputAudioTranscription,
   onWebSocketOpen,
   onWebSocketClose,
   onWebSocketError,
