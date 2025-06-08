@@ -13,15 +13,7 @@ export type HistoryItem = {
 };
 
 export type SessionUpdateCommand = {
-  type: "session.update";
-  session: {
-    turn_detection?: {
-      type: "server_vad" | "none";
-    };
-    input_audio_transcription?: {
-      model: "whisper-1";
-    };
-  };
+  type: "user_question";
 };
 
 export type InputAudioBufferAppendCommand = {

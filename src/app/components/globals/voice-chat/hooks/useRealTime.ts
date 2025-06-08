@@ -62,7 +62,7 @@ export const useRealTime = ({
   onReceivedInputAudioTranscriptionCompleted,
   onReceivedError,
 }: Parameters) => {
-  const { sendJsonMessage } = useWebSocket(process.env.NEXT_PUBLIC_FAQ_SERVER_URL, {
+  const { sendJsonMessage } = useWebSocket((process.env.NEXT_PUBLIC_FAQ_SERVER_URL ?? "localhost:3001"), {
     onOpen: () => onWebSocketOpen?.(),
     onClose: () => onWebSocketClose?.(),
     onError: (event) => onWebSocketError?.(event),
@@ -73,14 +73,7 @@ export const useRealTime = ({
   const startSession = () => {
     const command: SessionUpdateCommand = {
       type: "user_question",
-      text: "How can I help you?"
     };
-
-    if (enableInputAudioTranscription) {
-      command.session.input_audio_transcription = {
-        model: "whisper-1",
-      };
-    }
 
     sendJsonMessage(command);
   };
