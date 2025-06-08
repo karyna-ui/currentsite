@@ -6,6 +6,7 @@ import { Arrow } from "@/app/components/globals/svg/arrow";
 import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
+import { GLImage } from "@/app/components/three/image";
 import { Blok } from "@/libs/types/const";
 import { useStep } from "usehooks-ts";
 // import { GLImage } from "@/app/components/three/image";
@@ -40,14 +41,15 @@ export function Testimonials({ blok }: TestimonialsProps) {
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
             <div className="home-testimonials__list--media" key={current}>
-              <img src={blok?.testimonials[current - 1].headshot.filename}/>
-              {/* <GLImage
+              {/* <img src={blok?.testimonials[current - 1].headshot.filename} /> */}
+              <GLImage
                 options={{
-                  texture: blok?.testimonials[current - 1].headshot.filename.replace(
-                    "https://a",
-                    "https://a2"
-                  ),
-                  heatMap: blok?.testimonials[current - 1].headshot_heatmap.filename.replace(
+                  texture: blok?.testimonials[
+                    current - 1
+                  ].headshot.filename.replace("https://a", "https://a2"),
+                  heatMap: blok?.testimonials[
+                    current - 1
+                  ].headshot_heatmap.filename.replace(
                     "https://a",
                     "https://a2"
                   ),
@@ -56,7 +58,7 @@ export function Testimonials({ blok }: TestimonialsProps) {
                   radius: 0.75,
                   hover: true,
                 }}
-              /> */}
+              />
 
               <div className="block" key={current}>
                 <p className="p-m">
@@ -79,9 +81,9 @@ export function Testimonials({ blok }: TestimonialsProps) {
                 </LetterReveal>
               </p>
               <div className="logo-wrapper">
-                {blok?.testimonials[current - 1].logo?.filename && <img
-                  src={blok?.testimonials[current - 1].logo?.filename}
-                />}
+                {blok?.testimonials[current - 1].logo?.filename && (
+                  <img src={blok?.testimonials[current - 1].logo?.filename} />
+                )}
               </div>
             </div>
           </div>
@@ -104,13 +106,13 @@ export function Testimonials({ blok }: TestimonialsProps) {
             </div>
 
             <div className="footer-item name" key={current}>
-              <p className="p-m">
+              <p className="p-m" key={current}>
                 <LetterReveal>
                   <span>{blok?.testimonials[current - 1].name}</span>
                 </LetterReveal>
               </p>
               <p className="p-s">
-                <LetterReveal>
+                <LetterReveal key={current}>
                   <span>{blok?.testimonials[current - 1].role}</span>
                 </LetterReveal>
               </p>
