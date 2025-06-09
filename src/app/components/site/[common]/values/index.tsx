@@ -1,12 +1,13 @@
 "use client";
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
+import { Parallax } from "@/app/components/common/animations/parallax";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
+import { storyblokLoader } from "@/libs/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type ValuesProps = {
   blok: Blok;
@@ -19,15 +20,19 @@ export function Values({ blok }: ValuesProps) {
   return (
     <section className="about-values">
       {blok.image?.filename && (
-        <div className="gl-image">
-          <Image
-            loader={storyblokLoader}
-            src={blok.image.filename.replace("https://a", "https://a2")}
-            alt="Hero image"
-            width={1024}
-            height={1024}
-          />
-        </div>
+        <Parallax>
+          <div className="gl-image--helper">
+            <div className="gl-image">
+              <Image
+                loader={storyblokLoader}
+                src={blok.image.filename.replace("https://a", "https://a2")}
+                alt="Hero image"
+                width={1024}
+                height={1024}
+              />
+            </div>
+          </div>
+        </Parallax>
       )}
 
       <div className="about-values__list layout-grid">
