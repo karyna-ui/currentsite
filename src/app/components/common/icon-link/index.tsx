@@ -7,7 +7,6 @@ import { resolveLink } from "@/utils/resolveLink";
 import clsx from "clsx";
 import { useContext, useState } from "react";
 import { ContentReveal } from "../animations/content-reveal";
-import { ScrambleText } from "../animations/scramble-text";
 import "./style.scss";
 
 interface IconLinkProps {
@@ -19,18 +18,18 @@ interface IconLinkProps {
 
 export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
   const { theme } = useContext(ThemeContext);
-  const [isHover, setIsHover] = useState(false);
   const link = blok.link[0];
 
   return (
     <>
       {!simple ? (
         <ContentReveal trigger delay={delay}>
-          <A className="icon-link" href={resolveLink(link.url)}>
+          <A 
+            className="icon-link" 
+            href={resolveLink(link.url)}
+          >
             <div
-              className={`icon-link__icon ${
-                isHover && "icon-link__icon--hover"
-              } ${
+              className={`icon ${
                 theme === "dark"
                   ? "bg-fill-dark-5 border-dark-15"
                   : "bg-lightgray border-light-15"
@@ -40,18 +39,13 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
             </div>
             <div
               className="icon-link__text"
-              onMouseEnter={() => setIsHover(true)}
-              onMouseLeave={() => setIsHover(false)}
+             
             >
-              <p className="p-m hl" key={isHover ? "1" : "0"}>
-                <ScrambleText
-                  speed={1}
-                  revealDelay={0.02}
-                  tweenLength={true}
-                  symbols={link.text}
-                >
-                  <span>{link.text}</span>
-                </ScrambleText>
+              <p className="p-m hl">
+                <span>{link.text}</span>
+                <div className="arrow">
+                  <VectorGraphic svg="/images/svgs/arrow.svg"/>
+                </div>
               </p>
               <p className="p-s">{blok.text}</p>
             </div>
@@ -61,7 +55,7 @@ export function IconLink({ blok, delay, simple, big }: IconLinkProps) {
         <ContentReveal trigger delay={delay}>
           <div className="icon-link icon-link--simple">
             <div
-              className={`icon-link__icon ${
+              className={`icon ${
                 theme === "dark"
                   ? "bg-fill-dark-5 border-dark-15"
                   : "bg-lightgray border-light-15"

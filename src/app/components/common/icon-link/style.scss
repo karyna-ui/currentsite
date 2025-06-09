@@ -25,6 +25,10 @@
 
     .hl {
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
 
       span {
         @apply relative;
@@ -35,28 +39,55 @@
           @apply transition-all duration-300;
         }
       }
+
+      .arrow {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 1px solid rgba(238, 238, 238, 0.15);
+        background-color: rgba(238, 238, 238, 0.05);
+        display: grid;
+        place-items: center;
+        transition: background-color 0.25s;
+
+        .vector-graphic {
+          width: 8px;
+          height: 8px;
+          background-color: var(--white);
+          transform: rotate(45deg);
+          transition: transform 0.25s;
+        }
+      }
     }
 
     &:hover {
+      .icon {
+        background-color: rgba(238, 238, 238, 0.10);
+      }
+
       .hl {
         span {
           &::after {
             // width: 100%;
           }
         }
+
+        .arrow {
+          background-color: rgba(238, 238, 238, 0.10);
+
+          .vector-graphic {
+            transform: rotate(0deg);
+          }
+        }
       }
     }
   }
 
-  &__icon {
+  .icon {
     @apply relative overflow-hidden;
     @apply w-[36px] rounded-[4px] shrink-0 aspect-square flex justify-center items-center;
-
-    &--hover {
-      &::after {
-        animation: blink 0.5s;
-      }
-    }
+    background-color: rgba(238, 238, 238, 0.05);
+    transition: background-color 0.25s;
 
     &::after {
       content: "";
