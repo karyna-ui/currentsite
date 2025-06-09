@@ -156,7 +156,7 @@
       }
 
       &--scroller {
-        @apply absolute top-0 left-0 w-full h-1/2;
+        @apply top-0 left-0 w-full h-full;
 
         background: linear-gradient(
           180deg,
