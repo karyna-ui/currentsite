@@ -10,6 +10,8 @@ import { Footer } from "./components/site/[layout]/footer";
 import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
 
+import { ThirdPartyScripts } from "./components/globals/third-party-scripts"
+
 export const metadata: Metadata = {
   title: "Hyperbolic – The Open-Access AI Cloud",
   description: "Access open-source inference and compute at a fraction of the cost. Build with us.",
@@ -41,6 +43,7 @@ export default function RootLayout({
           <Header />
           <Wrapper>{children}</Wrapper>
           <Footer />
+          <ThirdPartyScripts/>
         </body>
       </html>
     </ThemeProvider>
