@@ -118,6 +118,11 @@
 
       p {
         @apply text-balance max-w-[320px];
+        color: var(--gray);
+
+         &:where([data-theme="light"] *) {
+          color: var(--darkgray);
+         }
       }
     }
 
@@ -251,6 +256,15 @@
       @include large {
         @apply col-span-4;
       }
+    }
+  }
+
+  .disclaimer {
+    @include p-t;
+    color: var(--darkgray);
+
+    &:where([data-theme="dark"] *) {
+      color: var(--gray);
     }
   }
 }

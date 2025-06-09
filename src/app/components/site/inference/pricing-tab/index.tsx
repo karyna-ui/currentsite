@@ -76,7 +76,7 @@ export function PricingTab({ blok }: Props) {
               <div className="calculator">
                 <div className="calculator__header text-gray border-gray">
                   <Label>Pricing Calculator</Label>
-                  <p className="p-s">
+                  <p className="p-s text-darkgray">
                     Generate visually rich images from descriptive text inputs
                     for creative and illustrative tasks.
                   </p>
@@ -176,7 +176,7 @@ export function PricingTab({ blok }: Props) {
             <div className="row">
               <div>
                 <ButtonRender buttons={blok.tabs[activeTab].button} tiny />
-                <p className="p-t text-gray">
+                <p className="disclaimer">
                   {blok.tabs[activeTab].disclaimer}
                 </p>
               </div>
