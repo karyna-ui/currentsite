@@ -1,4 +1,4 @@
-import { GTM_ID } from 'libs/analytics'
+import { GTM_ID } from '@/libs/analytics'
 import Script from 'next/script'
 
 export function ThirdPartyScripts() {
