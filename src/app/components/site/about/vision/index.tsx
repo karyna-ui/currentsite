@@ -1,5 +1,5 @@
 "use client";
-import { Parallax } from "@/app/components/common/animations/parallax";
+// import { Parallax } from "@/app/components/common/animations/parallax";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import { storyblokLoader } from "@/libs/storyblokLoader";
@@ -41,17 +41,15 @@ export function Vision({ blok }: VisionProps) {
   return (
     <section className="about-vision">
       <div ref={elementRef} className="gl-helper">
-        <Parallax>
-          <div className="gl-image">
-            <Image
-              loader={storyblokLoader}
-              src={blok.image.filename.replace("https://a", "https://a2")}
-              alt="Hero image"
-              width={1024}
-              height={1024}
-            />
-          </div>
-        </Parallax>
+        <div className="gl-image">
+          <Image
+            loader={storyblokLoader}
+            src={blok.image.filename}
+            alt="Hero image"
+            width={1024}
+            height={1024}
+          />
+        </div>
       </div>
       <Squares top />
       <div className="about-vision__wrapper layout-grid">

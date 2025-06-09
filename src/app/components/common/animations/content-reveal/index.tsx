@@ -87,6 +87,8 @@ export function ContentReveal({
     };
   }, [delay, stagger, trigger]);
 
+  return <>{children}</>
+
   return (
     <ContentRevealContext.Provider
       value={{ isRevealed: false, setIsRevealed: () => {} }}

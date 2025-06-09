@@ -69,6 +69,8 @@ export function LetterReveal({
     };
   }, [trigger, isDesktop]);
 
+  return <>{children}</>
+
   return (
     <LetterRevealContext.Provider
       value={{ isRevealed: false, setIsRevealed: () => {} }}
