@@ -1,5 +1,6 @@
-"use client"
+"use client";
 
+//import useBreakpoints from "@/hooks/useBreakpoints";
 import { TDuration, TEase } from "@/libs/types/gsap";
 import gsap from "gsap/all";
 import React, {
@@ -34,9 +35,11 @@ export function ContentReveal({
   ...props
 }: ContentRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
+  // const isDesktop = useBreakpoints();
 
   useEffect(() => {
     if (!elementRef.current) return;
+
     gsap.set(elementRef.current, { opacity: 0, force3D: true });
     // Check if the element has a data-gsap attribute and apply those values
     if (elementRef.current) {

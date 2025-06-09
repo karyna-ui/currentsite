@@ -1,4 +1,5 @@
-"use client"
+"use client";
+import useBreakpoints from "@/hooks/useBreakpoints";
 import gsap, { SplitText } from "gsap/all";
 import React, {
   cloneElement,
@@ -30,8 +31,14 @@ export function LetterReveal({
   ...props
 }: LetterRevealProps) {
   const elementRef = useRef<HTMLElement>(null);
+  const isDesktop = useBreakpoints();
 
   useEffect(() => {
+    if (!isDesktop) {
+      gsap.set(elementRef.current, { opacity: 1, force3D: true });
+      return;
+    }
+
     const s = new SplitText(elementRef.current, {
       type: "words, chars",
       wordsClass: "word",
@@ -60,7 +67,7 @@ export function LetterReveal({
       t.revert();
       t.kill();
     };
-  }, [trigger]);
+  }, [trigger, isDesktop]);
 
   return (
     <LetterRevealContext.Provider
