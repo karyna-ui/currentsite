@@ -31,7 +31,7 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
                 aspectRatio: "1/.5",
               }}
             >
-              <VectorGraphic svg={blok.logos[0]?.filename} />
+              <img src={blok.logos[0]?.filename} />
             </div>
             <div
               className="logo-grid--item bg-gray"
@@ -39,7 +39,7 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
                 aspectRatio: "16/9",
               }}
             >
-              <VectorGraphic svg={blok.logos[1]?.filename} />
+              <img src={blok.logos[1]?.filename} />
             </div>
           </div>
           <div>
@@ -55,7 +55,7 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
                 aspectRatio: "1/1",
               }}
             >
-              <VectorGraphic svg={blok.logos[2]?.filename} />
+              <img src={blok.logos[2]?.filename} />
             </div>
             <div
               className="logo-grid--item bg-gray"
@@ -63,7 +63,7 @@ export default function InferenceAvailability({ blok }: InferenceAvailabilityPro
                 aspectRatio: "3/2",
               }}
             >
-              <VectorGraphic svg={blok.logos[3]?.filename} />
+              <img src={blok.logos[3]?.filename} />
             </div>
           </div>
         </div>
