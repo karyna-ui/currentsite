@@ -25,6 +25,10 @@
       @apply col-start-2 col-span-5 align-middle px-0;
     }
 
+    @include mobile {
+      padding: 0 5vw;
+    }
+
     &__text {
       @apply flex flex-col gap-[16px];
 
@@ -50,11 +54,17 @@
       align-items: center;
       flex-wrap: wrap;
       margin-top: 16px;
+      gap: 0;
 
       .property {
         display: flex;
         flex-direction: column;
-        padding: 12px 24px;
+        padding: 12px 1.5vw;
+
+        @include mobile {
+          padding: 12px 3vw;
+          gap: 0;
+        }
 
         &:first-child {
           padding-left: 0;

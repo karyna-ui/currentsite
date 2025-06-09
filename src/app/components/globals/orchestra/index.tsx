@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useWindowSize } from "usehooks-ts";
 import "./style.scss";
 
 export function Orchestra() {
-  const [visible, setVisible] = useState(false);
+  const [visible] = useState(false);
   const { width } = useWindowSize();
 
   const getColumnsCount = () => {
@@ -13,16 +13,16 @@ export function Orchestra() {
   };
 
   // ⌨️ Listen for "G" key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === "g") {
-        setVisible((prev) => !prev);
-      }
-    };
+  // useEffect(() => {
+  //   const handleKeyDown = (e: KeyboardEvent) => {
+  //     if (e.key.toLowerCase() === "g") {
+  //       setVisible((prev) => !prev);
+  //     }
+  //   };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  //   window.addEventListener("keydown", handleKeyDown);
+  //   return () => window.removeEventListener("keydown", handleKeyDown);
+  // }, []);
 
   if (!visible) return null;
 

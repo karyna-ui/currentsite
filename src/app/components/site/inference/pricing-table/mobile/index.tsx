@@ -100,37 +100,37 @@ export default function Mobile({ blok }: Props) {
             <div className="tier" >
               <ul className="tier-list border-gray">
                 <li className="border-gray">
-                  <Label>rate limit</Label>
+                  <Label readonly>rate limit</Label>
                   <span>{item.rate_limit}</span>
                 </li>
                 <li className="border-gray">
-                  <Label>ip address limit</Label>
+                  <Label readonly>ip address limit</Label>
                   <span>{item.ip_address_limit}</span>
                 </li>
                 <li className="border-gray">
-                  <Label>access to ai models</Label>
+                  <Label readonly>access to ai models</Label>
                   <span>{item.access_to_ai_models}</span>
                 </li>
                 <li className="border-gray">
-                  <Label>pricing model</Label>
+                  <Label readonly>pricing model</Label>
                   <span>{item.pricing_model}</span>
                 </li>
                 <li className="border-gray">
-                  <Label>dedicated support</Label>
+                  <Label readonly>dedicated support</Label>
                   <span>
                     {item.dedicated_support ? item.dedicated_support : <X />}
                   </span>
                 </li>
                 <li className="border-gray">
-                  <Label>dedicated instances</Label>
+                  <Label readonly>dedicated instances</Label>
                   <span>{item.dedicated_instances ? <Check /> : <X />}</span>
                 </li>
                 <li className="border-gray">
-                  <Label>fine-tuning services</Label>
+                  <Label readonly>fine-tuning services</Label>
                   <span>{item.fine_tuning_services ? <Check /> : <X />}</span>
                 </li>
                 <li className="border-gray">
-                  <Label>full control over your data</Label>
+                  <Label readonly>full control over your data</Label>
                   <span>{item.full_control_over_data ? <Check /> : <X />}</span>
                 </li>
               </ul>
