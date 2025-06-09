@@ -29,12 +29,16 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## ENV Variables Needed
 
+```bash
 NEXT_PUBLIC_STORYBLOK_ACCESS_TOKEN=
 NEXT_HUBSPOT_FORM_ID=
 NEXT_HUBSPOT_PORTAL_ID=
 NEXT_HUBSPOT_TOKEN=
 SPEECHIFY_API_KEY=
 NEXT_PUBLIC_FAQ_SERVER_URL=
+NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID=
+NEXT_PUBLIC_GOOGLE_ANALYTICS=
+```
 
 ## Generate founder story speech marks by running
 
