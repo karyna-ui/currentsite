@@ -75,11 +75,13 @@
         @apply w-[220px] border-1;
       }
 
-      .vector-graphic {
-        @apply h-[55px] w-auto aspect-16/9 bg-[var(--black)];
+      img {
+        @apply h-[55px] w-auto aspect-16/9 ;
+        object-fit: contain;
+        filter: grayscale(100%) brightness(0);
 
         &:where([data-theme="dark"] *) {
-          @apply bg-[var(--white)];
+          filter: grayscale(100%) brightness(100)
         }
       }
     }

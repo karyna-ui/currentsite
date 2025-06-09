@@ -1,5 +1,4 @@
 import { TitleBlok } from "@/app/components/common/title-blok";
-import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import "./style.scss";
 import { Blok } from "@/libs/types/const";
 import { IconLink } from "@/app/components/common/icon-link";
