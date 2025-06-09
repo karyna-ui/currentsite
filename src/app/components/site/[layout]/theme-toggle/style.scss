@@ -8,6 +8,18 @@
 
   button {
     cursor: pointer;
+
+    &.active {
+      .vector-graphic {
+        opacity: 1;
+        background-color: var(--lightpurple);
+      }
+       &:where([data-theme="light"] *) {
+          .vector-graphic {
+            background-color: var(--purple);
+          }
+        }
+    }
   }
 
   @include desktop {
@@ -17,28 +29,5 @@
   .vector-graphic {
     @apply relative w-[12px] h-[12px] bg-[var(--lightgray)];
     opacity: 0.25;
-  }
-
-  .toggle-handle {
-    @apply absolute top-1/2 -translate-y-1/2 w-[15px] h-[15px] bg-[var(--purple)];
-    @apply will-change-transform;
-    @apply rounded-[32px] transition-all duration-300 ease-in-out;
-    left: 0;
-
-    &:where([data-theme="dark"] *) {
-      @apply bg-[var(--purplebright)];
-    }
-
-    &.light {
-      left: calc(100% - 23px)
-    }
-    &.dark {
-      left: calc(50% - 6px);
-    }
-    &.system {
-      left: 10px;
-    }
-  }
-
- 
+  } 
 }

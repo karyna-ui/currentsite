@@ -13,16 +13,15 @@ export default function ThemeToggle() {
     <div
       className="theme-toggle border-gray"
     >
-      <button onClick={() => setType("system")}>
+      <button onClick={() => setType("system")} className={type === "system" ? "active" : ""}>
         <VectorGraphic svg="/images/svgs/system.svg"/>
       </button>
-      <button onClick={() => setType("dark")}>
+      <button onClick={() => setType("dark")} className={type === "dark" ? "active" : ""}>
         <VectorGraphic svg="/images/svgs/dark-icon.svg" />
       </button>
-      <button onClick={() => setType("light")}>
+      <button onClick={() => setType("light")} className={type === "light" ? "active" : ""}>
         <VectorGraphic svg="/images/svgs/light-icon.svg" />
       </button>
-      <div className={`toggle-handle ${type}`} />
     </div>
   )
 }

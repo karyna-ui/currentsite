@@ -124,11 +124,11 @@ export function FooterClient({ story }: {story: Blok}) {
         </div>
         <ThemeToggle/>
       </div>
-      <div>
+      {/* <div>
         <div className="footer--copyright">
           <span>hyperbolic</span>
         </div>
-      </div>
+      </div> */}
     </footer>
   );
 }

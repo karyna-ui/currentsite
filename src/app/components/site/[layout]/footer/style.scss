@@ -8,6 +8,31 @@
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
 
+  .theme-toggle {
+    @include mobile {
+      grid-row: 2;
+      grid-column: 5 / -1;
+      justify-self: flex-end;
+    }
+
+    @include desktop {
+      grid-row: 1;
+      grid-column: 16 / -1;
+      justify-self: flex-end;
+    }
+
+    button {
+      cursor: pointer;
+
+      &.active {
+        .vector-graphic {
+          opacity: 1;
+          background-color: var(--lightpurple) !important;
+        }
+      }
+    }
+  }
+
   &--logo {
     @apply flex items-center justify-center py-[var(--spacer-mid)];
   }
@@ -173,16 +198,3 @@
   }
 }
 
-.theme-toggle {
-  @include mobile {
-    grid-row: 2;
-    grid-column: 5 / -1;
-    justify-self: flex-end;
-  }
-
-  @include desktop {
-    grid-row: 1;
-    grid-column: 16 / -1;
-    justify-self: flex-end;
-  }
-}

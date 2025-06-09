@@ -5,7 +5,7 @@ import { ThemeContext } from "@/hooks/ThemeProvider";
 import { Blok } from "@/libs/types/const";
 import { resolveLink } from "@/utils/resolveLink";
 import clsx from "clsx";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { ContentReveal } from "../animations/content-reveal";
 import "./style.scss";
 
