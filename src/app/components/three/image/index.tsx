@@ -108,12 +108,12 @@ export function GLImage({ options, debug }: GLImageProps) {
       const now = Date.now();
       const idle = options.autoplay && now - lastMouseMove > 2000;
 
-      if (idle && dom.current) {
-        autoplayTime += 0.016; // Approx 60fps
+      if ((idle && !isDesktop) && dom.current) {
+        autoplayTime += 0.005; // Approx 60fps
         const rect = dom.current.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const r = Math.min(rect.width, rect.height) * 0.25;
+        const r = 200;
 
         const t = autoplayTime + autoplayOffset;
         const x = cx + r * Math.sin(t);
