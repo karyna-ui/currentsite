@@ -62,6 +62,7 @@
 
     .gl-image {
       @apply absolute left-0 top-0 w-full h-full;
+      @apply translate-y-[35%];
     }
   }
 }

@@ -2,8 +2,8 @@
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { GLImage } from "@/app/components/three/image";
 import { Blok } from "@/libs/types/const";
+import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
 
@@ -25,12 +25,18 @@ export function HomeCards({ blok }: HomeCardsProps) {
   return (
     <section ref={sectionRef} className="home-cards-section">
       <div className="home-cards-section__background" />
+
+      {/* 
       <GLImage
         options={{
           texture: "/textures/flower.png",
           contain: true,
         }}
       />
+      */}
+      <div className="gl-image">
+        <Image src="/textures/flower.png" alt="flower" fill />
+      </div>
       <div className="layout-block">
         <Squares top bottom />
         <div className="home-cards__title">

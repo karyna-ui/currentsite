@@ -1,13 +1,12 @@
 "use client";
+import { Parallax } from "@/app/components/common/animations/parallax";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import useBreakpoints from "@/hooks/useBreakpoints";
-import { Blok } from "@/libs/types/const";
-import gsap from "gsap/all";
-import Image from "next/image";
-import { useEffect, useRef } from "react";
-import "./style.scss";
 import { storyblokLoader } from "@/libs/storyblokLoader";
+import { Blok } from "@/libs/types/const";
+import Image from "next/image";
+import { useRef } from "react";
+import "./style.scss";
 
 type VisionProps = {
   blok: Blok;
@@ -15,8 +14,9 @@ type VisionProps = {
 
 export function Vision({ blok }: VisionProps) {
   const elementRef = useRef<HTMLDivElement>(null);
-  const isDesktop = useBreakpoints(960);
+  // const isDesktop = useBreakpoints(960);
 
+  /*
   useEffect(() => {
     if (!elementRef.current) return;
     if (!isDesktop) return;
@@ -36,19 +36,22 @@ export function Vision({ blok }: VisionProps) {
       g.kill();
     };
   }, [isDesktop]);
+  */
 
   return (
     <section className="about-vision">
       <div ref={elementRef} className="gl-helper">
-        <div className="gl-image">
-          <Image
-            loader={storyblokLoader}
-            src={blok.image.filename.replace("https://a", "https://a2")}
-            alt="Hero image"
-            width={1024}
-            height={1024}
-          />
-        </div>
+        <Parallax>
+          <div className="gl-image">
+            <Image
+              loader={storyblokLoader}
+              src={blok.image.filename.replace("https://a", "https://a2")}
+              alt="Hero image"
+              width={1024}
+              height={1024}
+            />
+          </div>
+        </Parallax>
       </div>
       <Squares top />
       <div className="about-vision__wrapper layout-grid">
