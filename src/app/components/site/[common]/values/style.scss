@@ -113,6 +113,15 @@
     }
   }
 
+  .gl-image--helper {
+    @apply relative block w-full aspect-square;
+    @apply -left-[15vw] translate-y-[5vw];
+
+    @include desktop {
+      @apply absolute left-0 w-[30vw];
+    }
+  }
+
   .gl-image {
     @apply relative w-full aspect-square;
 
