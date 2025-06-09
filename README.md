@@ -43,5 +43,5 @@ NEXT_PUBLIC_GOOGLE_ANALYTICS=
 ## Generate founder story speech marks by running
 
 ```bash
-yarn generate-audio-speach-marks
+yarn generate-audio-file-marks
 ```
