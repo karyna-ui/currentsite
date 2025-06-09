@@ -89,7 +89,7 @@
       }
     }
 
-    scale: 1.5;
+    scale: 1;
 
     @include mobile {
       scale: 0.75;
@@ -218,10 +218,10 @@
     justify-content: space-between;
     border: 1px solid rgba(238, 238, 238, 0.15);
     border-radius: 4.528px;
-    scale: 1.5;
+    scale: 1;
     position: absolute;
-    top: 50%;
-    right: 60%;
+    top: 48%;
+    right: 55%;
     overflow: clip;
 
     &:where([data-theme="light"] *) {
