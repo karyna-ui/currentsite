@@ -11,6 +11,11 @@ import { storyblokEditable } from '@storyblok/js';
 import Image from "next/image";
 import "./style.scss";
 
+function splitInHalf<T>(arr: T[]): [T[], T[]] {
+  const mid = Math.ceil(arr.length / 2);
+  return [arr.slice(0, mid), arr.slice(mid)];
+}
+
 export function Features() {
 
   const context = useStoryblokContext();
@@ -18,14 +23,15 @@ export function Features() {
 
   if (!blok) return null
 
+  const [topLogos, bottomLogos] = splitInHalf(blok.logos)
+
   return (
     <section className="home-features" {...storyblokEditable(blok)}>
       <div className="home-features__background" />
       <div className="home-features__marquee">
-        {blok?.logos &&
-          [...Array(2)].map((_, i) => (
-            <Marquee key={i} repeat={4} reverse={i === 1}>
-              {(blok?.logos as StoryblokAsset[])?.map((logo, index) => (
+        {blok?.logos && <>
+          <Marquee  repeat={4}>
+              {(topLogos as StoryblokAsset[])?.map((logo, index) => (
                 <span key={index} className="home-features__marquee--item">
                   <Image
                     loader={storyblokLoader}
@@ -38,7 +44,21 @@ export function Features() {
                 </span>
               ))}
             </Marquee>
-          ))}
+          <Marquee repeat={4} reverse>
+              {(bottomLogos as StoryblokAsset[])?.map((logo, index) => (
+                <span key={index} className="home-features__marquee--item">
+                  <Image
+                    loader={storyblokLoader}
+                    src={logo.filename}
+                    alt={logo.alt ?? "logo"}
+                    width={200}
+                    height={100}
+                    priority
+                  />
+                </span>
+              ))}
+            </Marquee>
+        </>}
       </div>
       <div className="home-features__content">
         <div className="layout-grid">
