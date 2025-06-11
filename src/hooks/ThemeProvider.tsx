@@ -1,78 +1,81 @@
-// ThemeProvider.tsx
 "use client";
-import { createContext, SetStateAction, useContext, useEffect, useState, Dispatch } from "react";
 
-type Theme = "light" | "dark" | "system"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useRef,
+  Dispatch,
+  SetStateAction,
+} from "react";
 
-export const ThemeContext = createContext<{
+type Theme = "light" | "dark" | "system";
+
+interface ThemeContextType {
   theme: Theme;
-  setTheme: Dispatch<SetStateAction<Theme>>;
   type: Theme;
+  setTheme: Dispatch<SetStateAction<Theme>>;
   setType: Dispatch<SetStateAction<Theme>>;
-}>({
-  theme: "dark",
-  setTheme: () => {},
-  type: "system",
-  setType: () => {}
-});
+}
 
-let first = true
+export const ThemeContext = createContext<ThemeContextType>({
+  theme: "dark",
+  type: "system",
+  setTheme: () => {},
+  setType: () => {},
+});
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [theme, setTheme] = useState<Theme>("dark");
-  const [type, setType] = useState<Theme>("system")
+  const [type, setType] = useState<Theme>("system");
 
-  const getSystemSetting = () => {
-    const darkModePreferred = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return darkModePreferred ? "dark" : "light"
-  }
+  const hasMounted = useRef(false);
 
-  const getTheme = () => {
-    return localStorage.getItem("theme") || null
-  }
+  const detectSystemTheme = (): Theme =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
-  useEffect(() => {
-    if (first) {
-      first = false
-      return
-    }
-    switch (type) {
-      case "dark":
-      case "light":
-        document.documentElement.setAttribute("data-theme", type);
-        setTheme(type)
-        localStorage.setItem("theme", type)
-        break;
+  const applyTheme = (newTheme: Theme) => {
+    document.documentElement.setAttribute("data-theme", newTheme);
+    updateFavicon(newTheme);
+    localStorage.setItem("theme", newTheme);
+    setTheme(newTheme);
+  };
 
-      case "system":
-        const systemTheme = getSystemSetting()
-        document.documentElement.setAttribute("data-theme", systemTheme);
-        setTheme(systemTheme)
-        localStorage.setItem("theme", systemTheme)
-        break;
-    }
-  }, [type]);
+  const updateFavicon = (theme: Theme) => {
+    const link =
+      document.querySelector<HTMLLinkElement>("link[rel='icon']") ||
+      document.createElement("link");
 
-  useEffect(() => {
-    const storageTheme = getTheme()
-    if (storageTheme) {
-      setTheme(storageTheme as Theme)
-      setType(storageTheme as Theme)
-      document.documentElement.setAttribute("data-theme", storageTheme);
-    }
-  }, [])
+    link.rel = "icon";
+    link.type = "image/x-icon";
+    link.href = theme === "dark" ? "/favicon-dark.ico" : "/favicon-light.ico";
 
-  const setFavicon = (theme: Theme) => {
-    const favicon: HTMLLinkElement = document.querySelector("link[rel='icon']") || document.createElement("link");
-    favicon.rel = "icon";
-    favicon.type = "image/x-icon";
-    favicon.href = theme === "dark" ? "/favicon-dark.ico" : "/favicon-light.ico";
-    document.head.appendChild(favicon);
+    if (!link.parentElement) document.head.appendChild(link);
   };
 
   useEffect(() => {
-    setFavicon(theme)
-  }, [theme])
+    const stored = localStorage.getItem("theme") as Theme | null;
+    const initial = stored || detectSystemTheme();
+    const mode = stored === "dark" || stored === "light" ? stored : "system";
+
+    setType(mode);
+    applyTheme(initial);
+  }, []);
+
+  useEffect(() => {
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
+    }
+
+    if (type === "system") {
+      const systemTheme = detectSystemTheme();
+      applyTheme(systemTheme);
+    } else {
+      applyTheme(type);
+    }
+  }, [type]);
 
   return (
     <ThemeContext.Provider value={{ theme, type, setTheme, setType }}>
