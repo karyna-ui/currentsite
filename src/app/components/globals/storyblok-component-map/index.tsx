@@ -96,7 +96,7 @@ const StoryBlokComponentMap: React.FC<Props> = ({ bloks }) => {
 
         return (
           <StoryblokContextProvider blok={blok} options={{}}>
-            <Component key={blok._uid} />;
+            <Component key={blok._uid} blok={blok}/>;
           </StoryblokContextProvider>
         )
       })}

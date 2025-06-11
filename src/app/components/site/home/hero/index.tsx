@@ -18,6 +18,8 @@ export function HomeHero() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const { blok } = useStoryblokContext()
 
+  console.log(blok)
+
   useLenis(({ scroll }) => {
     const $span = titleRef.current?.querySelector(".line:last-child");
     if ($span) gsap.set($span, { x: -scroll / 10 });
