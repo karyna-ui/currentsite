@@ -57,13 +57,23 @@ export const Slider = ({
   }, [embla])
 
   useEffect(() => {
-    if (embla) {
-      getScrollSnap()
-      getScrollProgress()
-      embla.on('select', getScrollSnap)
-      embla.on('scroll', getScrollProgress)
-      embla.on('reInit', getScrollProgress)
+    if (!embla) return
+
+    getScrollSnap()
+    getScrollProgress()
+
+    embla.on('select', getScrollSnap)
+    embla.on('scroll', getScrollProgress)
+    embla.on('reInit', getScrollProgress)
+
+    const cleanup = () => {
+      embla?.off('select', getScrollSnap)
+      embla?.off('scroll', getScrollProgress)
+      embla?.off('reInit', getScrollProgress)
+      embla?.destroy()
     }
+
+    return cleanup
   }, [embla])
 
   useEffect(() => {

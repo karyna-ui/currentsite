@@ -65,7 +65,7 @@ export default async function Article({ params }: PageProps) {
   if (!content) return null
 
   return (
-    <main>
+    <main key={slug}>
       <ArticleHeader article={content}/>
       <ArticleBody article={content}/>
       <Recirc items={recircData} />
