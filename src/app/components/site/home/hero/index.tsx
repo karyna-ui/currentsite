@@ -16,11 +16,9 @@ import { useStoryblokContext } from '@/libs/storyblok/context'
 export function HomeHero() {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
+
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  if (!blok) return null;
-
-  console.log(blok)
 
   useLenis(({ scroll }) => {
     const $span = titleRef.current?.querySelector(".line:last-child");
@@ -34,6 +32,13 @@ export function HomeHero() {
 
     return () => clearInterval(interval);
   }, [blok.title_lines.length]);
+
+ 
+  if (!blok) return null;
+
+  console.log(blok)
+
+  
 
   return (
     <section className="home-hero" {...storyblokEditable(blok)}>
