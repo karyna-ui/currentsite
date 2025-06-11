@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { getStoryblokApi } from "@storyblok/react";
 import { ArticleHeader } from "@/app/components/site/blog/article-header";
 import { ArticleBody } from "@/app/components/site/blog/article-body";
