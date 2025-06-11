@@ -2,18 +2,19 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import { Label } from "@/app/components/globals/label";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import Image from "next/image";
 import "./style.scss";
 
-type ComparisonProps = {
-  blok: Blok;
-};
-
-export default function Comparison({ blok }: ComparisonProps) {
+export default function Comparison() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+  if (!blok) return null
   return (
-    <section className="marketplace-comparison">
+    <section className="marketplace-comparison" {...storyblokEditable(blok)}>
       <div className="marketplace-comparison--background" />
 
       {blok.image?.filename && (

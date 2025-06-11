@@ -3,14 +3,12 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import ButtonRender from "@/app/components/globals/button-render";
 import { Label } from "@/app/components/globals/label";
 import useBreakpoints from "@/hooks/useBreakpoints";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
+import { useEffect, useState } from "react";
 import Mobile from "./mobile";
 import "./style.scss";
-import { useEffect, useState } from "react";
-
-type PricingTableProps = {
-  blok: Blok;
-};
 
 const Check = () => {
   return <img src="/images/svgs/check.svg" />;
@@ -20,7 +18,10 @@ const X = () => {
   return <img src="/images/svgs/x.svg" />;
 };
 
-export default function PricingTable({ blok }: PricingTableProps) {
+export default function PricingTable() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
   const [mounted, setMounted] = useState(false)
   const isDesktop = useBreakpoints();
 
@@ -30,8 +31,10 @@ export default function PricingTable({ blok }: PricingTableProps) {
 
   if (mounted && !isDesktop) return <Mobile blok={blok} />;
 
+  if (!blok) return null
+
   return (
-    <section className="pricing-table layout-block">
+    <section className="pricing-table layout-block" {...storyblokEditable(blok)}>
       <TitleBlok
         centered
         eyebrow={blok.eyebrow}

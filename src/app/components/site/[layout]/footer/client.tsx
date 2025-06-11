@@ -51,7 +51,7 @@ export function FooterClient({ story }: {story: Blok}) {
       </div>
       <div className="layout-grid">
         <div className="footer--item">
-          <Label fixed>socials</Label>
+          <Label readonly fixed>socials</Label>
           <ul className="footer--item__list">
             {story.socials?.map((social: Blok, i: number) => (
               <li key={i}>
@@ -68,7 +68,7 @@ export function FooterClient({ story }: {story: Blok}) {
           </ul>
         </div>
         <div className="footer--item">
-          <Label fixed>pages</Label>
+          <Label readonly fixed>pages</Label>
           <ul className="footer--item__list">
             {story.pages?.map((item: Blok, i: number) => (
               <li key={i}>
@@ -85,7 +85,7 @@ export function FooterClient({ story }: {story: Blok}) {
           </ul>
         </div>
         <div className="footer--item">
-          <Label fixed>resources</Label>
+          <Label readonly fixed>resources</Label>
           <ul className="footer--item__list">
             {story.resources?.map((resource: Blok, i: number) => (
               <li key={i}>
@@ -102,7 +102,7 @@ export function FooterClient({ story }: {story: Blok}) {
           </ul>
         </div>
         <div className="footer--item">
-          <Label fixed>newsletter</Label>
+          <Label readonly fixed>newsletter</Label>
           <NewsletterSignup />
         </div>
       </div>

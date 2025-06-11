@@ -29,5 +29,6 @@
   .vector-graphic {
     @apply relative w-[12px] h-[12px] bg-[var(--lightgray)];
     opacity: 0.25;
+    display: flex;
   } 
 }

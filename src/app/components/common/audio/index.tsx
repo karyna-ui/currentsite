@@ -2,8 +2,10 @@
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { storyblokEditable } from '@storyblok/js';
 import gsap, { ScrollTrigger } from "gsap/all";
-import SplitText from 'gsap/SplitText'
+import SplitText from 'gsap/SplitText';
 import React, { HTMLAttributes, useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import { Label } from "../../globals/label";
@@ -15,7 +17,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 interface AudioProps extends HTMLAttributes<HTMLElement> {
   children?: React.ReactNode;
-  blok: Blok;
 }
 
 interface Chunk {
@@ -27,7 +28,7 @@ interface Chunk {
   value: string
 }
 
-export function AudioSection({ blok, ...props }: AudioProps) {
+export function AudioSection({...props }: AudioProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [percentRead, setPercentRead] = useState(0);
@@ -38,6 +39,10 @@ export function AudioSection({ blok, ...props }: AudioProps) {
   const captionRef = useRef<HTMLParagraphElement>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const [speechMarks, setSpeechMarks] = useState<{ chunks: Chunk[]}>({ chunks: []})
+
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
 
   let progress = 0;
 
@@ -162,6 +167,8 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     return () => clearInterval(interval);
   }, [speechMarks])
 
+  if (!blok) return null
+
   return (
     <section
       className="audio layout-grid-large"
@@ -170,6 +177,7 @@ export function AudioSection({ blok, ...props }: AudioProps) {
       }}
       ref={sectionRef}
       {...props}
+      {...storyblokEditable(blok)}
     >
       <div className="audio__wrapper layout-grid-inner">
         <div className="audio__wrapper__media">

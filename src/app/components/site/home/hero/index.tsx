@@ -6,12 +6,12 @@ import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
 import { useLenis } from "@/libs/lenis";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import type { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import gsap from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
-import { storyblokEditable } from '@storyblok/js'
-import { useStoryblokContext } from '@/libs/storyblok/context'
 
 export function HomeHero() {
   const [index, setIndex] = useState(0);
@@ -34,11 +34,7 @@ export function HomeHero() {
   }, [blok.title_lines.length]);
 
  
-  if (!blok) return null;
-
-  console.log(blok)
-
-  
+  if (!blok) return null
 
   return (
     <section className="home-hero" {...storyblokEditable(blok)}>

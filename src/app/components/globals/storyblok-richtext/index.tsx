@@ -80,7 +80,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
 
 const SafeRichTextRenderer: React.FC<Props> = ({ blok }) => {
   // if (!blok?.blok) return null;
-  if (!blok) return null;
+  if (!blok) return null
 
   return (
     <>

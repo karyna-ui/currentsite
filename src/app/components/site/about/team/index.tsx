@@ -10,17 +10,20 @@ import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { GLImage } from "@/app/components/three/image";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import { useRef, useState } from "react";
 import "./style.scss";
 
-type TeamProps = {
-  blok: Blok;
-};
-
-export function Team({ blok }: TeamProps) {
+export function Team() {
   const teamsRef = useRef<HTMLDivElement[]>([]);
   const [bioActive, setBioActive] = useState<null | number>(null);
+
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
+  if (!blok) return null
 
   // useEffect(() => {
   //   // gsap.set(teamsRef.current, { opacity: 0 });
@@ -79,7 +82,7 @@ export function Team({ blok }: TeamProps) {
   const team = insertPlaceholders(blok.team_members);
 
   return (
-    <section className="about-team">
+    <section className="about-team" {...storyblokEditable(blok)}>
       <div className="layout-grid">
         <Squares top />
         <div className="about-team__title">

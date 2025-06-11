@@ -9,16 +9,18 @@ import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
 
-type ValuesProps = {
-  blok: Blok;
-};
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { storyblokEditable } from '@storyblok/js';
 
-//    {blok.image && <img src={blok.image.filename}/>}
-export function Values({ blok }: ValuesProps) {
+export function Values() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
   const { values } = blok ?? {};
+  if (!blok) return null
 
   return (
-    <section className="about-values">
+    <section className="about-values" {...storyblokEditable(blok)}>
       {blok.image?.filename && (
         <Parallax>
           <div className="gl-image--helper">

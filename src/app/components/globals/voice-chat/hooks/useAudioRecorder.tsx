@@ -43,11 +43,14 @@ export const useAudioRecorder = ({ onAudioRecorded }: Parameters) => {
   };
 
   const start = async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
     if (!audioRecorder.current) {
       audioRecorder.current = new Recorder(handleAudioData);
     }
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
     audioRecorder.current.start(stream);
+
   };
 
   const stop = async () => {

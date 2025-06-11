@@ -4,20 +4,21 @@ import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { useLenis } from "@/libs/lenis";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import type { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import gsap from "gsap/all";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
-interface AboutHeroProps {
-  blok: Blok;
-}
-
-export function AboutHero({ blok }: AboutHeroProps) {
+export function AboutHero() {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
+
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
   useLenis(({ scroll }) => {
     const $span = titleRef.current?.querySelector(".line:last-child");
@@ -32,8 +33,10 @@ export function AboutHero({ blok }: AboutHeroProps) {
     return () => clearInterval(interval);
   }, [blok.title_lines.length]);
 
+  if (!blok) return null
+
   return (
-    <section className="about-hero">
+    <section className="about-hero" {...storyblokEditable(blok)}>
       <GlitchyLabels
         content={["Ecosystem", "AI Innovation", "Open", "Accelerate"]}
       />

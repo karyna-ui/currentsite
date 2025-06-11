@@ -5,17 +5,18 @@ import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import type { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
-interface MarketplaceProps {
-  blok: Blok;
-}
-
-export function MarketplaceHero({ blok }: MarketplaceProps) {
+export function MarketplaceHero() {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
+
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -25,8 +26,10 @@ export function MarketplaceHero({ blok }: MarketplaceProps) {
     return () => clearInterval(interval);
   }, [blok.title_lines.length]);
 
+  if (!blok) return null
+
   return (
-    <section className="marketplace-hero">
+    <section className="marketplace-hero"  {...storyblokEditable(blok)}>
       <GlitchyLabels
         content={[
           "Bulk Rentals",

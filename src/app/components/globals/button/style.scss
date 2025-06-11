@@ -167,6 +167,7 @@
 
     .vector-graphic {
       @apply w-[32px] h-[32px] bg-white;
+      display: flex;
     }
   }
 

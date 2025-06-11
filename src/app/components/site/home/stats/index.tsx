@@ -5,18 +5,19 @@ import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { useTheme } from "@/hooks/ThemeProvider";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok, ButtonType } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import "./style.scss";
 
-type HomeStatsProps = {
-  blok: Blok;
-};
-
-export function HomeStats({ blok }: HomeStatsProps) {
+export function HomeStats() {
   const { theme } = useTheme();
 
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+  if (!blok) return null
   return (
-    <section className="home-stats">
+    <section className="home-stats" {...storyblokEditable(blok)}>
       <div className="layout-grid-large">
         <Squares bottom />
 

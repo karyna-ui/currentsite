@@ -2,24 +2,26 @@
 import { IconCard } from "@/app/components/common/icon-card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
 
-type PricingModelsProps = {
-  blok: Blok
-}
-
-export default function PricingModels({ blok } : PricingModelsProps) {
+export default function PricingModels() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
   const { models } = blok ?? {}
 
   const [currentIndex, setCurrentIndex] = useState(0)
 
+  if (!blok) return null
+
   return (
-    <section className="inference-pricing-models layout-grid">
+    <section className="inference-pricing-models layout-grid" {...storyblokEditable(blok)}>
       <div className="inference-pricing-models__wrapper layout-grid-inner">
         <Squares top />
         <div className="content">

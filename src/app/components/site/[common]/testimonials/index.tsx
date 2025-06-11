@@ -7,22 +7,23 @@ import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { GLImage } from "@/app/components/three/image";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import { useStep } from "usehooks-ts";
-// import { GLImage } from "@/app/components/three/image";
 
-type TestimonialsProps = {
-  blok?: Blok;
-};
-
-export function Testimonials({ blok }: TestimonialsProps) {
+export function Testimonials() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
   const [current, helpers] = useStep(blok?.testimonials.length);
 
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =
     helpers;
 
+  if (!blok) return null
+
   return (
-    <section className="home-testimonials">
+    <section className="home-testimonials" {...storyblokEditable(blok)}>
       <div className="layout-grid">
         <Squares top />
         <div className="home-testimonials__title">

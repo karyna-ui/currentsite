@@ -6,14 +6,17 @@ import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { Blok } from "@/libs/types/const";
 import "./style.scss";
+import { storyblokEditable } from '@storyblok/js'
+import { useStoryblokContext } from '@/libs/storyblok/context'
 
-type InvestorsProps = {
-  blok: Blok;
-};
+export default function Investors() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+  if (!blok) return null
 
-export default function Investors({ blok }: InvestorsProps) {
+
   return (
-    <section className="about-investors">
+    <section className="about-investors" {...storyblokEditable(blok)}>
       <div className="layout-grid">
         <div className="about-investors__content layout-block">
           <Label contrast>{blok.eyebrow}</Label>

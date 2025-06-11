@@ -3,23 +3,25 @@
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
 
-type HomeListProps = {
-  blok: Blok;
-};
-
-export function HomeList({ blok }: HomeListProps) {
+export function HomeList() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement[]>([]);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
+  if (!blok) return null
   return (
-    <section ref={sectionRef} className="home-list-section">
+    <section ref={sectionRef} className="home-list-section" {...storyblokEditable(blok)}>
       <div className="layout-block">
         <Squares top bottom />
         <div className="home-list__title">

@@ -3,15 +3,23 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { IconLink } from "@/app/components/common/icon-link";
 import { Marquee } from "@/app/components/globals/marquee";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import type { Blok } from "@/libs/types/const";
 import { StoryblokAsset } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import Image from "next/image";
 import "./style.scss";
 
-export function Features({ blok }: { blok: Blok }) {
+export function Features() {
+
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
+  if (!blok) return null
+
   return (
-    <section className="home-features">
+    <section className="home-features" {...storyblokEditable(blok)}>
       <div className="home-features__background" />
       <div className="home-features__marquee">
         {blok?.logos &&

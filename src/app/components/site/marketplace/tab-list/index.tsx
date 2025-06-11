@@ -1,24 +1,27 @@
 "use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import ButtonRender from "@/app/components/globals/button-render";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok, ButtonType } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import clsx from "clsx";
 import { useState } from "react";
 import { Button } from "../../../globals/button";
 import { Label } from "../../../globals/label";
 import "./style.scss";
 
-type Props = {
-  blok: Blok;
-};
 
-export default function TabList({ blok }: Props) {
+export default function TabList() {
   const [active, setActive] = useState(0);
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+  
+  if (!blok) return null
 
   const tab = blok.tabs[active];
 
   return (
-    <section className="marketplace-ds">
+    <section className="marketplace-ds" {...storyblokEditable(blok)}>
       <div className="layout-grid">
         <div className="marketplace-ds__wrapper border-gray border-gray--strong">
           <div className="marketplace-ds__tab">

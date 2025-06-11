@@ -1,11 +1,11 @@
 "use client";
 
-import React, { SetStateAction, useCallback, useEffect, useRef, useState, Dispatch } from "react";
+import React, { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 
+import { Mic } from "../svg/mic";
 import { AudioPlayerProvider, useAudioPlayer } from "./hooks/useAudioPlayer";
 import { AudioRecorderProvider, useAudioRecorder } from "./hooks/useAudioRecorder";
 import { useRealTime } from "./hooks/useRealTime";
-import { Mic } from "../svg/mic";
 
 
 export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAction<boolean>> }) => {
@@ -54,7 +54,23 @@ export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAct
   const onToggleListening = async () => {
     if (!isRecording) {
       startSession();
-      await startAudioRecording();
+      try {
+        await startAudioRecording();
+      }  catch (err) {
+        // @ts-expect-error I cant figure out how to type an error
+        if (err.name === "NotAllowedError") {
+          alert("Microphone permission was denied.");
+          return
+            // @ts-expect-error I cant figure out how to type an error
+        } else if (err.name === "NotFoundError") {
+          alert("No microphone device found.");
+          return
+        } else {
+            // @ts-expect-error I cant figure out how to type an error
+          alert("Microphone access failed: " + err.message);
+          return
+        }
+      }
       resetAudioPlayer();
 
       setIsRecording(true);

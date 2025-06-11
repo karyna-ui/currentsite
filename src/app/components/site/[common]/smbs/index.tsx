@@ -2,16 +2,19 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import "./style.scss";
 
-type SmbProps = {
-  blok: Blok;
-};
+export default function SMBs() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
-export default function SMBs({ blok }: SmbProps) {
+  if (!blok) return null
+
   return (
-    <section className="smbs" id="smbs">
+    <section className="smbs" id="smbs" {...storyblokEditable(blok)}>
       <div className="layout-block">
         <Squares top />
         <TitleBlok

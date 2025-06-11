@@ -91,12 +91,12 @@ const StoryBlokComponentMap: React.FC<Props> = ({ bloks }) => {
 
         if (!Component) {
           console.warn(`No component found for: ${blok.component}`);
-          return null;
+          return null
         }
 
         return (
           <StoryblokContextProvider blok={blok} options={{}} key={blok._uid}>
-            <Component blok={blok}/>;
+            <Component/>
           </StoryblokContextProvider>
         )
       })}
