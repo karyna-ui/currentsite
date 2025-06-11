@@ -46,10 +46,10 @@ export function StoryblokContextProvider({ blok, options, children }) {
     // console.log('StoryblokBridge loaded')
     const bridge = new window.StoryblokBridge({ options })
 
-    bridge.on(['input'], ({ blok }) => {
+    bridge.on(['input'], ({ story }) => {
       // console.log('input', story)
-      if (blok.id === id) {
-        setLiveBlok(blok)
+      if (story.id === id) {
+        setLivestory(blok)
       }
     })
   }, [id, options])
