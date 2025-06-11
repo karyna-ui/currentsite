@@ -1,32 +1,34 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { StoryblokContextProvider } from '@/libs/storyblok/context'
-import { AudioSection } from "@/app/components/common/audio";
-import { EndPage } from "@/app/components/common/end-page";
-import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
-import { Faq } from "@/app/components/site/[common]/faq";
-import { Features } from "@/app/components/site/[common]/features";
-import SMBs from "@/app/components/site/[common]/smbs";
-import { Testimonials } from "@/app/components/site/[common]/testimonials";
-import { Values } from "@/app/components/site/[common]/values";
-import { AboutHero } from "@/app/components/site/about/hero";
-import Investors from "@/app/components/site/about/investors";
-import Join from "@/app/components/site/about/join";
-import { Team } from "@/app/components/site/about/team";
-import { Vision } from "@/app/components/site/about/vision";
-import { HomeCards } from "@/app/components/site/home/cards";
-import { HomeHero } from "@/app/components/site/home/hero";
-import { HomeList } from "@/app/components/site/home/list";
-import { HomeServices } from "@/app/components/site/home/services";
-import { HomeStats } from "@/app/components/site/home/stats";
-import Availability from "@/app/components/site/inference/availability";
-import { InferenceHero } from "@/app/components/site/inference/hero";
-import PricingModels from "@/app/components/site/inference/pricing-models";
-import { PricingTab } from "@/app/components/site/inference/pricing-tab";
-import PricingTable from "@/app/components/site/inference/pricing-table";
-import Comparison from "@/app/components/site/marketplace/comparison";
+import dynamic from "next/dynamic";
+import { StoryblokContextProvider } from "@/libs/storyblok/context";
 import { MarketplaceHero } from "@/app/components/site/marketplace/hero";
-import TabList from "@/app/components/site/marketplace/tab-list";
-import UseCases from "@/app/components/site/marketplace/use-cases";
+import { AboutHero } from "@/app/components/site/about/hero";
+import { HomeHero } from "@/app/components/site/home/hero";
+import { InferenceHero } from "@/app/components/site/inference/hero";
+
+const StoryblokRichText = dynamic(() => import("@/app/components/globals/storyblok-richtext"))
+const SMBs = dynamic(() => import("@/app/components/site/[common]/smbs"))
+const Investors = dynamic(() => import("@/app/components/site/about/investors"))
+const Join = dynamic(() => import("@/app/components/site/about/join"))
+const Availability = dynamic(() => import("@/app/components/site/inference/availability"))
+const PricingModels = dynamic(() => import("@/app/components/site/inference/pricing-models"))
+const PricingTable = dynamic(() => import("@/app/components/site/inference/pricing-table"))
+const Comparison = dynamic(() => import("@/app/components/site/marketplace/comparison"))
+const TabList = dynamic(() => import("@/app/components/site/marketplace/tab-list"))
+const UseCases = dynamic(() => import("@/app/components/site/marketplace/use-cases"))
+const AudioSection = dynamic(() => import("@/app/components/common/audio").then(mod => mod.AudioSection))
+const EndPage = dynamic(() => import("@/app/components/common/end-page").then(mod => mod.EndPage))
+const Faq = dynamic(() => import("@/app/components/site/[common]/faq").then(mod => mod.Faq))
+const Features = dynamic(() => import("@/app/components/site/[common]/features").then(mod => mod.Features))
+const Testimonials = dynamic(() => import("@/app/components/site/[common]/testimonials").then(mod => mod.Testimonials))
+const Values = dynamic(() => import("@/app/components/site/[common]/values").then(mod => mod.Values))
+const Team = dynamic(() => import("@/app/components/site/about/team").then(mod => mod.Team))
+const Vision = dynamic(() => import("@/app/components/site/about/vision").then(mod => mod.Vision))
+const HomeCards = dynamic(() => import("@/app/components/site/home/cards").then(mod => mod.HomeCards))
+const HomeList = dynamic(() => import("@/app/components/site/home/list").then(mod => mod.HomeList))
+const HomeServices = dynamic(() => import("@/app/components/site/home/services").then(mod => mod.HomeServices))
+const HomeStats = dynamic(() => import("@/app/components/site/home/stats").then(mod => mod.HomeStats))
+const PricingTab = dynamic(() => import("@/app/components/site/inference/pricing-tab").then(mod => mod.PricingTab))
 
 // import dynamic from "next/dynamic";
 
@@ -51,32 +53,32 @@ type StoryblokComponentType = FC<any>;
 
 const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "home-hero-new": HomeHero,
-  "home-features": Features,
-  "home-cards": HomeCards,
-  "home-list": HomeList,
-  "home-services-new": HomeServices,
-  "home-stats": HomeStats,
-  "home-testimonials-new": Testimonials,
+  "home-features": Features as StoryblokComponentType,
+  "home-cards": HomeCards as StoryblokComponentType,
+  "home-list": HomeList as StoryblokComponentType,
+  "home-services-new": HomeServices as StoryblokComponentType,
+  "home-stats": HomeStats as StoryblokComponentType,
+  "home-testimonials-new": Testimonials as StoryblokComponentType,
   "faq-section": Faq as StoryblokComponentType,
-  "end-page": EndPage,
-  "tab-list": TabList,
-  "use-cases": UseCases,
-  values: Values,
-  "marketplace-comparison": Comparison,
-  "pricing-models": PricingModels,
-  availability: Availability,
-  "pricing-table": PricingTable,
-  smbs: SMBs,
-  "about-team-new": Team,
-  "about-investors": Investors,
-  "about-vision": Vision,
+  "end-page": EndPage as StoryblokComponentType,
+  "tab-list": TabList as StoryblokComponentType,
+  "use-cases": UseCases as StoryblokComponentType,
+  values: Values as StoryblokComponentType,
+  "marketplace-comparison": Comparison as StoryblokComponentType,
+  "pricing-models": PricingModels as StoryblokComponentType,
+  availability: Availability as StoryblokComponentType,
+  "pricing-table": PricingTable as StoryblokComponentType,
+  smbs: SMBs as StoryblokComponentType,
+  "about-team-new": Team as StoryblokComponentType,
+  "about-investors": Investors as StoryblokComponentType,
+  "about-vision": Vision as StoryblokComponentType,
   "about-audio": AudioSection as StoryblokComponentType,
-  "about-careers": Join,
+  "about-careers": Join as StoryblokComponentType,
   "about-hero": AboutHero,
-  "content-block": StoryblokRichText,
+  "content-block": StoryblokRichText as StoryblokComponentType,
   "marketplace-hero": MarketplaceHero,
   "inference-hero": InferenceHero,
-  "pricing-tabs": PricingTab,
+  "pricing-tabs": PricingTab as StoryblokComponentType,
 };
 
 interface Props {
