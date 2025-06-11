@@ -49,7 +49,7 @@ export function StoryblokContextProvider({ blok, options, children }) {
     bridge.on(['input'], ({ story }) => {
       // console.log('input', story)
       if (story.id === id) {
-        setLivestory(blok)
+        setLivestory(story)
       }
     })
   }, [id, options])
