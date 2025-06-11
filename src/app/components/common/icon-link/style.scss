@@ -50,12 +50,21 @@
         place-items: center;
         transition: background-color 0.25s;
 
+        &:where([data-theme="light"] *) {
+          border-color: rgba(26, 26, 26, 0.05);
+          background-color: rgba(26, 26, 26, 0.05);
+        }
+
         .vector-graphic {
           width: 8px;
           height: 8px;
           background-color: var(--white);
           transform: rotate(45deg);
           transition: transform 0.25s;
+
+          &:where([data-theme="light"] *) {
+            background-color: var(--black);
+          }
         }
       }
     }
@@ -63,6 +72,10 @@
     &:hover {
       .icon {
         background-color: rgba(238, 238, 238, 0.10);
+
+        &:where([data-theme="light"] *) {
+          background-color: var(--white);
+        }
       }
 
       .hl {
@@ -74,6 +87,10 @@
 
         .arrow {
           background-color: rgba(238, 238, 238, 0.10);
+
+          &:where([data-theme="light"] *) {
+            background-color: var(--white);
+          }
 
           .vector-graphic {
             transform: rotate(0deg);
