@@ -12,7 +12,7 @@ import {
 } from 'react'
 import { useIsVisualEditor } from './use-is-visual-editor'
 
-export const StoryblokContext = createContext({})
+export const StoryblokContext = createContext({ blok: {} })
 
 export function useStoryblokContext() {
   return useContext(StoryblokContext)

@@ -27,7 +27,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "tailwind.config.js", "src/app/client.jsx", 
+    "tailwind.config.js", "src/app/client.jsx", "src/libs/storyblok/context.js", 
   ],
   "exclude": ["node_modules"]
 }

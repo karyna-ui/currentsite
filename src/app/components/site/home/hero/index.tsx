@@ -16,7 +16,7 @@ import { useStoryblokContext } from '@/libs/storyblok/context'
 export function HomeHero() {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const { blok } = useStoryblokContext()
+  const { blok } = useStoryblokContext() as {blok : Blok}
 
   console.log(blok)
 
