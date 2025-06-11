@@ -4,26 +4,36 @@ import { ArticleBody } from "@/app/components/site/blog/article-body";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { initStoryblok } from "@/utils/initStoryblok";
 
-const getRecircData = async (currentId: string, topic: string) => {
+initStoryblok()
+const recircCache = new Map<string, any[]>()
+
+const getRecircData = async (currentId: string, topic?: string) => {
+  if (!topic) return []
+
+  const cacheKey = `${topic}-${currentId}`
+  if (recircCache.has(cacheKey)) {
+    return recircCache.get(cacheKey)!
+  }
+
   const isForceDraft = process.env.NEXT_PUBLIC_FORCE_STORYBLOK_DRAFT === 'true'
   const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published'
-  initStoryblok()
-  const storyblokApi = getStoryblokApi();
+
+  const storyblokApi = getStoryblokApi()
 
   const { data } = await storyblokApi.get('cdn/stories', {
     starts_with: 'blog/',
     version,
     is_startpage: false,
     filter_query: {
-      topic: {
-        in: topic,
-      },
+      topic: { in: topic },
     },
     sort_by: 'content.date:desc',
     excluding_ids: currentId,
   })
 
-  return data.stories
+  const stories = data?.stories ?? []
+  recircCache.set(cacheKey, stories)
+  return stories
 }
 
 interface PageProps {
@@ -45,12 +55,9 @@ export default async function Article({ params }: PageProps) {
   const { content } = story ?? {}
   let recircData
  
-    if (content?.topic) {
-      await getRecircData(story.id, content.topic)
-        .then(res => {
-          recircData = res
-        })
-    }
+  if (content?.topic) {
+    recircData = await getRecircData(story.id, content.topic)
+  }
  
 
   if (!content) return null
