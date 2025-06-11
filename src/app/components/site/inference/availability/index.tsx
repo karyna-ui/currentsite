@@ -1,15 +1,18 @@
-import { TitleBlok } from "@/app/components/common/title-blok";
-import "./style.scss";
-import { Blok } from "@/libs/types/const";
+"use client"
 import { IconLink } from "@/app/components/common/icon-link";
+import { TitleBlok } from "@/app/components/common/title-blok";
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
+import "./style.scss";
 
-type InferenceAvailabilityProps = {
-  blok: Blok
-}
+export default function InferenceAvailability() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+  if (!blok) return null
 
-export default function InferenceAvailability({ blok }: InferenceAvailabilityProps) {
   return (
-    <section className="inference-availability layout-grid">
+    <section className="inference-availability layout-grid" {...storyblokEditable(blok)}>
       <div className="inference-availability__wrapper layout-grid-inner">
         <TitleBlok
           eyebrow={blok.eyebrow}

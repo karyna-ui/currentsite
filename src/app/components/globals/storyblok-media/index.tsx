@@ -1,7 +1,7 @@
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import React from "react";
-import { storyblokLoader } from "@/libs/storyblokLoader"
 
 interface StoryblokMediaProps {
   blok: Blok

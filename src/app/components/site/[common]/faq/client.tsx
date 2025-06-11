@@ -5,16 +5,23 @@ import { Parallax } from "@/app/components/common/animations/parallax";
 import { A } from "@/app/components/globals/a-div";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { VoiceChat } from "@/app/components/globals/voice-chat";
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import clsx from "clsx";
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
-export function FaqClient({ content }: { content: Blok}) {
-
+export function FaqClient() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
   const [isRecording, setRecording] = useState(false);
+
+  if (!blok) return null
+
+  const content = blok.content;
 
   return (
     <>
@@ -28,7 +35,7 @@ export function FaqClient({ content }: { content: Blok}) {
         ]}
       />
 
-      <div className="home-faq__media">
+      <div className="home-faq__media" {...storyblokEditable(blok)}>
         {content?.image && (
           <Parallax>
             <Image

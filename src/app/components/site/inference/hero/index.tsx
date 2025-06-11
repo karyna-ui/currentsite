@@ -4,20 +4,20 @@ import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { useLenis } from "@/libs/lenis";
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import gsap from "gsap/all";
 import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
-interface InferenceHeroProps {
-  blok: Blok;
-}
-
-export function InferenceHero({ blok }: InferenceHeroProps) {
+export function InferenceHero() {
   // const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
   useLenis(({ scroll }) => {
     const $span = titleRef.current?.querySelector(".line:last-child");
@@ -35,8 +35,10 @@ export function InferenceHero({ blok }: InferenceHeroProps) {
 
   */
 
+  if (!blok) return null
+
   return (
-    <section className="inference-hero">
+    <section className="inference-hero" {...storyblokEditable(blok)}>
       <GLBackground />
 
       <div className="gl-image gl-image--left">

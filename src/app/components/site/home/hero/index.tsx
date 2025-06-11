@@ -6,18 +6,19 @@ import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
 import { useLenis } from "@/libs/lenis";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import type { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import gsap from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
-interface HomeHeroProps {
-  blok: Blok;
-}
-
-export function HomeHero({ blok }: HomeHeroProps) {
+export function HomeHero() {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
+
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
   useLenis(({ scroll }) => {
     const $span = titleRef.current?.querySelector(".line:last-child");
@@ -32,8 +33,11 @@ export function HomeHero({ blok }: HomeHeroProps) {
     return () => clearInterval(interval);
   }, [blok.title_lines.length]);
 
+ 
+  if (!blok) return null
+
   return (
-    <section className="home-hero">
+    <section className="home-hero" {...storyblokEditable(blok)}>
       <GlitchyLabels
         content={[
           "Inference",

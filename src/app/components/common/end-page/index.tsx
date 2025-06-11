@@ -1,16 +1,19 @@
 "use client";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
-import { LetterReveal } from "../animations/letter-reveal";
+import { storyblokEditable } from '@storyblok/js';
 import ButtonRender from "../../globals/button-render";
+import { LetterReveal } from "../animations/letter-reveal";
 import "./style.scss";
 
-type EndPageProps = {
-  blok: Blok
-}
+export function EndPage() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
-export function EndPage({ blok } : EndPageProps) {
+  if (!blok) return null
+
   return (
-    <div className="end-page layout-grid">
+    <div className="end-page layout-grid" {...storyblokEditable(blok)}>
       <div className="end-page__content">
         <p className="t-h3 end-page__content--title">
           <LetterReveal trigger>

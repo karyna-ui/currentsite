@@ -1,8 +1,8 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import Image from "next/image";
 import React, { type JSX } from "react";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface Props {
   blok: any;
@@ -80,7 +80,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
 
 const SafeRichTextRenderer: React.FC<Props> = ({ blok }) => {
   // if (!blok?.blok) return null;
-  if (!blok) return null;
+  if (!blok) return null
 
   return (
     <>

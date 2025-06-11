@@ -2,18 +2,22 @@
 // import { Parallax } from "@/app/components/common/animations/parallax";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { storyblokLoader } from "@/libs/storyblokLoader";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
 
-type VisionProps = {
-  blok: Blok;
-};
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { storyblokEditable } from '@storyblok/js';
 
-export function Vision({ blok }: VisionProps) {
+
+export function Vision() {
   const elementRef = useRef<HTMLDivElement>(null);
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
+
+  if (!blok) return null
   // const isDesktop = useBreakpoints(960);
 
   /*
@@ -39,7 +43,7 @@ export function Vision({ blok }: VisionProps) {
   */
 
   return (
-    <section className="about-vision">
+    <section className="about-vision" {...storyblokEditable(blok)}>
       <div ref={elementRef} className="gl-helper">
         <div className="gl-image">
           <Image

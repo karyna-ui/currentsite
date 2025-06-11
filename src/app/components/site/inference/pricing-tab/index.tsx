@@ -4,13 +4,11 @@ import { TitleBlok } from "@/app/components/common/title-blok";
 import { Button } from "@/app/components/globals/button";
 import ButtonRender from "@/app/components/globals/button-render";
 import { Label } from "@/app/components/globals/label";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok, ButtonType } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import { useEffect, useState } from "react";
 import "./style.scss";
-
-type Props = {
-  blok: Blok;
-};
 
 /* Formula: Base Rate * (width/1024) * (height/1024) * (steps/25)
   Base Rate: $0.01 for 1024x1024 pixels with 25 steps.*/
@@ -24,12 +22,14 @@ const calculatePrice = (
   return rate * (width / 1024) * (height / 1024) * (steps / 25);
 };
 
-export function PricingTab({ blok }: Props) {
+export function PricingTab() {
   const [activeTab, setActiveTab] = useState(0);
   const [width, setWidth] = useState(1024);
   const [height, setHeight] = useState(1024);
   const [steps, setSteps] = useState(25);
   const [price, setPrice] = useState(0);
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
   useEffect(() => {
     const baseRate = Number(blok.tabs[activeTab].base_rate);
@@ -41,8 +41,10 @@ export function PricingTab({ blok }: Props) {
     setPrice(newPrice);
   }, [width, height, steps, setPrice, activeTab, blok]);
 
+  if (!blok) return null
+
   return (
-    <section className="inference__pricing-tab layout-grid ">
+    <section className="inference__pricing-tab layout-grid " {...storyblokEditable(blok)}>
       <div className="inference__pricing-tab__wrapper layout-grid-inner border-gray">
         <div className="tabs">
           {blok.tabs.map((item: Blok, i: number) => (

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-
+import { StoryblokContextProvider } from '@/libs/storyblok/context'
 import { AudioSection } from "@/app/components/common/audio";
 import { EndPage } from "@/app/components/common/end-page";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
@@ -91,10 +91,14 @@ const StoryBlokComponentMap: React.FC<Props> = ({ bloks }) => {
 
         if (!Component) {
           console.warn(`No component found for: ${blok.component}`);
-          return null;
+          return null
         }
 
-        return <Component key={blok._uid} blok={blok} />;
+        return (
+          <StoryblokContextProvider blok={blok} options={{}} key={blok._uid}>
+            <Component/>
+          </StoryblokContextProvider>
+        )
       })}
     </>
   );

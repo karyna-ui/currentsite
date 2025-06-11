@@ -4,23 +4,25 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { IconCard } from "@/app/components/common/icon-card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { useStoryblokContext } from '@/libs/storyblok/context';
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
-type UseCasesProps = {
-  blok: Blok;
-};
-
-export default function UseCases({ blok }: UseCasesProps) {
+export default function UseCases() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
   const { quotes } = blok ?? {};
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  if (!blok) return null
+
   return (
-    <section className="marketplace-use-cases">
+    <section className="marketplace-use-cases" {...storyblokEditable(blok)}>
       <div className="layout-grid">
         <Squares top />
         <div className="marketplace-use-cases__title">

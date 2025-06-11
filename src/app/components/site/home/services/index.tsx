@@ -1,18 +1,21 @@
+"use client"
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
+import { useStoryblokContext } from '@/libs/storyblok/context';
 import { Blok } from "@/libs/types/const";
+import { storyblokEditable } from '@storyblok/js';
 import "./style.scss";
 
-type HomeServicesProps = {
-  blok: Blok;
-};
+export function HomeServices() {
+  const context = useStoryblokContext();
+  const blok: Blok = context?.blok as Blok;
 
-export function HomeServices({ blok }: HomeServicesProps) {
+  if (!blok) return null
   return (
-    <section className="home-services">
+    <section className="home-services" {...storyblokEditable(blok)}>
       <div className="layout-block">
         <Squares top />
         <TitleBlok
