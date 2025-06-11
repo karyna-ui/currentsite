@@ -4,6 +4,7 @@ import { ArticleHeader } from "@/app/components/site/blog/article-header";
 import { ArticleBody } from "@/app/components/site/blog/article-body";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { initStoryblok } from "@/utils/initStoryblok";
+import { Recirc } from "@/app/components/site/blog/recirc"
 
 initStoryblok()
 const recircCache = new Map<string, any[]>()
@@ -66,7 +67,8 @@ export default async function Article({ params }: PageProps) {
   return (
     <main>
       <ArticleHeader article={content}/>
-      <ArticleBody article={content} recircData={recircData}/>
+      <ArticleBody article={content}/>
+      <Recirc items={recircData} />
     </main>
   )
 }

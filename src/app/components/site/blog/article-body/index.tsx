@@ -3,7 +3,6 @@
 import { A } from '@/app/components/globals/a-div'
 import cn from 'clsx'
 import { useEffect, useMemo, useState } from 'react'
-import { Recirc } from '../recirc'
 import { Blok } from '@/libs/types/const'
 import './style.scss'
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
@@ -35,10 +34,9 @@ const ShareButton = () => {
 
 type ArticleBodyProps = {
   article: Blok
-  recircData?: Blok[]
 }
 
-export function ArticleBody({ article, recircData }: ArticleBodyProps) {
+export function ArticleBody({ article }: ArticleBodyProps) {
   const socialLinks = useMemo(() => {
     return article.social_links?.content?.social_links || []
   }, [article])
@@ -46,42 +44,38 @@ export function ArticleBody({ article, recircData }: ArticleBodyProps) {
   if (!article) return
 
   return (
-    <>
-      <article
-        className={cn('article-body', 'layout-grid')}
-      >
-        <div className="socialLinks">
-          <div className="sticky">
-            {socialLinks.map((link: Blok) => (
-              <A key={link._uid} href={link.url.url}><span>{link.text}</span></A>
-            ))}
-            <ShareButton />
-          </div>
+    <article
+      className={cn('article-body', 'layout-grid')}
+    >
+      <div className="socialLinks">
+        <div className="sticky">
+          {socialLinks.map((link: Blok) => (
+            <A key={link._uid} href={link.url.url}><span>{link.text}</span></A>
+          ))}
+          <ShareButton />
         </div>
+      </div>
 
-        <div className="body">
-          {article.body.map((blok: Blok, i: number) => {
-            switch(blok.component) {
-              case "content-block":
-                return <StoryblokRichText blok={blok.content} key={i}/>
+      <div className="body">
+        {article.body.map((blok: Blok, i: number) => {
+          switch(blok.component) {
+            case "content-block":
+              return <StoryblokRichText blok={blok.content} key={i}/>
 
-              case "quote":
-                return <Quote 
-                  key={i} 
-                  blok={blok}
-                />
+            case "quote":
+              return <Quote 
+                key={i} 
+                blok={blok}
+              />
 
-              case "full-bleed-media":
-                return <FullBleedMedia blok={blok} key={i}/>
+            case "full-bleed-media":
+              return <FullBleedMedia blok={blok} key={i}/>
 
-              case "newsletter-signup":
-                return <Signup key={i}/>
-            }
-          })}
-        </div>
-      </article>
-
-      <Recirc items={recircData} />
-    </>
+            case "newsletter-signup":
+              return <Signup key={i}/>
+          }
+        })}
+      </div>
+    </article>
   )
 }
