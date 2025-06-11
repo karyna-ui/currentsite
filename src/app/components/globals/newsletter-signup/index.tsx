@@ -49,7 +49,7 @@ export default function NewsletterSignup() {
   }, [success]);
 
   return (
-    <div className="wrapper">
+    <div className="newsletter-signup">
       <label>{(success && "Successfully Subscribed") || error || label}</label>
       <form
         className="row"

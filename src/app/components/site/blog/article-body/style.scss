@@ -131,4 +131,15 @@
       padding-left: 24px;
     }
   }
+
+  .newsletter-signup {
+
+    input {
+      &:where([data-theme="light"] *) {
+        background-color: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        color: var(--darkgray);
+      }
+    }
+  }
 }
