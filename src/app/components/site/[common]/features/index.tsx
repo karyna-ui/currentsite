@@ -3,11 +3,11 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { IconLink } from "@/app/components/common/icon-link";
 import { Marquee } from "@/app/components/globals/marquee";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import type { Blok } from "@/libs/types/const";
 import { StoryblokAsset } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 export function Features({ blok }: { blok: Blok }) {
   return (

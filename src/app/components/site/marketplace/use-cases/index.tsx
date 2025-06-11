@@ -4,11 +4,11 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { IconCard } from "@/app/components/common/icon-card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type UseCasesProps = {
   blok: Blok;

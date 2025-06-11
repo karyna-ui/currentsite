@@ -6,17 +6,21 @@ import { Logo } from "@/app/components/globals/svg/logo";
 import { Blok } from "@/libs/types/const";
 import { resolveLink } from "@/utils/resolveLink";
 import gsap from "gsap/all";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 import ThemeToggle from "../theme-toggle";
 import useBreakpoints from "@/hooks/useBreakpoints";
 
 export function FooterClient({ story }: {story: Blok}) {
-
+  const [mounted, setMounted] = useState(false)
   const items = useRef<HTMLElement[]>([]);
   const isDesktop = useBreakpoints()
 
   items.current = [];
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!story) return;
@@ -120,7 +124,7 @@ export function FooterClient({ story }: {story: Blok}) {
           <span className="caption">© Hyperbolic 2025</span>
         </div>
         <div className="footer--links">
-          <span className="caption">{isDesktop ? "Democratize AI innovation" : "Democratize AI"}</span>
+          <span className="caption">{mounted && (isDesktop ? "Democratize AI innovation" : "Democratize AI")}</span>
         </div>
         <ThemeToggle/>
       </div>

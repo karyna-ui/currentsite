@@ -4,7 +4,7 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { Parallax } from "@/app/components/common/animations/parallax";
 import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
-import { storyblokLoader } from "@/libs/storyblokLoader";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";

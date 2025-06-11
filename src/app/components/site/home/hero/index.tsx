@@ -10,14 +10,13 @@ import type { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
+import { storyblokEditable } from '@storyblok/js'
+import { useStoryblokContext } from '@/libs/storyblok/context'
 
-interface HomeHeroProps {
-  blok: Blok;
-}
-
-export function HomeHero({ blok }: HomeHeroProps) {
+export function HomeHero() {
   const [index, setIndex] = useState(0);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const { blok } = useStoryblokContext()
 
   useLenis(({ scroll }) => {
     const $span = titleRef.current?.querySelector(".line:last-child");
@@ -33,7 +32,7 @@ export function HomeHero({ blok }: HomeHeroProps) {
   }, [blok.title_lines.length]);
 
   return (
-    <section className="home-hero">
+    <section className="home-hero" {...storyblokEditable(blok)}>
       <GlitchyLabels
         content={[
           "Inference",

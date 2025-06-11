@@ -6,6 +6,7 @@ import useBreakpoints from "@/hooks/useBreakpoints";
 import { Blok } from "@/libs/types/const";
 import Mobile from "./mobile";
 import "./style.scss";
+import { useEffect, useState } from "react";
 
 type PricingTableProps = {
   blok: Blok;
@@ -20,9 +21,14 @@ const X = () => {
 };
 
 export default function PricingTable({ blok }: PricingTableProps) {
+  const [mounted, setMounted] = useState(false)
   const isDesktop = useBreakpoints();
 
-  if (!isDesktop) return <Mobile blok={blok} />;
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (mounted && !isDesktop) return <Mobile blok={blok} />;
 
   return (
     <section className="pricing-table layout-block">

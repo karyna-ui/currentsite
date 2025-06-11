@@ -131,7 +131,8 @@ export function AudioSection({ blok, ...props }: AudioProps) {
     const splitText = SplitText.create(captionRef.current, {
       type: "words",
       wordsClass: "word",
-      reduceWhiteSpace: false
+      reduceWhiteSpace: false,
+      tag: "span"
     })
     const words = splitText.words; // array of DOM elements
 

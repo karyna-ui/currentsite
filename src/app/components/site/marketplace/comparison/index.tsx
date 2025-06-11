@@ -2,10 +2,10 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import { Label } from "@/app/components/globals/label";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 type ComparisonProps = {
   blok: Blok;

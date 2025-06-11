@@ -5,12 +5,12 @@ import { Parallax } from "@/app/components/common/animations/parallax";
 import { A } from "@/app/components/globals/a-div";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { VoiceChat } from "@/app/components/globals/voice-chat";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import clsx from "clsx";
 import Image from "next/image";
 import { useState } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 export function FaqClient({ content }: { content: Blok}) {
 

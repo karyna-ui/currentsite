@@ -4,12 +4,12 @@ import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { useLenis } from "@/libs/lenis";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import gsap from "gsap/all";
 import Image from "next/image";
 import { useRef } from "react";
 import "./style.scss";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface InferenceHeroProps {
   blok: Blok;

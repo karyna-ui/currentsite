@@ -1,8 +1,8 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import Image from "next/image";
 import React, { type JSX } from "react";
-import { storyblokLoader } from "@/libs/storyblokLoader";
 
 interface Props {
   blok: any;

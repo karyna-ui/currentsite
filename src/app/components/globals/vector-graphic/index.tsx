@@ -23,5 +23,5 @@ export function VectorGraphic({ svg, className }: VectorGraphicProps) {
     return null;
   }
 
-  return <div className={clsx("vector-graphic", className)} style={style} />;
+  return <span className={clsx("vector-graphic", className)} style={style} />;
 }
