@@ -66,8 +66,7 @@ export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAct
           alert("No microphone device found.");
           return
         } else {
-            // @ts-expect-error I cant figure out how to type an error
-          alert("Microphone access failed: " + err.message);
+          alert("Microphone access failed: Please check your microphone connection and grant permission");
           return
         }
       }
