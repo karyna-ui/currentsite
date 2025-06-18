@@ -1,15 +1,31 @@
 "use client";
 
-import React, { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
+import { useTracking } from "@/libs/analytics/tracking";
+import React, {
+  Dispatch,
+  SetStateAction,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { Mic } from "../svg/mic";
 import { AudioPlayerProvider, useAudioPlayer } from "./hooks/useAudioPlayer";
-import { AudioRecorderProvider, useAudioRecorder } from "./hooks/useAudioRecorder";
+import {
+  AudioRecorderProvider,
+  useAudioRecorder,
+} from "./hooks/useAudioRecorder";
 import { useRealTime } from "./hooks/useRealTime";
 
-
-export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAction<boolean>> }) => {
+export const VoiceChat = ({
+  setRecording,
+}: {
+  setRecording: Dispatch<SetStateAction<boolean>>;
+}) => {
   const [isRecording, setIsRecording] = useState(false);
+  const [sessionStartTime, setSessionStartTime] = useState<number | null>(null);
+  const { trackEvent } = useTracking();
 
   const { startSession, addUserAudio, inputAudioBufferClear } = useRealTime({
     onWebSocketOpen: () => console.log("WebSocket connection opened"),
@@ -30,19 +46,40 @@ export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAct
   });
 
   const audioPlayer = useAudioPlayer();
-  const { reset: resetAudioPlayer, play: playAudio, stop: stopAudioPlayer } = audioPlayer;
+  const {
+    reset: resetAudioPlayer,
+    play: playAudio,
+    stop: stopAudioPlayer,
+  } = audioPlayer;
 
   const audioRecorder = useAudioRecorder({ onAudioRecorded: addUserAudio });
-  const { start: startAudioRecording, stop: stopAudioRecording } = audioRecorder;
+  const { start: startAudioRecording, stop: stopAudioRecording } =
+    audioRecorder;
 
   const stopRecording = useCallback(async () => {
     await stopAudioRecording();
     stopAudioPlayer();
     inputAudioBufferClear();
 
+    // Track session duration if we have a start time
+    if (sessionStartTime) {
+      const duration = Date.now() - sessionStartTime;
+      trackEvent("stopVoiceChat", {
+        session_id: `session_${sessionStartTime}`,
+        audio_duration: duration,
+      });
+    }
+
     setIsRecording(false);
-    setRecording(false)
-  }, [inputAudioBufferClear, stopAudioPlayer, stopAudioRecording]);
+    setRecording(false);
+    setSessionStartTime(null);
+  }, [
+    inputAudioBufferClear,
+    stopAudioPlayer,
+    stopAudioRecording,
+    sessionStartTime,
+    trackEvent,
+  ]);
 
   const isRecordingRef = useRef(isRecording);
   const stopRecordingRef = useRef(stopRecording);
@@ -53,27 +90,66 @@ export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAct
 
   const onToggleListening = async () => {
     if (!isRecording) {
+      const startTime = Date.now();
+      setSessionStartTime(startTime);
+
+      // Track voice chat session start
+      trackEvent("startVoiceChat", {
+        session_id: `session_${startTime}`,
+      });
+
       startSession();
       try {
         await startAudioRecording();
-      }  catch (err) {
+
+        // Track successful permission grant
+        trackEvent("voiceChatPermission", {
+          permission_granted: true,
+          session_id: `session_${startTime}`,
+        });
+      } catch (err) {
+        // Track permission denied or other errors
         // @ts-expect-error I cant figure out how to type an error
         if (err.name === "NotAllowedError") {
+          trackEvent("voiceChatPermission", {
+            permission_granted: false,
+            session_id: `session_${startTime}`,
+          });
+          trackEvent("voiceChatError", {
+            error_type: "NotAllowedError",
+            error_message: "Microphone permission was denied",
+            session_id: `session_${startTime}`,
+          });
           alert("Microphone permission was denied.");
-          return
-            // @ts-expect-error I cant figure out how to type an error
+          setSessionStartTime(null);
+          return;
+          // @ts-expect-error I cant figure out how to type an error
         } else if (err.name === "NotFoundError") {
+          trackEvent("voiceChatError", {
+            error_type: "NotFoundError",
+            error_message: "No microphone device found",
+            session_id: `session_${startTime}`,
+          });
           alert("No microphone device found.");
-          return
+          setSessionStartTime(null);
+          return;
         } else {
-          alert("Microphone access failed: Please check your microphone connection and grant permission");
-          return
+          trackEvent("voiceChatError", {
+            error_type: "UnknownError",
+            error_message: "Microphone access failed",
+            session_id: `session_${startTime}`,
+          });
+          alert(
+            "Microphone access failed: Please check your microphone connection and grant permission"
+          );
+          setSessionStartTime(null);
+          return;
         }
       }
       resetAudioPlayer();
 
       setIsRecording(true);
-      setRecording(true)
+      setRecording(true);
     } else {
       await stopRecording();
     }
@@ -82,9 +158,7 @@ export const VoiceChat = ({ setRecording }: { setRecording: Dispatch<SetStateAct
   return (
     <AudioPlayerProvider audioPlayer={audioPlayer}>
       <AudioRecorderProvider audioRecorder={audioRecorder}>
-          <RecordingMicButton
-            onClick={onToggleListening}
-          />
+        <RecordingMicButton onClick={onToggleListening} />
       </AudioRecorderProvider>
     </AudioPlayerProvider>
   );
@@ -101,11 +175,8 @@ export const RecordingMicButton = React.forwardRef<
 >(({ onClick }, ref) => {
   return (
     <div>
-      <button 
-        ref={ref}
-        onClick={onClick}
-      >
-        <Mic/>
+      <button ref={ref} onClick={onClick}>
+        <Mic />
       </button>
     </div>
   );

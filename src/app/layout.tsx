@@ -4,17 +4,19 @@ import "@/styles/globals.scss";
 import type { Metadata } from "next";
 
 import { ThemeProvider } from "@/hooks/ThemeProvider";
+import { PostHogProvider } from "./components/globals/analytics";
 import { Wrapper } from "./components/globals/wrapper";
 
 import { Footer } from "./components/site/[layout]/footer";
 import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
 
-import { ThirdPartyScripts } from "./components/globals/third-party-scripts"
+import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
 
 export const metadata: Metadata = {
   title: "Hyperbolic – The Open-Access AI Cloud",
-  description: "Access open-source inference and compute at a fraction of the cost. Build with us.",
+  description:
+    "Access open-source inference and compute at a fraction of the cost. Build with us.",
   openGraph: {
     images: [
       {
@@ -39,11 +41,13 @@ export default function RootLayout({
         <body
           className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
         >
-          <ThreeWrapper />
-          <Header />
-          <Wrapper>{children}</Wrapper>
-          <Footer />
-          <ThirdPartyScripts/>
+          <PostHogProvider>
+            <ThreeWrapper />
+            <Header />
+            <Wrapper>{children}</Wrapper>
+            <Footer />
+            <ThirdPartyScripts />
+          </PostHogProvider>
         </body>
       </html>
     </ThemeProvider>

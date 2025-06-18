@@ -1,6 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useTracking } from "@/libs/analytics/tracking";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { BtnIcon } from "../btn-icon";
 import { Arrow } from "../svg/arrow";
 import "./style.scss";
@@ -10,37 +12,53 @@ export default function NewsletterSignup() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
   const label = "Email Address";
+  const { trackEvent } = useTracking();
+  const pathname = usePathname();
 
-  const submitForm = useCallback(
-    async (data: FormData) => {
-      try {
-        const email = data.get("email");
+  const handleFormSubmit = async (data: FormData) => {
+    setLoading(true);
+    const email = data.get("email");
 
-        const res = await fetch("/api/newsletter", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email,
-          }),
-        });
+    try {
+      // Track form submission attempt
+      trackEvent("startForm", {
+        form_name: "newsletter",
+        form_type: "footer_signup", // More specific form type
+      });
 
-        if (res.status !== 200) {
-          throw new Error("Error submitting email");
-        }
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
 
-        setSuccess(true);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } catch (err: any) {
-        const errorString = err.toString().split("Error: ")[1];
-        setError(errorString);
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "An error occurred");
       }
 
+      setSuccess(true);
+      setError("");
+
+      // Track successful form submission
+      trackEvent("submitNewsletter", {
+        email: email as string,
+        source: pathname,
+        list_type: "main_newsletter",
+      });
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      setError(err.message || "An unexpected error occurred.");
+      // Track form submission error
+      trackEvent("abandonForm", {
+        form_name: "newsletter",
+        form_type: "footer_signup",
+        completion_rate: 50, // Assuming 1 of 2 fields was filled
+      });
+    } finally {
       setLoading(false);
-    },
-    [loading]
-  );
+    }
+  };
 
   useEffect(() => {
     if (success) {
@@ -51,15 +69,13 @@ export default function NewsletterSignup() {
   return (
     <div className="newsletter-signup">
       <label>{(success && "Successfully Subscribed") || error || label}</label>
-      <form
-        className="row"
-        action={(data) => {
-          setLoading(true);
-          submitForm(data);
-        }}
-      >
-        <input name="email" placeholder="john.doe@gmail.com" />
-        <BtnIcon type="submit" small>
+      <form className="row" action={handleFormSubmit}>
+        <input
+          name="email"
+          placeholder="john.doe@gmail.com"
+          disabled={loading}
+        />
+        <BtnIcon type="submit" small disabled={loading}>
           <Arrow />
         </BtnIcon>
       </form>
