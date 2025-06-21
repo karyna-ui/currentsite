@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import posthog from "posthog-js";
+import posthog, { PostHogConfig } from "posthog-js";
 import { PostHogProvider as PostHogProviderBase } from "posthog-js/react";
 import { Suspense, useEffect } from "react";
 
@@ -10,13 +10,14 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
-const POSTHOG_OPTIONS = {
+const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
   api_host: POSTHOG_HOST,
   // Pageview tracking is now handled by the PostHogPageviewTracker component
   capture_pageview: false,
   capture_pageleave: true,
   disable_session_recording: true,
   person_profiles: "identified_only" as const,
+  ui_host: "https://us.posthog.com",
 };
 
 /**
