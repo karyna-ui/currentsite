@@ -38,8 +38,8 @@ img {
 label,
 .label,
 .caption {
-  @include font-styles.label;
   cursor: default;
+  @include font-styles.label;
 }
 
 .mono {

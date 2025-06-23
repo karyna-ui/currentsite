@@ -11,8 +11,8 @@
   padding: 16px;
 
   h1 {
-    @include display;
     margin-bottom: 48px;
+    @include display;
 
     @include mobile {
       font-size: 100px;

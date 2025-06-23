@@ -58,6 +58,7 @@
   &__list {
     @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
     @apply p-[12px] pb-0 bg-[var(--lightgray)];
+    background: none !important;
 
     > .layout-grid-inner {
       @apply grid-cols-8;
@@ -66,11 +67,10 @@
         @apply grid-cols-16;
       }
     }
-
+    
     &:where([data-theme="dark"] *) {
       @apply bg-[var(--darkgray)];
     }
-    background: none !important;
 
     @include large {
       @apply col-start-4 col-span-10 mt-[var(--spacer-small)];
