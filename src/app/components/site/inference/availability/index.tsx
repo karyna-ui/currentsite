@@ -1,27 +1,31 @@
-"use client"
+"use client";
 import { IconLink } from "@/app/components/common/icon-link";
 import { TitleBlok } from "@/app/components/common/title-blok";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import "./style.scss";
 
 export default function InferenceAvailability() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  if (!blok) return null
+  if (!blok) return null;
 
   return (
-    <section className="inference-availability layout-grid" {...storyblokEditable(blok)}>
+    <section
+      className="inference-availability layout-grid"
+      {...storyblokEditable(blok)}
+    >
       <div className="inference-availability__wrapper layout-grid-inner">
         <TitleBlok
           eyebrow={blok.eyebrow}
           title={blok.title}
           buttons={blok.buttons}
+          available
         />
         <div className="logo-grid">
           <div>
-            <div 
+            <div
               className="logo-grid--item border-gray"
               style={{
                 aspectRatio: "16/9",
@@ -45,8 +49,8 @@ export default function InferenceAvailability() {
             </div>
           </div>
           <div>
-            <div 
-              className="logo-grid--item border-gray" 
+            <div
+              className="logo-grid--item border-gray"
               style={{
                 aspectRatio: "16/9",
               }}

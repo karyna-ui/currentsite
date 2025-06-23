@@ -14,6 +14,7 @@ interface TitleBlokProps {
   text?: string;
   buttons?: Blok[];
   title?: object | string;
+  available?: boolean;
 }
 
 export function TitleBlok({
@@ -23,10 +24,11 @@ export function TitleBlok({
   title,
   buttons,
   small,
+  available,
 }: TitleBlokProps) {
   return (
     <div className={clsx("title-blok", { "title-blok--centered": centered })}>
-      {eyebrow && <Label>{eyebrow}</Label>}
+      {eyebrow && <Label available={available}>{eyebrow}</Label>}
       {title && (
         <span className={small ? "t-h3" : "t-h2"}>
           <LetterReveal trigger>
