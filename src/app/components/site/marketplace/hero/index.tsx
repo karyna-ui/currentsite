@@ -5,9 +5,9 @@ import ButtonRender from "@/app/components/globals/button-render";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import type { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import { useEffect, useRef, useState } from "react";
 import "./style.scss";
 
@@ -26,16 +26,16 @@ export function MarketplaceHero() {
     return () => clearInterval(interval);
   }, [blok.title_lines.length]);
 
-  if (!blok) return null
+  if (!blok) return null;
 
   return (
-    <section className="marketplace-hero"  {...storyblokEditable(blok)}>
+    <section className="marketplace-hero" {...storyblokEditable(blok)}>
       <GlitchyLabels
         content={[
-          "Bulk Rentals",
-          "High-Performance",
-          "Clusters",
-          "NVIDIA GPUs",
+          "1-2048 GPUs",
+          "High-Performance Storage",
+          "Infiniband Networking",
+          "H100, H200, B200",
         ]}
       />
 
