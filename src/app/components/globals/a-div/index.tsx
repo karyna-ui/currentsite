@@ -1,9 +1,8 @@
-"use client"
+"use client";
 import { useLoader } from "@/hooks/useLoader";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-
 import { forwardRef, HTMLAttributes } from "react";
 
 type LinkProps = {
@@ -11,6 +10,7 @@ type LinkProps = {
   noNewTab?: boolean;
   children?: React.ReactNode;
   className?: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 } & HTMLAttributes<HTMLElement>;
 
 const isAbsoluteLink = (href: string) => /^(?:[a-z]+:)?\/\//i.test(href);
@@ -20,17 +20,24 @@ const isAnchorLink = (href: string) => href.startsWith("#");
 export const A = forwardRef<
   HTMLAnchorElement | HTMLDivElement | HTMLLinkElement,
   LinkProps
->(({ href, noNewTab = false, children, className, ...rest }, ref) => {
+>(({ href, noNewTab = false, children, className, onClick, ...rest }, ref) => {
   const { startLoading } = useLoader();
   const router = useRouter();
-
   const pathname = usePathname();
+
   if (typeof href === "string") {
     const isAbsolute = !noNewTab && (isMailOrTel(href) || isAbsoluteLink(href));
     const isAnchor = isAnchorLink(href);
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-      if (href && pathname !== href) {
+      // Call parent's onClick handler first if provided
+      if (onClick) {
+        onClick(e);
+      }
+
+      // Handle navigation with loading state for internal links
+      if (href && pathname !== href && !isAbsolute && !isAnchor) {
+        if (e.defaultPrevented) return; // Respect if parent called preventDefault
         e.preventDefault();
         startLoading();
         setTimeout(() => {
@@ -47,6 +54,7 @@ export const A = forwardRef<
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={handleClick}
           {...rest}
         >
           {children}
@@ -60,6 +68,7 @@ export const A = forwardRef<
           ref={ref as React.Ref<HTMLAnchorElement>}
           className={clsx("a-div cursor-pointer", className)}
           href={href}
+          onClick={handleClick}
           {...rest}
         >
           {children}
