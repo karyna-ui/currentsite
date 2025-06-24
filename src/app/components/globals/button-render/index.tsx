@@ -1,6 +1,7 @@
 "use client";
 import { useTracking } from "@/libs/analytics/useTracking";
 import { Blok, ButtonType } from "@/libs/types/const";
+import { resolveLink } from "@/utils/resolveLink";
 import { Button } from "../button";
 import { Link } from "../link";
 
@@ -31,7 +32,7 @@ export default function ButtonRender({
     <>
       {buttons?.map((item: Blok, index: number) => {
         const ctaText = item.link?.[0]?.text;
-        const destinationUrl = item.link?.[0]?.url?.url;
+        const destinationUrl = resolveLink(item.link?.[0]?.url);
 
         if (!ctaText) return null;
 
