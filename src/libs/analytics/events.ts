@@ -77,7 +77,7 @@ export interface VoiceEventProps extends VoiceChatProps {
 export const EVENTS = {
   // NEW: A single, standardized event for all general-purpose CTAs
   ctaClick: (props: CTAProps) => ({
-    event: "cta:click",
+    event: `cta:click_${props.cta_text.toLowerCase().replace(/\s+/g, "_")}`,
     props,
   }),
 
