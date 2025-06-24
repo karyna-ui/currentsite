@@ -15,14 +15,13 @@ export default function ButtonRender({
   small,
   tiny,
 }: ButtonRenderProps) {
-  const { trackEvent } = useTracking();
+  const { trackCustom } = useTracking();
 
   const handleClick = (item: Blok) => {
     const ctaText = item.link?.[0]?.text;
     const destinationUrl = item.link?.[0]?.url?.url;
 
-    trackEvent("ctaClick", {
-      cta_text: ctaText,
+    trackCustom(`cta:click_${ctaText.toLowerCase().replace(/\s+/g, "_")}`, {
       destination_url: destinationUrl,
     });
   };
