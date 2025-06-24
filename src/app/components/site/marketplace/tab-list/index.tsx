@@ -10,7 +10,7 @@ import { Label } from "../../../globals/label";
 import "./style.scss";
 
 export default function TabList() {
-  const [active, setActive] = useState(0);
+  const [active] = useState(0);
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
 
