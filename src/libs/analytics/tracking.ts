@@ -1,7 +1,6 @@
 import { usePostHog } from "posthog-js/react";
 import { EVENTS } from "./events";
 
-// Hook for components to track events with PostHog
 export const useTracking = () => {
   const posthog = usePostHog();
 
