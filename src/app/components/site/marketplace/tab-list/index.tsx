@@ -22,8 +22,22 @@ export default function TabList() {
     <section className="marketplace-ds" {...storyblokEditable(blok)}>
       <div className="layout-grid">
         <div className="marketplace-ds__wrapper border-gray border-gray--strong">
+          {/* <div className="marketplace-ds__tab">
+            {blok.tabs.map((item: Blok, i: number) => (
+              <Button
+                key={i}
+                small
+                label={item.tab}
+                type={
+                  active == i ? ButtonType.TINY_PURPLE : ButtonType.TINY_BLACK
+                }
+                callback={() => setActive(i)}
+              />
+            ))}
+          </div> */}
+
           <TitleBlok eyebrow={tab.eyebrow} title={tab.title} text={tab.text} />
-{/* 
+
           <div className="marketplace-ds__content border-gray border-gray--strong">
             <div className="d-cards-wrapper border-gray border-gray--strong">
               {tab.stats?.map((item: Blok, index: number) => (
@@ -34,7 +48,7 @@ export default function TabList() {
                   <p className="p-m">{item.text}</p>
                 </div>
               ))}
-            </div> */}
+            </div>
             <div className="d-list-wrapper">
               <div className="row title border-gray border-gray--strong">
                 {tab.table.thead.map((item: Blok, i: number) => (
