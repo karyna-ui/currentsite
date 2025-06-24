@@ -10,6 +10,9 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
+// Environment configuration
+const isDevelopment = process.env.NODE_ENV === "development";
+
 const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
   api_host: POSTHOG_HOST,
   // Pageview tracking is now handled by the PostHogPageviewTracker component
@@ -18,6 +21,8 @@ const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
   disable_session_recording: true,
   person_profiles: "identified_only" as const,
   ui_host: "https://us.posthog.com",
+  // Opt out of capturing in development unless explicitly enabled
+  opt_out_capturing_by_default: isDevelopment,
 };
 
 /**

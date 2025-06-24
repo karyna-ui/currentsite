@@ -5,20 +5,13 @@ import { EVENTS } from "./events";
 export const useTracking = () => {
   const posthog = usePostHog();
 
-  // Environment configuration
-  const isDevelopment = process.env.NODE_ENV === "development";
-  const shouldTrack =
-    !isDevelopment || process.env.NEXT_PUBLIC_ENABLE_DEV_ANALYTICS === "true";
-
   // Internal tracking method with error handling
   const track = (eventName: string, properties?: Record<string, unknown>) => {
     try {
-      if (!posthog || !shouldTrack) return;
+      if (!posthog) return;
       posthog.capture(eventName, properties);
     } catch (error) {
-      if (isDevelopment) {
-        console.warn("PostHog tracking failed:", error);
-      }
+      console.error("PostHog tracking failed:", error);
     }
   };
 
@@ -27,20 +20,14 @@ export const useTracking = () => {
     eventKey: K,
     props: Parameters<(typeof EVENTS)[K]>[0]
   ): void => {
-    try {
-      const eventFunction = EVENTS[eventKey];
-      const eventData = (
-        eventFunction as (props: Parameters<(typeof EVENTS)[K]>[0]) => {
-          event: string;
-          props: Record<string, unknown>;
-        }
-      )(props);
-      track(eventData.event, eventData.props);
-    } catch (error) {
-      if (isDevelopment) {
-        console.warn("Analytics tracking failed:", error);
+    const eventFunction = EVENTS[eventKey];
+    const eventData = (
+      eventFunction as (props: Parameters<(typeof EVENTS)[K]>[0]) => {
+        event: string;
+        props: Record<string, unknown>;
       }
-    }
+    )(props);
+    track(eventData.event, eventData.props);
   };
 
   // Freeform tracking for dynamic events
