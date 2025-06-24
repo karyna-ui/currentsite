@@ -1,6 +1,6 @@
 "use client";
 
-import { useTracking } from "@/libs/analytics/tracking";
+import { useTracking } from "@/libs/analytics/useTracking";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BtnIcon } from "../btn-icon";

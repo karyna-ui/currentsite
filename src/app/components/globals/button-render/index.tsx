@@ -1,5 +1,5 @@
 "use client";
-import { useTracking } from "@/libs/analytics/tracking";
+import { useTracking } from "@/libs/analytics/useTracking";
 import { Blok, ButtonType } from "@/libs/types/const";
 import { Button } from "../button";
 import { Link } from "../link";

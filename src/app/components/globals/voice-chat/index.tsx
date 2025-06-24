@@ -1,6 +1,6 @@
 "use client";
 
-import { useTracking } from "@/libs/analytics/tracking";
+import { useTracking } from "@/libs/analytics/useTracking";
 import React, {
   Dispatch,
   SetStateAction,

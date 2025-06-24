@@ -1,2 +1,2 @@
 export * from "./events";
-export * from "./tracking";
+export * from "./useTracking";
