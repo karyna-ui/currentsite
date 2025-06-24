@@ -8,7 +8,7 @@ export function createSEO(field, configField) {
   }
 
   return {
-    metadataBase: new URL('https://a-us.storyblok.com'),
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://hyperbolic.xyz'),
     title,
     description,
     openGraph: {
