@@ -20,7 +20,7 @@ export default function ButtonRender({
 
   const handleClick = (item: Blok) => {
     const ctaText = item.link?.[0]?.text;
-    const destinationUrl = item.link?.[0]?.url?.url;
+    const destinationUrl = resolveLink(item.link?.[0]?.url);
 
     trackEvent("ctaClick", {
       cta_text: ctaText,
