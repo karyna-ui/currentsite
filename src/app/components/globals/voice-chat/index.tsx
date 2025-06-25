@@ -73,7 +73,13 @@ export const VoiceChat = ({
     setIsRecording(false);
     setRecording(false);
     setSessionStartTime(null);
-  }, [inputAudioBufferClear, stopAudioPlayer, stopAudioRecording, trackEvent]);
+  }, [
+    inputAudioBufferClear,
+    stopAudioPlayer,
+    stopAudioRecording,
+    sessionStartTime,
+    trackEvent,
+  ]);
 
   const isRecordingRef = useRef(isRecording);
   const stopRecordingRef = useRef(stopRecording);
