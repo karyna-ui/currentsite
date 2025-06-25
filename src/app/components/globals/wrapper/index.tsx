@@ -7,7 +7,9 @@ export function Wrapper({
   children,
   lenis = {
     duration: 0,
-    smoothWheel: false,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 2,
   },
 }: {
   children: React.ReactNode;
