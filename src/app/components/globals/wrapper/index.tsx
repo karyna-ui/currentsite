@@ -6,7 +6,7 @@ import "./style.scss";
 export function Wrapper({
   children,
   lenis = {
-    duration: 1.2,
+    duration: 0,
     smoothWheel: true,
     wheelMultiplier: 1,
     touchMultiplier: 2,
