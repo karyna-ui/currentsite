@@ -7,7 +7,6 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
-  appDir: true,
   devIndicators: false,
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
   compiler: {

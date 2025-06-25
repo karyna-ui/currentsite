@@ -11,7 +11,7 @@
   }
 
   > .layout-grid {
-    @apply relative pt-[var(--spacer-small)];
+    @apply relative pt-[var(--spacer-small)] z-10;
   }
 
   &__wrapper {

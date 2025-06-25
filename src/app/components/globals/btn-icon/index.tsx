@@ -1,3 +1,5 @@
+"use client";
+
 import clsx from "clsx";
 import { ButtonHTMLAttributes } from "react";
 import "./style.scss";
@@ -15,6 +17,7 @@ export function BtnIcon({
   disabled,
   className,
   small,
+  onClick,
   ...props
 }: BtnIconProps) {
   return (
@@ -25,6 +28,7 @@ export function BtnIcon({
         small,
       })}
       type="button"
+      onClick={onClick}
       {...props}
     >
       {children}

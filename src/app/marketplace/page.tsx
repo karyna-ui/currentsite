@@ -2,7 +2,6 @@ import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 
 export default async function Marketplace() {
-
   const story = await getStoryblokStory({
     slug: "marketplace",
   });

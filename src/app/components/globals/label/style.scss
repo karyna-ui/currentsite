@@ -17,6 +17,18 @@
     }
   }
 
+  &.available {
+    &::before {
+      background-color: var(--green) !important;
+    }
+
+    &:where([data-theme="dark"] *) {
+      &::before {
+        background-color: var(--purplebright) !important;
+      }
+    }
+  }
+
   &::before {
     content: "";
     @apply relative  w-[5px] h-[7px] -translate-y-[2px] bg-[var(--darkgray-65)];
