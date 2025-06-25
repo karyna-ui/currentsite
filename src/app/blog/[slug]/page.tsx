@@ -5,6 +5,7 @@ import { Recirc } from "@/app/components/site/blog/recirc";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { initStoryblok } from "@/utils/initStoryblok";
 import { getStoryblokApi } from "@storyblok/react";
+import type { Metadata } from "next";
 
 initStoryblok();
 const recircCache = new Map<string, any[]>();
@@ -43,6 +44,30 @@ const getRecircData = async (currentId: string, topic?: string) => {
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  
+  // This leverages Next.js automatic request deduplication
+  // So it doesn't create a second API call
+  const story = await getStoryblokStory({
+    slug: `blog/${slug}`,
+    options: {
+      resolve_links: "url",
+      resolve_relations: ["article.social_links"],
+    },
+  });
+
+  const { content } = story ?? {};
+
+  return {
+    title: content?.title || "Blog Post",
+    description: content?.subtitle || content?.title,
+    alternates: {
+      canonical: `/blog/${slug}`
+    }
+  };
 }
 
 export default async function Article({ params }: PageProps) {
