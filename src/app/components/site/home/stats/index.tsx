@@ -5,9 +5,9 @@ import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { useTheme } from "@/hooks/ThemeProvider";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok, ButtonType } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import "./style.scss";
 
 export function HomeStats() {
@@ -15,7 +15,7 @@ export function HomeStats() {
 
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  if (!blok) return null
+  if (!blok) return null;
   return (
     <section className="home-stats" {...storyblokEditable(blok)}>
       <div className="layout-grid-large">
@@ -37,7 +37,7 @@ export function HomeStats() {
             <p className="h1">{blok.title}</p>
             <Button
               label={blok.button[0].link[0].text}
-              href={blok.button[0].link[0].url}
+              href={blok.button[0].link[0].url.url}
               type={ButtonType[blok.button[0].type as keyof typeof ButtonType]}
             />
           </div>

@@ -4,22 +4,20 @@ import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { Parallax } from "@/app/components/common/animations/parallax";
 import { A } from "@/app/components/globals/a-div";
 import GlitchyLabels from "@/app/components/globals/glitchy-labels";
-import { VoiceChat } from "@/app/components/globals/voice-chat";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
-import clsx from "clsx";
+import { storyblokEditable } from "@storyblok/js";
 import Image from "next/image";
-import { useState } from "react";
+// import { useState } from "react";
 import "./style.scss";
 
 export function FaqClient() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  const [isRecording, setRecording] = useState(false);
+  // const [isRecording, setRecording] = useState(false);
 
-  if (!blok) return null
+  if (!blok) return null;
 
   const content = blok.content;
 
@@ -62,7 +60,7 @@ export function FaqClient() {
           </p>
         </div>
 
-        <div
+        {/* <div
           className={clsx("home-faq__media--mic", {
             "is-recording": isRecording,
           })}
@@ -70,7 +68,7 @@ export function FaqClient() {
           <VoiceChat
             setRecording={setRecording}
           />
-        </div>
+        </div> */}
 
         <div className="home-faq__media--actions">
           <label>

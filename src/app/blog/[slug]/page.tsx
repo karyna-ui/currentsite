@@ -1,74 +1,100 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { getStoryblokApi } from "@storyblok/react";
-import { ArticleHeader } from "@/app/components/site/blog/article-header";
 import { ArticleBody } from "@/app/components/site/blog/article-body";
+import { ArticleHeader } from "@/app/components/site/blog/article-header";
+import { Recirc } from "@/app/components/site/blog/recirc";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { initStoryblok } from "@/utils/initStoryblok";
-import { Recirc } from "@/app/components/site/blog/recirc"
+import { getStoryblokApi } from "@storyblok/react";
+import type { Metadata } from "next";
 
-initStoryblok()
-const recircCache = new Map<string, any[]>()
+initStoryblok();
+const recircCache = new Map<string, any[]>();
 
 const getRecircData = async (currentId: string, topic?: string) => {
-  if (!topic) return []
+  if (!topic) return [];
 
-  const cacheKey = `${topic}-${currentId}`
+  const cacheKey = `${topic}-${currentId}`;
   if (recircCache.has(cacheKey)) {
-    return recircCache.get(cacheKey)!
+    return recircCache.get(cacheKey)!;
   }
 
-  const isForceDraft = process.env.NEXT_PUBLIC_FORCE_STORYBLOK_DRAFT === 'true'
-  const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published'
+  const isForceDraft = process.env.NEXT_PUBLIC_FORCE_STORYBLOK_DRAFT === "true";
+  const version =
+    isForceDraft || process.env.NODE_ENV !== "production"
+      ? "draft"
+      : "published";
 
-  const storyblokApi = getStoryblokApi()
+  const storyblokApi = getStoryblokApi();
 
-  const { data } = await storyblokApi.get('cdn/stories', {
-    starts_with: 'blog/',
+  const { data } = await storyblokApi.get("cdn/stories", {
+    starts_with: "blog/",
     version,
     is_startpage: false,
     filter_query: {
       topic: { in: topic },
     },
-    sort_by: 'content.date:desc',
+    sort_by: "content.date:desc",
     excluding_ids: currentId,
-  })
+  });
 
-  const stories = data?.stories ?? []
-  recircCache.set(cacheKey, stories)
-  return stories
-}
+  const stories = data?.stories ?? [];
+  recircCache.set(cacheKey, stories);
+  return stories;
+};
 
 interface PageProps {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
 }
 
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  
+  // This leverages Next.js automatic request deduplication
+  // So it doesn't create a second API call
+  const story = await getStoryblokStory({
+    slug: `blog/${slug}`,
+    options: {
+      resolve_links: "url",
+      resolve_relations: ["article.social_links"],
+    },
+  });
+
+  const { content } = story ?? {};
+
+  return {
+    title: content?.title || "Blog Post",
+    description: content?.subtitle || content?.title,
+    alternates: {
+      canonical: `/blog/${slug}`
+    }
+  };
+}
 
 export default async function Article({ params }: PageProps) {
-  const { slug } = await params
+  const { slug } = await params;
 
   const story = await getStoryblokStory({
     slug: `blog/${slug}`,
     options: {
-      resolve_links: 'url',
-      resolve_relations: ['article.social_links']
-    }
-  })
+      resolve_links: "url",
+      resolve_relations: ["article.social_links"],
+    },
+  });
 
-  const { content } = story ?? {}
-  let recircData
- 
+  const { content } = story ?? {};
+  let recircData;
+
   if (content?.topic) {
-    recircData = await getRecircData(story.id, content.topic)
+    recircData = await getRecircData(story.id, content.topic);
   }
- 
 
-  if (!content) return null
+  if (!content) return null;
 
   return (
     <main key={slug}>
-      <ArticleHeader article={content}/>
-      <ArticleBody article={content}/>
+      <ArticleHeader article={content} />
+      <ArticleBody article={content} />
       <Recirc items={recircData} />
     </main>
-  )
+  );
 }

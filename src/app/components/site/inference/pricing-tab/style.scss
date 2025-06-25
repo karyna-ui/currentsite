@@ -192,6 +192,7 @@
           input {
             @apply w-full appearance-none rounded-[8px] focus:outline-none;
             @apply h-[40px] px-2;
+            -moz-appearance: textfield;
             @include p-s;
 
             &::-webkit-outer-spin-button,
@@ -199,8 +200,6 @@
               -webkit-appearance: none;
               margin: 0;
             }
-
-            -moz-appearance: textfield;
           }
         }
       }
@@ -260,8 +259,8 @@
   }
 
   .disclaimer {
-    @include p-t;
     color: var(--darkgray);
+    @include p-t;
 
     &:where([data-theme="dark"] *) {
       color: var(--gray);
