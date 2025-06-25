@@ -68,6 +68,10 @@
       margin: 14px 0;
     }
 
+    a {
+      color: var(--color-contrast);
+    }
+
     a,
     p {
       @include p-n;
@@ -79,7 +83,7 @@
 
     strong {
       color: inherit;
-      @include p-m;
+      @include p-n;
     }
 
     h1 {
@@ -88,28 +92,34 @@
     }
 
     h2 {
-      @include h2;
+      @include tH2;
       margin-top: 24px;
       margin-bottom: 14px;
+      font-size: 28px !important;
 
       strong {
-        @include h2;
+        font-size: 28px !important;
+        @include tH2;
 
         a {
-          @include h2;
+          font-size: 28px !important;
+          @include tH2;
         }
       }
     }
 
     h3 {
-      @include h3;
+      @include tH3;
       margin-top: 24px;
+      font-size: 18px !important;
 
       strong {
-        @include h3;
+        font-size: 18px !important;
+        @include tH3;
 
         a {
-          @include h2;
+          font-size: 18px !important;
+          @include tH3;
         }
       }
     }
