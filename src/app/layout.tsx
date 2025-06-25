@@ -12,9 +12,10 @@ import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
 
 import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
+import { getMetadataBase } from "@/utils/metadataBase";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://hyperbolic.xyz'),
+  metadataBase: getMetadataBase(),
   title: "Hyperbolic – The Open-Access AI Cloud",
   description:
     "Access open-source inference and compute at a fraction of the cost. Build with us.",

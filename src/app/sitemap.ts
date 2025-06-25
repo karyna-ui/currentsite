@@ -5,12 +5,13 @@ import {
   isValidBlogPost,
 } from "@/types/sitemap";
 import { getAllBlogPosts } from "@/utils/getAllBlogPosts";
+import { getBaseUrl } from "@/utils/metadataBase";
 import { MetadataRoute } from "next";
 
 export const revalidate = 86400; // 24 hours ISR (Incremental Static Regeneration)
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hyperbolic.xyz";
+  const baseUrl = getBaseUrl();
 
   // Static routes with priorities (no changeFrequency - Google ignores it)
   const staticRoutes: StaticRoute[] = [
