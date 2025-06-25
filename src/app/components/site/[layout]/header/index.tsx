@@ -7,7 +7,5 @@ export async function Header() {
     slug: "config-new",
   });
 
-  return (
-    <HeaderClient story={story?.content ?? {}}/>
-  );
+  return <HeaderClient story={story?.content ?? {}} />;
 }

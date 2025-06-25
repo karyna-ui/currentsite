@@ -10,8 +10,8 @@
   padding-top: 32px;
 
   label {
-    @include label;
     font-size: 16px !important;
+    @include label;
   }
 
   .row {

@@ -79,6 +79,8 @@
       z-index: -1;
     }
 
+    scale: 1;
+
     &:where([data-theme="light"] *) {
       background-color: rgba(26, 26, 26, 0.05);
 
@@ -88,8 +90,6 @@
         color: var(--black);
       }
     }
-
-    scale: 1;
 
     @include mobile {
       scale: 0.75;

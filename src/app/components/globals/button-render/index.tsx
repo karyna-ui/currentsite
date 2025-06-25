@@ -1,4 +1,7 @@
+"use client";
+import { useTracking } from "@/libs/analytics/useTracking";
 import { Blok, ButtonType } from "@/libs/types/const";
+import { resolveLink } from "@/utils/resolveLink";
 import { Button } from "../button";
 import { Link } from "../link";
 
@@ -13,24 +16,46 @@ export default function ButtonRender({
   small,
   tiny,
 }: ButtonRenderProps) {
+  const { trackEvent } = useTracking();
+
+  const handleClick = (item: Blok) => {
+    const ctaText = item.link?.[0]?.text;
+    const destinationUrl = resolveLink(item.link?.[0]?.url);
+
+    trackEvent("ctaClick", {
+      cta_text: ctaText,
+      destination_url: destinationUrl,
+    });
+  };
+
   return (
     <>
       {buttons?.map((item: Blok, index: number) => {
+        const ctaText = item.link?.[0]?.text;
+        const destinationUrl = resolveLink(item.link?.[0]?.url);
+
+        if (!ctaText) return null;
+
         if (item.type === "link") {
           return (
-            <Link key={index} href={item.link[0].url.url}>
-              {item.link[0].text}
+            <Link
+              key={index}
+              href={destinationUrl || "#"}
+              onClick={() => handleClick(item)}
+            >
+              {ctaText}
             </Link>
           );
         }
         return (
           <Button
             key={index}
-            href={item.link[0].url.url}
-            label={item.link[0].text}
+            href={destinationUrl}
+            label={ctaText}
             type={ButtonType[item.type as keyof typeof ButtonType]}
             small={small}
             tiny={tiny}
+            callback={() => handleClick(item)}
           />
         );
       })}
