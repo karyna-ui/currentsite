@@ -9,13 +9,13 @@ import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import Image from "next/image";
-import { useState } from "react";
+// import { useState } from "react";
 import "./style.scss";
 
 export function FaqClient() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  const [isRecording, setRecording] = useState(false);
+  // const [isRecording, setRecording] = useState(false);
 
   if (!blok) return null;
 
