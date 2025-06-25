@@ -6,8 +6,10 @@ import "./style.scss";
 export function Wrapper({
   children,
   lenis = {
-    duration: 0,
-    smoothWheel: false,
+    duration: 1.2,
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 2,
   },
 }: {
   children: React.ReactNode;
