@@ -7,9 +7,9 @@ import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { GLImage } from "@/app/components/three/image";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import { useStep } from "usehooks-ts";
 
 export function Testimonials() {
@@ -20,7 +20,7 @@ export function Testimonials() {
   const { goToNextStep, goToPrevStep, canGoToNextStep, canGoToPrevStep } =
     helpers;
 
-  if (!blok) return null
+  if (!blok) return null;
 
   return (
     <section className="home-testimonials" {...storyblokEditable(blok)}>
@@ -48,12 +48,12 @@ export function Testimonials() {
                   texture: blok?.testimonials[
                     current - 1
                   ].headshot.filename.replace("https://a", "https://a2"),
-                  heatMap: blok?.testimonials[
-                    current - 1
-                  ].headshot_heatmap.filename.replace(
-                    "https://a",
-                    "https://a2"
-                  ),
+                  // heatMap: blok?.testimonials[
+                  //   current - 1
+                  // ].headshot_heatmap.filename.replace(
+                  //   "https://a",
+                  //   "https://a2"
+                  // ),
                   contain: false,
                   dynamic: true,
                   radius: 0.75,
