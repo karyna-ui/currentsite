@@ -92,6 +92,7 @@ export const A = forwardRef<
   return (
     <div
       ref={ref as React.Ref<HTMLDivElement>}
+      onClick={onClick}
       className={clsx("a-div", className)}
       {...rest}
     >

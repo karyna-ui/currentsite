@@ -48,9 +48,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  
-  // This leverages Next.js automatic request deduplication
-  // So it doesn't create a second API call
+
   const story = await getStoryblokStory({
     slug: `blog/${slug}`,
     options: {
@@ -61,12 +59,38 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { content } = story ?? {};
 
+  const title = content?.title || "Blog Post";
+  const description = content?.subtitle || content?.seo?.[0]?.description || title;
+  const imageUrl = content?.seo?.[0]?.og_image?.filename;
+
   return {
-    title: content?.title || "Blog Post",
-    description: content?.subtitle || content?.title,
+    title,
+    description,
     alternates: {
-      canonical: `/blog/${slug}`
-    }
+      canonical: `/blog/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `https://hyperbolic.ai/blog/${slug}`,
+      type: "article",
+      images: imageUrl
+        ? [
+            {
+              url: imageUrl,
+              width: 1200,
+              height: 630,
+              alt: content.title,
+            },
+          ]
+        : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: imageUrl ? [imageUrl] : [],
+    },
   };
 }
 
