@@ -19,6 +19,14 @@ export const metadata: Metadata = {
   title: "Hyperbolic – The Open-Access AI Cloud",
   description:
     "Access open-source inference and compute at a fraction of the cost. Build with us.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-light.ico", media: "(prefers-color-scheme: light)" },
+      { url: "/favicon-dark.ico", media: "(prefers-color-scheme: dark)" },
+    ],
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
     images: [
       {
