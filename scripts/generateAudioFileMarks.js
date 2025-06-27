@@ -2,6 +2,7 @@ import 'dotenv/config'
 import fs from 'fs'
 import { SpeechifyClient } from '@speechify/api'
 import { apiPlugin, storyblokInit } from "@storyblok/js";
+import { draftMode } from 'next/headers';
 
 const client = new SpeechifyClient({
   token: process.env.SPEECHIFY_TOKEN
@@ -15,10 +16,11 @@ const { storyblokApi } = storyblokInit({
   },
 });
 
-const isForceDraft = process.env.FORCE_STORYBLOK_DRAFT === 'true';
-const version = isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published';
-
 const fetchStoryblokStory = async () => {
+  const { isEnabled } = await draftMode()
+  const isForceDraft = process.env.FORCE_STORYBLOK_DRAFT === 'true';
+  const version = isEnabled || isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published';
+  
   const res = await storyblokApi?.get("cdn/stories/about-new", {
     version,
   });
