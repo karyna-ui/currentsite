@@ -57,6 +57,8 @@ const renderNode = (node: any, index: number): React.ReactNode => {
                 </a>
               );
               break;
+            case "code_block":
+              return <pre key={index}>{node.content?.map(renderNode)}</pre>;
           }
         });
       }
