@@ -58,6 +58,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
 
       <div className="body">
         {article.body.map((blok: Blok, i: number) => {
+          console.log(blok.component)
           switch(blok.component) {
             case "content-block":
               return <StoryblokRichText blok={blok.content} key={i}/>
@@ -68,7 +69,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
                 blok={blok}
               />
 
-            case "full-bleed-media":
+            case "inline-media":
               return <FullBleedMedia blok={blok} key={i}/>
 
             case "newsletter-signup":

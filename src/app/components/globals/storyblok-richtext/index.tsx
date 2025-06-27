@@ -3,6 +3,7 @@
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import Image from "next/image";
 import React, { type JSX } from "react";
+import {Media} from '@/app/components/globals/media'
 
 interface Props {
   blok: any;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const renderNode = (node: any, index: number): React.ReactNode => {
+  console.log(node.type)
   switch (node.type) {
     case "paragraph":
       return <p key={index}>{node.content?.map(renderNode)}</p>;
@@ -29,6 +31,9 @@ const renderNode = (node: any, index: number): React.ReactNode => {
 
     case "hard_break":
       return <br key={index} />;
+
+    case "code_block":
+      return <pre>{node.content?.map(renderNode)}</pre>;
 
     case "text":
       let text = node.text;
@@ -72,6 +77,20 @@ const renderNode = (node: any, index: number): React.ReactNode => {
           height={node.attrs.height}
         />
       );
+
+    case 'blok':
+      const unWrappedBlok = node.attrs.body[0]
+
+      switch(unWrappedBlok.component) {
+        case 'inline-media': 
+          return (
+             <div className="inline-media">
+              <Media blok={unWrappedBlok} naturalAspect />
+              <p className="label-s">{unWrappedBlok.caption}</p>
+            </div>
+          )
+
+      }
 
     default:
       return null;
