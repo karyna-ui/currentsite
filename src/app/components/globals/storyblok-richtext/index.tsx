@@ -81,7 +81,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
         case 'inline-media': 
           return (
              <div className="inline-media">
-              <Media blok={unWrappedBlok} naturalAspect className="" fit="cover" />
+              <Media blok={unWrappedBlok} className="" fit="cover" naturalAspect />
               <p className="label-s">{unWrappedBlok.caption}</p>
             </div>
           )

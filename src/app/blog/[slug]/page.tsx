@@ -6,6 +6,7 @@ import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { initStoryblok } from "@/utils/initStoryblok";
 import { getStoryblokApi } from "@storyblok/react";
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 
 initStoryblok();
 const recircCache = new Map<string, any[]>();
@@ -18,11 +19,9 @@ const getRecircData = async (currentId: string, topic?: string) => {
     return recircCache.get(cacheKey)!;
   }
 
-  const isForceDraft = process.env.NEXT_PUBLIC_FORCE_STORYBLOK_DRAFT === "true";
-  const version =
-    isForceDraft || process.env.NODE_ENV !== "production"
-      ? "draft"
-      : "published";
+  const { isEnabled } = await draftMode()
+  const isForceDraft = process.env.FORCE_STORYBLOK_DRAFT === 'true';
+  const version = isEnabled || isForceDraft || process.env.NODE_ENV !== 'production' ? 'draft' : 'published';
 
   const storyblokApi = getStoryblokApi();
 
