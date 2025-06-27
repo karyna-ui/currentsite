@@ -5,7 +5,7 @@ import "./style.scss";
 
 type LinkProps = {
   href?: string;
-  onClick: Function;
+  onClick: () => void;
   children?: React.ReactNode;
 } & HTMLAttributes<HTMLElement>;
 
