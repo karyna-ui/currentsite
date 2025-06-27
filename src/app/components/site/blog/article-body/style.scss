@@ -72,6 +72,15 @@
       color: var(--color-contrast);
     }
 
+    pre {
+      border: 1px solid var(--color-mediumgray);
+      border-radius: 18px;
+      padding: 24px; 
+      white-space: pre-wrap;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
     a,
     p {
       @include p-n;

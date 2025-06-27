@@ -68,7 +68,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
                 blok={blok}
               />
 
-            case "full-bleed-media":
+            case "inline-media":
               return <FullBleedMedia blok={blok} key={i}/>
 
             case "newsletter-signup":
