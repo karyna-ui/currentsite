@@ -80,7 +80,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
       switch(unWrappedBlok.component) {
         case 'inline-media': 
           return (
-             <div className="inline-media">
+             <div className="inline-media" key={index}>
               <Media blok={unWrappedBlok} className="" fit="cover" naturalAspect />
               <p className="label-s">{unWrappedBlok.caption}</p>
             </div>

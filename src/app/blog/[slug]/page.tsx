@@ -7,6 +7,7 @@ import { initStoryblok } from "@/utils/initStoryblok";
 import { getStoryblokApi } from "@storyblok/react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
+import { StoryblokContextProvider } from "@/libs/storyblok/context";
 
 initStoryblok();
 const recircCache = new Map<string, any[]>();
@@ -114,10 +115,12 @@ export default async function Article({ params }: PageProps) {
   if (!content) return null;
 
   return (
-    <main key={slug}>
-      <ArticleHeader article={content} />
-      <ArticleBody article={content} />
-      <Recirc items={recircData} />
-    </main>
+      <main key={slug}>
+        <StoryblokContextProvider blok={content} options={{}}>
+          <ArticleHeader/>
+          <ArticleBody/>
+        </StoryblokContextProvider>
+        <Recirc items={recircData} />
+      </main>
   );
 }
