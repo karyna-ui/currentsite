@@ -41,7 +41,7 @@ export function Media({
       />
 
       {videoSrc && (
-        <video src={videoSrc} muted autoPlay playsInline loop preload="auto" />
+        <video src={videoSrc} muted autoPlay playsInline loop preload="auto" controls />
       )}
     </div>
   )
