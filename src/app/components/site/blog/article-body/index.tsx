@@ -58,7 +58,6 @@ export function ArticleBody({ article }: ArticleBodyProps) {
 
       <div className="body">
         {article.body.map((blok: Blok, i: number) => {
-          console.log(blok.component)
           switch(blok.component) {
             case "content-block":
               return <StoryblokRichText blok={blok.content} key={i}/>

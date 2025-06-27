@@ -11,7 +11,6 @@ interface Props {
 }
 
 const renderNode = (node: any, index: number): React.ReactNode => {
-  console.log(node.type)
   switch (node.type) {
     case "paragraph":
       return <p key={index}>{node.content?.map(renderNode)}</p>;
@@ -31,9 +30,6 @@ const renderNode = (node: any, index: number): React.ReactNode => {
 
     case "hard_break":
       return <br key={index} />;
-
-    case "code_block":
-      return <pre>{node.content?.map(renderNode)}</pre>;
 
     case "text":
       let text = node.text;
