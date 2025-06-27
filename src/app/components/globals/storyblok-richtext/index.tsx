@@ -31,6 +31,9 @@ const renderNode = (node: any, index: number): React.ReactNode => {
     case "hard_break":
       return <br key={index} />;
 
+    case "code_block":
+      return <pre key={index}>{node.content?.map(renderNode)}</pre>;
+
     case "text":
       let text = node.text;
       if (node.marks) {
@@ -57,8 +60,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
                 </a>
               );
               break;
-            case "code_block":
-              return <pre key={index}>{node.content?.map(renderNode)}</pre>;
+           
           }
         });
       }
