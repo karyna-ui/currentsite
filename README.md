@@ -1,5 +1,7 @@
 # Hyperbolic Website
 
+The new official website for Hyperbolic, a GPU cloud aggregation platform that provides seamless access to distributed GPU resources for AI and machine learning workloads.
+
 ## Getting Started
 
 First, run the development server:
