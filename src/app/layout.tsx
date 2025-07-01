@@ -11,8 +11,8 @@ import { Footer } from "./components/site/[layout]/footer";
 import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
 
-import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
 import { getMetadataBase } from "@/utils/metadataBase";
+import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -37,9 +37,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // adds canonical tag for SEO
   alternates: {
-    canonical: './'
-  }
+    canonical: "./",
+  },
 };
 
 export default function RootLayout({
