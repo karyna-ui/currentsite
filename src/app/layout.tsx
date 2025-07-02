@@ -7,10 +7,12 @@ import { ThemeProvider } from "@/hooks/ThemeProvider";
 import { PostHogProvider } from "./components/globals/analytics";
 import { Wrapper } from "./components/globals/wrapper";
 
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Footer } from "./components/site/[layout]/footer";
 import { Header } from "./components/site/[layout]/header";
 import { ThreeWrapper } from "./components/three/wrapper";
 
+import { GTM_ID } from "@/libs/analytics";
 import { getMetadataBase } from "@/utils/metadataBase";
 import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
 
@@ -51,6 +53,7 @@ export default function RootLayout({
   return (
     <ThemeProvider>
       <html lang="en" data-theme="dark">
+        <GoogleTagManager gtmId={GTM_ID} />
         <GSAP scrollTrigger={true} />
         <body
           className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
