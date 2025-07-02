@@ -24,7 +24,6 @@ const checkSignUpIntent = (properties?: Record<string, unknown>): boolean => {
 export const useTracking = () => {
   const posthog = usePostHog();
 
-  // Internal tracking method with error handling - now includes GTM
   const track = (eventName: string, properties?: Record<string, unknown>) => {
     // PostHog tracking
     try {
