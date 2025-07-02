@@ -9,6 +9,7 @@ import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
 import Quote from '../quote'
 import FullBleedMedia from '../full-media'
 import Signup from '../signup'
+import { useStoryblokContext } from '@/libs/storyblok/context'
 
 const ShareButton = () => {
   const [copied, setCopied] = useState(false)
@@ -32,11 +33,10 @@ const ShareButton = () => {
   return <A onClick={onShareClick}>{copied ? 'Copied' : 'Share'}</A>
 }
 
-type ArticleBodyProps = {
-  article: Blok
-}
+export function ArticleBody() {
+  const context = useStoryblokContext();
+  const article: Blok = context?.blok as Blok;
 
-export function ArticleBody({ article }: ArticleBodyProps) {
   const socialLinks = useMemo(() => {
     return article.social_links?.content?.social_links || []
   }, [article])

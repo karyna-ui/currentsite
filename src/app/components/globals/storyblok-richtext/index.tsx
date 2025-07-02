@@ -31,6 +31,9 @@ const renderNode = (node: any, index: number): React.ReactNode => {
     case "hard_break":
       return <br key={index} />;
 
+    case "code_block":
+      return <pre key={index}>{node.content?.map(renderNode)}</pre>;
+
     case "text":
       let text = node.text;
       if (node.marks) {
@@ -57,6 +60,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
                 </a>
               );
               break;
+           
           }
         });
       }
@@ -80,7 +84,7 @@ const renderNode = (node: any, index: number): React.ReactNode => {
       switch(unWrappedBlok.component) {
         case 'inline-media': 
           return (
-             <div className="inline-media">
+             <div className="inline-media" key={index}>
               <Media blok={unWrappedBlok} className="" fit="cover" naturalAspect />
               <p className="label-s">{unWrappedBlok.caption}</p>
             </div>

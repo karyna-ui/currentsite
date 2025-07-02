@@ -1,3 +1,4 @@
+"use client"
 import "./style.scss";
 
 import { A } from "@/app/components/globals/a-div";
@@ -9,12 +10,12 @@ import { format } from "fecha";
 import { useMemo } from "react";
 import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Arrow } from "@/app/components/globals/svg/arrow";
+import { useStoryblokContext } from "@/libs/storyblok/context";
 
-type ArticleHeaderProps = {
-  article: Blok;
-};
+export function ArticleHeader() {
+  const context = useStoryblokContext();
+  const article: Blok = context?.blok as Blok;
 
-export function ArticleHeader({ article }: ArticleHeaderProps) {
   const formattedDate = useMemo(() => {
     if (!article?.date) return;
     const d = new Date(article.date);
