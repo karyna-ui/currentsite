@@ -22,9 +22,11 @@ export default function ButtonRender({
     const ctaText = item.link?.[0]?.text;
     const destinationUrl = resolveLink(item.link?.[0]?.url);
 
+    // Single tracking call now handles both PostHog and GTM
     trackEvent("ctaClick", {
       cta_text: ctaText,
       destination_url: destinationUrl,
+      cta_location: item.type === 'link' ? 'text_link' : 'button'
     });
   };
 

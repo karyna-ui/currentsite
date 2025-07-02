@@ -5,6 +5,7 @@ import { Logo } from "@/app/components/globals/svg/logo";
 import { Menu } from "@/app/components/globals/svg/menu";
 
 import { useLenis } from "@/libs/lenis";
+import { useTracking } from "@/libs/analytics/useTracking";
 import { Blok, ButtonType } from "@/libs/types/const";
 import { resolveLink } from "@/utils/resolveLink";
 import clsx from "clsx";
@@ -17,6 +18,7 @@ import "./style.scss";
 export function HeaderClient({ story }: { story: Blok }) {
   const pathname = usePathname();
   const lenis = useLenis();
+  const { trackEvent } = useTracking();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navButtons = useRef<unknown[]>([]);
@@ -25,6 +27,15 @@ export function HeaderClient({ story }: { story: Blok }) {
   const tl = useRef<GSAPTimeline | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const [scrollValue, setScrollValue] = useState(0);
+
+  const handleHeaderButtonClick = (text: string, url: string) => {
+    // Single tracking call now handles both PostHog and GTM
+    trackEvent("ctaClick", {
+      cta_text: text,
+      destination_url: url,
+      cta_location: "header_button",
+    });
+  };
 
   const onMenuClick = () => {
     const next = !isMenuOpen;
@@ -118,6 +129,7 @@ export function HeaderClient({ story }: { story: Blok }) {
                 small
                 href={resolveLink(item.link[0].url)}
                 className="link-button"
+                callback={() => handleHeaderButtonClick(item.link[0].text, resolveLink(item.link[0].url))}
               />
             ))}
             <Menu callback={onMenuClick} active={isMenuOpen} />
