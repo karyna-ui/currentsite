@@ -25,6 +25,7 @@ export default function ButtonRender({
     trackEvent("ctaClick", {
       cta_text: ctaText,
       destination_url: destinationUrl,
+      cta_location: item.type === "link" ? "text_link" : "button",
     });
   };
 

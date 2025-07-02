@@ -3,6 +3,7 @@ export interface CTAProps {
   cta_text: string;
   destination_url?: string;
   cta_type?: "button" | "link" | "banner" | "navigation";
+  cta_location?: string; // Where the CTA appears (e.g., "header_button", "footer", "hero")
 }
 
 export interface NewsletterProps {
