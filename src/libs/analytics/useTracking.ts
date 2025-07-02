@@ -35,8 +35,8 @@ export const useTracking = () => {
       console.error("PostHog tracking failed:", error);
     }
 
-    // GTM dataLayer tracking
-    if (typeof window !== "undefined" && window.dataLayer) {
+    // GTM dataLayer tracking - only on client side
+    if (typeof window !== "undefined") {
       // Push the regular event
       sendGTMEvent({ event: eventName, ...properties });
 
