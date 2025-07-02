@@ -1,4 +1,6 @@
 import { usePostHog } from "posthog-js/react";
+
+import { sendGTMEvent } from "@next/third-parties/google";
 import { EVENTS } from "./events";
 
 const signUpKeywords = [
@@ -34,26 +36,19 @@ export const useTracking = () => {
     }
 
     // GTM dataLayer tracking
-    try {
-      if (typeof window !== "undefined" && window.dataLayer) {
-        // Push the regular event
-        window.dataLayer.push({
-          event: eventName,
+    if (typeof window !== "undefined" && window.dataLayer) {
+      // Push the regular event
+      sendGTMEvent({ event: eventName, ...properties });
+
+      // Check for signup intent and push additional event
+      if (checkSignUpIntent(properties)) {
+        sendGTMEvent({
+          event: "signup_intent",
+          event_category: "engagement",
+          event_label: "marketing_to_app",
           ...properties,
         });
-
-        // Check for signup intent and push additional event
-        if (checkSignUpIntent(properties)) {
-          window.dataLayer.push({
-            event: "signup_intent",
-            event_category: "engagement",
-            event_label: "marketing_to_app",
-            ...properties,
-          });
-        }
       }
-    } catch (error) {
-      console.error("GTM tracking failed:", error);
     }
   };
 
