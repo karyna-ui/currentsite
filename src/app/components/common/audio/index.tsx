@@ -37,6 +37,7 @@ export function AudioSection({...props }: AudioProps) {
   const volumeRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
+  const captionWrapper = useRef<HTMLDivElement>(null)
   const sectionRef = useRef<HTMLElement | null>(null);
   const [speechMarks, setSpeechMarks] = useState<{ chunks: Chunk[]}>({ chunks: []})
 
@@ -71,15 +72,29 @@ export function AudioSection({...props }: AudioProps) {
 
   const onPlay = () => {
     setIsPlaying(true);
+
+    if (captionWrapper.current) {
+      gsap.set(captionWrapper.current, {
+        overflow: 'unset',
+        scrollTop: 0
+      })
+    }
+
   };
 
   const onPause = () => {
     setIsPlaying(false);
+     if (captionWrapper.current) {
+       gsap.set(captionWrapper.current, {
+        overflow: 'scroll',
+        scrollTop: 0
+      })
+    }
   };
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const update = () => {
-    if (!audioRef.current || !progressRef.current || !captionRef.current)
+    if (!audioRef.current || !progressRef.current || !captionRef.current || !captionWrapper.current)
       return;
 
     progress = 100 * (audioRef.current.currentTime / audioRef.current.duration);
@@ -222,7 +237,7 @@ export function AudioSection({...props }: AudioProps) {
         
         </div>
         <div className="line" />
-        <div className="audio__wrapper__content">
+        <div className="audio__wrapper__content" ref={captionWrapper}>
           <p
             ref={captionRef}
             className="p-m "
