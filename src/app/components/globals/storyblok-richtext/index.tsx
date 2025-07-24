@@ -60,7 +60,6 @@ const renderNode = (node: any, index: number): React.ReactNode => {
                 </a>
               );
               break;
-           
           }
         });
       }
@@ -78,18 +77,43 @@ const renderNode = (node: any, index: number): React.ReactNode => {
         />
       );
 
-    case 'blok':
-      const unWrappedBlok = node.attrs.body[0]
+    case "table":
+      return (<div  key={index} className="table-wrapper">
+        <table>{node.content?.map(renderNode)}</table>
+      </div>)
 
-      switch(unWrappedBlok.component) {
-        case 'inline-media': 
+    case "tableHeader":
+      return <th key={index}>{node.content?.map(renderNode)}</th>;
+
+    case "tableBody":
+      return <tbody key={index}>{node.content?.map(renderNode)}</tbody>;
+
+    case "tableRow":
+      return <tr key={index}>{node.content?.map(renderNode)}</tr>;
+
+    case "tableCell":
+      return <td key={index}>{node.content?.map(renderNode)}</td>;
+
+    case "tableHeaderCell":
+      return <th key={index}>{node.content?.map(renderNode)}</th>;
+
+    case "blok":
+      const unWrappedBlok = node.attrs.body?.[0];
+      if (!unWrappedBlok) return null;
+
+      switch (unWrappedBlok.component) {
+        case "inline-media":
           return (
-             <div className="inline-media" key={index}>
-              <Media blok={unWrappedBlok} className="" fit="cover" naturalAspect />
+            <div className="inline-media" key={index}>
+              <Media
+                blok={unWrappedBlok}
+                className=""
+                fit="cover"
+                naturalAspect
+              />
               <p className="label-s">{unWrappedBlok.caption}</p>
             </div>
-          )
-
+          );
       }
 
     default:
