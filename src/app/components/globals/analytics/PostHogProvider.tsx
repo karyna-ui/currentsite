@@ -18,7 +18,6 @@ const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
   // Pageview tracking is now handled by the PostHogPageviewTracker component
   capture_pageview: false,
   capture_pageleave: true,
-  disable_session_recording: true,
   person_profiles: "identified_only" as const,
   ui_host: "https://us.posthog.com",
   // Opt out of capturing in development unless explicitly enabled
