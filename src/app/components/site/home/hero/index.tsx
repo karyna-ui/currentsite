@@ -1,20 +1,18 @@
 "use client";
-import { ScrambleText } from "@/app/components/common/animations/scramble-text";
 import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
-import GlitchyLabels from "@/app/components/globals/glitchy-labels";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
 import { useLenis } from "@/libs/lenis";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import type { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import gsap from "gsap/all";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import "./style.scss";
 
 export function HomeHero() {
-  const [index, setIndex] = useState(0);
+  const index = 1;
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   const context = useStoryblokContext();
@@ -25,20 +23,19 @@ export function HomeHero() {
     if ($span) gsap.set($span, { x: -scroll / 10 });
   });
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % blok.title_lines.length);
-    }, 3000);
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     setIndex((prev) => (prev + 1) % blok.title_lines.length);
+  //   }, 3000);
 
-    return () => clearInterval(interval);
-  }, [blok.title_lines.length]);
+  //   return () => clearInterval(interval);
+  // }, [blok.title_lines.length]);
 
- 
-  if (!blok) return null
+  if (!blok) return null;
 
   return (
     <section className="home-hero" {...storyblokEditable(blok)}>
-      <GlitchyLabels
+      {/* <GlitchyLabels
         content={[
           "Inference",
           "Gpu rental",
@@ -46,7 +43,7 @@ export function HomeHero() {
           "fine-tuning",
           "training",
         ]}
-      />
+      /> */}
       <GLBackground />
 
       <GLImage
@@ -84,14 +81,7 @@ export function HomeHero() {
               return (
                 <span key={i}>
                   <span key={index}>
-                    <ScrambleText
-                      symbols="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                      tweenLength={true}
-                      speed={3}
-                      revealDelay={0.015}
-                    >
-                      <span>{item.text_items[index].text}</span>
-                    </ScrambleText>
+                    <span>{item.text_items[index].text}</span>
                   </span>
                 </span>
               );
@@ -110,9 +100,6 @@ export function HomeHero() {
               <ButtonRender buttons={blok.buttons} />
             </div>
           </div>
-        </div>
-        <div className="home-hero__arrows">
-          <span>↗↗</span>
         </div>
       </div>
     </section>
