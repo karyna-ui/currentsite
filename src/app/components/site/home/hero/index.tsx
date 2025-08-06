@@ -8,11 +8,11 @@ import { useStoryblokContext } from "@/libs/storyblok/context";
 import type { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import gsap from "gsap/all";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import "./style.scss";
 
 export function HomeHero() {
-  const [index, setIndex] = useState(1);
+  const index = 1;
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   const context = useStoryblokContext();
