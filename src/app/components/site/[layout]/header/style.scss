@@ -145,6 +145,16 @@
         padding-right: 0.75rem !important;
       }
     }
+
+    // Hide login link on scroll
+    .hide {
+      @apply pointer-events-none;
+
+      span {
+        @apply translate-y-[100%] opacity-0;
+        transition: all 0.3s;
+      }
+    }
   }
 
   .svg-logo {
