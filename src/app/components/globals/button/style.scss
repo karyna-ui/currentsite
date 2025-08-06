@@ -75,11 +75,12 @@
     content: "";
     @apply absolute inset-0 bg-[var(--color-black)]/20;
     @apply opacity-0;
+    transition: opacity 350ms ease-out;
   }
 
   &:hover {
     &::after {
-      animation: button-hover 350ms ease-out;
+      @apply opacity-100;
     }
   }
 

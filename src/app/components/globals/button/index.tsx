@@ -1,10 +1,8 @@
 "use client";
 
 import { ButtonType } from "@/libs/types/const";
-import { TDuration, TEase } from "@/libs/types/gsap";
 import clsx from "clsx";
-import gsap from "gsap/all";
-import { forwardRef, useEffect, useRef } from "react";
+import { forwardRef, useRef } from "react";
 import { A } from "../a-div";
 import { VectorGraphic } from "../vector-graphic";
 import "./style.scss";
@@ -43,59 +41,6 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
     const textRefNormal = useRef<HTMLSpanElement>(null);
     const textRefHover = useRef<HTMLSpanElement>(null);
     const pinsRef = useRef<HTMLDivElement[]>([]);
-    const tl = useRef<GSAPTimeline | null>(null);
-
-    const handleMouseEnter = () => {
-      tl.current?.progress(0).play();
-    };
-
-    const handleMouseLeave = () => {
-      tl.current?.reverse();
-    };
-
-    useEffect(() => {
-      // if (isCancelled) return;
-      tl.current = gsap.timeline({ paused: true });
-
-      const duration = TDuration.MEDIUM;
-      const ease = TEase.IN_OUT;
-
-      tl.current.to(textRefNormal.current, { duration, ease, y: "-100%" }, 0);
-      tl.current.to(textRefHover.current, { duration, ease, y: 0 }, 0);
-
-      if (type !== ButtonType.TINY_PURPLE && type !== ButtonType.TINY_BLACK) {
-        pinsRef.current.forEach((pin, _i) => {
-          let x = 0;
-          let y = 0;
-
-          switch (_i) {
-            case 0:
-              x = -14;
-              y = -14;
-              break;
-            case 1:
-              x = 14;
-              y = -14;
-              break;
-            case 2:
-              x = -14;
-              y = 14;
-              break;
-            case 3:
-              x = 14;
-              y = 14;
-              break;
-          }
-          tl.current?.to(pin, { duration, ease, x, y }, 0);
-        });
-      }
-
-      return () => {
-        // isCancelled = true;
-        tl.current?.revert();
-        tl.current?.kill();
-      };
-    }, []);
 
     return (
       <A
@@ -114,8 +59,6 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
             icon && "icon",
             buttonClassName
           )}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
           onClick={callback ? () => callback() : undefined}
         >
           {type !== ButtonType.TINY_PURPLE &&
