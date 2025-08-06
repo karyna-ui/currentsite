@@ -118,29 +118,54 @@ export function HeaderClient({ story }: { story: Blok }) {
               ))}
             </div>
             <div className="flex flex-1 justify-end gap-2">
-              {story.button_links?.map((item: Blok, i: number) => (
-                <Button
-                  key={i}
-                  ref={(el) => {
-                    linkButtons.current.push(el);
-                  }}
-                  label={item.link[0].text}
-                  type={ButtonType[item.type as keyof typeof ButtonType]}
-                  small
-                  href={resolveLink(item.link[0].url)}
-                  className="link-button"
-                  buttonClassName="button-cta"
-                  callback={() =>
-                    handleHeaderButtonClick(
-                      item.link[0].text,
-                      resolveLink(item.link[0].url)
-                    )
-                  }
-                />
-              ))}
+              {story.button_links?.map((item: Blok, i: number) => {
+                if (item.type === "link") {
+                  const link = item.link[0];
+                  return (
+                    <A
+                      key={i}
+                      ref={(el) => {
+                        linkButtons.current.push(el);
+                      }}
+                      className={clsx(
+                        "text items-center hidden lg:flex mr-1 cursor-pointer",
+                        {
+                          hide: scrollValue > 80,
+                        }
+                      )}
+                      href={resolveLink(link.url)}
+                    >
+                      <span className="caption !cursor-pointer">
+                        {link.text}
+                      </span>
+                    </A>
+                  );
+                }
+                return (
+                  <Button
+                    key={i}
+                    ref={(el) => {
+                      linkButtons.current.push(el);
+                    }}
+                    label={item.link[0].text}
+                    type={ButtonType[item.type as keyof typeof ButtonType]}
+                    small
+                    href={resolveLink(item.link[0].url)}
+                    className="link-button"
+                    buttonClassName="button-cta"
+                    callback={() =>
+                      handleHeaderButtonClick(
+                        item.link[0].text,
+                        resolveLink(item.link[0].url)
+                      )
+                    }
+                  />
+                );
+              })}
             </div>
-
-            <Menu callback={onMenuClick} active={isMenuOpen} />
+            <div className="lg:hidden">
+              <Menu callback={onMenuClick} active={isMenuOpen} />
+            </div>
           </div>
           <nav className={clsx("header__nav", { active: isMenuOpen })}>
             <div className="header__nav__overlay" onClick={onMenuClick} />
