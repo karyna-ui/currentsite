@@ -34,7 +34,7 @@
   */
 
   &__wrapper {
-    @apply relative w-full flex items-center justify-between pt-[2px] px-[12px];
+    @apply relative w-full flex items-center pt-[2px] px-[12px];
     @apply h-0 top-[30px];
 
     @include desktop {
@@ -77,7 +77,7 @@
     @apply h-0;
 
     .nav-links {
-      @apply hidden items-center;
+      @apply hidden items-center ml-4;
       gap: 4px;
 
       @include large {
@@ -138,6 +138,11 @@
 
       @include desktop {
         @apply block;
+      }
+
+      .button-cta {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
       }
     }
   }

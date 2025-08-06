@@ -19,6 +19,7 @@ type ButtonProps = {
   icon?: string;
   className?: string;
   callback?: () => void;
+  buttonClassName?: string;
 };
 
 // let isCancelled = false;
@@ -35,6 +36,7 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
       icon,
       callback,
       className,
+      buttonClassName,
     },
     ref
   ) => {
@@ -109,7 +111,8 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
             type,
             small && "small",
             tiny && "tiny",
-            icon && "icon"
+            icon && "icon",
+            buttonClassName
           )}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
@@ -117,7 +120,7 @@ export const Button = forwardRef<HTMLDivElement, ButtonProps>(
         >
           {type !== ButtonType.TINY_PURPLE &&
             type !== ButtonType.TINY_BLACK && (
-              <div className="pin fill-a">
+              <div className="fill-a">
                 {[...Array(4)].map((_, i) => (
                   <div
                     key={i}
