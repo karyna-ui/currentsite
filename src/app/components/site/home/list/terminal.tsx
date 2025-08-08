@@ -139,7 +139,7 @@ export default function FakeTerminal({
           {isTyping && currentLine && (
             <div className="block text-sm font-mono">
               {currentLine}
-              <span className="inline-block w-2 h-4 bg-gray-800 dark:bg-[#58a6ff] animate-pulse ml-1" />
+              <span className="inline-block w-1 h-2 bg-gray-800 dark:bg-[#58a6ff] animate-pulse ml-1" />
             </div>
           )}
         </div>
