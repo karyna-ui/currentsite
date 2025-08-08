@@ -42,7 +42,7 @@ export default function InstanceStatus() {
       <div className="w-full max-w-md h-[340px] rounded-xl border border-gray-200 dark:border-white/10 shadow-lg p-8 bg-white/80 dark:bg-[var(--darkgray)] backdrop-blur-md">
         <div className="h-full flex flex-col items-center justify-center text-center">
           <h2 className="text-2xl font-semibold">
-            {isLive ? "You're live!" : "Creating Your Instance"}
+            {isLive ? "You're Live!" : "Creating Your Instance"}
           </h2>
 
           <p className="text-gray-500 dark:text-gray-400 mt-2">
