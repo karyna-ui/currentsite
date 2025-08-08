@@ -13,7 +13,7 @@ export default function InstanceStatus() {
       timer = setTimeout(() => {
         setIsLive(true);
         timer = setTimeout(cycle, 3000); // show live for 3s
-      }, 3000); // show loading for 3s
+      }, 2000); // show loading for 3s
     };
 
     cycle();
@@ -27,10 +27,12 @@ export default function InstanceStatus() {
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="h-2 rounded-full bg-gradient-to-r from-[#5b25d4]/60 to-transparent animate-pulse"
+            className="h-1.5 rounded-full bg-gradient-to-r from-[#5b25d4]/60 to-transparent"
             style={{
               width: `${80 - i * 10}%`,
               marginLeft: `${i * 8}px`,
+              animation: `pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite`,
+              //   animationDelay: `${i * 0.15}s`,
             }}
           />
         ))}
@@ -40,20 +42,20 @@ export default function InstanceStatus() {
       <div className="w-full max-w-md h-[380px] rounded-xl border border-gray-200 dark:border-white/10 shadow-lg p-8 bg-white/80 dark:bg-[var(--darkgray)] backdrop-blur-md">
         <div className="h-full flex flex-col items-center justify-center text-center">
           <h2 className="text-2xl font-semibold">
-            {!isLive ? "Creating Your Instance" : "You're live!"}
+            {isLive ? "You're live!" : "Creating Your Instance"}
           </h2>
 
           <p className="text-gray-500 dark:text-gray-400 mt-3">
-            {!isLive
-              ? "Buckle up! We're deploying your instance..."
-              : "Your instance is ready to use."}
+            {isLive
+              ? "Your instance is ready to use."
+              : "Buckle up! We're deploying your instance..."}
           </p>
 
           <div className="mt-4 flex items-center justify-center">
-            {!isLive ? (
-              <Loader2 className="size-10 animate-spin text-[#5b25d4]" />
-            ) : (
+            {isLive ? (
               <CheckCircle2Icon className="size-10 text-green-700" />
+            ) : (
+              <Loader2 className="size-10 animate-[spin_0.7s_linear_infinite] text-[#5b25d4]" />
             )}
           </div>
 
@@ -62,13 +64,13 @@ export default function InstanceStatus() {
             onClick={() => {
               window.open("https://app.hyperbolic.xyz", "_blank");
             }}
-            className={`mt-6 px-6 py-1 rounded-lg transition w-38 ${
-              !isLive
-                ? "bg-gray-400 text-white cursor-not-allowed opacity-60"
-                : "bg-[#5b25d4] text-white hover:bg-[#4a1fb8] cursor-pointer"
+            className={`mt-6 w-36 py-1.5 rounded-lg transition flex items-center gap-2 justify-center ${
+              isLive
+                ? "bg-[#5b25d4] text-white hover:bg-[#4a1fb8] cursor-pointer"
+                : "bg-[#5b25d4]/40 text-white/70 cursor-not-allowed"
             }`}
           >
-            {!isLive ? "Deploying..." : "View My Instances →"}
+            {isLive ? "View My Instances →" : "Deploying GPUs..."}
           </button>
         </div>
       </div>
