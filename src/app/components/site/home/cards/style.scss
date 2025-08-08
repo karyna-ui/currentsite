@@ -23,7 +23,7 @@ main.page-home {
 
 .home-cards-section {
   margin-top: 0;
-  padding-top: var(--spacer-medium);
+  padding-top: var(--spacer-min);
 
   > .layout-block {
     @apply py-[var(--spacer-min)] -mt-[25vw];
