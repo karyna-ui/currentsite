@@ -31,9 +31,6 @@ export function HomeCards() {
         <Squares top bottom />
         <div className="home-cards__hero">
           <div className="layout-grid">
-            <div className="home-cards__hero__live">
-              <Live />
-            </div>
             <div className="home-cards__hero__content">
               <TitleBlok
                 title={blok.title}
@@ -41,6 +38,9 @@ export function HomeCards() {
                 text={blok.text}
                 buttons={blok.buttons}
               />
+            </div>
+            <div className="home-cards__hero__live">
+              <Live />
             </div>
           </div>
         </div>
