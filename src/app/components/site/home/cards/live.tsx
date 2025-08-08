@@ -39,19 +39,19 @@ export default function InstanceStatus() {
       </div>
 
       {/* Card */}
-      <div className="w-full max-w-md h-[380px] rounded-xl border border-gray-200 dark:border-white/10 shadow-lg p-8 bg-white/80 dark:bg-[var(--darkgray)] backdrop-blur-md">
+      <div className="w-full max-w-md h-[340px] rounded-xl border border-gray-200 dark:border-white/10 shadow-lg p-8 bg-white/80 dark:bg-[var(--darkgray)] backdrop-blur-md">
         <div className="h-full flex flex-col items-center justify-center text-center">
           <h2 className="text-2xl font-semibold">
             {isLive ? "You're live!" : "Creating Your Instance"}
           </h2>
 
-          <p className="text-gray-500 dark:text-gray-400 mt-3">
+          <p className="text-gray-500 dark:text-gray-400 mt-2">
             {isLive
               ? "Your instance is ready to use."
               : "Buckle up! We're deploying your GPUs..."}
           </p>
 
-          <div className="mt-4 flex items-center justify-center">
+          <div className="mt-3 flex items-center justify-center">
             {isLive ? (
               <CheckCircle2Icon className="size-10 text-green-700" />
             ) : (
@@ -64,7 +64,7 @@ export default function InstanceStatus() {
             onClick={() => {
               window.open("https://app.hyperbolic.xyz", "_blank");
             }}
-            className={`mt-6 w-36 py-1.5 rounded-lg transition flex items-center gap-2 justify-center ${
+            className={`mt-5 w-36 py-1.5 rounded-lg transition flex items-center gap-2 justify-center ${
               isLive
                 ? "bg-[#5b25d4] text-white hover:bg-[#4a1fb8] cursor-pointer"
                 : "bg-[#5b25d4]/40 text-white/70 cursor-not-allowed"
