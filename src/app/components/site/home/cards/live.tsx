@@ -48,7 +48,7 @@ export default function InstanceStatus() {
           <p className="text-gray-500 dark:text-gray-400 mt-2">
             {isLive
               ? "Your instance is ready to use."
-              : "Buckle up! We're deploying your GPUs..."}
+              : "Buckle up! 💨 We're deploying your GPUs..."}
           </p>
 
           <div className="mt-3 flex items-center justify-center">
