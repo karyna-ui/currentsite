@@ -122,9 +122,9 @@ export default function FakeTerminal({
       <div className="rounded-xl overflow-hidden shadow-lg dark:shadow-[0_12px_30px_rgba(0,0,0,0.4)] bg-white dark:bg-[#1a1f2e] border border-gray-200 dark:border-white/[0.08] font-mono text-sm">
         <div className="flex items-center px-3 py-1 bg-gradient-to-b from-gray-100 to-white dark:from-[#242b3d] dark:to-[#1a1f2e] border-b border-gray-200 dark:border-white/[0.06] relative">
           <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f57]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#28c840]" />
           </div>
           <div className="absolute left-1/2 -translate-x-1/2 text-gray-500 dark:text-white/60 text-[10px]">
             Hyperbolic
