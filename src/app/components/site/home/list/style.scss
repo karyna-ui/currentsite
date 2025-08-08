@@ -39,39 +39,31 @@
   }
 }
 
-.home-list__title {
-  @apply relative;
+.home-list__hero {
+  @apply mb-[var(--spacer-min)];
 
-  .title-blok {
-    @apply mb-[var(--spacer-min)];
+  @include desktop {
+    @apply mb-[var(--spacer-small)];
+  }
+
+  &__content {
+    @apply col-span-full mb-8;
 
     @include desktop {
-      @apply col-start-2 col-span-6 mb-[var(--spacer-small)];
+      @apply col-start-2 col-span-6 mb-0;
     }
 
-    @include mobile {
-      grid-column: 1 / -1;
+    .title-blok {
+      @apply col-span-full;
     }
   }
 
-  .gl-image {
-    @apply relative w-full aspect-square h-auto flex justify-end;
-    @apply -mt-[15vw] -right-[20vw];
+  &__terminal {
+    @apply col-span-full;
 
     @include desktop {
-      @apply absolute -bottom-[4vw] -right-[10vw] w-[40vw] aspect-square;
-      @apply mt-0;
+      @apply col-start-9 col-span-7;
     }
-
-    /*
-    img {
-      @apply relative -mt-[15vw] w-[50vw] h-auto;
-
-      @include desktop {
-        @apply w-full h-fit object-contain mt-0;
-      }
-    }
-    */
   }
 }
 

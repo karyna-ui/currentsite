@@ -2,11 +2,11 @@
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
-import Image from "next/image";
+import { storyblokEditable } from "@storyblok/js";
 import { useRef } from "react";
+import Live from "./live";
 import "./style.scss";
 
 export function HomeCards() {
@@ -17,35 +17,34 @@ export function HomeCards() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
 
-  if (!blok) return null
+  if (!blok) return null;
 
   return (
-    <section ref={sectionRef} className="home-cards-section" {...storyblokEditable(blok)}>
+    <section
+      ref={sectionRef}
+      className="home-cards-section"
+      {...storyblokEditable(blok)}
+    >
       <div className="home-cards-section__background" />
 
-      {/* 
-      <GLImage
-        options={{
-          texture: "/textures/flower.png",
-          contain: true,
-        }}
-      />
-      */}
-      <div className="gl-image">
-        <Image src="/textures/flower.png" alt="flower" fill />
-      </div>
       <div className="layout-block">
         <Squares top bottom />
-        <div className="home-cards__title">
-          <div className="home-cards__title layout-grid">
-            <TitleBlok
-              title={blok.title}
-              eyebrow={blok.eyebrow}
-              text={blok.text}
-              buttons={blok.buttons}
-            />
+        <div className="home-cards__hero">
+          <div className="layout-grid">
+            <div className="home-cards__hero__live">
+              <Live />
+            </div>
+            <div className="home-cards__hero__content">
+              <TitleBlok
+                title={blok.title}
+                eyebrow={blok.eyebrow}
+                text={blok.text}
+                buttons={blok.buttons}
+              />
+            </div>
           </div>
         </div>
+
         <div ref={wrapperRef} className="home-cards">
           <div className="layout-grid">
             <div className="home-cards__content layout-grid">

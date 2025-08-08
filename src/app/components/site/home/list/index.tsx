@@ -3,12 +3,12 @@
 import { Card } from "@/app/components/common/card";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
-import Image from "next/image";
+import { storyblokEditable } from "@storyblok/js";
 import { useRef } from "react";
 import "./style.scss";
+import FakeTerminal from "./terminal";
 
 export function HomeList() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -19,29 +19,41 @@ export function HomeList() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
 
-  if (!blok) return null
+  if (!blok) return null;
   return (
-    <section ref={sectionRef} className="home-list-section" {...storyblokEditable(blok)}>
+    <section
+      ref={sectionRef}
+      className="home-list-section"
+      {...storyblokEditable(blok)}
+    >
       <div className="layout-block">
         <Squares top bottom />
-        <div className="home-list__title">
+        <div className="home-list__hero">
           <div className="layout-grid">
-            <TitleBlok
-              eyebrow={blok.eyebrow}
-              title={blok.title}
-              text={blok.text}
-              buttons={blok.buttons}
-            />
-          </div>
-
-          <div className="gl-image">
-            <Image
-              src="/textures/butterfly.png"
-              alt="placeholder"
-              width={1137}
-              height={1524}
-              draggable={false}
-            />
+            <div className="home-list__hero__content">
+              <TitleBlok
+                eyebrow={blok.eyebrow}
+                title={blok.title}
+                text={blok.text}
+                buttons={blok.buttons}
+              />
+            </div>
+            <div className="home-list__hero__terminal">
+              <FakeTerminal
+                prompt="$"
+                steps={[
+                  { type: "cmd", text: 'curl -X POST "https://api.hyperbolic.xyz/v1/chat/completions" \\' },
+                  { type: "out", text: '  -H "Authorization: Bearer $API_KEY" \\' },
+                  { type: "out", text: '  -d \'{"model": "meta-llama/Llama-3-70B", \\' },
+                  { type: "out", text: '      "messages": [{"role": "user", "content": "Hello!"}]}\'' },
+                  { type: "pause", ms: 800 },
+                  { type: "out", text: "" },
+                  { type: "out", text: '{"choices": [{"message": {' },
+                  { type: "out", text: '  "content": "Hello! How can I help you today?"' },
+                  { type: "out", text: '}}], "model": "meta-llama/Llama-3-70B"}' },
+                ]}
+              />
+            </div>
           </div>
         </div>
 

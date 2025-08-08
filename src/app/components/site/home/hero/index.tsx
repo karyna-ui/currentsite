@@ -3,11 +3,9 @@ import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
 import { GLBackground } from "@/app/components/three/background";
 import { GLImage } from "@/app/components/three/image";
-import { useLenis } from "@/libs/lenis";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import type { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
-import gsap from "gsap/all";
 import { useRef } from "react";
 import "./style.scss";
 
@@ -18,32 +16,10 @@ export function HomeHero() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
 
-  useLenis(({ scroll }) => {
-    const $span = titleRef.current?.querySelector(".line:last-child");
-    if ($span) gsap.set($span, { x: -scroll / 10 });
-  });
-
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     setIndex((prev) => (prev + 1) % blok.title_lines.length);
-  //   }, 3000);
-
-  //   return () => clearInterval(interval);
-  // }, [blok.title_lines.length]);
-
   if (!blok) return null;
 
   return (
     <section className="home-hero" {...storyblokEditable(blok)}>
-      {/* <GlitchyLabels
-        content={[
-          "Inference",
-          "Gpu rental",
-          "ai workload",
-          "fine-tuning",
-          "training",
-        ]}
-      /> */}
       <GLBackground />
 
       <GLImage
@@ -58,17 +34,6 @@ export function HomeHero() {
           lightMode: true,
         }}
       />
-      {/*
-      <div className="gl-image">
-        <Image
-          loader={storyblokLoader}
-          src={blok.image.filename.replace("https://a", "https://a2")}
-          alt="Hero image"
-          width={1024}
-          height={1024}
-        />
-      </div>
-      */}
 
       <div className="home-hero__wrapper layout-grid">
         <Squares bottom />
