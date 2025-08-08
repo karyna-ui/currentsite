@@ -55,7 +55,7 @@ export default function InstanceStatus() {
             {isLive ? (
               <CheckCircle2Icon className="size-10 text-green-700" />
             ) : (
-              <Loader2 className="size-10 animate-[spin_0.7s_linear_infinite] text-[#5b25d4]" />
+              <Loader2 className="size-10 animate-[spin_0.7s_linear_infinite] text-[#5b25d4]/40" />
             )}
           </div>
 
