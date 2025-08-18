@@ -23,7 +23,7 @@ main.page-home {
 
 .home-cards-section {
   margin-top: 0;
-  padding-top: var(--spacer-medium);
+  padding-top: var(--spacer-small);
 
   > .layout-block {
     @apply py-[var(--spacer-min)] -mt-[25vw];
@@ -49,12 +49,30 @@ main.page-home {
   }
 }
 
-.home-cards__title {
-  .title-blok {
-    @apply col-span-full col-start-1 mb-[var(--spacer-min)];
+.home-cards__hero {
+  @apply mb-[var(--spacer-min)];
+
+  @include desktop {
+    @apply mb-[var(--spacer-small)];
+  }
+
+  &__live {
+    @apply col-span-full mb-8;
 
     @include desktop {
-      @apply col-span-8 col-start-9 mb-[var(--spacer-small)];
+      @apply col-start-9 col-span-7 mb-0;
+    }
+  }
+
+  &__content {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply col-start-2 col-span-7;
+    }
+
+    .title-blok {
+      @apply col-span-full;
     }
   }
 }
