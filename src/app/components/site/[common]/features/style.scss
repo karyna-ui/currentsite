@@ -4,6 +4,7 @@
 
 main.page-home {
   .home-features {
+    @apply mt-0;
     &__background {
       @apply bg-gradient-to-b from-[#bbbbbb]/0 to-[#bbbbbb] opacity-25;
 
