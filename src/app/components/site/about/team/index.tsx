@@ -10,9 +10,9 @@ import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { GLImage } from "@/app/components/three/image";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import { useRef, useState } from "react";
 import "./style.scss";
 
@@ -23,7 +23,7 @@ export function Team() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
 
-  if (!blok) return null
+  if (!blok) return null;
 
   // useEffect(() => {
   //   // gsap.set(teamsRef.current, { opacity: 0 });
@@ -79,7 +79,7 @@ export function Team() {
     }
   }
 
-  const team = insertPlaceholders(blok.team_members);
+  const team = blok.team_members;
 
   return (
     <section className="about-team" {...storyblokEditable(blok)}>
