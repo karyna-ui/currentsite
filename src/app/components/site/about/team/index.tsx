@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { GLBackground } from "@/app/components/three/background";
@@ -10,9 +10,9 @@ import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import { GLImage } from "@/app/components/three/image";
-import { useStoryblokContext } from '@/libs/storyblok/context';
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
+import { storyblokEditable } from "@storyblok/js";
 import { useRef, useState } from "react";
 import "./style.scss";
 
@@ -23,7 +23,7 @@ export function Team() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
 
-  if (!blok) return null
+  if (!blok) return null;
 
   // useEffect(() => {
   //   // gsap.set(teamsRef.current, { opacity: 0 });
@@ -43,43 +43,7 @@ export function Team() {
   //   */
   // }, []);
 
-  function insertPlaceholders(items: any[]): any[] {
-    const result = [...items];
-    const ROW_SIZE = 5;
-
-    const insertionPattern = [
-      [2], // Row 1
-      [0, 2], // Row 2
-      [0], // Row 3
-      [4], // Row 4
-    ];
-
-    let row = 0;
-    let offset = 0;
-
-    while (true) {
-      const patternForRow = insertionPattern[row % insertionPattern.length];
-      const rowStartIndex = row * ROW_SIZE + offset;
-
-      let insertsThisRow = 0;
-
-      for (let i = 0; i < patternForRow.length; i++) {
-        const relativeInsertIndex = patternForRow[i];
-        const absoluteIndex =
-          rowStartIndex + relativeInsertIndex + insertsThisRow;
-
-        if (absoluteIndex > result.length) return result;
-
-        result.splice(absoluteIndex, 0, null);
-        offset++;
-        insertsThisRow++;
-      }
-
-      row++;
-    }
-  }
-
-  const team = insertPlaceholders(blok.team_members);
+  const team = blok.team_members;
 
   return (
     <section className="about-team" {...storyblokEditable(blok)}>
