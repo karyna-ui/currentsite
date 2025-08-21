@@ -1,5 +1,5 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import Squares from "@/app/components/common/utils/squares";
 import { GLBackground } from "@/app/components/three/background";
@@ -42,42 +42,6 @@ export function Team() {
   //   });
   //   */
   // }, []);
-
-  function insertPlaceholders(items: any[]): any[] {
-    const result = [...items];
-    const ROW_SIZE = 5;
-
-    const insertionPattern = [
-      [2], // Row 1
-      [0, 2], // Row 2
-      [0], // Row 3
-      [4], // Row 4
-    ];
-
-    let row = 0;
-    let offset = 0;
-
-    while (true) {
-      const patternForRow = insertionPattern[row % insertionPattern.length];
-      const rowStartIndex = row * ROW_SIZE + offset;
-
-      let insertsThisRow = 0;
-
-      for (let i = 0; i < patternForRow.length; i++) {
-        const relativeInsertIndex = patternForRow[i];
-        const absoluteIndex =
-          rowStartIndex + relativeInsertIndex + insertsThisRow;
-
-        if (absoluteIndex > result.length) return result;
-
-        result.splice(absoluteIndex, 0, null);
-        offset++;
-        insertsThisRow++;
-      }
-
-      row++;
-    }
-  }
 
   const team = blok.team_members;
 
