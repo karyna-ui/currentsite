@@ -90,10 +90,6 @@ export function Team() {
                         "https://a",
                         "https://a2"
                       ),
-                      heatMap: item.heat_map.filename.replace(
-                        "https://a",
-                        "https://a2"
-                      ),
                       contain: false,
                       dynamic: true,
                       radius: 0.75,
@@ -132,7 +128,7 @@ export function Team() {
                       </A>
                     </ContentReveal>
                   )}
-                  {item.bio && (
+                  {item.bio && item.bio.length > 1 && (
                     <ContentReveal trigger delay={0.3}>
                       <Link
                         onClick={() =>
