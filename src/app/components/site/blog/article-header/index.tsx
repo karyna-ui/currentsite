@@ -30,7 +30,7 @@ export function ArticleHeader() {
         <Label className="topic" contrast>
           {article.topic}
         </Label>
-        <h1>{article.title}</h1>
+        <h1 className="t-h1">{article.title}</h1>
         <p className={cn("subtitle", "blog-body p-m")}>{article.subtitle}</p>
 
         <div className="metadata">
