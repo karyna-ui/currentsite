@@ -9,6 +9,10 @@
     @apply pt-[var(--spacer-mid)];
   }
 
+  h1 {
+    font-family: var(--font-geist);
+  }
+
   .inner {
     display: flex;
     flex-direction: column;
@@ -95,7 +99,7 @@
         gap: 8px;
         margin-right: auto;
       }
-      
+
       .label:last-child {
         text-align: right;
         margin-left: auto;
