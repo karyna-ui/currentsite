@@ -1,16 +1,16 @@
-"use client"
+"use client";
 import "./style.scss";
 
 import { A } from "@/app/components/globals/a-div";
+import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Label } from "@/app/components/globals/label";
 import StoryblokMedia from "@/app/components/globals/storyblok-media";
+import { Arrow } from "@/app/components/globals/svg/arrow";
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
 import cn from "clsx";
 import { format } from "fecha";
 import { useMemo } from "react";
-import { BtnIcon } from "@/app/components/globals/btn-icon";
-import { Arrow } from "@/app/components/globals/svg/arrow";
-import { useStoryblokContext } from "@/libs/storyblok/context";
 
 export function ArticleHeader() {
   const context = useStoryblokContext();
@@ -30,7 +30,7 @@ export function ArticleHeader() {
         <Label className="topic" contrast>
           {article.topic}
         </Label>
-        <h2 className="t-h2">{article.title}</h2>
+        <h1>{article.title}</h1>
         <p className={cn("subtitle", "blog-body p-m")}>{article.subtitle}</p>
 
         <div className="metadata">
