@@ -113,7 +113,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   availability: Availability as StoryblokComponentType,
   "pricing-table": PricingTable as StoryblokComponentType,
   smbs: SMBs as StoryblokComponentType,
-  "about-team-new": Team as StoryblokComponentType,
+  // "about-team-new": Team as StoryblokComponentType,
   "about-investors": Investors as StoryblokComponentType,
   "about-vision": Vision as StoryblokComponentType,
   "about-audio": AudioSection as StoryblokComponentType,
