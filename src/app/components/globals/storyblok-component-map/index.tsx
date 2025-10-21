@@ -50,9 +50,9 @@ const Testimonials = dynamic(() =>
 const Values = dynamic(() =>
   import("@/app/components/site/[common]/values").then((mod) => mod.Values)
 );
-const Team = dynamic(() =>
-  import("@/app/components/site/about/team").then((mod) => mod.Team)
-);
+// const Team = dynamic(() =>
+//   import("@/app/components/site/about/team").then((mod) => mod.Team)
+// );
 const Vision = dynamic(() =>
   import("@/app/components/site/about/vision").then((mod) => mod.Vision)
 );
