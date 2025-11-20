@@ -1,0 +1,123 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.faq-traditional {
+  @apply relative;
+
+  &__wrapper {
+    @apply col-span-full flex flex-col gap-4;
+
+    @include desktop {
+      @apply gap-6 col-start-4 col-span-10;
+    }
+  }
+
+  &__header {
+    @apply flex items-center justify-center;
+
+    .title-blok {
+      @apply w-full text-center;
+      max-width: 370px;
+
+      > * {
+        @apply w-full text-center;
+      }
+    }
+  }
+
+  &__list {
+    @apply flex flex-col;
+  }
+
+  &__item {
+    @apply relative;
+    @apply border-b border-b-[var(--darkgray)]/15;
+    transition: all 0.3s ease;
+
+    &:where([data-theme="dark"] *) {
+      @apply border-b-[var(--lightgray)]/15;
+    }
+
+    &:last-child {
+      @apply border-b-0;
+    }
+
+    &.is-open {
+      .faq-traditional__icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-traditional__answer {
+        max-height: 500px;
+        opacity: 1;
+        padding-top: 0;
+        padding-bottom: 16px;
+
+        @include desktop {
+          padding-bottom: 20px;
+        }
+      }
+    }
+  }
+
+  &__question {
+    @apply w-full flex items-center justify-between gap-4;
+    @apply py-4 cursor-pointer;
+    @apply bg-transparent border-none outline-none;
+    @apply text-left;
+
+    @include desktop {
+      @apply py-5;
+    }
+
+    &-text {
+      @apply flex-1;
+      @apply text-[18px] leading-[1.4];
+      @apply text-[var(--darkgray)];
+      font-weight: 500;
+
+      &:where([data-theme="dark"] *) {
+        @apply text-[var(--lightgray)];
+      }
+
+      @include desktop {
+        @apply text-[20px];
+      }
+    }
+  }
+
+  &__icon {
+    @apply flex-shrink-0 flex items-center justify-center;
+    @apply w-[20px] h-[20px];
+    @apply text-[var(--mediumgray)];
+    transition: transform 0.3s ease;
+
+    svg {
+      @apply w-full h-full;
+    }
+  }
+
+  &__answer {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    padding-top: 0;
+    padding-bottom: 0;
+
+    &-content {
+      .p-n {
+        @apply text-[var(--mediumgray)];
+        @apply text-[16px] leading-[1.6];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--gray)];
+        }
+
+        @include desktop {
+          @apply text-[18px];
+        }
+      }
+    }
+  }
+}
