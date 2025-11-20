@@ -1,5 +1,3 @@
-"use client";
-
 import { FaqTraditionalClient } from "./client";
 import "./style.scss";
 

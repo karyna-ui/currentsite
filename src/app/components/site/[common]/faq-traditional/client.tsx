@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
+import { TitleBlok } from "@/app/components/common/title-blok";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
-import { TitleBlok } from "@/app/components/common/title-blok";
+import { useState } from "react";
 
 interface FaqItem {
   question: string;
@@ -29,12 +29,7 @@ export function FaqTraditionalClient() {
   return (
     <div className="faq-traditional__wrapper" {...storyblokEditable(blok)}>
       <div className="faq-traditional__header">
-        <TitleBlok
-          centered
-          eyebrow={blok.eyebrow}
-          title={blok.title}
-          small
-        />
+        <TitleBlok centered eyebrow={blok.eyebrow} title={blok.title} small />
       </div>
 
       <div className="faq-traditional__list">
@@ -49,6 +44,7 @@ export function FaqTraditionalClient() {
               className="faq-traditional__question"
               onClick={() => toggleFaq(index)}
               aria-expanded={openIndex === index}
+              aria-controls={`faq-answer-${item._uid}`}
             >
               <span className="faq-traditional__question-text">
                 <LetterReveal trigger={false}>
