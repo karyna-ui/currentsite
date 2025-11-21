@@ -73,11 +73,11 @@ const PricingTab = dynamic(() =>
     (mod) => mod.PricingTab
   )
 );
-const FaqTraditional = dynamic(() =>
-  import("@/app/components/site/[common]/faq-traditional").then(
-    (mod) => mod.FaqTraditional
-  )
-);
+// const FaqTraditional = dynamic(() =>
+//   import("@/app/components/site/[common]/faq-traditional").then(
+//     (mod) => mod.FaqTraditional
+//   )
+// );
 
 // import dynamic from "next/dynamic";
 
