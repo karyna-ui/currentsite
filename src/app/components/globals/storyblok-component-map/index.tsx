@@ -128,7 +128,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "marketplace-hero": MarketplaceHero,
   "inference-hero": InferenceHero,
   "pricing-tabs": PricingTab as StoryblokComponentType,
-  "faq-traditional": FaqTraditional as StoryblokComponentType,
+  // "faq-traditional": FaqTraditional as StoryblokComponentType,
 };
 
 interface Props {
