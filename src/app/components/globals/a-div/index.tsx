@@ -1,5 +1,6 @@
 "use client";
 import { useLoader } from "@/hooks/useLoader";
+import { useAppendUTMs } from "@/hooks/useUTMParams";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -24,10 +25,14 @@ export const A = forwardRef<
   const { startLoading } = useLoader();
   const router = useRouter();
   const pathname = usePathname();
+  const appendUTMs = useAppendUTMs();
 
   if (typeof href === "string") {
     const isAbsolute = !noNewTab && (isMailOrTel(href) || isAbsoluteLink(href));
     const isAnchor = isAnchorLink(href);
+    const isMailTo = isMailOrTel(href);
+
+    const finalHref = isAbsolute && !isMailTo ? appendUTMs(href) : href;
 
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
       // Call parent's onClick handler first if provided
@@ -51,7 +56,7 @@ export const A = forwardRef<
         <a
           ref={ref as React.Ref<HTMLAnchorElement>}
           className={clsx("a-div has-link cursor-pointer", className)}
-          href={href}
+          href={finalHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleClick}
