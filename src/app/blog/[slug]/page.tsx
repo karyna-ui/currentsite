@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title,
       description,
-      url: `https://hyperbolic.ai/blog/${slug}`,
+      url: `https://www.hyperbolic.ai/blog/${slug}`,
       type: "article",
       images: imageUrl
         ? [

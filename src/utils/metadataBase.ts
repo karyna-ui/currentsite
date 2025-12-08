@@ -3,7 +3,7 @@
  * @returns Base URL string
  */
 export function getBaseUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://hyperbolic.ai";
+  return process.env.NEXT_PUBLIC_SITE_URL || "https://www.hyperbolic.ai";
 }
 
 /**
