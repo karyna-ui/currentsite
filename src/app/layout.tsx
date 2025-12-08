@@ -15,6 +15,7 @@ import { ThreeWrapper } from "./components/three/wrapper";
 import { GTM_ID } from "@/libs/analytics";
 import { getMetadataBase } from "@/utils/metadataBase";
 import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
+import { UTMInitializer } from "./components/globals/utm-initializer";
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -59,6 +60,7 @@ export default function RootLayout({
           className={`antialiased ${geist.variable} ${kh.variable} ${mono.variable}`}
         >
           <PostHogProvider>
+            <UTMInitializer />
             <ThreeWrapper />
             <Header />
             <Wrapper>{children}</Wrapper>
