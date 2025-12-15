@@ -36,7 +36,7 @@
     "lucide-react": "^0.537.0",
     "mic-recorder-to-mp3": "^2.2.2",
     "mitt": "^3.0.1",
-    "next": "^15.5.7",
+    "next": "^15.5.9",
     "openai": "^4.98.0",
     "posthog-js": "^1.253.4",
     "react": "^19.1.0",
@@ -65,5 +65,12 @@
     "tailwindcss": "^4.1.4",
     "typescript": "^5"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "resolutions": {
+    "form-data": "^4.0.4",
+    "js-yaml": "^4.1.1",
+    "mdast-util-to-hast": "^13.2.1",
+    "brace-expansion": "^2.0.2",
+    "@eslint/plugin-kit": "^0.3.5"
+  }
 }
