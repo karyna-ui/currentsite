@@ -130,8 +130,8 @@ export function SVGSurge({ options, debug }: SVGSurgeProps) {
         points.forEach(([x, y]) => {
           // Center and scale the SVG coordinates
           // Assuming SVG viewBox is 696x599
-          const scaledX = (x - 348) * 0.8;
-          const scaledY = -(y - 299.5) * 0.8;
+          const scaledX = (x - 348) * 1.0;
+          const scaledY = -(y - 299.5) * 1.0;
           positions.push(scaledX, scaledY, 0);
         });
 
