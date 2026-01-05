@@ -57,50 +57,49 @@ export function SVGSurge({ svgPath, debug }: SVGSurgeProps) {
 
     const startTime = Date.now();
     const surgeDuration = 2.0;
-    const fadeOutDuration = 0.5;
-    const surgePause = 5.0;
-    const totalCycle = surgeDuration + fadeOutDuration + surgePause;
+    const totalCycle = surgeDuration;
 
     const update = () => {
       const elapsed = (Date.now() - startTime) / 1000;
       const cycleTime = elapsed % totalCycle;
+      const surgeProgress = cycleTime / surgeDuration;
 
-      if (cycleTime < surgeDuration) {
-        // Active surge
-        const surgeProgress = cycleTime / surgeDuration;
+      overlayRefs.current.forEach((overlay, index) => {
+        if (!overlay) return;
 
-        overlayRefs.current.forEach((overlay, index) => {
-          if (!overlay) return;
+        const linePosition = index / segments.length;
+        const waveFront = surgeProgress + 0.1;
+        const waveBack = surgeProgress - 0.15;
 
-          const linePosition = index / segments.length;
-          const waveFront = surgeProgress + 0.1;
-          const waveBack = surgeProgress - 0.15;
+        let intensity = 0;
 
-          let intensity = 0;
-          if (linePosition >= waveBack && linePosition <= waveFront) {
-            const relativePos = (linePosition - waveBack) / 0.25;
-            intensity = 1.0 - Math.abs(relativePos - 0.5) * 2;
-            intensity = Math.max(0, Math.min(1, intensity));
+        // Helper function to calculate intensity for a given position
+        const calculateIntensity = (pos: number, back: number, front: number) => {
+          if (pos >= back && pos <= front) {
+            const relativePos = (pos - back) / 0.25;
+            return 1.0 - Math.abs(relativePos - 0.5) * 2;
           }
+          return 0;
+        };
 
-          overlay.style.opacity = String(intensity * 0.8);
-        });
-      } else if (cycleTime < surgeDuration + fadeOutDuration) {
-        // Fade out
-        const fadeProgress = (cycleTime - surgeDuration) / fadeOutDuration;
-        const fadeMultiplier = 1 - fadeProgress;
+        // Check normal position
+        intensity = calculateIntensity(linePosition, waveBack, waveFront);
 
-        overlayRefs.current.forEach((overlay) => {
-          if (!overlay) return;
-          const currentOpacity = parseFloat(overlay.style.opacity || "0");
-          overlay.style.opacity = String(currentOpacity * fadeMultiplier);
-        });
-      } else {
-        // Pause - hide all overlays
-        overlayRefs.current.forEach((overlay) => {
-          if (overlay) overlay.style.opacity = "0";
-        });
-      }
+        // Handle wrapping when wave extends past 1.0 (end wraps to start)
+        if (waveFront > 1) {
+          const wrappedIntensity = calculateIntensity(linePosition, waveBack - 1, waveFront - 1);
+          intensity = Math.max(intensity, wrappedIntensity);
+        }
+
+        // Handle wrapping when wave extends before 0 (start wraps to end)
+        if (waveBack < 0) {
+          const wrappedIntensity = calculateIntensity(linePosition, waveBack + 1, waveFront + 1);
+          intensity = Math.max(intensity, wrappedIntensity);
+        }
+
+        intensity = Math.max(0, Math.min(1, intensity));
+        overlay.style.opacity = String(intensity * 0.8);
+      });
     };
 
     const unsubscribe = Tempus.add(update);
