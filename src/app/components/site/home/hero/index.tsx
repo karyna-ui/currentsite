@@ -2,7 +2,7 @@
 import Squares from "@/app/components/common/utils/squares";
 import ButtonRender from "@/app/components/globals/button-render";
 import { GLBackground } from "@/app/components/three/background";
-import { SVGSurge } from "@/app/components/three/svg-surge";
+import { SVGSurge } from "@/app/components/effects/svg-surge";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import type { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
@@ -22,13 +22,7 @@ export function HomeHero() {
     <section className="home-hero" {...storyblokEditable(blok)}>
       <GLBackground />
 
-      <SVGSurge
-        options={{
-          svgPath: "/textures/hyperbola.svg",
-          lineColor: "#666666",
-          surgeColor: "#00ffff",
-        }}
-      />
+      <SVGSurge svgPath="/textures/Vector-gradient.svg" />
 
       <div className="home-hero__wrapper layout-grid">
         <Squares bottom />

@@ -68,7 +68,6 @@ const threeStore: ThreeStoreType = {
       u_glitchFrequency: { value: 0 },
       u_glitchInterval: { value: 0 },
       u_bands: { value: 0 },
-      u_id: { value: 0 },
     },
     vertexShader: vertexShader,
     fragmentShader: fragmentShader,

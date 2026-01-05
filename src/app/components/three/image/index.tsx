@@ -157,7 +157,6 @@ export function GLImage({ options, debug }: GLImageProps) {
       imageShader.dispose();
       mesh.geometry.dispose();
       scene?.remove(mesh);
-      console.log("dispose");
     };
   }, [ready, isDesktop]);
 
