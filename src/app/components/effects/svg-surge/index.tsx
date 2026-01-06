@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "@/hooks/ThemeProvider";
 import { useEffect, useRef, useState } from "react";
 import Tempus from "tempus";
 import "./style.scss";
@@ -15,6 +16,7 @@ interface Segment {
 }
 
 export function SVGSurge({ svgPath, debug }: SVGSurgeProps) {
+  const { theme } = useTheme();
   const [pathData, setPathData] = useState<string>("");
   const [segments, setSegments] = useState<Segment[]>([]);
   const overlayRefs = useRef<(SVGPathElement | null)[]>([]);
@@ -98,7 +100,8 @@ export function SVGSurge({ svgPath, debug }: SVGSurgeProps) {
         }
 
         intensity = Math.max(0, Math.min(1, intensity));
-        overlay.style.opacity = String(intensity * 0.8);
+        const maxOpacity = theme === "light" ? 0.8 : 0.2;
+        overlay.style.opacity = String(intensity * maxOpacity);
       });
     };
 
@@ -107,7 +110,7 @@ export function SVGSurge({ svgPath, debug }: SVGSurgeProps) {
     return () => {
       unsubscribe?.();
     };
-  }, [segments]);
+  }, [segments, theme]);
 
   if (!pathData) return null;
 
