@@ -1,0 +1,9 @@
+.svg-surge {
+  svg {
+    @apply w-full h-full;
+  }
+
+  &.debug {
+    outline: 2px solid blue;
+  }
+}
