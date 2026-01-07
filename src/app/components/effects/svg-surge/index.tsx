@@ -100,7 +100,7 @@ export function SVGSurge({ svgPath, debug }: SVGSurgeProps) {
         }
 
         intensity = Math.max(0, Math.min(1, intensity));
-        const maxOpacity = theme === "light" ? 0.8 : 0.2;
+        const maxOpacity = theme === "light" ? 0.9 : 0.2;
         overlay.style.opacity = String(intensity * maxOpacity);
       });
     };
