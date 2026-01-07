@@ -13,7 +13,7 @@
   }
 
   &__wrapper {
-    @apply relative -mt-[30vw];
+    @apply relative -mt-[20vw];
 
     @include desktop {
       @apply mt-0;
@@ -94,7 +94,9 @@
   }
 
   .gl-image {
-    @apply relative w-[100vw] -left-[0vw] aspect-[1];
+    @apply relative w-[70vw] aspect-[1];
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 10;
 
     @include desktop {
@@ -103,11 +105,14 @@
       bottom: 0;
       left: calc(50% + 80px);
       width: clamp(500px, 40vw, 720px);
+      transform: none;
     }
   }
 
   .svg-surge {
-    @apply relative w-[100vw] -left-[0vw] aspect-[1];
+    @apply relative w-[70vw] aspect-[1];
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 10;
 
     @include desktop {
@@ -116,6 +121,7 @@
       bottom: 0;
       left: calc(50% + 80px);
       width: clamp(500px, 40vw, 720px);
+      transform: none;
     }
   }
 
