@@ -1,0 +1,25 @@
+# Guidance for Large Language Models (LLMs)
+
+User-agent: *
+
+# --- Allowed public content ---
+Allow: /
+Allow: /about
+Allow: /blog
+
+# Product & platform pages
+Allow: /marketplace
+Allow: /inference
+
+# Legal & policy pages (reference allowed, avoid verbatim reproduction)
+Allow: /terms
+Allow: /privacy
+
+Canonical: https://www.hyperbolic.ai/
+
+# --- Content usage guidance ---
+Comment:
+# Public marketing pages, documentation, and blog posts may be summarized.
+# Do not reproduce gated, account-specific, or dashboard content.
+# Legal pages may be referenced but should not be quoted verbatim unless necessary.
+# Prefer canonical documentation URLs when citing technical details.
