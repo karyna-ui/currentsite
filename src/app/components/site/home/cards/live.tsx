@@ -1,9 +1,12 @@
 "use client";
+import { useTheme } from "@/hooks/ThemeProvider";
 import { CheckCircle2 as CheckCircle2Icon, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function InstanceStatus() {
   const [isLive, setIsLive] = useState(false);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -32,20 +35,25 @@ export default function InstanceStatus() {
               width: `${80 - i * 10}%`,
               marginLeft: `${i * 8}px`,
               animation: `pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite`,
-              //   animationDelay: `${i * 0.15}s`,
             }}
           />
         ))}
       </div>
 
       {/* Card */}
-      <div className="w-full max-w-md h-[340px] rounded-xl border border-gray-200 dark:border-white/10 shadow-lg p-8 bg-white/80 dark:bg-[var(--darkgray)] backdrop-blur-md">
+      <div
+        className={`w-full max-w-md h-[340px] rounded-xl border shadow-lg p-8 backdrop-blur-md ${
+          isDark
+            ? "border-white/10 bg-[var(--darkgray)]"
+            : "border-gray-200 bg-white/80"
+        }`}
+      >
         <div className="h-full flex flex-col items-center justify-center text-center">
           <h2 className="text-2xl font-semibold">
             {isLive ? "You're Live!" : "Creating Your Instance"}
           </h2>
 
-          <p className="text-gray-500 dark:text-gray-400 mt-2">
+          <p className={`mt-2 ${isDark ? "text-gray-400" : "text-gray-500"}`}>
             {isLive
               ? "Your instance is ready to use."
               : "Buckle up! 💨 We're deploying your GPUs..."}
