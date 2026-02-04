@@ -32,6 +32,14 @@ twq('config','on13s');`,
         }}
       />
       <Script
+        id="hs-cross-domain"
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `window._hsq = window._hsq || [];
+window._hsq.push(["setTargetedDomains", ["hyperbolic.xyz", "app.hyperbolic.xyz", "hyperbolic.ai", "app.hyperbolic.ai"]]);`,
+        }}
+      />
+      <Script
         id="hs-script-loader"
         async
         defer
