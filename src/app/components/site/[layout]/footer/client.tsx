@@ -106,7 +106,7 @@ export function FooterClient({ story }: { story: Blok }) {
           ))}
         </div>
         <div className="footer--links">
-          <span className="caption">© Hyperbolic 2026</span>
+          <span className="caption">© Hyperbolic {new Date().getFullYear()}</span>
         </div>
         <div className="footer--links">
           <span className="caption">
