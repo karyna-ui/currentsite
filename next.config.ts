@@ -60,6 +60,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/docs",
+        destination: "https://hyperboliclabs.mintlify.dev/docs",
+      },
+      {
+        source: "/docs/:match*",
+        destination: "https://hyperboliclabs.mintlify.dev/docs/:match*",
+      },
+    ];
+  },
 };
 
 export default withMDX(nextConfig);
