@@ -1,0 +1,44 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.page-about {
+  &:where([data-theme="dark"] *) {
+    .about-investors {
+      @apply bg-gradient-to-b from-[#1A1A1A]/0 to-black;
+    }
+  }
+}
+
+.about-investors {
+  @apply my-0 mt-[var(--spacer-small)] pb-[var(--spacer-small)];
+
+  &__content {
+    @apply flex flex-col justify-center items-center text-center gap-2;
+    @apply w-full col-start-2 col-span-6 py-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-start-5 col-span-8 min-w-[680px] max-w-[720px];
+    }
+  }
+
+  &__marquee {
+    @apply relative w-[100vw] left-1/2 -translate-x-1/2;
+
+    .marquee,
+    .inner {
+      @apply gap-6;
+
+      @include desktop {
+        @apply gap-12;
+      }
+    }
+
+    .vector-graphic {
+      @apply w-[80px] h-[80px];
+
+      @include desktop {
+        @apply w-[100px] h-[100px];
+      }
+    }
+  }
+}

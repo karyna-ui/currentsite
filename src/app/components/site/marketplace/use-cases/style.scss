@@ -1,0 +1,69 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-use-cases {
+  @apply pb-[var(--spacer-small)];
+
+  &__title,
+  &__wrapper {
+    @apply col-span-full;
+
+    @include xlarge {
+      @apply col-start-2 col-span-14;
+    }
+  }
+
+  &__wrapper {
+    @include xlarge {
+      @apply grid-cols-14;
+    }
+  }
+
+  .list {
+    @apply flex flex-col gap-1 col-span-full;
+
+    @include xlarge {
+      @apply mt-14 col-span-4;
+    }
+  }
+
+  .quote {
+    @apply flex flex-col h-full col-span-full mt-2;
+
+    @include xlarge {
+      @apply col-start-6 col-span-7 mt-0;
+    }
+
+    p {
+      @apply text-balance;
+
+      &.display {
+        font-size: 72px;
+        font-family: var(--font-geist);
+        opacity: 0.15;
+
+        @include desktop {
+          font-size: 128px;
+        }
+      }
+    }
+
+    &__author {
+      @apply flex items-end gap-3 mt-6;
+
+      @include xlarge {
+        @apply mt-6;
+      }
+
+      &--image {
+        @apply relative w-[112px] aspect-[3/4] rounded-[8px] mt-auto p-1;
+        @apply border-1;
+        filter: grayscale(100%);
+
+        img {
+          @apply relative w-full h-full object-cover rounded-[4px];
+        }
+      }
+    }
+  }
+}

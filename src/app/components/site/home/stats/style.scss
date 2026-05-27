@@ -1,0 +1,143 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+main.page-home {
+  .home-stats {
+    &:where([data-theme="dark"] *) {
+      background: linear-gradient(
+        180deg,
+        var(--black) 0%,
+        var(--darkgray) 20%,
+        var(--darkgray) 100%
+      );
+
+      &::before {
+        content: "";
+        @apply absolute left-0 -top-[var(--spacer-small)] w-full h-[var(--spacer-small)] bg-black;
+      }
+    }
+  }
+}
+
+.home-stats {
+  @apply col-span-full mx-auto;
+
+  .layout-grid-large {
+    @apply pb-[var(--spacer-min)];
+
+    @include large {
+      @apply pb-[var(--spacer-small)];
+    }
+  }
+
+  &__media {
+    @apply relative col-span-full rounded-[12px];
+    @apply flex items-end p-3;
+    height: 100%;
+
+    @include mobile {
+      @apply aspect-[7/8];
+      height: auto;
+    }
+
+    @include large {
+      @apply col-span-8 p-4;
+    }
+
+    &__image {
+      @apply absolute top-0 left-0 w-full h-full bg-cover rounded-[12px];
+      @apply will-change-transform;
+      background-position: top center;
+      transform: translateY(-10%);
+    }
+
+    &__content {
+      @apply relative flex flex-col gap-[24px];
+
+      .h1 {
+        @apply text-[var(--white)];
+        max-width: 90%;
+      }
+
+      .a-div {
+        @apply flex;
+      }
+    }
+  }
+
+  &__list {
+    @apply flex flex-col gap-1 col-span-full;
+
+    @include large {
+      @apply col-span-8 gap-2;
+    }
+
+    &--item {
+      @apply relative grid-cols-8 w-full h-auto rounded-[12px] py-1;
+      @apply border-1 will-change-transform bg-white;
+
+      @include large {
+        @apply h-1/4;
+      }
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-[var(--lightgray)]/5;
+      }
+
+      &--content {
+        @apply flex flex-col justify-center ml-2 gap-1 col-span-6;
+        grid-row: 1;
+
+        @include large {
+          @apply col-start-2 col-span-4 ml-0;
+        }
+
+        @include mobile {
+          @apply col-span-5;
+        }
+
+        .t-h3 {
+          @apply text-[var(--color-contrast)];
+        }
+      }
+
+      &--image {
+        @apply relative flex items-center justify-end col-span-3 ;
+        justify-self: end;
+        grid-row: 1;
+        box-sizing: border-box;;
+
+        > div {
+          @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;
+          background-color: var(--black);
+          display: grid;
+          place-content: center;
+
+          &:where([data-theme="light"] *) {
+            background-color: var(--lightgray);
+          }
+
+          @include mobile {
+            max-height: 125px;
+          }
+
+          img {
+            @apply relative top-0 left-0 w-full h-full object-cover object-center;
+            width: 100% !important;
+            height: 100% !important;
+            filter: brightness(100) grayscale(100%);
+            aspect-ratio: 1;
+            max-height: 150px;
+            max-width: 150px;
+            min-height: 100px;
+            min-width: 100px;
+
+            &:where([data-theme="light"] *) {
+              filter: brightness(0) grayscale(100%);
+            }
+          }
+        }
+      }
+    }
+  }
+}

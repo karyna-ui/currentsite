@@ -1,0 +1,46 @@
+@use "@/styles/_font-styles.scss" as *;
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.newsletter-signup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding-top: 32px;
+
+  label {
+    font-size: 16px !important;
+    @include label;
+  }
+
+  .row {
+    @apply flex flex-row gap-[8px] w-full;
+
+    @include desktop {
+      @apply flex-col;
+    }
+
+    @include xlarge {
+      @apply flex-row;
+    }
+
+    input {
+      background-color: rgba(238, 238, 238, 0.1);
+      color: #eee;
+      padding: 0px 16px;
+      border-radius: 8px;
+      flex-grow: 1;
+      height: 40px;
+      @apply appearance-none outline-none;
+    }
+
+    .btn-icon {
+      flex: 0 0 40px;
+    }
+
+    svg {
+      rotate: 180deg;
+    }
+  }
+}

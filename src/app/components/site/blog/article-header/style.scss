@@ -1,0 +1,121 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.article-header {
+  @apply pt-[var(--spacer-small)];
+
+  @include desktop {
+    @apply pt-[var(--spacer-mid)];
+  }
+
+  h1 {
+    font-family: var(--font-geist);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    grid-column: 5 / span 8;
+    margin: auto;
+    padding-bottom: 64px;
+
+    @include mobile {
+      width: auto;
+      margin: 0;
+      padding-bottom: 16px;
+      grid-column: 1 / -1;
+    }
+
+    img {
+      margin-top: 38px;
+      border-radius: 12px;
+
+      @include mobile {
+        margin-top: 18px;
+      }
+    }
+
+    .topic {
+      margin-right: auto;
+      margin-bottom: 16px;
+
+      @include mobile {
+        margin-bottom: 8px;
+      }
+    }
+    .title {
+      margin: auto;
+      line-height: 120%;
+      letter-spacing: 0;
+      color: var(--theme-blog);
+      text-transform: capitalize;
+
+      @include tH2;
+
+      @include mobile {
+        width: 100%;
+        font-size: 32px;
+        line-height: 120%;
+      }
+    }
+    .subtitle {
+      margin-top: 16px;
+
+      @include mobile {
+        margin-top: 16px;
+      }
+    }
+
+    .teaser {
+      height: 392px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 24px;
+
+      @include mobile {
+        width: auto;
+        height: 202px;
+        border-radius: 8px;
+        margin-top: 16px;
+      }
+    }
+
+    .metadata {
+      grid-template-columns: 1fr auto 1fr;
+      display: grid;
+      align-items: center;
+      margin-top: 73px;
+
+      .label {
+        &::before {
+          display: none;
+        }
+      }
+
+      .indexLink {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: auto;
+      }
+
+      .label:last-child {
+        text-align: right;
+        margin-left: auto;
+      }
+
+      @include mobile {
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 134px;
+
+        .label:last-child {
+          margin-left: 0;
+        }
+      }
+    }
+  }
+}

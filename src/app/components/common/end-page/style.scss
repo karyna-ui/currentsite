@@ -1,0 +1,32 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.end-page {
+  &__content {
+    @apply flex flex-col items-center justify-center col-span-full gap-4;
+
+    @include large {
+      @apply flex-row justify-between col-start-3 col-span-12;
+    }
+
+    > * {
+      @apply flex-1 text-balance;
+    }
+
+    &--title {
+      @apply text-center max-w-[var(--mobile)];
+
+      @include large {
+        @apply text-left;
+      }
+    }
+
+    &--actions {
+      @apply flex flex-col gap-2;
+
+      @include large {
+        @apply flex-row justify-end;
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.blog-featured {
+  margin-top: 138px;
+  grid-template-rows: auto 24px auto;
+
+  @include mobile {
+    @apply pt-[var(--spacer-mid)];
+  }
+
+  h1 {
+    grid-row: 1;
+  }
+
+  .featured {
+    margin-top: 24px;
+    grid-template-rows: auto 1fr;
+
+    > :first-child {
+      grid-column: 1 / span 8;
+      grid-row: 1 / span 2;
+    }
+    > :not(:first-child) {
+      grid-column: 9 / span 8;
+    }
+
+    @include mobile {
+      margin-top: 16px;
+
+      > :first-child,
+      > :not(:first-child) {
+        grid-column: 1/-1;
+        grid-row: auto;
+      }
+    }
+  }
+}

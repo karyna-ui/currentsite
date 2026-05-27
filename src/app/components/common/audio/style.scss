@@ -1,0 +1,160 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.audio {
+  @apply relative rounded-[12px];
+  background-repeat: no-repeat;
+  background-size: 100% 140%;
+  background-position: 50% 0%;
+
+  @include large {
+    @apply py-[var(--spacer-medium)] w-full aspect-[16/8] max-h-[840px];
+  }
+
+  &__wrapper {
+    @apply flex flex-col col-span-full;
+    overflow: clip;
+
+    @include large {
+      @apply relative grid w-full;
+      @apply col-start-2 col-span-14;
+    }
+
+    @include wide {
+      @apply col-start-3 col-span-12;
+    }
+
+    &__media {
+      @apply col-span-full flex flex-col gap-2 p-3;
+
+      @include large {
+        @apply col-start-2 col-span-7 gap-4 p-0;
+      }
+    }
+
+    .line {
+      height: 100%;
+      width: 1px;
+      opacity: 0.25;
+      background: linear-gradient(
+        to bottom,
+        rgba(238, 238, 238, 0) 0%,
+        #eee 15%,
+        #eee 85%,
+        rgba(238, 238, 238, 0) 100%
+      );
+
+      @include mobile {
+        display: none;
+      }
+    }
+
+    &__content {
+      @apply col-span-8 p-3 overflow-hidden h-[425px];
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black,
+        black,
+        transparent
+      );
+      top: 50%;
+      position: relative;
+      transform: translateY(-50%);
+      overflow-y: scroll;
+
+      @include mobile {
+        top: unset;
+        bottom: 0;
+        transform: unset;
+      }
+
+      @include large {
+        @apply col-start-10 col-span-6 p-0;
+      }
+
+      p {
+        @apply relative top-1/2;
+        padding-bottom: 50px;
+
+        .word {
+          opacity: 0.5
+        }
+      }
+    }
+
+    &__actions {
+      @apply relative w-full flex items-center gap-1;
+    }
+  }
+
+  .icon {
+    @apply relative w-[40px] h-[40px] rounded-[8px] border border-[var(--lightgray)]/15;
+    @apply flex justify-center items-center cursor-pointer backdrop-blur-xs;
+    @apply transition-all duration-[150ms];
+
+    @include large {
+      @apply w-[28px] h-[28px];
+    }
+
+    .vector-graphic {
+      @apply relative bg-[var(--white)];
+    }
+
+    &.play {
+      .vector-graphic {
+        @apply w-[10px] h-[12px];
+      }
+    }
+
+    &.volume {
+      .vector-graphic {
+        @apply w-[14px] h-[14px];
+      }
+    }
+
+    &.active {
+      @apply bg-[var(--white)];
+
+      .vector-graphic {
+        @apply bg-[var(--purple)];
+      }
+    }
+
+    &:hover {
+      @apply border-2;
+
+      /*
+      .vector-graphic {
+        @apply bg-[var(--purple)];
+      }
+        */
+    }
+  }
+
+  .bar {
+    @apply relative flex-1 w-full h-[18px] rounded-[8px];
+    @apply border border-[var(--lightgray)]/15 px-[5px] mx-1;
+    @apply flex items-center backdrop-blur-xs;
+    max-width: 160px;
+
+    &__progress {
+      @apply relative w-1/2 h-[5px] bg-[var(--white)] rounded-[8px];
+
+      &--head {
+        @apply absolute -right-[5px] w-[10px] h-[10px] bg-[var(--orange)] rounded-full;
+        @apply top-1/2 -translate-y-1/2;
+      }
+    }
+  }
+
+  &:where([data-theme="light"] *) {
+    p {
+      color: var(--lightgray);
+    }
+
+    label {
+      color: var(--gray);
+    }
+  }
+}

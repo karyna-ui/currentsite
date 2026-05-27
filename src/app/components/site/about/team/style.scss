@@ -1,0 +1,158 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.about-team {
+  &__title {
+    @apply flex flex-col col-span-full gap-2;
+    @apply mt-[var(--spacer-min)];
+
+    @include desktop {
+      @apply col-start-3 col-span-4;
+      @apply mt-0;
+    }
+
+    .p-n {
+      @apply text-[var(--darkgray-65)];
+
+      &:where([data-theme="dark"] *) {
+        @apply text-[var(--gray)];
+      }
+    }
+  }
+
+  &__members {
+    position: relative;
+    @apply flex flex-wrap px-1 mt-[var(--spacer-small)];
+
+    @include desktop {
+      @apply border-b border-b-[var(--darkgray)]/15;
+
+      &:where([data-theme="dark"] *) {
+        @apply border-b-[var(--lightgray)]/15;
+      }
+    }
+
+    .gl-background {
+      @include desktop {
+        top: 0;
+        height: 100% !important;
+      }
+    }
+
+    .member-item {
+      @apply w-full h-auto border-t border-t-[var(--darkgray)]/15 p-1;
+      @apply flex flex-col gap-2;
+      position: relative;
+
+      &:where([data-theme="dark"] *) {
+        @apply border-t-[var(--lightgray)]/15;
+      }
+
+      .bio {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+
+        &:where([data-theme="dark"] *) {
+          background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        p {
+          margin-top: auto;
+          @include p-n;
+
+          @include large {
+            @include p-s;
+          }
+        }
+
+        &.active {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      @media screen and (min-width: 600px) and (max-width: 959px) {
+        @apply relative w-1/2 aspect-[3/4] p-2;
+
+        &:not(:nth-child(2n)) {
+          @apply border-r border-r-[var(--darkgray)]/15;
+
+          &:where([data-theme="dark"] *) {
+            @apply border-r-[var(--lightgray)]/15;
+          }
+        }
+      }
+
+      @include large {
+        @apply relative aspect-[3/4] w-1/5 p-[1.5vw];
+        border-right: none;
+
+        &:not(:nth-child(5n)) {
+          @apply border-r border-r-[var(--darkgray)]/15;
+
+          &:where([data-theme="dark"] *) {
+            @apply border-r-[var(--lightgray)]/15;
+          }
+        }
+      }
+
+      &__image {
+        @apply relative w-full aspect-[5/6] rounded-[12px];
+        @apply border border-[var(--darkgray)]/15;
+        position: relative;
+        overflow: clip;
+
+        > div {
+          @apply absolute w-full h-full p-1 overflow-hidden;
+
+          .gl-image,
+          img {
+            @apply relative w-full h-full object-cover rounded-[6px];
+          }
+        }
+
+        &:where([data-theme="dark"] *) {
+          @apply border-[var(--lightgray)]/15;
+        }
+      }
+
+      &__content {
+        // @apply mt-auto;
+
+        &__actions {
+          @apply flex flex-row items-center gap-1 mt-2;
+
+          .vector-graphic {
+            @apply absolute w-[12px] h-[12px] bg-[var(--darkgray)];
+
+            &:where([data-theme="dark"] *) {
+              @apply bg-[var(--lightgray)];
+            }
+          }
+
+          .btn-icon {
+            @apply w-[32px] h-[32px];
+          }
+
+          .link {
+            @include desktop {
+              @apply ml-[8px];
+            }
+          }
+        }
+      }
+    }
+  }
+}

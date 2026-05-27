@@ -1,0 +1,36 @@
+html {
+  @apply overscroll-y-contain overflow-x-hidden;
+
+  &:not(.dev) {
+    &,
+    * {
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+
+      &::-webkit-scrollbar {
+        width: 0 !important;
+        height: 0 !important;
+      }
+    }
+  }
+}
+
+html.lenis {
+  @apply h-auto;
+}
+
+.lenis.lenis-smooth {
+  @apply scroll-auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  @apply overscroll-contain;
+}
+
+.lenis.lenis-stopped {
+  @apply overflow-hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  @apply pointer-events-none;
+}

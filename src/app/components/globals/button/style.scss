@@ -1,0 +1,229 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+@keyframes button-hover {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+[data-theme="light"] {
+  .button {
+    &.primary {
+      @apply bg-[var(--purple)] text-[var(--color-white)];
+
+      .pin div {
+        @apply bg-[var(--lightpurple)];
+      }
+    }
+
+    &.gray {
+      @apply bg-[var(--darkgray)]/10 text-[var(--black)];
+
+      .pin div {
+        @apply bg-[var(--darkgray)];
+      }
+
+      .icon {
+        .vector-graphic {
+          @apply bg-black;
+        }
+      }
+    }
+
+    &.tiny-black {
+      @apply border-[var(--darkgray)]/10;
+    }
+
+    &.purple {
+      @apply bg-[var(--purple)];
+
+      .icon {
+        .vector-graphic {
+          @apply bg-white;
+        }
+      }
+    }
+
+    &.secondary {
+      @apply bg-transparent text-[var(--color-black)];
+      @apply border border-[var(--color-darkgray)]/15;
+    }
+  }
+}
+
+.button {
+  @apply relative flex flex-col items-center justify-center px-4 rounded-[6px] h-[40px];
+  @apply font-semibold text-sm select-none cursor-pointer overflow-hidden;
+  @apply backdrop-blur-[10px] border border-transparent;
+
+  &.icon {
+    @apply gap-[16px];
+    height: 124px !important;
+
+    .content {
+      height: auto !important;
+    }
+  }
+
+  &::after {
+    content: "";
+    @apply absolute inset-0 bg-[var(--color-black)]/20;
+    @apply opacity-0;
+    transition: opacity 350ms ease-out;
+  }
+
+  &:hover {
+    &::after {
+      @apply opacity-100;
+    }
+  }
+
+  @include desktop {
+    @apply h-[56px] text-base;
+  }
+
+  &.tiny {
+    @apply h-[40px];
+
+    @include desktop {
+      @apply h-[40px];
+    }
+  }
+
+  &.small {
+    @include desktop {
+      @apply h-[48px];
+    }
+  }
+
+  &.primary {
+    @apply bg-[var(--color-cyan)] text-[var(--color-black)];
+
+    .pin div {
+      @apply bg-[var(--color-black)];
+    }
+  }
+
+  &.tiny-purple,
+  &.purple {
+    @apply bg-[var(--purple)] text-[var(--color-white)];
+
+    .pin div {
+      @apply bg-[var(--color-lightpurple)];
+    }
+  }
+
+  &.gray {
+    @apply bg-[var(--lightgray)]/10 text-[var(--white)];
+
+    .pin div {
+      @apply bg-[var(--gray)];
+    }
+  }
+
+  &.white {
+    @apply bg-[var(--color-white)] text-[var(--color-black)];
+
+    .pin div {
+      @apply bg-[var(--color-orange)];
+    }
+  }
+
+  &.tiny-purple {
+    @apply px-2 border-[var(--lightgray)]/10;
+    @include desktop {
+      @apply h-[40px];
+    }
+  }
+
+  &.tiny-black,
+  &.secondary {
+    @apply bg-transparent text-[var(--color-white)];
+    @apply border border-[var(--color-lightgray)]/10;
+
+    .pin div {
+      @apply bg-[var(--color-orange)];
+    }
+  }
+
+  &.tiny-black {
+    @apply px-2 bg-[var(--white)] text-[var(--black)] border-1;
+    @include desktop {
+      @apply h-[40px];
+    }
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--black)] text-[var(--white)];
+    }
+  }
+
+  .icon {
+    @apply relative pt-2;
+
+    .vector-graphic {
+      @apply w-[32px] h-[32px] bg-white;
+      display: flex;
+    }
+  }
+
+  .pin {
+    @apply absolute p-[10px] left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+
+    > div {
+      @apply absolute w-[3px] h-[4px];
+
+      &:nth-child(1) {
+        @apply left-0 top-0;
+      }
+      &:nth-child(2) {
+        @apply right-0 top-0;
+      }
+      &:nth-child(3) {
+        @apply left-0 bottom-0;
+      }
+      &:nth-child(4) {
+        @apply right-0 bottom-0;
+      }
+    }
+  }
+
+  .content {
+    @apply relative w-full h-full overflow-hidden;
+
+    &.big {
+      span {
+        font-size: 16px;
+        @include desktop {
+          font-size: 20px;
+        }
+      }
+    }
+
+    span {
+      @apply relative inline-block whitespace-nowrap;
+      font-family: var(--font-geist);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.42px;
+
+      &:nth-child(1) {
+        @apply relative w-full h-full;
+        @apply flex items-center justify-center;
+      }
+
+      &:nth-child(2) {
+        @apply absolute w-full h-full left-0 top-0;
+        @apply flex items-center justify-center;
+        @apply translate-y-full;
+      }
+    }
+  }
+}

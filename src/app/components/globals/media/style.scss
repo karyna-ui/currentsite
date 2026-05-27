@@ -1,0 +1,22 @@
+.media {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: clip;
+
+  & > * {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+  }
+
+  // fits
+  &.fit-cover > * {
+    object-fit: cover;
+  }
+  &.fit-contain > * {
+    object-fit: contain !important;
+  }
+}

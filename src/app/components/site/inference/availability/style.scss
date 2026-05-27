@@ -1,0 +1,87 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.inference-availability {
+  @include desktop {
+    @apply mt-0;
+  }
+
+  &__wrapper {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply grid-cols-14 col-start-2 col-span-14;
+      padding-bottom: 200px;
+    }
+  }
+
+  &__links {
+    @apply col-span-full;
+    margin-top: 88px;
+
+    display: flex;
+    align-items: center;
+
+    @include desktop {
+      gap: var(--spacer-small);
+      justify-content: flex-start;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .title-blok {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply col-span-5;
+    }
+  }
+
+  .logo-grid {
+    @apply flex flex-col gap-1 col-span-full;
+    @apply mt-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-start-7 col-span-8 mt-0;
+    }
+
+    > div {
+      @apply flex flex-nowrap justify-end gap-1;
+
+      mask-image: linear-gradient(to left, black 40%, transparent 60%);
+
+      @include mobile {
+        mask-image: unset;
+        position: relative;
+        right: -40px;
+      }
+    }
+
+    &--item {
+      @apply relative flex justify-center items-center;
+      @apply h-[120px] px-4 rounded-[16px];
+
+      @include mobile {
+        height: 100px;
+      }
+
+      &.border-gray {
+        @apply w-[220px] border-1;
+      }
+
+      img {
+        @apply h-[55px] w-auto aspect-16/9 ;
+        object-fit: contain;
+        filter: grayscale(100%) brightness(0);
+
+        &:where([data-theme="dark"] *) {
+          filter: grayscale(100%) brightness(100)
+        }
+      }
+    }
+  }
+}

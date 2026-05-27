@@ -1,0 +1,103 @@
+@use "root";
+@use "config";
+@use "font-styles";
+@use "layout";
+@use "utils";
+@use "animations";
+@use "lenis";
+@use "functions";
+
+html {
+  @apply bg-secondary text-primary;
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none; /* Optional */
+}
+
+body {
+  @apply w-full overflow-x-hidden;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+img {
+  user-select: none;
+  pointer-events: none;
+}
+
+::selection {
+  @apply bg-contrast text-secondary;
+}
+
+::-moz-selection {
+  @apply bg-contrast text-secondary;
+}
+
+label,
+.label,
+.caption {
+  cursor: default;
+  @include font-styles.label;
+}
+
+.mono {
+  @include font-styles.mono;
+}
+
+.display {
+  @include font-styles.display;
+}
+
+h1,
+.h1 {
+  @include font-styles.h1;
+}
+
+.h2 {
+  @include font-styles.h2;
+}
+
+.h3 {
+  @include font-styles.h3;
+}
+
+.p-n {
+  @include font-styles.p-n;
+}
+
+.p-m {
+  @include font-styles.p-m;
+}
+
+.p-s {
+  @include font-styles.p-s;
+}
+
+.p-t {
+  @include font-styles.p-t;
+}
+
+.p-l {
+  @include font-styles.p-l;
+}
+
+.t-h2 {
+  @include font-styles.tH2;
+}
+
+.t-h3 {
+  @include font-styles.tH3;
+}
+
+.t-h4 {
+  @include font-styles.tH4;
+}
+
+.hl,
+u,
+strong {
+  text-decoration: none !important;
+  @apply text-contrast;
+}

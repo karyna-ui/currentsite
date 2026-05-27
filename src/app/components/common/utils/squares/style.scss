@@ -1,0 +1,32 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.squares {
+  @apply absolute inset-0 pointer-events-none;
+
+  > div {
+    @apply absolute h-[4.5] left-1/2 -translate-x-1/2;
+
+    &::before,
+    &::after {
+      content: "";
+      @apply absolute w-[5px] h-[7px] bg-[var(--color-primary)];
+    }
+
+    &::before {
+      @apply left-0 bottom-0;
+    }
+
+    &::after {
+      @apply right-0 bottom-0;
+    }
+  }
+
+  &--top {
+    @apply w-full top-[6px] left-0;
+  }
+
+  &--bottom {
+    @apply w-full bottom-0 left-0;
+  }
+}

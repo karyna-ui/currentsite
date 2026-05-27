@@ -1,0 +1,269 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.inference__pricing-tab {
+  max-width: var(--max-width);
+  margin: var(--spacer-large) auto;
+
+  .tabs {
+    @apply absolute w-[100vw] top-0 left-1/2 px-4;
+    @apply flex justify-start items-center gap-1;
+    @apply -translate-x-1/2 -translate-y-1/2 overflow-x-auto;
+    @apply max-w-[100vw];
+
+    @include large {
+      @apply justify-center;
+    }
+
+    > .a-div {
+      .button {
+        @apply border;
+      }
+    }
+  }
+
+  &__wrapper {
+    @apply relative bg-white rounded-[12px] border;
+    @apply col-span-full;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-black;
+    }
+
+    @include large {
+      @apply col-span-14 col-start-2;
+      @apply grid-cols-14;
+    }
+  }
+
+  .title {
+    @apply col-span-full px-4 py-[var(--spacer-small)];
+
+    .title-blok {
+      @apply mx-auto;
+
+      > * {
+        @apply w-full text-center;
+      }
+    }
+  }
+
+  &__columns {
+    @apply w-full col-span-full;
+    @apply border-t;
+
+    @include large {
+      @apply grid-cols-14;
+    }
+
+    .type {
+      @apply col-span-full;
+      @apply px-[32px] py-[48px];
+
+      @include large {
+        @apply px-[48px] py-[64px] col-span-5;
+      }
+    }
+
+    .inner {
+      @apply col-span-full pb-[var(--spacer-small)] border-t;
+
+      @include large {
+        @apply col-span-9 border-l border-t-0;
+      }
+
+      .row {
+        @apply grid grid-cols-8 p-4;
+        flex-direction: column;
+        align-items: center;
+
+        @include xlarge {
+          @apply pt-4;
+        }
+
+        > div {
+          @apply flex flex-col justify-center items-center col-span-full;
+          @apply gap-2;
+
+          @include large {
+            @apply items-start;
+          }
+
+          @include xlarge {
+            @apply flex-row justify-between col-span-7;
+          }
+        }
+
+        p {
+          @apply text-center px-4;
+          max-width: 336px;
+
+          @include large {
+            @apply text-left px-0;
+          }
+        }
+      }
+    }
+  }
+
+  .pricing,
+  .calculator {
+    &__header {
+      @apply flex flex-col gap-1 p-2 border-b;
+
+      @include large {
+        @apply p-4;
+      }
+
+      p {
+        @apply text-balance max-w-[320px];
+        color: var(--gray);
+
+         &:where([data-theme="light"] *) {
+          color: var(--darkgray);
+         }
+      }
+    }
+
+    &__body {
+      @apply w-full;
+
+      &__form {
+        @apply w-full p-2;
+
+        @include large {
+          @apply grid-cols-9 p-4 pb-0;
+        }
+
+        > div {
+          @apply col-span-full my-1;
+
+          &.full {
+            @include large {
+              @apply col-span-8;
+            }
+          }
+
+          @include large {
+            @apply col-span-4;
+          }
+        }
+
+        .form-price {
+          @apply relative p-3 flex items-center justify-between gap-2;
+          @apply rounded-b-[16px] border;
+
+          &__content {
+            @apply w-full grid-cols-8;
+            align-items: center;
+
+            .h4,
+            p {
+              @apply col-span-4;
+            }
+          }
+
+          &--gradient {
+            @apply absolute top-0 left-0 w-full h-[2px];
+
+            background: linear-gradient(
+              90deg,
+              #35de9c 0%,
+              #5527de 16.67%,
+              #ed3234 33.33%,
+              #e7b044 50%,
+              #fff727 66.67%,
+              #ffffff 83.33%,
+              #35de9c 100%
+            );
+            background-size: 200% 100%;
+            animation: gradient 20s linear infinite;
+          }
+        }
+
+        .form-input {
+          @apply flex flex-col gap-[12px];
+
+          &.actions {
+            @apply flex-col justify-center items-center;
+          }
+
+          input {
+            @apply w-full appearance-none rounded-[8px] focus:outline-none;
+            @apply h-[40px] px-2;
+            -moz-appearance: textfield;
+            @include p-s;
+
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+              margin: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .pricing {
+    &__header {
+      @apply col-span-full gap-1 border-b;
+      @apply grid grid-cols-8 px-4;
+      display: grid !important;
+
+      @include desktop {
+        @apply grid-cols-16;
+      }
+
+      @include large {
+        @apply grid-cols-9;
+      }
+    }
+
+    label {
+      @apply col-span-4;
+
+      @include desktop {
+        @apply col-span-8;
+      }
+
+      @include large {
+        @apply col-span-4;
+      }
+    }
+
+    &__body {
+      @apply px-4;
+
+      &__grid {
+        @apply h-[48px] grid col-span-full items-center border-b-1;
+
+        @include large {
+          @apply h-[60px] grid-cols-9;
+        }
+      }
+    }
+
+    .grid-item {
+      @apply col-span-4;
+
+      @include desktop {
+        @apply col-span-8;
+      }
+
+      @include large {
+        @apply col-span-4;
+      }
+    }
+  }
+
+  .disclaimer {
+    color: var(--darkgray);
+    @include p-t;
+
+    &:where([data-theme="dark"] *) {
+      color: var(--gray);
+    }
+  }
+}

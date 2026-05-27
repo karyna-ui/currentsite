@@ -1,0 +1,248 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-testimonials {
+  @include desktop {
+    // padding-top: 160px;
+    @include desktop {
+      margin-top: var(--spacer-large);
+    }
+  }
+
+  &__title {
+    @apply col-span-full;
+    @apply flex items-center justify-center;
+
+    @include desktop {
+      @apply col-start-6 col-span-6;
+    }
+
+    .title-blok {
+      @apply w-full text-center;
+      max-width: 370px;
+
+      > * {
+        @apply w-full text-center;
+      }
+    }
+  }
+
+  &__hidden-image {
+    @apply hidden;
+
+    @include large {
+      @apply relative w-full flex justify-end col-span-3;
+    }
+
+    > div {
+      @apply absolute left-0 bottom-0 w-full h-full;
+      @apply bg-gradient-to-b from-[#242424]/0 to-[#242424] opacity-5;
+      @apply rounded-[12px] overflow-hidden;
+
+      left: calc(var(--layout-margin) * -1);
+      width: calc(100% + var(--layout-columns-gap) * 2.5);
+      height: calc(100% - var(--spacer-small) * 1);
+
+      &:where([data-theme="dark"] *) {
+        @apply bg-gradient-to-b from-[var(--lightgray)]/0 to-[var(--lightgray)];
+      }
+    }
+
+    &.right {
+      > div {
+        left: calc(var(--layout-margin) * 0);
+      }
+    }
+  }
+
+  &__list {
+    @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
+    @apply p-[12px] pb-0 bg-[var(--lightgray)];
+    background: none !important;
+
+    > .layout-grid-inner {
+      @apply grid-cols-8;
+
+      @include large {
+        @apply grid-cols-16;
+      }
+    }
+    
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--darkgray)];
+    }
+
+    @include large {
+      @apply col-start-4 col-span-10 mt-[var(--spacer-small)];
+    }
+
+    &--media {
+      @apply relative flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
+      @apply border-1 border-[var(--darkgray)]/15 p-[8px];
+      @apply bg-[var(--lightgray)];
+
+      background: none !important;
+
+      img,
+      .gl-image {
+        @apply absolute top-0 left-0 w-full h-full object-cover object-center rounded-[12px];
+        width: 100% !important;
+        height: 100% !important;
+
+        @include large {
+          @apply relative;
+        }
+      }
+
+      @include large {
+        @apply order-[inherit] col-span-6 mt-0;
+      }
+
+      &:where([data-theme="dark"] *) {
+        @apply border-[var(--lightgray)]/15;
+        @apply bg-[var(--darkgray)];
+      }
+
+      > .block {
+        @apply relative flex flex-col;
+        @apply translate-x-[34vw] left-0;
+        flex: 0 0 200px;
+
+        @include large {
+          @apply hidden;
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray-65)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--color-gray)];
+          }
+        }
+      }
+    }
+
+    &--content {
+      @apply col-span-full;
+
+      @include large {
+        @apply col-start-7 col-span-9;
+        @apply pl-[48px];
+      }
+
+      @media (min-width: 960px) and (max-width: 1719px) {
+        .p-l {
+          font-size: 1.75vw;
+        }
+      }
+
+      .logo-wrapper {
+        @apply flex justify-end w-auto my-[40px];
+
+        img {
+          position: relative;
+          height: 100% !important;
+          width: clamp(48px, 20%, 96px) !important;
+
+          &:where([data-theme="light"] *) {
+            filter: brightness(0) invert(0);
+          }
+
+          &:where([data-theme="dark"] *) {
+            filter: brightness(0) invert(1);
+          }
+        }
+      }
+
+      .p-l {
+        @include large {
+          //@apply -translate-x-4;
+        }
+      }
+    }
+  }
+
+  &__footer__wrapper {
+    &::before {
+      content: "";
+      @apply absolute w-[100vw] h-full left-1/2 -translate-x-1/2  bg-[var(--lightgray)];
+    }
+
+    &:where([data-theme="dark"] *) {
+      &::before {
+        content: "";
+        @apply absolute w-[100vw] h-full left-1/2 -translate-x-1/2  bg-[var(--darkgray)];
+      }
+    }
+  }
+
+  &__footer {
+    @apply pb-[var(--spacer-min)] pt-[var(--spacer-min)];
+
+    @include large {
+      @apply pb-[var(--spacer-small)];
+    }
+
+    .footer-item {
+      p {
+        position: relative;
+      }
+
+      &.prev,
+      &.next {
+        @apply hidden;
+
+        @include large {
+          @apply block;
+        }
+      }
+
+      &.prev,
+      &.next {
+        @include large {
+          @apply col-span-3;
+        }
+      }
+
+      &.current {
+        @apply flex items-center justify-between col-span-full;
+
+        @include large {
+          @apply col-start-4 col-span-10 px-[12px];
+        }
+      }
+
+      &.name {
+        @apply hidden;
+
+        @include large {
+          @apply flex flex-col col-start-4 col-span-10 mb-2 px-[12px];
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray-65)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--color-gray)];
+          }
+        }
+      }
+
+      &__counter {
+        @apply flex items-center gap-[5px];
+
+        span {
+          @apply relative w-[5px] h-[7px] bg-[var(--darkgray)] opacity-30;
+
+          &:where([data-theme="dark"] *) {
+            @apply bg-[var(--lightgray)];
+          }
+
+          &.active {
+            @apply opacity-100;
+          }
+        }
+      }
+    }
+  }
+}

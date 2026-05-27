@@ -1,0 +1,155 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.about-hero {
+  @apply relative mt-0;
+  @apply pb-[var(--spacer-small)];
+
+  > .layout-grid {
+    @apply relative pt-[var(--spacing-16)];
+  }
+
+  &__wrapper {
+    @apply relative -mt-[30vw];
+
+    @include desktop {
+      @apply mt-0;
+    }
+  }
+
+  &__title {
+    margin-top: calc(var(--spacer-small) * -2);
+    grid-column: 1 / -1;
+    row-gap: 0;
+
+    text-shadow: 0 0 40px rgba(0, 0, 0, 0.19);
+
+    &:where([data-theme="dark"] *) {
+      text-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    }
+
+    @include desktop {
+      margin-top: var(--spacer-small);
+      grid-column: 2 / span 14;
+    }
+
+    span {
+      @apply w-full whitespace-nowrap col-span-full;
+
+      &:last-child {
+        @apply text-right mt-[var(--spacer-min)];
+
+        @include desktop {
+          @apply col-start-1 mt-0;
+        }
+      }
+
+      &:nth-child(1) {
+        z-index: 20;
+      }
+
+      &:nth-child(2) {
+        // @apply text-center;
+        z-index: 20;
+
+        @include desktop {
+          @apply text-left;
+        }
+      }
+
+      &:nth-child(3) {
+        //@apply text-right;
+
+        @include desktop {
+          @apply text-left;
+        }
+      }
+    }
+  }
+
+  &__content {
+    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+
+    @include desktop {
+      @apply max-w-[420px] -mt-[var(--spacer-small)];
+      grid-column: 2 / span 6;
+    }
+
+    > div {
+      @apply flex flex-col gap-[24px];
+
+      p {
+        @apply text-center;
+
+        @include desktop {
+          @apply text-left;
+        }
+      }
+    }
+  }
+
+  &__arrows {
+    font-family: var(--font-kh);
+    @apply absolute top-0 w-full block col-span-1;
+    @apply text-[63px] translate-y-full text-right mt-[15vw];
+    @apply pr-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-start-13;
+      @apply relative mt-0 translate-y-0 text-left pr-0;
+    }
+
+    span {
+      @apply relative block scale-y-[-1];
+    }
+  }
+
+  .gl-image {
+    @apply relative w-[160vw] -left-[50vw] aspect-[1];
+    top: calc(-1 * var(--header-height));
+
+    @include desktop {
+      @apply absolute left-1/2 -translate-x-1/2 w-[805px] h-auto aspect-[1/1];
+    }
+
+    img {
+      @apply w-full h-full object-contain object-bottom;
+    }
+  }
+
+  .glitchy-labels {
+    label {
+      &:nth-child(1) {
+        @apply top-[30vw] left-[5vw];
+
+        @include desktop {
+          @apply top-[5%] left-[20%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[70vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[8%] right-[6%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[90vw] left-[13vw];
+
+        @include desktop {
+          @apply top-[38%] left-[85%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[170vw] left-[10vw];
+
+        @include desktop {
+          @apply top-[78%] left-[30%];
+        }
+      }
+    }
+  }
+}

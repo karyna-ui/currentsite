@@ -1,0 +1,25 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+@keyframes mic-gradient {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.svg-mic {
+  @apply relative w-[96px] h-[96px] rounded-full backdrop-blur-md;
+
+  @include desktop {
+    @apply w-[128px] h-[128px];
+  }
+
+  &--gradient {
+    @apply object-center;
+    transform-origin: center;
+    animation: mic-gradient 10s linear infinite;
+  }
+}

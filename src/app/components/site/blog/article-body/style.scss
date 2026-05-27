@@ -1,0 +1,198 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.article-body {
+  position: relative;
+  .socialLinks {
+    grid-column: 1 / span 2;
+
+    .sticky {
+      position: sticky;
+      top: 94px;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+
+      .a-div {
+        cursor: pointer;
+        font-family: var(--font-kh);
+        @apply relative  flex items-center gap-[4px] text-[16px] whitespace-nowrap;
+
+        &::after {
+          content: ".";
+          @apply relative w-full grow h-[10px] bg-[var(--lightgray)]/15 text-[transparent] opacity-0;
+        }
+
+        &:hover {
+          color: var(--color-contrast) !important;
+
+          &::after {
+            @apply opacity-15;
+          }
+
+          &::before {
+            content: "";
+            @apply relative w-[5px] h-[7px] top-[2px] bg-[var(--lightgray)]/15;
+            flex: 0 0 5px;
+          }
+        }
+
+      }
+    }
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  .body {
+    grid-column: 5 / span 8;
+    display: flex;
+    flex-direction: column;
+
+    > :first-child {
+      margin-top: 0;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    @include mobile {
+      grid-column: 1/-1;
+    }
+
+    p {
+      margin: 14px 0;
+    }
+
+    a {
+      color: var(--color-contrast);
+    }
+
+    pre {
+      border: 1px solid var(--color-mediumgray);
+      border-radius: 18px;
+      padding: 24px; 
+      white-space: pre-wrap;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    a,
+    p {
+      @include p-n;
+
+      strong {
+        font-weight: bold;
+      }
+    }
+
+    strong {
+      color: inherit;
+      @include p-n;
+    }
+
+    h1 {
+      @include h1;
+      margin-top: 24px;
+    }
+
+    h2 {
+      @include tH2;
+      margin-top: 24px;
+      margin-bottom: 14px;
+      font-size: 28px !important;
+
+      strong {
+        font-size: 28px !important;
+        @include tH2;
+
+        a {
+          font-size: 28px !important;
+          @include tH2;
+        }
+      }
+    }
+
+    h3 {
+      @include tH3;
+      margin-top: 24px;
+      font-size: 18px !important;
+
+      strong {
+        font-size: 18px !important;
+        @include tH3;
+
+        a {
+          font-size: 18px !important;
+          @include tH3;
+        }
+      }
+    }
+
+    li {
+      margin: 6px 0;
+      
+      p {
+        margin: 0;
+      }
+    }
+
+    ol {
+      list-style-type: decimal;
+      padding-left: 24px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 24px;
+    }
+
+    .table-wrapper {
+      border: 1px solid var(--color-mediumgray);
+      overflow: clip;
+      border-radius: 18px;
+      margin: 24px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      td, th {
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--color-mediumgray);
+        vertical-align: top;
+        text-align: left;
+
+        strong {
+          font-weight: 800;
+        }
+
+        @include p-n;
+        p {
+          margin: 0;
+        }
+      }
+
+      th {
+        background-color: rgba(256, 256, 256, 0.12);
+      }
+      
+    }
+  }
+
+  .newsletter-signup {
+
+    input {
+      &:where([data-theme="light"] *) {
+        background-color: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        color: var(--darkgray);
+      }
+    }
+  }
+}

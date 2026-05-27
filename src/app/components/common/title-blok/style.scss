@@ -1,0 +1,57 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.title-blok {
+  @apply flex flex-col items-start align-bottom max-w-[600px];
+  @apply gap-[16px];
+  //@apply gap-[22px];
+
+  @include desktop {
+    //@apply gap-[26px];
+  }
+
+  &--centered {
+    label {
+      @apply flex justify-center w-full;
+    }
+
+    .t-h2,
+    .t-h1,
+    .p-n {
+      @apply text-center;
+    }
+
+    .title-blok__actions {
+      @apply flex justify-center w-full;
+      flex-wrap: wrap;
+    }
+  }
+
+  label {
+    margin-bottom: 8px;
+  }
+
+  .t-h2,
+  .t-h1 {
+    @apply text-balance;
+  }
+
+  .p-n {
+    @apply text-[var(--dark)];
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+    }
+
+    @include desktop {
+      @apply text-balance;
+    }
+  }
+
+  &__actions {
+    @apply flex items-center;
+    margin-top: 8px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}

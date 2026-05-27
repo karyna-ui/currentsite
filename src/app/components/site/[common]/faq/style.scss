@@ -1,0 +1,188 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+@keyframes mic-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.home-faq {
+  @apply relative;
+
+  &__media {
+    @apply relative flex flex-col items-center justify-between overflow-hidden  p-2;
+    @apply col-span-full w-full aspect-[3/4] rounded-[12px];
+    background-size: 100% 105%;
+    background-repeat: no-repeat;
+    background-position: 50% -50%;
+
+    &--image {
+      @apply absolute inset-0 w-full h-full object-contain object-bottom;
+      @apply will-change-transform;
+      transform: translateY(10%);
+    }
+
+    // &:where([data-theme="dark"] *) {
+    //   @apply bg-[var(--black)];
+    // }
+
+    @include desktop {
+      @apply aspect-[1.98] p-4;
+    }
+
+    &--title {
+      @apply relative flex flex-col items-center gap-1;
+
+      .p-n {
+        @apply text-[var(--darkgray-65)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
+      }
+    }
+
+    &--mic {
+      @apply relative flex items-center justify-center;
+      @apply cursor-pointer;
+
+      &.is-recording {
+        @apply cursor-default;
+        &:after,
+        &:before {
+          content: "";
+          @apply absolute inset-0 bg-white/70 rounded-full;
+          animation: mic-pulse 3s infinite;
+          animation-timing-function: linear;
+          z-index: 0;
+        }
+
+        &:after {
+          animation-delay: 1s;
+        }
+      }
+
+      &:hover {
+        svg {
+          path {
+            @apply origin-center scale-90;
+          }
+        }
+      }
+
+      > div {
+        @apply relative z-10 flex items-center justify-center;
+
+        > * {
+          @apply cursor-pointer;
+        }
+
+        svg {
+          pointer-events: none;
+
+          path {
+            @apply origin-center transition-all duration-300;
+          }
+        }
+      }
+    }
+
+    &--actions {
+      @apply relative w-full flex flex-col gap-2 items-center;
+
+      label {
+        @apply text-[var(--lightgray)];
+      }
+
+      .item__holder {
+        @apply relative flex justify-start;
+        @apply overflow-x-scroll px-2;
+        width: calc(100% + 32px);
+
+        @include desktop {
+          @apply w-full justify-center px-0;
+        }
+
+        &--list {
+          @apply flex items-center gap-1;
+
+          a,
+          .a-div {
+            @apply relative block backdrop-blur-md;
+            @apply text-[var(--lightgray)];
+            background-color: #ffffff26;
+            @apply border-1 border-[var(--lightgray)]/25 leading-none rounded-[8px];
+            overflow: clip;
+          }
+
+          span {
+            @apply relative block bg-[var(--purple)]/50 text-[12px];
+            @apply whitespace-nowrap;
+            font-weight: 500;
+            padding: 0 12px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+          }
+        }
+      }
+    }
+  }
+
+  .glitchy-labels {
+    z-index: 5;
+    label {
+      &:nth-child(1) {
+        @apply top-[25vw] left-[4vw];
+
+        @include desktop {
+          @apply top-[10%] left-[10%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[30vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[20%] right-[5%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[40vw] left-[17vw];
+
+        @include desktop {
+          @apply top-[70%] left-[80%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[90vw] left-[10vw];
+
+        @include desktop {
+          @apply top-[62%] left-[15%];
+        }
+      }
+
+      &:nth-child(5) {
+        @apply top-[100vw] right-[5vw];
+
+        @include desktop {
+          @apply top-[70%] right-[45%];
+        }
+      }
+    }
+  }
+}

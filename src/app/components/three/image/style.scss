@@ -1,0 +1,10 @@
+.gl-image {
+  position: absolute;
+  // pointer-events: none !important;
+  //top: 0;
+  //left: 0;
+
+  &.debug {
+    border: 2px dotted var(--color-contrast);
+  }
+}

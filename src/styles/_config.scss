@@ -1,0 +1,31 @@
+@use "tailwindcss";
+// @use "variables";
+
+@theme {
+  --breakpoint-sm: 520px;
+  --breakpoint-md: 800px;
+  --breakpoint-xl: 1720px;
+
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-lightgray: var(--lightgray);
+  --color-gray: var(--gray);
+  --color-mediumgray: var(--mediumgray);
+  --color-darkgray: var(--darkgray);
+
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+  --color-orange: var(--orange);
+  --color-lightpurple: var(--lightpurple);
+
+  --color-primary: var(--black);
+  --color-secondary: var(--lightgray);
+  --color-contrast: var(--purple);
+
+  --spacing: 8px;
+}
+
+.-- {
+  @apply bg-gray bg-lightgray bg-mediumgray bg-darkgray;
+  @apply bg-purple bg-cyan bg-orange bg-lightpurple;
+}

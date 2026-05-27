@@ -1,0 +1,52 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.inference-pricing-models {
+  &__wrapper {
+    @apply col-span-full grid mt-[var(--spacer-min)];
+
+    @include large {
+      @apply grid-cols-14 col-span-14 col-start-2 mt-0;
+    }
+
+    .content {
+      @apply col-span-full;
+
+      @include large {
+        @apply col-span-5;
+      }
+
+      &__list {
+        @apply flex flex-col gap-1 mt-4;
+
+        @include large {
+          @apply mt-8;
+        }
+      }
+    }
+
+    .media {
+      @apply relative col-span-full mt-2;
+
+      @include large {
+        @apply col-start-7 col-span-8 mt-0;
+      }
+
+      @include xlarge {
+        @apply col-start-8 col-span-7;
+      }
+
+      &__image {
+        @apply relative w-full aspect-[4/5] bg-black rounded-[8px] overflow-hidden;
+
+        @include desktop {
+          @apply absolute h-full;
+        }
+
+        img {
+          @apply w-full h-full object-center object-cover;
+        }
+      }
+    }
+  }
+}

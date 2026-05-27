@@ -1,0 +1,239 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-ds {
+  max-width: 1920px;
+  margin: 0 auto;
+
+  &__wrapper {
+    @apply relative col-span-full rounded-[12px] min-h-[300px] bg-[var(--white)];
+    @apply border-1 flex flex-col justify-center items-center;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[var(--black)];
+    }
+
+    @include xlarge {
+      @apply col-start-2 col-span-14;
+    }
+
+    .title-blok {
+      @apply text-center justify-center items-center px-[var(--spacer-mid)] py-[var(--spacer-small)];
+    }
+  }
+
+  &__tab {
+    @apply absolute top-0 w-full h-0 flex items-center justify-center gap-1;
+  }
+
+  &__content {
+    @apply relative flex flex-col w-full border-t-1 col-span-full overflow-hidden;
+
+    @include xlarge {
+      @apply flex-row;
+    }
+
+    .d-cards-wrapper {
+      @apply flex flex-nowrap h-full p-4 gap-2;
+      @apply overflow-x-auto snap-x snap-mandatory;
+
+      @include xlarge {
+        @apply w-1/2 grid grid-cols-2 gap-[var(--layout-columns-gap)] p-[24px];
+        @apply border-r-1;
+      }
+
+      @include wide {
+        @apply grid-cols-2;
+      }
+
+      @include mobile {
+        height: min-content;
+      }
+
+      .card-ds {
+        @apply snap-center w-full aspect-square rounded-[8px] p-2;
+        @apply flex flex-col justify-between gap-2 max-h-[200px];
+        flex: 0 0 90%;
+
+        @include xlarge {
+          @apply p-[24px] gap-4;
+        }
+
+        .p-m {
+          @apply max-w-[200px];
+        }
+      }
+    }
+
+    .d-list-wrapper {
+      @apply w-full;
+
+      @include xlarge {
+        @apply w-auto grow-1;
+      }
+
+      @include mobile {
+        overflow-x: scroll;
+      }
+
+      &.supply {
+        @apply overflow-x-auto;
+
+        .row {
+          @apply min-w-[640px];
+
+          @include xlarge {
+            @apply min-w-[inherit];
+          }
+
+          &.actions,
+          &.item {
+            > * {
+              &:nth-child(1) {
+                @apply ml-[14px];
+
+                @include xlarge {
+                  @apply ml-[0px];
+                }
+              }
+            }
+          }
+
+          &.actions {
+            > * {
+              &:nth-child(2) {
+                width: 66.6% !important;
+              }
+            }
+          }
+
+          > * {
+            width: 33.3% !important;
+
+            @include xlarge {
+              width: 33.3% !important;
+            }
+          }
+        }
+      }
+
+      .row {
+        @apply w-full flex justify-start items-center h-[54px];
+        @apply border-b-1;
+
+        @include mobile {
+          width: max-content;
+          gap: 20px;
+
+          > * {
+            flex-shrink: 0;
+            width: 200px !important;
+          }
+        }
+
+        > * {
+          &:nth-child(1) {
+            @apply w-3/5;
+
+            @include xlarge {
+              @apply w-2/5;
+            }
+          }
+
+          &:nth-child(2) {
+            @apply w-2/5;
+
+            @include xlarge {
+              // @apply w-3/5;
+            }
+          }
+        }
+
+        &.title {
+          @apply items-center w-full px-[16px];
+          min-width: max-content;
+
+          @include xlarge {
+            @apply px-[24px];
+          }
+
+          > * {
+            flex: 1;
+            padding-right: 10px;
+          }
+
+          label {
+            white-space: normal;
+            // max-width: 160px;
+            align-self: center;
+
+            &::before {
+              transform: translate(0, 0) !important;
+            }
+          }
+        }
+
+        &.item {
+          @apply mx-auto w-full px-[16px];
+          min-width: max-content;
+
+          > * {
+            flex: 1;
+            padding-right: 10px;
+          }
+
+          // width: calc(100% - var(--spacer-min));
+
+          @include xlarge {
+            @apply mx-auto px-[24px];
+            // width: calc(100% - var(--spacer-mid));
+          }
+
+          @include mobile {
+            padding-inline: 16px;
+          }
+
+          > div {
+            @apply flex items-center gap-2;
+          }
+
+          .caption {
+            &:not(.na) {
+              @apply text-[var(--purple)];
+
+              &:where([data-theme="dark"] *) {
+                @apply text-[var(--purplebright)];
+              }
+            }
+
+            &.na {
+              @apply opacity-50;
+            }
+          }
+        }
+
+        &.actions {
+          @apply border-none my-[var(--spacer-min)] gap-[16px] mx-auto items-start;
+          width: calc(100% - var(--spacer-min));
+
+          @include xlarge {
+            @apply mx-auto;
+            width: calc(100% - var(--spacer-mid));
+          }
+
+          .p-s {
+            @apply text-[11px] text-balance;
+          }
+
+          .a-div {
+            width: auto;
+          }
+        }
+
+        .vector-graphic {
+          @apply relative w-6 h-6;
+        }
+      }
+    }
+  }
+}

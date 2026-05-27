@@ -1,0 +1,74 @@
+@mixin fill($position: absolute) {
+  position: #{$position};
+  @apply w-full h-full top-0 left-0 right-0 bottom-0;
+}
+
+.fill-f {
+  @include fill(fixed);
+}
+
+.fill-a {
+  @include fill(absolute);
+}
+
+.fill-r {
+  @include fill(relative);
+}
+
+// Project Specific
+
+.bg-fill-dark-5 {
+  @apply bg-lightgray/5;
+}
+
+.border-dark-15 {
+  @apply border-1 border-lightgray/15;
+}
+
+.border-light-15 {
+  @apply border-1 border-darkgray/15;
+}
+
+section {
+  @apply relative my-[var(--spacer-small)];
+}
+
+.color-gray {
+  @apply text-[var(--darkgray-65)];
+
+  &:where([data-theme="dark"] *) {
+    @apply text-[var(--gray)];
+  }
+}
+
+.bg-gray {
+  @apply bg-[var(--darkgray)]/5;
+
+  &:where([data-theme="dark"] *) {
+    @apply bg-[var(--lightgray)]/10;
+  }
+}
+
+.border-gray {
+  @apply border-[var(--darkgray)]/15;
+
+  &:where([data-theme="dark"] *) {
+    @apply border-[var(--lightgray)]/15;
+  }
+
+  &--strong {
+    @apply border-[var(--darkgray)]/15;
+
+    &:where([data-theme="dark"] *) {
+      @apply border-[var(--lightgray)]/25;
+    }
+  }
+}
+
+.svg-fill {
+  @apply bg-[var(--darkgray)];
+
+  &:where([data-theme="dark"] *) {
+    @apply bg-[var(--lightgray)];
+  }
+}

@@ -1,0 +1,163 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-hero {
+  @apply relative mt-0;
+
+  @include desktop {
+    @apply pb-[var(--spacer-small)];
+    margin-bottom: 300px;
+  }
+
+  > .layout-grid {
+    @apply relative pt-[var(--spacer-small)] z-10;
+  }
+
+  &__wrapper {
+    @include desktop {
+      @apply mt-0;
+    }
+  }
+
+  .eyebrow {
+    white-space: nowrap;
+    margin-bottom: 16px;
+    grid-column: 1 / -1;
+    @apply text-[var(--darkgray-65)];
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+    }
+
+    @include desktop {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  &__title {
+    @apply col-span-full;
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 2 / -1;
+    }
+
+    span {
+      @apply w-full whitespace-nowrap col-span-full;
+      line-height: 1cap;
+
+      @include desktop {
+        &:last-child {
+          // @apply col-start-2;
+        }
+      }
+
+      &:nth-child(1) {
+        z-index: 20;
+      }
+
+      &:nth-child(2) {
+        @apply text-left;
+        z-index: 20;
+      }
+    }
+  }
+
+  &__content {
+    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-span-6 max-w-[420px] col-start-2;
+    }
+
+    > div {
+      @apply flex flex-col gap-[24px];
+
+      > div {
+        flex-wrap: wrap;
+      }
+
+      p {
+        @apply text-[var(--darkgray-65)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
+      }
+    }
+  }
+
+  /*
+  .gl-image {
+    @apply relative w-[120vw] aspect-[1];
+    z-index: 10;
+    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
+    pointer-events: none !important;
+    position: absolute;
+    top: 400px;
+    width: 650px;
+    left: -30%;
+
+    @include desktop {
+      @apply left-1/2 -translate-x-1/4 aspect-[1/1];
+      width: 1112px;
+      top: -150px;
+    }
+
+    img {
+      @apply w-full h-full object-contain object-bottom;
+    }
+  }
+    */
+
+  .gl-image {
+    @apply relative aspect-square;
+    @apply -mt-[13vh];
+    width: 125vw;
+    left: 50%;
+    transform: translateX(-50%);
+
+    @include desktop {
+      @apply absolute left-[35vw] top-[-5vw] w-[65vw] mt-0 max-w-[1200px];
+      @apply -translate-y-[var(--header-height)] min-w-[720px];
+      transform: unset;
+    }
+  }
+
+  .glitchy-labels {
+    label {
+      &:nth-child(1) {
+        @apply top-[8vw] left-[60vw];
+
+        @include desktop {
+          @apply top-[10%] left-[40%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[85vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[20%] right-[5%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[100vw] left-[17vw];
+
+        @include desktop {
+          @apply top-[70%] left-[80%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[120vw] left-[50vw];
+
+        @include desktop {
+          @apply top-[82%] left-[30%];
+        }
+      }
+    }
+  }
+}

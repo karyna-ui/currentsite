@@ -1,0 +1,171 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.home-hero {
+  @apply relative mt-0 mb-0;
+
+  @include desktop {
+    min-height: 720px;
+  }
+
+  > .layout-grid {
+    @apply relative pt-[var(--spacer-small)];
+  }
+
+  &__wrapper {
+    @apply relative -mt-[20vw];
+
+    @include desktop {
+      @apply mt-0;
+    }
+  }
+
+  &__title {
+    @apply col-span-full;
+
+    span {
+      @apply w-full whitespace-nowrap col-span-full;
+      line-height: 1cap;
+
+      @include desktop {
+        @apply col-start-2;
+      }
+
+      &:nth-child(1) {
+        z-index: 20;
+      }
+
+      &:nth-child(2) {
+        @apply text-center;
+        z-index: 20;
+
+        @include desktop {
+          @apply text-left;
+        }
+      }
+
+      &:nth-child(3) {
+        @apply text-right;
+
+        @include desktop {
+          @apply text-left;
+          // mask-image: linear-gradient(to right, black, transparent 100%);
+        }
+      }
+    }
+  }
+
+  &__content {
+    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+
+    @include desktop {
+      @apply col-span-6 max-w-[420px] col-start-2;
+    }
+
+    > div {
+      @apply flex flex-col gap-[24px];
+
+      > div {
+        flex-wrap: wrap;
+      }
+
+      p {
+        @apply text-[var(--darkgray-65)];
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--color-gray)];
+        }
+      }
+    }
+  }
+
+  &__arrows {
+    @apply hidden;
+
+    @include desktop {
+      font-family: var(--font-kh);
+      @apply col-start-16 block col-span-1;
+      @apply text-[63px];
+
+      span {
+        @apply relative block scale-y-[-1];
+      }
+    }
+  }
+
+  .gl-image {
+    @apply relative w-[70vw] aspect-[1];
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    @include desktop {
+      @apply absolute mt-0;
+      // Pin to bottom, position relative to layout
+      bottom: 0;
+      left: calc(50% + 80px);
+      width: clamp(500px, 40vw, 720px);
+      transform: none;
+    }
+  }
+
+  .svg-surge {
+    @apply relative w-[70vw] aspect-[1];
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    @include desktop {
+      @apply absolute mt-0;
+      // Pin to bottom, position relative to layout
+      bottom: 0;
+      left: calc(50% + 80px);
+      width: clamp(500px, 40vw, 720px);
+      transform: none;
+    }
+  }
+
+  .glitchy-labels {
+    label {
+      &:nth-child(1) {
+        @apply top-[20vw] left-[4vw];
+
+        @include desktop {
+          @apply top-[10%] left-[40%];
+        }
+      }
+
+      &:nth-child(2) {
+        @apply top-[10vw] right-[4vw];
+
+        @include desktop {
+          @apply top-[20%] right-[5%];
+        }
+      }
+
+      &:nth-child(3) {
+        @apply top-[40vw] left-[17vw];
+
+        @include desktop {
+          @apply top-[70%] left-[80%];
+        }
+      }
+
+      &:nth-child(4) {
+        @apply top-[5vw] left-[30vw];
+
+        @include desktop {
+          @apply top-[82%] left-[30%];
+        }
+      }
+
+      &:nth-child(5) {
+        @apply top-[75vw] right-[5vw];
+
+        @include desktop {
+          @apply top-[90%] right-[25%];
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+main.page-home {
+  .home-features {
+    @apply mt-0;
+    &__background {
+      @apply bg-gradient-to-b from-[#bbbbbb]/0 to-[#bbbbbb] opacity-25;
+
+      &:where([data-theme="dark"] *) {
+        @apply from-[var(--darkgray)] to-[var(--black)];
+      }
+    }
+  }
+}
+
+.home-features {
+  @apply relative mt-[var(--spacer-min)] pb-[var(--spacer-medium)];
+  margin-bottom: 0;
+
+  &__background {
+    @apply absolute top-0 left-0 w-full h-full;
+    z-index: -1;
+  }
+
+  @include desktop {
+    //padding: 100px 0 300px;
+  }
+
+  &__marquee {
+    @apply relative flex flex-col gap-2;
+
+    &--item {
+      @apply relative h-[82px];
+      @apply flex justify-center items-center;
+      @apply border-1 border-[var(--lightgray)]/15 rounded-[8px];
+
+      @include desktop {
+        @apply h-[120px];
+      }
+
+      img {
+        @apply mx-4 w-auto max-h-[18px] flex-shrink-0 max-w-[none];
+
+        @include desktop {
+          @apply max-h-[32px];
+
+          &:not(:last-child) {
+            @apply mx-8;
+          }
+        }
+      }
+    }
+
+    .marquee {
+      @apply gap-2 mix-blend-exclusion;
+      mask-image: linear-gradient(to right, transparent, black, transparent);
+
+      .inner {
+        @apply gap-2;
+      }
+    }
+  }
+
+  &__content {
+    @apply relative py-[var(--spacer-small)];
+
+    @include desktop {
+      @apply py-[var(--spacer-medium)];
+    }
+
+    div {
+      @apply col-span-full text-center;
+    }
+
+    h2 {
+      @apply max-w-[820px] mx-auto;
+      @include tH2;
+
+      @include desktop {
+        @apply col-span-10 col-start-4;
+      }
+    }
+  }
+
+  &__links {
+    @apply mx-auto;
+    max-width: var(--max-width);
+
+    .layout-grid {
+      > * {
+        @apply col-span-full;
+
+        @media screen and (min-width: 600px) {
+          @apply col-span-4;
+        }
+      }
+    }
+  }
+}

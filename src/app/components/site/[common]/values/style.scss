@@ -1,0 +1,133 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.about-values {
+  @include desktop {
+    padding-bottom: 100px;
+  }
+
+  &__wrapper {
+    @apply py-[var(--spacer-min)];
+
+    @include desktop {
+      @apply py-[var(--spacer-small)];
+    }
+
+    &--media {
+      @apply col-span-full;
+
+      @include desktop {
+        @apply col-span-6;
+      }
+    }
+
+    &--bar {
+      @apply hidden;
+
+      @include desktop {
+        @apply block col-span-1 col-start-7;
+        @apply relative left-0 top-0 w-[20px] h-full;
+        @apply -translate-x-[var(--layout-gap)] rounded-[12px];
+        @apply border-l-1 border-l-[var(--darkgray)]/15;
+
+        &:where([data-theme="dark"] *) {
+          @apply border-l-[var(--lightgray)]/15;
+        }
+      }
+    }
+
+    &--content {
+      @apply col-span-full;
+
+      @include desktop {
+        @apply relative col-start-8 col-span-9;
+      }
+    }
+  }
+
+  &__list {
+    &__blok {
+      @apply col-span-full;
+
+      @include desktop {
+        @apply relative col-start-7 col-span-9;
+      }
+
+      .layout-grid-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 32px;
+
+        @include desktop {
+          grid-template-columns: 1fr 1fr;
+          column-gap: 32px;
+          row-gap: 64px;
+        }
+      }
+
+      .value-item {
+        @apply relative py-2;
+        @apply border-t-1 border-t-[var(--darkgray)]/15;
+        @apply flex flex-col gap-2;
+        grid-column: span 1;
+
+        &::before {
+          content: "";
+          @apply absolute left-0 -top-[1px] w-[5px] h-[1px];
+          @apply bg-[var(--orange)];
+        }
+
+        &:where([data-theme="dark"] *) {
+          @apply border-t-[var(--lightgray)]/15;
+
+          &::before {
+            @apply bg-[var(--purplebright)];
+          }
+        }
+
+        .t-h3 {
+          @apply mt-2;
+
+          @include desktop {
+            @apply mt-4;
+          }
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray)]/65;
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--gray)];
+          }
+        }
+      }
+    }
+
+    p.title {
+      @apply my-[var(--spacer-min)];
+
+      @include desktop {
+        @apply mt-0 mb-[var(--spacer-small)];
+        font-size: 40px;
+      }
+    }
+  }
+
+  .gl-image--helper {
+    @apply relative block w-full aspect-square;
+    @apply -left-[15vw] translate-y-[5vw];
+
+    @include desktop {
+      @apply absolute left-0 w-[30vw];
+    }
+  }
+
+  .gl-image {
+    @apply relative w-full aspect-square;
+
+    @include desktop {
+      @apply absolute left-0 top-0 w-[45vw] aspect-square;
+      @apply -translate-x-[20%] -translate-y-[15%];
+    }
+  }
+}

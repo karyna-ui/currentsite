@@ -1,0 +1,19 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.glitchy-labels {
+  @apply absolute top-0 left-0 w-full h-full pointer-events-none;
+
+  label {
+    @apply absolute w-[120px] items-start;
+    line-height: 1 !important;
+    white-space: normal;
+
+    &::before {
+      @apply translate-y-[2px];
+    }
+  }
+  @include mobile {
+    display: none;
+  }
+}

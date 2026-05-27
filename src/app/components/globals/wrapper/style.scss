@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.root {
+  @apply relative mt-[var(--header-height)];
+}

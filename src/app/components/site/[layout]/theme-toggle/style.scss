@@ -1,0 +1,34 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.theme-toggle {
+  @apply absolute bottom-[24px] flex items-center justify-between gap-[8px] w-[76px] h-[32px] rounded-[32px];
+  @apply border-1 px-[12px] backdrop-blur-[10px];
+  border-color: rgba(238, 238, 238, 0.15);
+
+  button {
+    cursor: pointer;
+
+    &.active {
+      .vector-graphic {
+        opacity: 1;
+        background-color: var(--lightpurple);
+      }
+       &:where([data-theme="light"] *) {
+          .vector-graphic {
+            background-color: var(--purple);
+          }
+        }
+    }
+  }
+
+  @include desktop {
+    @apply relative bottom-[inherit];
+  }
+
+  .vector-graphic {
+    @apply relative w-[12px] h-[12px] bg-[var(--lightgray)];
+    opacity: 0.25;
+    display: flex;
+  } 
+}

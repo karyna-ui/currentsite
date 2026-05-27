@@ -1,0 +1,11 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.gl-background {
+  @apply absolute w-full h-full top-0 left-0;
+
+  @include desktop {
+    @apply -top-[62px];
+    height: calc(100% + 62px);
+  }
+}

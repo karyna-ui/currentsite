@@ -1,0 +1,155 @@
+@use "@/styles/_functions.scss" as *;
+
+.articleBlock {
+  display: block;
+  display: grid;
+  gap: 12px;
+  align-items: flex-start;
+  grid-template-rows: auto auto 1fr;
+
+  &:hover {
+    .t-h4 {
+      text-decoration: underline;
+
+      @include mobile {
+        text-decoration: none;
+      }
+    }
+  }
+
+  @include mobile {
+    gap: 8px;
+
+    &:not(.sizeTwo) {
+      h6 {
+        font-size: 13px;
+      }
+    }
+    p {
+      grid-row: 2;
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 192px;
+
+    overflow: hidden;
+
+    @include mobile {
+      height: 98px;
+      border-radius: 8px;
+    }
+  }
+  h6 {
+    font-size: 20px;
+
+    @include mobile {
+      font-size: 16px;
+      order: 2;
+    }
+
+    &:where([data-theme="light"] *) {
+      color: #1a1a1a;
+    }
+  }
+  p {
+    opacity: 0.5;
+    font-size: 16px;
+
+    @include mobile {
+      order: 1;
+      font-size: 14px;
+    }
+  }
+
+  .articleBlock__content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 420px;
+    text-wrap: balance;
+  }
+
+  .articleBlock__media {
+    position: relative;
+    grid-row: span 2;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  &.sizeOne {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+
+    .articleBlock__media {
+      position: relative;
+      grid-row: span 2;
+      width: 100%;
+      aspect-ratio: 16 / 8.96;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    p {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    @include mobile {
+      grid-template-columns: 175px 1fr;
+
+      p {
+        grid-row: 1;
+      }
+    }
+  }
+  &.sizeTwo {
+    grid-template-columns: columns(1) 1fr;
+
+    .articleBlock__media {
+      position: relative;
+      grid-column: 1 / span 2;
+      grid-row: 1;
+      width: 100%;
+      aspect-ratio: 16 / 9.24;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    img {
+      position: absolute;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover;
+    }
+
+    h6 {
+      grid-column: 2;
+      grid-row: 2;
+      max-width: 381px;
+    }
+    p {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      padding-bottom: 48px;
+
+      img {
+        grid-column: 1;
+      }
+      h6 {
+        grid-column: 1;
+        max-width: unset;
+      }
+      p {
+        grid-row: 3;
+      }
+    }
+  }
+}

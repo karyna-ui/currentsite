@@ -1,0 +1,69 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+main.page-home {
+  .home-services {
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--black)];
+    }
+  }
+}
+
+.home-services {
+  .title-blok {
+    @apply mx-auto mb-[var(--spacer-min)];
+
+    @include desktop {
+      @apply mb-[var(--spacer-small)];
+    }
+  }
+
+  &__content {
+    @apply border-t-1 border-[var(--darkgray)]/15 pt-2;
+
+    &:where([data-theme="dark"] *) {
+      @apply border-[var(--lightgray)]/15;
+    }
+
+    .service-card {
+      @apply col-span-full flex-1;
+
+      @include large {
+        @apply col-span-8;
+      }
+
+      &__content {
+        &--image {
+          @apply relative col-span-3 aspect-[9/16] rounded-[6px] overflow-hidden;
+
+          @include large {
+            @apply col-span-6;
+          }
+
+          .gl-image,
+          img {
+            @apply absolute top-0 left-0 w-full h-full object-cover object-center;
+            width: 100% !important;
+            height: 100% !important;
+          }
+        }
+
+        &--text {
+          @apply flex flex-col justify-end gap-2 col-span-5 px-1;
+
+          @include large {
+            @apply h-full px-2 pb-2 col-span-9;
+          }
+        }
+
+        .p-s {
+          @apply text-[var(--darkgray)];
+
+          &:where([data-theme="dark"] *) {
+            @apply text-[var(--gray)];
+          }
+        }
+      }
+    }
+  }
+}

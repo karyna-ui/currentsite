@@ -1,0 +1,105 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-comparison {
+  @apply relative;
+
+  &--background {
+    @apply absolute inset-0 w-full h-full;
+    z-index: -1;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-transparent via-black to-transparent;
+    }
+  }
+
+  &__wrapper {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply col-start-2 col-span-14 grid grid-cols-14;
+    }
+
+    .title-blok {
+      @apply col-span-full mx-auto;
+
+      > * {
+        @apply w-full text-center;
+      }
+    }
+
+    .grid-container {
+      @apply grid grid-cols-14 col-span-full mt-24;
+      @apply overflow-hidden overflow-x-auto;
+
+      @include desktop {
+        @apply mt-8;
+      }
+    }
+
+    .list-container {
+      @apply grid grid-cols-10 col-span-10;
+      @apply overflow-hidden overflow-x-auto;
+    }
+
+    &__list {
+      @apply col-span-4;
+
+      .item {
+        @apply flex items-center col-span-full h-[70px];
+        @apply border-b-1;
+
+        &:not(:first-child) {
+          @apply backdrop-blur-md;
+        }
+
+        @include mobile {
+          &:not(:first-child) {
+            @apply border-r-1;
+          }
+        }
+      }
+    }
+
+    &__grid {
+      @apply col-span-10 min-w-[800px];
+    }
+
+    &__grid {
+      .item {
+        @apply grid grid-cols-10 items-center justify-center h-[70px];
+        @apply border-b-1;
+
+        @include mobile {
+          padding-left: 20px;
+        }
+
+        > div {
+          @apply col-span-2;
+        }
+
+        &:not(.item__header) {
+          label:not(.na) {
+            @apply text-[var(--purple)];
+
+            &:where([data-theme="dark"] *) {
+              @apply text-[var(--purplebright)];
+            }
+          }
+        }
+      }
+    }
+
+    .layout-grid-inner {
+      gap: 0 !important;
+    }
+  }
+
+  .gl-image {
+    @apply absolute w-[65vw] left-[-15%] top-[35vw] aspect-square;
+
+    @include desktop {
+      @apply absolute left-[2%] top-[5%] w-[30vw];
+    }
+  }
+}

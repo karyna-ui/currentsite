@@ -1,0 +1,68 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.about-vision {
+  @include desktop {
+    margin-top: 15vw;
+  }
+
+  &__wrapper {
+    @apply py-[var(--spacer-min)];
+
+    @include large {
+      @apply py-[var(--spacer-small)];
+    }
+
+    &--media {
+      @apply col-span-full;
+
+      @include large {
+        @apply col-span-6;
+      }
+    }
+
+    &--bar {
+      @apply hidden;
+
+      @include large {
+        @apply block col-span-1 col-start-7;
+        @apply relative left-0 top-0 w-[16px] h-full;
+        @apply -translate-x-[var(--layout-gap)] rounded-l-[8px];
+        @apply border border-r-0;
+      }
+    }
+
+    &--content {
+      @apply col-span-full;
+
+      @include large {
+        @apply relative col-start-8 col-span-7;
+      }
+
+      .title-blok {
+        @apply max-w-[inherit];
+      }
+    }
+  }
+
+  /*
+  .gl-helper {
+    @apply relative block;
+  }
+    */
+
+  .gl-helper {
+    @apply relative w-full aspect-square;
+    @apply -left-[10vw];
+
+    @include large {
+      @apply absolute w-[45vw] aspect-square;
+      @apply -left-[10vw] -top-[15vw];
+    }
+
+    .gl-image {
+      @apply absolute left-0 top-0 w-full h-full;
+      @apply translate-y-[35%];
+    }
+  }
+}

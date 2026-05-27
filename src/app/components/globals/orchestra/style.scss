@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.orchestra {
+  @apply pointer-events-none z-[9999];
+}

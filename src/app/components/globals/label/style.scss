@@ -1,0 +1,52 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.label {
+  @apply relative flex items-end gap-1 text-[var(--darkgray-65)] whitespace-nowrap;
+  line-height: 1.5cap;
+
+  &.contrast {
+    &::before {
+      background-color: var(--orange) !important;
+    }
+
+    &:where([data-theme="dark"] *) {
+      &::before {
+        background-color: var(--purplebright) !important;
+      }
+    }
+  }
+
+  &.available {
+    &::before {
+      background-color: var(--green) !important;
+    }
+
+    &:where([data-theme="dark"] *) {
+      &::before {
+        background-color: var(--purplebright) !important;
+      }
+    }
+  }
+
+  &::before {
+    content: "";
+    @apply relative  w-[5px] h-[7px] -translate-y-[2px] bg-[var(--darkgray-65)];
+    @apply animate-pulse;
+    flex: 0 0 5px;
+  }
+
+  &.fixed {
+    &::before {
+      @apply bg-[var(--gray)!important];
+    }
+  }
+
+  &:where([data-theme="dark"] *) {
+    @apply text-[var(--gray)];
+
+    &::before {
+      @apply bg-[var(--gray)!important];
+    }
+  }
+}

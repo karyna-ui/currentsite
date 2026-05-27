@@ -1,0 +1,260 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+.header {
+  @apply fixed h-0 top-0 left-0 w-full;
+  @apply flex items-center justify-between z-[50];
+  @apply bg-gradient-to-b;
+
+  &::before {
+    content: "";
+    @apply absolute w-full h-[54px] top-0 left-0;
+    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--lightgray)]/5;
+  }
+
+  &:where([data-theme="dark"] *) {
+    &::before {
+      @apply from-[var(--darkgray)]  to-[var(--darkgray)]/0;
+    }
+  }
+
+  /*
+  @include desktop {
+    @apply h-[62px];
+  }
+  */
+
+  &__wrapper {
+    @apply relative w-full flex items-center pt-[2px] px-[12px];
+    @apply h-0 top-[30px];
+
+    @include desktop {
+      @apply px-[16px] top-[32px];
+    }
+  }
+
+  .overlay {
+    @apply fixed top-0 left-0 w-full h-full bg-[#eeeeee]/98 opacity-0 pointer-events-none;
+    @apply transition-all duration-300 ease-out;
+
+    &:where([data-theme="dark"] *) {
+      @apply bg-[#242424]/99;
+    }
+
+    &.active {
+      @apply opacity-100 pointer-events-auto;
+    }
+  }
+
+  &__gradient {
+    @apply absolute top-0 left-0 w-full h-[2px];
+
+    background: linear-gradient(
+      90deg,
+      #35de9c 0%,
+      #5527de 16.67%,
+      #ed3234 33.33%,
+      #e7b044 50%,
+      #fff727 66.67%,
+      #ffffff 83.33%,
+      #35de9c 100%
+    );
+    background-size: 200% 100%;
+    animation: gradient 20s linear infinite;
+  }
+
+  .actions {
+    @apply flex items-center gap-[4px];
+    @apply h-0;
+
+    .nav-links {
+      @apply hidden items-center ml-4;
+      gap: 4px;
+
+      @include large {
+        @apply flex mr-[16px];
+      }
+
+      &.hide {
+        a {
+          @apply pointer-events-none;
+
+          span {
+            @apply translate-y-[100%];
+          }
+        }
+      }
+
+      a {
+        @apply relative select-none overflow-hidden;
+        @apply flex items-center justify-center;
+        @apply h-[11px];
+        height: 48px;
+        text-decoration: none !important;
+
+        span {
+          @apply relative flex h-auto pointer-events-none;
+          text-decoration: none !important;
+          transition: all 0.25s;
+
+          padding: 0 24px;
+          height: 100%;
+          border-radius: 6px;
+          backdrop-filter: blur(8px);
+          background-color: rgba(36, 36, 36, 0.01);
+          align-items: center;
+          justify-content: center;
+        }
+
+        &:hover {
+          text-decoration: none !important;
+
+          span {
+            color: var(--purplebright) !important;
+          }
+        }
+
+        @for $i from 2 through 5 {
+          &:nth-child(#{$i}) {
+            span {
+              transition-delay: #{($i - 1) * 0.05}s;
+            }
+          }
+        }
+      }
+    }
+
+    .link-button {
+      @apply hidden;
+
+      @include desktop {
+        @apply block;
+      }
+
+      .button-cta {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+      }
+    }
+
+    // Hide login link on scroll
+    .hide {
+      @apply pointer-events-none;
+
+      span {
+        @apply translate-y-[100%] opacity-0;
+        transition: all 0.3s;
+      }
+    }
+  }
+
+  .svg-logo {
+    @apply w-[116px];
+
+    @include desktop {
+      @apply w-[160px];
+    }
+  }
+
+  &__nav {
+    @apply fixed flex flex-col items-center gap-[8px] top-0 right-0 w-full h-full pointer-events-none;
+
+    @include desktop {
+      @apply right-0 flex flex-row items-start justify-end pt-[8px] pr-[72px];
+      z-index: 10;
+    }
+
+    &__overlay {
+      @apply fixed top-0 left-0 w-full h-full;
+    }
+
+    &.active {
+      pointer-events: auto;
+    }
+
+    .a-div {
+      width: 100%;
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    > div {
+      @apply flex flex-col items-center gap-[8px];
+
+      &.menu {
+        @apply w-full max-w-[320px] order-2;
+
+        .a-div .button {
+          opacity: 0;
+
+          @include mobile {
+            @apply w-auto h-[48px];
+            width: 167px !important;
+            margin: 0 auto;
+          }
+        }
+
+        @include desktop {
+          @apply w-auto order-1 mt-[28px];
+        }
+
+        .button {
+          span {
+            @include desktop {
+              font-size: 16px !important;
+            }
+          }
+        }
+      }
+
+      #nav-theme-toggle {
+        opacity: 0;
+
+        @include mobile {
+          .theme-toggle {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+          }
+        }
+      }
+
+      &.extra {
+        @apply order-1 mt-[88px];
+        width: calc(100% - 32px);
+
+        .a-div .button {
+          opacity: 0;
+        }
+
+        @include desktop {
+          @apply w-auto order-2 mt-0;
+          @apply flex items-end;
+        }
+
+        .theme-toggle {
+          &:where([data-theme="light"] *) {
+            border-color: rgba(0, 0, 0, 0.2);
+
+            .vector-graphic {
+              @apply bg-[var(--black)];
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/* gradient bar */
