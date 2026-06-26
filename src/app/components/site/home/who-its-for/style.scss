@@ -1,0 +1,134 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.whoItsFor {
+  @apply relative;
+  padding-bottom: var(--spacer-small);
+
+  &__inner {
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 2 / -2;
+    }
+  }
+
+  &__header {
+    @apply flex flex-col items-start;
+    gap: 16px;
+    max-width: 600px;
+    margin-bottom: var(--spacer-min);
+
+    @include desktop {
+      margin-bottom: 56px;
+    }
+
+    .label {
+      margin-bottom: 8px;
+    }
+
+    .t-h2 {
+      @apply text-balance;
+    }
+  }
+
+  &__title {
+    color: var(--darkgray);
+
+    &:where([data-theme="dark"] *) {
+      color: var(--lightgray);
+    }
+  }
+
+  &__accent {
+    color: var(--color-contrast);
+  }
+
+  &__list {
+    @apply flex flex-col;
+  }
+
+  &__row {
+    @apply flex items-start gap-8;
+    padding: 36px 0;
+    border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+
+    &:last-child {
+      border-bottom: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+    }
+
+    &:where([data-theme="dark"] *) {
+      border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+
+      &:last-child {
+        border-bottom-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+      }
+    }
+
+    @include mobile {
+      @apply flex-col gap-3;
+      padding: 28px 0;
+    }
+  }
+
+  &__number {
+    @apply flex-shrink-0;
+    @apply text-[var(--mediumgray)];
+    @apply text-[14px];
+    width: 44px;
+    padding-top: 4px;
+
+    @include mobile {
+      padding-top: 0;
+    }
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+    }
+  }
+
+  &__rowTitle {
+    @apply flex-shrink-0;
+    width: 260px;
+
+    @include mobile {
+      width: auto;
+    }
+
+    .p-m {
+      font-weight: 500;
+      color: var(--color-contrast);
+      font-size: 20px;
+      line-height: 1.3;
+
+      @include desktop {
+        font-size: 24px;
+      }
+    }
+  }
+
+  &__rowBody {
+    @apply flex-1 min-w-0;
+  }
+
+  &__rowSubtitle {
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  &__rowDesc {
+    @apply text-[var(--darkgray)];
+
+    &:where([data-theme="dark"] *) {
+      @apply text-[var(--gray)];
+    }
+  }
+
+  &__cta {
+    @apply flex-shrink-0;
+
+    @include mobile {
+      margin-top: 4px;
+    }
+  }
+}

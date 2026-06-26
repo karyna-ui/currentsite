@@ -1,0 +1,68 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.latestUpdates {
+  @apply relative;
+  padding-bottom: var(--spacer-small);
+
+  &__inner {
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 2 / -2;
+    }
+  }
+
+  &__header {
+    @apply flex items-end justify-between;
+    gap: 16px;
+    margin-bottom: var(--spacer-min);
+
+    @include desktop {
+      margin-bottom: 48px;
+    }
+  }
+
+  &__heading {
+    @apply flex flex-col items-start;
+    gap: 16px;
+
+    .label {
+      margin-bottom: 8px;
+    }
+
+    .t-h2 {
+      @apply text-balance;
+    }
+  }
+
+  &__controls {
+    @apply flex items-center flex-shrink-0;
+    gap: 6px;
+
+    button:not(.active) {
+      opacity: 0.35;
+    }
+  }
+
+  &__track {
+    overflow-x: clip;
+
+    .articleBlock {
+      flex-shrink: 0;
+      width: calc((100% - 3 * var(--layout-columns-gap)) / 4);
+
+      &:not(:last-child) {
+        margin-right: var(--layout-columns-gap);
+      }
+
+      @include mobile {
+        width: 76%;
+
+        &:not(:last-child) {
+          margin-right: 16px;
+        }
+      }
+    }
+  }
+}

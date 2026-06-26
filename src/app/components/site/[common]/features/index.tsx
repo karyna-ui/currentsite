@@ -1,6 +1,6 @@
 "use client";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
-import { IconLink } from "@/app/components/common/icon-link";
+import { HomeTierCards } from "@/app/components/site/home/tier-cards";
 import { Marquee } from "@/app/components/globals/marquee";
 import StoryblokRichText from "@/app/components/globals/storyblok-richtext";
 import { useStoryblokContext } from '@/libs/storyblok/context';
@@ -68,11 +68,7 @@ export function Features() {
         </div>
       </div>
       <div className="home-features__links">
-        <div className="layout-grid">
-          {blok.links?.map((item: Blok, i: number) => (
-            <IconLink blok={item} key={item._uid} delay={i * 1} />
-          ))}
-        </div>
+        <HomeTierCards />
       </div>
     </section>
   );

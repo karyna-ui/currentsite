@@ -1,0 +1,95 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.tierCards {
+  &__grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    @include desktop {
+      grid-column: 2 / -2;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+  }
+}
+
+.tierItem {
+  @apply flex flex-col items-center text-center;
+  padding: 28px 24px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+  transition: border-color 0.25s ease;
+
+  &:where([data-theme="dark"] *) {
+    border-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+  }
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--darkgray) 30%, transparent);
+
+    &:where([data-theme="dark"] *) {
+      border-color: color-mix(in srgb, var(--lightgray) 30%, transparent);
+    }
+
+    .tierItem__arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &__icon {
+    @apply relative flex items-center justify-center flex-shrink-0;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--darkgray) 12%, transparent);
+    background-color: color-mix(in srgb, var(--purple) 6%, transparent);
+    transition: border-color 0.25s ease;
+
+    &:where([data-theme="dark"] *) {
+      border-color: color-mix(in srgb, var(--lightgray) 12%, transparent);
+      background-color: color-mix(in srgb, var(--purplebright) 10%, transparent);
+    }
+
+    .vector-graphic {
+      @apply w-[22px] aspect-square;
+      background-color: var(--purple);
+
+      &:where([data-theme="dark"] *) {
+        background-color: var(--purplebright);
+      }
+    }
+  }
+
+  &__text {
+    @apply flex flex-col items-center;
+  }
+
+  &__title {
+    @apply inline-flex items-center justify-center;
+    gap: 7px;
+    color: var(--color-contrast);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  &__arrow {
+    @apply flex-shrink-0;
+    color: var(--mediumgray);
+    transition: transform 0.25s ease;
+  }
+
+  &__desc {
+    @apply text-[15px] leading-[1.55];
+    color: var(--darkgray);
+    margin-top: 6px;
+
+    &:where([data-theme="dark"] *) {
+      color: var(--lightgray);
+    }
+  }
+}

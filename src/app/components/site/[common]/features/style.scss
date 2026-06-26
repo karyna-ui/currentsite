@@ -16,7 +16,7 @@ main.page-home {
 }
 
 .home-features {
-  @apply relative mt-[var(--spacer-min)] pb-[var(--spacer-medium)];
+  @apply relative mt-[var(--spacer-min)] pb-0;
   margin-bottom: 0;
 
   &__background {
@@ -64,10 +64,10 @@ main.page-home {
   }
 
   &__content {
-    @apply relative py-[var(--spacer-small)];
+    @apply relative pt-[var(--spacer-small)] pb-[var(--spacer-min)];
 
     @include desktop {
-      @apply py-[var(--spacer-medium)];
+      @apply pt-[var(--spacer-medium)] pb-[var(--spacer-min)];
     }
 
     div {
@@ -75,27 +75,16 @@ main.page-home {
     }
 
     h2 {
-      @apply max-w-[820px] mx-auto;
+      @apply max-w-[700px] mx-auto;
       @include tH2;
 
       @include desktop {
-        @apply col-span-10 col-start-4;
+        @apply col-span-8 col-start-5;
       }
     }
   }
 
   &__links {
-    @apply mx-auto;
-    max-width: var(--max-width);
-
-    .layout-grid {
-      > * {
-        @apply col-span-full;
-
-        @media screen and (min-width: 600px) {
-          @apply col-span-4;
-        }
-      }
-    }
+    @apply relative;
   }
 }

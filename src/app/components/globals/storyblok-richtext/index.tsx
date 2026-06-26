@@ -48,6 +48,15 @@ const renderNode = (node: any, index: number): React.ReactNode => {
             case "underline":
               text = <u key={index}>{text}</u>;
               break;
+            case "textStyle":
+              if (mark.attrs?.color) {
+                text = (
+                  <span key={index} style={{ color: mark.attrs.color }}>
+                    {text}
+                  </span>
+                );
+              }
+              break;
             case "link":
               text = (
                 <a

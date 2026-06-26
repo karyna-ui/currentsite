@@ -5,74 +5,91 @@
   @apply relative;
 
   &__wrapper {
-    @apply col-span-full flex flex-col gap-4;
+    @apply col-span-full flex flex-col gap-5;
 
     @include desktop {
-      @apply gap-6 col-start-4 col-span-10;
+      @apply flex-row items-start;
+      grid-column: 2 / -2;
+      gap: 40px;
     }
   }
 
   &__header {
-    @apply flex items-center justify-center;
+    @include desktop {
+      width: 34%;
+      flex-shrink: 0;
+      position: sticky;
+      top: 100px;
+    }
 
     .title-blok {
-      @apply w-full text-center;
-      max-width: 370px;
+      @apply items-start text-left;
+      max-width: 420px;
 
       > * {
-        @apply w-full text-center;
+        @apply text-left;
       }
     }
   }
 
   &__list {
-    @apply flex flex-col;
+    @apply flex flex-col flex-1 w-full;
+    border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+
+    &:where([data-theme="dark"] *) {
+      border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+    }
   }
 
   &__item {
     @apply relative;
-    @apply border-b border-b-[var(--darkgray)]/15;
+    border-bottom: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
     transition: all 0.3s ease;
 
     &:where([data-theme="dark"] *) {
-      @apply border-b-[var(--lightgray)]/15;
-    }
-
-    &:last-child {
-      @apply border-b-0;
+      border-bottom-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
     }
 
     &.is-open {
       .faq-traditional__icon {
-        transform: rotate(180deg);
+        background-color: var(--color-contrast);
+        border-color: var(--color-contrast);
+      }
+
+      .faq-traditional__icon-bar {
+        background-color: var(--white);
+      }
+
+      .faq-traditional__icon-bar--v {
+        opacity: 0;
       }
 
       .faq-traditional__answer {
-        max-height: 500px;
+        max-height: 1400px;
         opacity: 1;
         padding-top: 0;
         padding-bottom: 16px;
 
         @include desktop {
-          padding-bottom: 20px;
+          padding-bottom: 18px;
         }
       }
     }
   }
 
   &__question {
-    @apply w-full flex items-center justify-between gap-4;
-    @apply py-4 cursor-pointer;
+    @apply w-full flex items-center justify-between gap-6;
+    @apply py-[14px] cursor-pointer;
     @apply bg-transparent border-none outline-none;
     @apply text-left;
 
     @include desktop {
-      @apply py-5;
+      @apply py-[18px];
     }
 
     &-text {
       @apply flex-1;
-      @apply text-[18px] leading-[1.4];
+      @apply text-[16px] leading-[1.4];
       @apply text-[var(--darkgray)];
       font-weight: 500;
 
@@ -81,19 +98,45 @@
       }
 
       @include desktop {
-        @apply text-[20px];
+        @apply text-[18px];
       }
     }
   }
 
   &__icon {
-    @apply flex-shrink-0 flex items-center justify-center;
-    @apply w-[20px] h-[20px];
-    @apply text-[var(--mediumgray)];
-    transition: transform 0.3s ease;
+    @apply relative flex-shrink-0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--darkgray) 20%, transparent);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 
-    svg {
-      @apply w-full h-full;
+    &:where([data-theme="dark"] *) {
+      border-color: color-mix(in srgb, var(--lightgray) 20%, transparent);
+    }
+  }
+
+  &__icon-bar {
+    @apply absolute;
+    top: 50%;
+    left: 50%;
+    background-color: var(--darkgray);
+    transition: opacity 0.25s ease, background-color 0.25s ease;
+
+    &:where([data-theme="dark"] *) {
+      background-color: var(--lightgray);
+    }
+
+    &--h {
+      width: 12px;
+      height: 1.5px;
+      transform: translate(-50%, -50%);
+    }
+
+    &--v {
+      width: 1.5px;
+      height: 12px;
+      transform: translate(-50%, -50%);
     }
   }
 
@@ -108,14 +151,19 @@
     &-content {
       .p-n {
         @apply text-[var(--mediumgray)];
-        @apply text-[16px] leading-[1.6];
+        @apply text-[15px] leading-[1.6];
+        max-width: 620px;
 
         &:where([data-theme="dark"] *) {
           @apply text-[var(--gray)];
         }
 
         @include desktop {
-          @apply text-[18px];
+          @apply text-[16px];
+        }
+
+        & + .p-n {
+          margin-top: 12px;
         }
       }
     }
