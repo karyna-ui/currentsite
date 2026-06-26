@@ -10,6 +10,8 @@ import "./style.scss";
 
 type LatestUpdatesProps = {
   articles: Blok[];
+  eyebrow?: string;
+  title?: string;
 };
 
 function SliderControls() {
@@ -34,7 +36,11 @@ function SliderControls() {
   );
 }
 
-export function LatestUpdates({ articles }: LatestUpdatesProps) {
+export function LatestUpdates({
+  articles,
+  eyebrow = "How it's going",
+  title = "Latest updates",
+}: LatestUpdatesProps) {
   if (!articles?.length) return null;
 
   return (
@@ -44,8 +50,8 @@ export function LatestUpdates({ articles }: LatestUpdatesProps) {
           <Slider emblaApi={{ align: "start", slidesToScroll: 1 }}>
             <div className="latestUpdates__header">
               <div className="latestUpdates__heading">
-                <Label>How it&apos;s going</Label>
-                <h2 className="latestUpdates__title t-h2">Latest updates</h2>
+                <Label>{eyebrow}</Label>
+                <h2 className="latestUpdates__title t-h2">{title}</h2>
               </div>
               {articles.length > 1 && <SliderControls />}
             </div>

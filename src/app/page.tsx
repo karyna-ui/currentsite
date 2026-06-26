@@ -1,8 +1,7 @@
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { getAllBlogPosts } from "@/utils/getAllBlogPosts";
 import { LatestUpdates } from "@/app/components/site/home/latest-updates";
-import { UseCases } from "@/app/components/site/home/use-cases";
-import { WhoItsFor } from "@/app/components/site/home/who-its-for";
+import type { Blok } from "@/libs/types/const";
 import StoryBlokComponentMap from "./components/globals/storyblok-component-map";
 
 export default async function Home() {
@@ -18,22 +17,17 @@ export default async function Home() {
     )
     .slice(0, 9);
 
-  // Inject code-driven sections at specific points in the Storyblok body:
-  //   • WhoItsFor  — just above the stats block
-  //   • UseCases + LatestUpdates — just above the FAQ section
-  const body = story.content?.body ?? [];
-  const statsIndex = body.findIndex((blok) => blok.component === "home-stats");
-  const faqIndex = body.findIndex(
-    (blok) =>
-      blok.component === "faq-section" || blok.component === "faq-traditional"
+  // All homepage sections live in Storyblok and render through the component
+  // map — except the "Latest updates" carousel, which needs the dynamically
+  // fetched blog articles. Its block (`home-latest-updates`) acts as a marker:
+  // we render the carousel in its place and pass its heading text through.
+  const body: Blok[] = story.content?.body ?? [];
+  const luIndex = body.findIndex(
+    (blok) => blok.component === "home-latest-updates"
   );
-
-  const cutFaq = faqIndex === -1 ? body.length : faqIndex;
-  const cutStats = statsIndex === -1 ? cutFaq : statsIndex;
-
-  const beforeStats = body.slice(0, cutStats);
-  const statsToFaq = body.slice(cutStats, cutFaq);
-  const fromFaq = body.slice(cutFaq);
+  const luBlok = luIndex >= 0 ? body[luIndex] : null;
+  const beforeLatest = luIndex >= 0 ? body.slice(0, luIndex) : body;
+  const afterLatest = luIndex >= 0 ? body.slice(luIndex + 1) : [];
 
   // Structured data (JSON-LD) for the homepage: Organization, WebSite, and a
   // FAQPage built from the live Storyblok FAQ — eligible for rich results.
@@ -90,12 +84,15 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <StoryBlokComponentMap bloks={beforeStats} />
-      <WhoItsFor />
-      <StoryBlokComponentMap bloks={statsToFaq} />
-      <UseCases />
-      <LatestUpdates articles={latestArticles} />
-      <StoryBlokComponentMap bloks={fromFaq} />
+      <StoryBlokComponentMap bloks={beforeLatest} />
+      {luBlok && (
+        <LatestUpdates
+          articles={latestArticles}
+          eyebrow={luBlok.eyebrow}
+          title={luBlok.title}
+        />
+      )}
+      <StoryBlokComponentMap bloks={afterLatest} />
     </main>
   );
 }

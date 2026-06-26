@@ -108,7 +108,7 @@ export function FooterClient({ story }: { story: Blok }) {
         </div>
         <div className="footer--links">
           <span className="caption">
-            {mounted && "The Open Access AI Cloud"}
+            {mounted && (story.tagline || "The Open Access AI Cloud")}
           </span>
         </div>
         <ThemeToggle />

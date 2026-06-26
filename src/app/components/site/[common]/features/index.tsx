@@ -68,7 +68,7 @@ export function Features() {
         </div>
       </div>
       <div className="home-features__links">
-        <HomeTierCards />
+        <HomeTierCards tiers={blok.tiers} />
       </div>
     </section>
   );
