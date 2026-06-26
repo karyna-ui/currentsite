@@ -73,11 +73,11 @@ const PricingTab = dynamic(() =>
     (mod) => mod.PricingTab
   )
 );
-// const FaqTraditional = dynamic(() =>
-//   import("@/app/components/site/[common]/faq-traditional").then(
-//     (mod) => mod.FaqTraditional
-//   )
-// );
+const FaqTraditional = dynamic(() =>
+  import("@/app/components/site/[common]/faq-traditional").then(
+    (mod) => mod.FaqTraditional
+  )
+);
 
 // import dynamic from "next/dynamic";
 
@@ -128,7 +128,7 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "marketplace-hero": MarketplaceHero,
   "inference-hero": InferenceHero,
   "pricing-tabs": PricingTab as StoryblokComponentType,
-  // "faq-traditional": FaqTraditional as StoryblokComponentType,
+  "faq-traditional": FaqTraditional as StoryblokComponentType,
 };
 
 interface Props {

@@ -19,9 +19,24 @@ import { UTMInitializer } from "./components/globals/utm-initializer";
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
-  title: "Hyperbolic – The Open-Access AI Cloud",
+  title: {
+    default: "Hyperbolic — Open-Access GPU & AI Cloud | Inference API",
+    template: "%s | Hyperbolic",
+  },
   description:
-    "Access open-source inference and compute at a fraction of the cost. Build with us.",
+    "Hyperbolic is the Open-Access AI Cloud. Rent on-demand H100 & H200 GPUs, reserve dedicated clusters, and run open-source models on an OpenAI-compatible inference API.",
+  keywords: [
+    "GPU cloud",
+    "AI cloud",
+    "rent H100",
+    "H100 cloud",
+    "H200 GPU",
+    "on-demand GPUs",
+    "AI inference API",
+    "serverless inference",
+    "open-source LLM API",
+    "Hyperbolic",
+  ],
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -31,14 +46,27 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
+    type: "website",
+    siteName: "Hyperbolic",
+    url: "/",
+    title: "Hyperbolic — Open-Access GPU & AI Cloud",
+    description:
+      "Rent on-demand H100 & H200 GPUs, reserve dedicated clusters, and run open-source models on an OpenAI-compatible inference API.",
     images: [
       {
         url: "/open-graph.png",
         width: 1200,
         height: 630,
-        alt: "Hyperbolic – The Open-Access AI Cloud",
+        alt: "Hyperbolic — The Open-Access AI Cloud",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hyperbolic — Open-Access GPU & AI Cloud",
+    description:
+      "On-demand H100 & H200 GPUs, reserved clusters, and an OpenAI-compatible inference API for open-source models.",
+    images: ["/open-graph.png"],
   },
   // adds canonical tag for SEO
   alternates: {
