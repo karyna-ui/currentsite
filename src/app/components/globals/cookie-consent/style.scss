@@ -6,6 +6,7 @@
   --cookie-border: rgba(255, 255, 255, 0.12);
   --cookie-text: var(--white);
   --cookie-muted: var(--gray);
+  --cookie-widget-clearance: 72px;
 }
 
 .cookie-btn {
@@ -92,6 +93,7 @@
   &__actions {
     display: flex;
     gap: 8px;
+    margin-right: var(--cookie-widget-clearance);
 
     .cookie-btn {
       flex: 1 1 auto;
@@ -219,6 +221,7 @@
   &__actions {
     display: flex;
     gap: 8px;
+    margin-right: var(--cookie-widget-clearance);
 
     .cookie-btn {
       flex: 1 1 auto;
@@ -234,6 +237,7 @@
 
     &__actions {
       flex: 0 0 auto;
+      margin-right: 0;
 
       .cookie-btn {
         flex: 0 0 auto;
