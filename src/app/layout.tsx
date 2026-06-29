@@ -14,6 +14,7 @@ import { ThreeWrapper } from "./components/three/wrapper";
 
 import { GTM_ID } from "@/libs/analytics";
 import { getMetadataBase } from "@/utils/metadataBase";
+import { CookieConsent } from "./components/globals/cookie-consent";
 import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
 import { UTMInitializer } from "./components/globals/utm-initializer";
 
@@ -54,6 +55,15 @@ export default function RootLayout({
   return (
     <ThemeProvider>
       <html lang="en" data-theme="dark">
+        <head>
+          <script
+            id="Cookiebot"
+            src="https://consent.cookiebot.com/uc.js"
+            data-cbid="f21be3e5-e750-4f45-a7b8-f7ef268c17dd"
+            data-blockingmode="auto"
+            async
+          />
+        </head>
         <GoogleTagManager gtmId={GTM_ID} />
         <GSAP scrollTrigger={true} />
         <body
@@ -66,6 +76,7 @@ export default function RootLayout({
             <Wrapper>{children}</Wrapper>
             <Footer />
             <ThirdPartyScripts />
+            <CookieConsent />
           </PostHogProvider>
         </body>
       </html>

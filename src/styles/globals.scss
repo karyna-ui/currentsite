@@ -101,3 +101,9 @@ strong {
   text-decoration: none !important;
   @apply text-contrast;
 }
+
+#CybotCookiebotDialog,
+#CybotCookiebotDialogBodyUnderlay,
+#CookiebotWidget {
+  display: none !important;
+}
