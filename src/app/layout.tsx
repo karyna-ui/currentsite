@@ -54,6 +54,14 @@ export default function RootLayout({
   return (
     <ThemeProvider>
       <html lang="en" data-theme="dark">
+        <head>
+          <script
+            id="Cookiebot"
+            src="https://consent.cookiebot.com/uc.js"
+            data-cbid="f21be3e5-e750-4f45-a7b8-f7ef268c17dd"
+            data-blockingmode="auto"
+          />
+        </head>
         <GoogleTagManager gtmId={GTM_ID} />
         <GSAP scrollTrigger={true} />
         <body
