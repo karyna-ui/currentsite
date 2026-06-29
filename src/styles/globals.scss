@@ -102,69 +102,8 @@ strong {
   @apply text-contrast;
 }
 
-html body #CybotCookiebotDialog.CybotEdge {
-  inset: auto 0 0 0 !important;
-  transform: none !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  border-radius: 0 !important;
-}
-
-html body #CybotCookiebotDialog #CybotCookiebotDialogHeader,
-html body #CybotCookiebotDialog #CybotCookiebotDialogPoweredbyCybot {
+#CybotCookiebotDialog,
+#CybotCookiebotDialogBodyUnderlay,
+#CookiebotWidget {
   display: none !important;
-}
-
-@media (min-width: 768px) {
-  html body #CybotCookiebotDialog.CybotEdge {
-    padding: 10px 24px !important;
-  }
-
-  html body #CybotCookiebotDialog .CybotCookiebotDialogContentWrapper {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 24px !important;
-  }
-
-  html body #CybotCookiebotDialog #CybotCookiebotDialogTabContent {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-  }
-
-  html body #CybotCookiebotDialog #CybotCookiebotDialogFooter {
-    position: static !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    margin: 0 !important;
-  }
-
-  html body #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-end !important;
-    gap: 8px !important;
-  }
-
-  html body #CybotCookiebotDialog #CybotCookiebotDialogBodyContentTitle {
-    font-size: 14px !important;
-    margin-bottom: 2px !important;
-  }
-
-  html body #CybotCookiebotDialog #CybotCookiebotDialogBodyContentText {
-    max-height: 38px !important;
-    overflow-y: auto !important;
-    font-size: 12.5px !important;
-    line-height: 1.4 !important;
-  }
-
-  html body #CybotCookiebotDialog .CybotCookiebotDialogBodyButton {
-    padding: 7px 14px !important;
-    font-size: 13px !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    width: auto !important;
-    flex: 0 0 auto !important;
-  }
 }
