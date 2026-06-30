@@ -1,9 +1,9 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Media } from "@/app/components/globals/media";
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import Image from "next/image";
 import React, { type JSX } from "react";
-import {Media} from '@/app/components/globals/media'
 
 interface Props {
   blok: any;
@@ -48,15 +48,6 @@ const renderNode = (node: any, index: number): React.ReactNode => {
             case "underline":
               text = <u key={index}>{text}</u>;
               break;
-            case "textStyle":
-              if (mark.attrs?.color) {
-                text = (
-                  <span key={index} style={{ color: mark.attrs.color }}>
-                    {text}
-                  </span>
-                );
-              }
-              break;
             case "link":
               text = (
                 <a
@@ -87,9 +78,11 @@ const renderNode = (node: any, index: number): React.ReactNode => {
       );
 
     case "table":
-      return (<div  key={index} className="table-wrapper">
-        <table>{node.content?.map(renderNode)}</table>
-      </div>)
+      return (
+        <div key={index} className="table-wrapper">
+          <table>{node.content?.map(renderNode)}</table>
+        </div>
+      );
 
     case "tableHeader":
       return <th key={index}>{node.content?.map(renderNode)}</th>;
@@ -132,14 +125,14 @@ const renderNode = (node: any, index: number): React.ReactNode => {
 
 const SafeRichTextRenderer: React.FC<Props> = ({ blok }) => {
   // if (!blok?.blok) return null;
-  if (!blok) return null
+  if (!blok) return null;
 
   return (
     <>
       {typeof blok === "string"
         ? blok
         : blok.content.map((node: any, index: number) =>
-            renderNode(node, index)
+            renderNode(node, index),
           )}
     </>
   );
