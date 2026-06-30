@@ -14,38 +14,92 @@ import { ThreeWrapper } from "./components/three/wrapper";
 
 import { GTM_ID } from "@/libs/analytics";
 import { getMetadataBase } from "@/utils/metadataBase";
+import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { CookieConsent } from "./components/globals/cookie-consent";
 import { ThirdPartyScripts } from "./components/globals/third-party-scripts";
 import { UTMInitializer } from "./components/globals/utm-initializer";
 
-export const metadata: Metadata = {
-  metadataBase: getMetadataBase(),
-  title: "Hyperbolic – The Open-Access AI Cloud",
+// Site-wide SEO defaults — used as fallbacks when the Storyblok `config-new`
+// global story doesn't provide a value, so metadata never breaks if the CMS
+// is unreachable or a field is left empty.
+const SEO_DEFAULTS = {
+  title: "Hyperbolic — Open-Access GPU & AI Cloud | Inference API",
+  template: "%s | Hyperbolic",
   description:
-    "Access open-source inference and compute at a fraction of the cost. Build with us.",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-light.ico", media: "(prefers-color-scheme: light)" },
-      { url: "/favicon-dark.ico", media: "(prefers-color-scheme: dark)" },
-    ],
-    shortcut: "/favicon.ico",
-  },
-  openGraph: {
-    images: [
-      {
-        url: "/open-graph.png",
-        width: 1200,
-        height: 630,
-        alt: "Hyperbolic – The Open-Access AI Cloud",
-      },
-    ],
-  },
-  // adds canonical tag for SEO
-  alternates: {
-    canonical: "./",
-  },
+    "Hyperbolic is the Open-Access AI Cloud. Rent on-demand H100 & H200 GPUs, reserve dedicated clusters, and run open-source models on an OpenAI-compatible inference API.",
+  keywords: [
+    "GPU cloud",
+    "AI cloud",
+    "rent H100",
+    "H100 cloud",
+    "H200 GPU",
+    "on-demand GPUs",
+    "AI inference API",
+    "serverless inference",
+    "open-source LLM API",
+    "Hyperbolic",
+  ],
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  let seo: Record<string, string | undefined> = {};
+  try {
+    const config = await getStoryblokStory({ slug: "config-new" });
+    seo = (config?.content ?? {}) as Record<string, string | undefined>;
+  } catch {
+    // Storyblok unavailable — fall through to defaults.
+  }
+
+  const title = seo.seo_title || SEO_DEFAULTS.title;
+  const template = seo.seo_title_template || SEO_DEFAULTS.template;
+  const description = seo.seo_description || SEO_DEFAULTS.description;
+  const keywords = seo.seo_keywords
+    ? seo.seo_keywords
+        .split(",")
+        .map((k) => k.trim())
+        .filter(Boolean)
+    : SEO_DEFAULTS.keywords;
+
+  return {
+    metadataBase: getMetadataBase(),
+    title: { default: title, template },
+    description,
+    keywords,
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon-light.ico", media: "(prefers-color-scheme: light)" },
+        { url: "/favicon-dark.ico", media: "(prefers-color-scheme: dark)" },
+      ],
+      shortcut: "/favicon.ico",
+    },
+    openGraph: {
+      type: "website",
+      siteName: "Hyperbolic",
+      url: "/",
+      title,
+      description,
+      images: [
+        {
+          url: "/open-graph.png",
+          width: 1200,
+          height: 630,
+          alt: "Hyperbolic — The Open-Access AI Cloud",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/open-graph.png"],
+    },
+    // adds canonical tag for SEO
+    alternates: {
+      canonical: "./",
+    },
+  };
+}
 
 export default function RootLayout({
   children,

@@ -3,7 +3,6 @@ import { A } from "@/app/components/globals/a-div";
 import { Label } from "@/app/components/globals/label";
 import NewsletterSignup from "@/app/components/globals/newsletter-signup";
 import { Logo } from "@/app/components/globals/svg/logo";
-import useBreakpoints from "@/hooks/useBreakpoints";
 import { Blok } from "@/libs/types/const";
 import { resolveLink } from "@/utils/resolveLink";
 import { useEffect, useRef, useState } from "react";
@@ -13,7 +12,6 @@ import "./style.scss";
 export function FooterClient({ story }: { story: Blok }) {
   const [mounted, setMounted] = useState(false);
   const items = useRef<HTMLElement[]>([]);
-  const isDesktop = useBreakpoints();
 
   items.current = [];
 
@@ -113,8 +111,7 @@ export function FooterClient({ story }: { story: Blok }) {
         </div>
         <div className="footer--links">
           <span className="caption">
-            {mounted &&
-              (isDesktop ? "Democratize AI innovation" : "Democratize AI")}
+            {mounted && (story.tagline || "The Open Access AI Cloud")}
           </span>
         </div>
         <ThemeToggle />

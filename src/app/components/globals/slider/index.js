@@ -12,18 +12,20 @@ import {
 } from 'react'
 import "./style.scss"
 
-const SliderContext = createContext({})
+const SliderContext = createContext(/** @type {any} */ ({}))
 
 export function useSlider() {
   return useContext(SliderContext)
 }
 
-export const Slider = ({
-  children,
-  emblaApi = { autoplay: false },
-  enabled = true,
-  customProps = {},
-}) => {
+export const Slider = (
+  /** @type {{ children?: any, emblaApi?: any, enabled?: boolean, customProps?: any }} */ {
+    children,
+    emblaApi = { autoplay: false },
+    enabled = true,
+    customProps = {},
+  },
+) => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [scrollProgress, setScrollProgress] = useState(0)
   const autoplay = Autoplay(
@@ -100,7 +102,7 @@ export const Slider = ({
   )
 }
 
-const Slides = ({ children, className }) => {
+const Slides = ({ children, className = "" }) => {
   const { emblaRef } = useSlider()
 
   return (

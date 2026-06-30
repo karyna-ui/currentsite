@@ -3,10 +3,7 @@
 
 .home-testimonials {
   @include desktop {
-    // padding-top: 160px;
-    @include desktop {
-      margin-top: var(--spacer-large);
-    }
+    margin-top: var(--spacer-small);
   }
 
   &__title {
@@ -180,7 +177,7 @@
     @apply pb-[var(--spacer-min)] pt-[var(--spacer-min)];
 
     @include large {
-      @apply pb-[var(--spacer-small)];
+      @apply pb-[var(--spacer-min)];
     }
 
     .footer-item {
