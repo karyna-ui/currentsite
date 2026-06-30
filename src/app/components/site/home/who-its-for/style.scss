@@ -1,6 +1,12 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
+@mixin row-layout {
+  @media (min-width: 1100px) {
+    @content;
+  }
+}
+
 .whoItsFor {
   @apply relative;
   padding-bottom: var(--spacer-small);
@@ -49,8 +55,8 @@
   }
 
   &__row {
-    @apply flex items-start gap-8;
-    padding: 36px 0;
+    @apply flex flex-col items-start gap-3;
+    padding: 28px 0;
     border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
 
     &:last-child {
@@ -65,9 +71,9 @@
       }
     }
 
-    @include mobile {
-      @apply flex-col gap-3;
-      padding: 28px 0;
+    @include row-layout {
+      @apply flex-row gap-8;
+      padding: 36px 0;
     }
   }
 
@@ -76,10 +82,9 @@
     @apply text-[var(--mediumgray)];
     @apply text-[14px];
     width: 44px;
-    padding-top: 4px;
 
-    @include mobile {
-      padding-top: 0;
+    @include row-layout {
+      padding-top: 4px;
     }
 
     &:where([data-theme="dark"] *) {
@@ -89,10 +94,9 @@
 
   &__rowTitle {
     @apply flex-shrink-0;
-    width: 260px;
 
-    @include mobile {
-      width: auto;
+    @include row-layout {
+      width: 260px;
     }
 
     .p-m {
@@ -126,9 +130,10 @@
 
   &__cta {
     @apply flex-shrink-0;
+    margin-top: 4px;
 
-    @include mobile {
-      margin-top: 4px;
+    @include row-layout {
+      margin-top: 0;
     }
   }
 }
