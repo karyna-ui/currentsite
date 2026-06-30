@@ -102,6 +102,9 @@ export function FooterClient({ story }: { story: Blok }) {
               <span className="caption">{item.text}</span>
             </A>
           ))}
+          <button type="button" className="footer--cookie-settings" data-cookie-settings>
+            <span className="caption">Cookie Settings</span>
+          </button>
         </div>
         <div className="footer--links">
           <span className="caption">© Hyperbolic {new Date().getFullYear()}</span>

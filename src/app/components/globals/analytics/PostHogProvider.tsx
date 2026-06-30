@@ -15,6 +15,7 @@ const isDevelopment = process.env.NODE_ENV === "development";
 
 const POSTHOG_OPTIONS: Partial<PostHogConfig> = {
   api_host: POSTHOG_HOST,
+  cross_subdomain_cookie: true,
   // Pageview tracking is now handled by the PostHogPageviewTracker component
   capture_pageview: false,
   capture_pageleave: true,

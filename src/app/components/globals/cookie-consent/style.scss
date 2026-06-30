@@ -1,0 +1,339 @@
+@use "@/styles/_functions.scss" as *;
+
+.cookie-consent {
+  --cookie-bg: #16161a;
+  --cookie-surface: #1f1f25;
+  --cookie-border: rgba(255, 255, 255, 0.12);
+  --cookie-text: var(--white);
+  --cookie-muted: var(--gray);
+  --cookie-widget-clearance: 72px;
+}
+
+.cookie-btn {
+  font-family: var(--font-geist);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+
+  &--solid {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: var(--white);
+
+    &:hover {
+      background: var(--purplebright);
+      border-color: var(--purplebright);
+    }
+  }
+
+  &--outline {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--cookie-border);
+    color: var(--cookie-text);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--cookie-muted);
+
+    &:hover {
+      color: var(--cookie-text);
+    }
+  }
+}
+
+.cookie-link {
+  color: var(--lightpurple);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--purplebright);
+  }
+}
+
+.cookie-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--cookie-bg);
+  border-top: 1px solid var(--cookie-border);
+  color: var(--cookie-text);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.35);
+
+  &__text {
+    font-family: var(--font-geist);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--cookie-muted);
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-right: var(--cookie-widget-clearance);
+
+    .cookie-btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  @include desktop {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 24px;
+
+    &__text {
+      flex: 1 1 auto;
+      max-width: 70ch;
+    }
+
+    &__actions {
+      flex: 0 0 auto;
+
+      .cookie-btn {
+        flex: 0 0 auto;
+      }
+    }
+  }
+}
+
+.cookie-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+
+  @include desktop {
+    align-items: center;
+  }
+}
+
+.cookie-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 85vh;
+  background: var(--cookie-bg);
+  color: var(--cookie-text);
+  border: 1px solid var(--cookie-border);
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+
+  @include desktop {
+    max-width: 560px;
+    max-height: 80vh;
+    border-radius: 14px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--cookie-border);
+  }
+
+  &__title {
+    font-family: var(--font-geist);
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    color: var(--cookie-muted);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+
+    &:hover {
+      color: var(--cookie-text);
+    }
+  }
+
+  &__body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  &__intro {
+    font-family: var(--font-geist);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--cookie-muted);
+    margin: 0;
+  }
+
+  &__do-not-sell {
+    align-self: flex-start;
+    font-size: 13px;
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--cookie-border);
+  }
+
+  &__details {
+    font-size: 13px;
+    align-self: flex-start;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-right: var(--cookie-widget-clearance);
+
+    .cookie-btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  @include desktop {
+    &__footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__actions {
+      flex: 0 0 auto;
+      margin-right: 0;
+
+      .cookie-btn {
+        flex: 0 0 auto;
+      }
+    }
+  }
+}
+
+.cookie-categories {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cookie-category {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__label {
+    font-family: var(--font-geist);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cookie-text);
+  }
+
+  &__always {
+    font-family: var(--font-geist);
+    font-size: 12px;
+    color: var(--cookie-muted);
+  }
+
+  &__description {
+    font-family: var(--font-geist);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--cookie-muted);
+    margin: 0;
+  }
+}
+
+.cookie-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &__track {
+    position: relative;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    transition: background 0.15s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--white);
+      transition: transform 0.15s ease;
+    }
+  }
+
+  input:checked + &__track {
+    background: var(--purple);
+
+    &::after {
+      transform: translateX(18px);
+    }
+  }
+
+  input:focus-visible + &__track {
+    outline: 2px solid var(--purplebright);
+    outline-offset: 2px;
+  }
+}
