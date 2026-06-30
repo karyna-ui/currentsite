@@ -26,10 +26,10 @@ main.page-home {
   padding-top: var(--spacer-small);
 
   > .layout-block {
-    @apply py-[var(--spacer-min)] -mt-[25vw];
+    @apply py-[var(--spacer-min)];
 
     @include desktop {
-      @apply -mt-0 pt-0 pb-[var(--spacer-small)];
+      @apply pt-0 pb-[var(--spacer-small)];
     }
   }
 
