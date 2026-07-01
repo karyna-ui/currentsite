@@ -9,7 +9,7 @@ import { A } from "@/app/components/globals/a-div";
 import { BtnIcon } from "@/app/components/globals/btn-icon";
 import { Link } from "@/app/components/globals/link";
 import { VectorGraphic } from "@/app/components/globals/vector-graphic";
-import { GLImage } from "@/app/components/three/image";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
@@ -84,17 +84,12 @@ export function Team() {
                   <p>{item.bio}</p>
                 </div>
                 <div>
-                  <GLImage
-                    options={{
-                      texture: item.image.filename.replace(
-                        "https://a",
-                        "https://a2"
-                      ),
-                      contain: false,
-                      dynamic: true,
-                      radius: 0.75,
-                      hover: true,
-                    }}
+                  <img
+                    src={storyblokLoader({
+                      src: item.image.filename,
+                      width: 600,
+                    })}
+                    alt={item.name}
                   />
                 </div>
               </div>
