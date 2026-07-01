@@ -6,7 +6,7 @@ import { Arrow } from "@/app/components/globals/svg/arrow";
 import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
-import { GLImage } from "@/app/components/three/image";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
@@ -42,23 +42,12 @@ export function Testimonials() {
         <div className="home-testimonials__list">
           <div className="testimonial-item layout-grid-inner">
             <div className="home-testimonials__list--media" key={current}>
-              {/* <img src={blok?.testimonials[current - 1].headshot.filename} /> */}
-              <GLImage
-                options={{
-                  texture: blok?.testimonials[
-                    current - 1
-                  ].headshot.filename.replace("https://a", "https://a2"),
-                  // heatMap: blok?.testimonials[
-                  //   current - 1
-                  // ].headshot_heatmap.filename.replace(
-                  //   "https://a",
-                  //   "https://a2"
-                  // ),
-                  contain: false,
-                  dynamic: true,
-                  radius: 0.75,
-                  hover: true,
-                }}
+              <img
+                src={storyblokLoader({
+                  src: blok?.testimonials[current - 1].headshot.filename,
+                  width: 800,
+                })}
+                alt={blok?.testimonials[current - 1].name}
               />
 
               <div className="block" key={current}>
