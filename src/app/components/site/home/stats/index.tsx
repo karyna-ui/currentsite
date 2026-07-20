@@ -3,16 +3,12 @@ import { ContentReveal } from "@/app/components/common/animations/content-reveal
 import { Parallax } from "@/app/components/common/animations/parallax";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
-import StoryblokMedia from "@/app/components/globals/storyblok-media";
-import { useTheme } from "@/hooks/ThemeProvider";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok, ButtonType } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import "./style.scss";
 
 export function HomeStats() {
-  const { theme } = useTheme();
-
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
   if (!blok) return null;
@@ -53,11 +49,6 @@ export function HomeStats() {
                 <div className="home-stats__list--item--content">
                   <p className="t-h3">{card.title}</p>
                   <p className="p-n">{card.text}</p>
-                </div>
-                <div className="home-stats__list--item--image">
-                  <div>
-                    <StoryblokMedia blok={card[`media_${theme}`][0]} />
-                  </div>
                 </div>
               </div>
             </ContentReveal>

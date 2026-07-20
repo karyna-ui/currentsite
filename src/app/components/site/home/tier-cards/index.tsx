@@ -1,5 +1,4 @@
 import { A } from "@/app/components/globals/a-div";
-import { VectorGraphic } from "@/app/components/globals/vector-graphic";
 import type { Blok } from "@/libs/types/const";
 import "./style.scss";
 
@@ -11,9 +10,6 @@ export function HomeTierCards({ tiers }: { tiers?: Blok[] }) {
       <div className="tierCards__grid">
         {tiers.map((tier) => (
           <A key={tier._uid} href={tier.href as string} className="tierItem">
-            <div className="tierItem__icon">
-              <VectorGraphic svg={tier.icon} />
-            </div>
             <div className="tierItem__text">
               <span className="tierItem__title">
                 {tier.title}

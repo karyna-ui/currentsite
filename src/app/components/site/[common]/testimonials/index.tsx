@@ -50,7 +50,15 @@ export function Testimonials() {
                 alt={blok?.testimonials[current - 1].name}
               />
 
-              <div className="block" key={current}>
+            </div>
+
+            <div className="home-testimonials__list--content">
+              <p className="p-l" key={current}>
+                <LetterReveal>
+                  <span>{blok?.testimonials[current - 1].quote}</span>
+                </LetterReveal>
+              </p>
+              <div className="testimonial-byline" key={`byline-${current}`}>
                 <p className="p-m">
                   <LetterReveal>
                     <span>{blok?.testimonials[current - 1].name}</span>
@@ -62,14 +70,6 @@ export function Testimonials() {
                   </LetterReveal>
                 </p>
               </div>
-            </div>
-
-            <div className="home-testimonials__list--content">
-              <p className="p-l" key={current}>
-                <LetterReveal>
-                  <span>{blok?.testimonials[current - 1].quote}</span>
-                </LetterReveal>
-              </p>
               <div className="logo-wrapper">
                 {blok?.testimonials[current - 1].logo?.filename && (
                   <img src={blok?.testimonials[current - 1].logo?.filename} />
@@ -84,39 +84,6 @@ export function Testimonials() {
       </div>
       <div className="home-testimonials__footer__wrapper layout-block">
         <div className="home-testimonials__footer layout-grid-inner">
-          <div className="layout-grid-inner col-span-full">
-            <div className="footer-item prev">
-              {canGoToPrevStep && (
-                <p className="p-m opacity-50" key={current}>
-                  <LetterReveal>
-                    <span>{blok?.testimonials[current - 2].name}</span>
-                  </LetterReveal>
-                </p>
-              )}
-            </div>
-
-            <div className="footer-item name" key={current}>
-              <p className="p-m" key={current}>
-                <LetterReveal>
-                  <span>{blok?.testimonials[current - 1].name}</span>
-                </LetterReveal>
-              </p>
-              <p className="p-s">
-                <LetterReveal key={current}>
-                  <span>{blok?.testimonials[current - 1].role}</span>
-                </LetterReveal>
-              </p>
-            </div>
-
-            <div className="footer-item next">
-              <p className="p-m opacity-50">
-                <LetterReveal>
-                  <span>{blok?.testimonials[current]?.name}</span>
-                </LetterReveal>
-              </p>
-            </div>
-          </div>
-
           {blok?.testimonials.length > 1 && (
             <div className="footer-item current">
               <BtnIcon onClick={goToPrevStep} disabled={!canGoToPrevStep}>

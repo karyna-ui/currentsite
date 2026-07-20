@@ -70,6 +70,17 @@ main.page-home {
       @apply pt-[var(--spacer-medium)] pb-[var(--spacer-min)];
     }
 
+    // The heading copy carries an inline `color:#111111` mark straight from
+    // the Storyblok rich-text editor — invisible on this section's dark
+    // gradient. Inline CMS styles can't be theme-aware, so flip that exact
+    // editor color to the theme token in dark mode. !important is required
+    // to beat the inline style.
+    &:where([data-theme="dark"] *) {
+      span[style*="#111111"] {
+        color: var(--lightgray) !important;
+      }
+    }
+
     div {
       @apply col-span-full text-center;
     }
