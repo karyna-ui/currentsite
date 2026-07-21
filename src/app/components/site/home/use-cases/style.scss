@@ -26,20 +26,45 @@
     }
   }
 
+  // Decorative artwork occupying the left of the split layout. Hidden on
+  // mobile, where the content stacks to full width instead.
+  &__media {
+    @apply hidden;
+    // Decorative only — the bloom is pulled up over the previous section's
+    // edge, and its transparent pixels must not swallow clicks on the
+    // testimonial carousel's controls beneath.
+    pointer-events: none;
+
+    @include desktop {
+      @apply block relative self-start;
+      grid-column: 1 / 7;
+      // Bleeds past the grid's left edge, as in the design.
+      margin-left: -8%;
+      // The bloom hugs the section's top edge, starting well above the
+      // eyebrow rather than aligning with the content column.
+      margin-top: -160px;
+    }
+
+    img {
+      @apply h-auto select-none;
+      // Slightly inside the media column so the right edge falls where the
+      // design has it (~510px at a 1440 frame).
+      width: 95%;
+    }
+  }
+
   &__inner {
     grid-column: 1 / -1;
 
     @include desktop {
-      grid-column: 2 / -2;
+      // Sits to the right of the artwork rather than spanning the full grid.
+      grid-column: 7 / -2;
     }
   }
 
   &__header {
-    @apply flex flex-col items-center text-center;
+    @apply flex flex-col items-start text-left;
     gap: 16px;
-    max-width: 640px;
-    margin-left: auto;
-    margin-right: auto;
     margin-bottom: var(--spacer-min);
 
     @include desktop {
@@ -47,77 +72,71 @@
     }
 
     .label {
-      @apply flex justify-center w-full;
       margin-bottom: 8px;
     }
 
     .t-h2 {
-      @apply text-balance text-center;
+      @apply text-balance text-left;
     }
+  }
+
+  &__title {
+    color: var(--darkgray);
+
+    &:where([data-theme="dark"] *) {
+      color: var(--lightgray);
+    }
+  }
+
+  &__accent {
+    color: var(--color-contrast);
   }
 
   &__grid {
     @apply grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 32px;
+    row-gap: 0;
 
     @include mobile {
       grid-template-columns: 1fr;
     }
   }
 
+  // Rows are separated by a hairline rule above each item rather than being
+  // enclosed in cards.
   &__item {
-    @apply flex flex-col items-center text-center;
-    padding: 28px 24px;
-    border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
-    transition: border-color 0.25s ease;
+    @apply flex flex-col items-start text-left;
+    padding: 20px 0 40px;
+    border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
 
     &:where([data-theme="dark"] *) {
-      border-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
-    }
-
-    &:hover {
-      border-color: color-mix(in srgb, var(--darkgray) 30%, transparent);
-
-      &:where([data-theme="dark"] *) {
-        border-color: color-mix(in srgb, var(--lightgray) 30%, transparent);
-      }
+      border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
     }
   }
 
-  &__icon {
-    @apply flex items-center justify-center flex-shrink-0;
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    color: var(--purple);
-    border: 1px solid color-mix(in srgb, var(--darkgray) 12%, transparent);
-    background-color: color-mix(in srgb, var(--purple) 6%, transparent);
-
-    &:where([data-theme="dark"] *) {
-      color: var(--purplebright);
-      border-color: color-mix(in srgb, var(--lightgray) 12%, transparent);
-      background-color: color-mix(in srgb, var(--purplebright) 10%, transparent);
-    }
+  &__itemNumber {
+    margin-bottom: 28px;
   }
 
   &__itemTitle {
     margin-bottom: 10px;
-    font-weight: 500;
-    color: var(--color-contrast);
+    font-weight: 400;
+    color: var(--darkgray);
     font-size: 20px;
     line-height: 1.3;
 
     @include desktop {
       font-size: 24px;
     }
+
+    &:where([data-theme="dark"] *) {
+      color: var(--lightgray);
+    }
   }
 
   &__itemDesc {
     @apply text-[var(--darkgray)];
-    max-width: 320px;
 
     &:where([data-theme="dark"] *) {
       @apply text-[var(--gray)];

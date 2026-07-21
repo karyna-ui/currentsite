@@ -1,33 +1,16 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-@mixin row-layout {
-  @media (min-width: 1100px) {
-    @content;
-  }
-}
-
 .whoItsFor {
   @apply relative;
+  padding-top: var(--spacer-min);
   padding-bottom: var(--spacer-small);
-
-  &__inner {
-    grid-column: 1 / -1;
-
-    @include desktop {
-      grid-column: 2 / -2;
-    }
-  }
 
   &__header {
     @apply flex flex-col items-start;
+    grid-column: 1 / -1;
     gap: 16px;
     max-width: 600px;
-    margin-bottom: var(--spacer-min);
-
-    @include desktop {
-      margin-bottom: 56px;
-    }
 
     .label {
       margin-bottom: 8px;
@@ -35,6 +18,11 @@
 
     .t-h2 {
       @apply text-balance;
+    }
+
+    @include desktop {
+      grid-column: 2 / 9;
+      grid-row: 1;
     }
   }
 
@@ -50,78 +38,79 @@
     color: var(--color-contrast);
   }
 
+  // Decorative planes artwork under the heading, bleeding slightly past the
+  // grid's left edge. Purely visual — hidden on mobile, never interactive.
+  &__media {
+    @apply hidden;
+    pointer-events: none;
+
+    @include desktop {
+      @apply block relative self-start;
+      grid-column: 1 / 8;
+      // Spans both rows (like the list) so the image's own height never
+      // forces the grid to redistribute row space and push it downward —
+      // the offset below the heading is set by the margin alone.
+      grid-row: 1 / 3;
+      margin-left: -2vw;
+      margin-top: 258px;
+    }
+
+    img {
+      @apply h-auto select-none;
+      width: 85%;
+    }
+  }
+
   &__list {
     @apply flex flex-col;
+    grid-column: 1 / -1;
+
+    @include desktop {
+      grid-column: 9 / 15;
+      // Spans both rows so the audience entries run alongside the heading
+      // and the artwork.
+      grid-row: 1 / 3;
+      // The first rule sits well below the heading's top line, per the
+      // design (~170px at the 1440 frame).
+      margin-top: 170px;
+    }
   }
 
   &__row {
-    @apply flex flex-col items-start gap-3;
-    padding: 28px 0;
+    @apply flex flex-col items-start;
+    padding: 24px 0 48px;
     border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
-
-    &:last-child {
-      border-bottom: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
-    }
 
     &:where([data-theme="dark"] *) {
       border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
-
-      &:last-child {
-        border-bottom-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
-      }
-    }
-
-    @include row-layout {
-      @apply flex-row gap-8;
-      padding: 36px 0;
     }
   }
 
-  &__number {
-    @apply flex-shrink-0;
-    @apply text-[var(--mediumgray)];
-    @apply text-[14px];
-    width: 44px;
-
-    @include row-layout {
-      padding-top: 4px;
-    }
-
-    &:where([data-theme="dark"] *) {
-      @apply text-[var(--gray)];
-    }
-  }
-
-  &__rowTitle {
-    @apply flex-shrink-0;
-
-    @include row-layout {
-      width: 260px;
-    }
-
-    .p-m {
-      font-weight: 500;
-      color: var(--color-contrast);
-      font-size: 20px;
-      line-height: 1.3;
-
-      @include desktop {
-        font-size: 24px;
-      }
-    }
-  }
-
-  &__rowBody {
-    @apply flex-1 min-w-0;
+  &__rowLabel {
+    margin-bottom: 28px;
   }
 
   &__rowSubtitle {
-    font-weight: 500;
-    margin-bottom: 10px;
+    font-family: var(--font-geist);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--darkgray);
+    margin-bottom: 12px;
+    @apply text-balance;
+
+    @include desktop {
+      font-size: 27px;
+    }
+
+    &:where([data-theme="dark"] *) {
+      color: var(--lightgray);
+    }
   }
 
   &__rowDesc {
     @apply text-[var(--darkgray)];
+    max-width: 420px;
 
     &:where([data-theme="dark"] *) {
       @apply text-[var(--gray)];
@@ -129,11 +118,6 @@
   }
 
   &__cta {
-    @apply flex-shrink-0;
-    margin-top: 4px;
-
-    @include row-layout {
-      margin-top: 0;
-    }
+    margin-top: 24px;
   }
 }

@@ -17,49 +17,41 @@
 }
 
 .tierItem {
-  @apply flex flex-col items-center text-center;
+  @apply relative flex flex-col items-center text-center;
   padding: 28px 24px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
-  transition: border-color 0.25s ease;
-
-  &:where([data-theme="dark"] *) {
-    border-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
-  }
 
   &:hover {
-    border-color: color-mix(in srgb, var(--darkgray) 30%, transparent);
-
-    &:where([data-theme="dark"] *) {
-      border-color: color-mix(in srgb, var(--lightgray) 30%, transparent);
-    }
-
     .tierItem__arrow {
       transform: translate(2px, -2px);
     }
   }
 
-  &__icon {
-    @apply relative flex items-center justify-center flex-shrink-0;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 16px;
-    border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--darkgray) 12%, transparent);
-    background-color: color-mix(in srgb, var(--purple) 6%, transparent);
-    transition: border-color 0.25s ease;
-
-    &:where([data-theme="dark"] *) {
-      border-color: color-mix(in srgb, var(--lightgray) 12%, transparent);
-      background-color: color-mix(in srgb, var(--purplebright) 10%, transparent);
+  // Simple dividers between cards instead of an outline around each.
+  // Horizontal between stacked cards on mobile, vertical between
+  // side-by-side cards on desktop.
+  & + & {
+    &::before {
+      content: "";
+      @apply absolute;
+      left: 0;
+      right: 0;
+      top: -12px;
+      height: 1px;
+      background: color-mix(in srgb, var(--darkgray) 15%, transparent);
     }
 
-    .vector-graphic {
-      @apply w-[22px] aspect-square;
-      background-color: var(--purple);
+    &:where([data-theme="dark"] *)::before {
+      background: color-mix(in srgb, var(--lightgray) 15%, transparent);
+    }
 
-      &:where([data-theme="dark"] *) {
-        background-color: var(--purplebright);
+    @include desktop {
+      &::before {
+        left: -14px;
+        right: auto;
+        top: 0;
+        bottom: 0;
+        height: auto;
+        width: 1px;
       }
     }
   }

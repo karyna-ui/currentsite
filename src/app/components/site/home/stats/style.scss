@@ -41,7 +41,9 @@ main.page-home {
     }
 
     @include large {
-      @apply col-span-8 p-4;
+      // Extended two columns to the right; the stat cards shed their icon
+      // column so they need less width.
+      @apply col-span-10 p-4;
     }
 
     &__image {
@@ -69,15 +71,21 @@ main.page-home {
     @apply flex flex-col gap-1 col-span-full;
 
     @include large {
-      @apply col-span-8 gap-2;
+      @apply col-span-6 gap-2;
     }
 
     &--item {
       @apply relative grid-cols-8 w-full h-auto rounded-[12px] py-1;
       @apply border-1 will-change-transform bg-white;
+      // The removed icon boxes used to prop the card height up (their image
+      // enforced ~150px + padding). Restate that height explicitly so the
+      // cards — and the media image, whose height tracks this stack — stay
+      // the same size as before the icons were removed.
+      min-height: 133px;
 
       @include large {
         @apply h-1/4;
+        min-height: 158px;
       }
 
       &:where([data-theme="dark"] *) {
@@ -85,57 +93,16 @@ main.page-home {
       }
 
       &--content {
-        @apply flex flex-col justify-center ml-2 gap-1 col-span-6;
+        // Icons removed — the copy now owns the full card width.
+        @apply flex flex-col justify-center ml-2 gap-1 col-span-7;
         grid-row: 1;
 
         @include large {
-          @apply col-start-2 col-span-4 ml-0;
-        }
-
-        @include mobile {
-          @apply col-span-5;
+          @apply col-start-2 col-span-6 ml-0;
         }
 
         .t-h3 {
           @apply text-[var(--color-contrast)];
-        }
-      }
-
-      &--image {
-        @apply relative flex items-center justify-end col-span-3 ;
-        justify-self: end;
-        grid-row: 1;
-        box-sizing: border-box;;
-
-        > div {
-          @apply relative h-full aspect-square rounded-[8px] mr-1  overflow-hidden;
-          background-color: var(--black);
-          display: grid;
-          place-content: center;
-
-          &:where([data-theme="light"] *) {
-            background-color: var(--lightgray);
-          }
-
-          @include mobile {
-            max-height: 125px;
-          }
-
-          img {
-            @apply relative top-0 left-0 w-full h-full object-cover object-center;
-            width: 100% !important;
-            height: 100% !important;
-            filter: brightness(100) grayscale(100%);
-            aspect-ratio: 1;
-            max-height: 150px;
-            max-width: 150px;
-            min-height: 100px;
-            min-width: 100px;
-
-            &:where([data-theme="light"] *) {
-              filter: brightness(0) grayscale(100%);
-            }
-          }
         }
       }
     }

@@ -46,6 +46,12 @@
     }
 
     &.right {
+      // Pinned to the far edge so the gutters flanking the narrowed
+      // central card stay symmetric.
+      @include large {
+        grid-column: 14 / span 3;
+      }
+
       > div {
         left: calc(var(--layout-margin) * 0);
       }
@@ -70,7 +76,10 @@
     }
 
     @include large {
-      @apply col-start-4 col-span-10 mt-[var(--spacer-small)];
+      // Two columns narrower than the original col-start-4/span-10 to keep
+      // the whole block compact; one-column gutters separate it from the
+      // side teasers.
+      @apply col-start-5 col-span-8 mt-[var(--spacer-small)];
     }
 
     &--media {
@@ -92,22 +101,38 @@
       }
 
       @include large {
-        @apply order-[inherit] col-span-6 mt-0;
+        // One column narrower than the original 6 so the portrait (and the
+        // card's 3/4 aspect height with it) sits comfortably inside the
+        // gray band instead of running flush with its edges.
+        @apply order-[inherit] col-span-5 mt-0;
       }
 
       &:where([data-theme="dark"] *) {
         @apply border-[var(--lightgray)]/15;
         @apply bg-[var(--darkgray)];
       }
+    }
 
-      > .block {
-        @apply relative flex flex-col;
-        @apply translate-x-[34vw] left-0;
-        flex: 0 0 200px;
+    &--content {
+      @apply col-span-full;
 
-        @include large {
-          @apply hidden;
+      @include large {
+        // Follows the narrowed media column, with the copy running wide.
+        @apply col-start-6 col-span-10;
+        @apply pl-[32px];
+      }
+
+      @media (min-width: 960px) and (max-width: 1719px) {
+        .p-l {
+          // Sized down alongside the wider copy margins — at the old 1.75vw
+          // the narrower measure wrapped tall and grew the whole block.
+          font-size: 1.45vw;
         }
+      }
+
+      // Attribution directly under the quote.
+      .testimonial-byline {
+        margin-top: 24px;
 
         .p-s {
           @apply text-[var(--darkgray-65)];
@@ -117,21 +142,6 @@
           }
         }
       }
-    }
-
-    &--content {
-      @apply col-span-full;
-
-      @include large {
-        @apply col-start-7 col-span-9;
-        @apply pl-[48px];
-      }
-
-      @media (min-width: 960px) and (max-width: 1719px) {
-        .p-l {
-          font-size: 1.75vw;
-        }
-      }
 
       .logo-wrapper {
         @apply flex justify-end w-auto my-[40px];
@@ -139,7 +149,9 @@
         img {
           position: relative;
           height: 100% !important;
-          width: clamp(48px, 20%, 96px) !important;
+          // Roughly double the previous clamp(48px, 20%, 96px) — the logos
+          // are the focal point of the block, per the design direction.
+          width: clamp(96px, 36%, 190px) !important;
 
           &:where([data-theme="light"] *) {
             filter: brightness(0) invert(0);
@@ -159,19 +171,9 @@
     }
   }
 
-  &__footer__wrapper {
-    &::before {
-      content: "";
-      @apply absolute w-[100vw] h-full left-1/2 -translate-x-1/2  bg-[var(--lightgray)];
-    }
-
-    &:where([data-theme="dark"] *) {
-      &::before {
-        content: "";
-        @apply absolute w-[100vw] h-full left-1/2 -translate-x-1/2  bg-[var(--darkgray)];
-      }
-    }
-  }
+  // The footer previously drew its own full-width band (lightgray/darkgray
+  // by theme), splitting the block into two tones. Removed so the whole
+  // block sits on the page background in both themes.
 
   &__footer {
     @apply pb-[var(--spacer-min)] pt-[var(--spacer-min)];
@@ -185,43 +187,12 @@
         position: relative;
       }
 
-      &.prev,
-      &.next {
-        @apply hidden;
-
-        @include large {
-          @apply block;
-        }
-      }
-
-      &.prev,
-      &.next {
-        @include large {
-          @apply col-span-3;
-        }
-      }
-
       &.current {
         @apply flex items-center justify-between col-span-full;
 
         @include large {
-          @apply col-start-4 col-span-10 px-[12px];
-        }
-      }
-
-      &.name {
-        @apply hidden;
-
-        @include large {
-          @apply flex flex-col col-start-4 col-span-10 mb-2 px-[12px];
-        }
-
-        .p-s {
-          @apply text-[var(--darkgray-65)];
-
-          &:where([data-theme="dark"] *) {
-            @apply text-[var(--color-gray)];
-          }
+          // Tracks the narrowed card above.
+          @apply col-start-5 col-span-8 px-[12px];
         }
       }
 
