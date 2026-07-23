@@ -1,0 +1,144 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.faq-item {
+  @apply relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+  transition: all 0.3s ease;
+
+  &:where([data-theme="dark"] *) {
+    border-bottom-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+  }
+
+  &.is-open {
+    .faq-item__icon {
+      background-color: var(--color-contrast);
+      border-color: var(--color-contrast);
+    }
+
+    .faq-item__icon-bar {
+      background-color: var(--white);
+    }
+
+    .faq-item__icon-bar--v {
+      opacity: 0;
+    }
+
+    .faq-item__answer {
+      max-height: 1400px;
+      opacity: 1;
+      padding-bottom: 16px;
+
+      @include desktop {
+        padding-bottom: 18px;
+      }
+    }
+  }
+
+  &__question {
+    @apply w-full flex items-center justify-between gap-6;
+    @apply py-[14px] cursor-pointer;
+    @apply bg-transparent border-none outline-none;
+    @apply text-left;
+
+    @include desktop {
+      @apply py-[18px];
+    }
+
+    &-text {
+      @apply flex-1;
+      @apply text-[16px] leading-[1.4];
+      @apply text-[var(--darkgray)];
+      font-weight: 500;
+
+      &:where([data-theme="dark"] *) {
+        @apply text-[var(--lightgray)];
+      }
+
+      @include desktop {
+        @apply text-[18px];
+      }
+    }
+  }
+
+  &__icon {
+    @apply relative flex-shrink-0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--darkgray) 20%, transparent);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+
+    &:where([data-theme="dark"] *) {
+      border-color: color-mix(in srgb, var(--lightgray) 20%, transparent);
+    }
+  }
+
+  &__icon-bar {
+    @apply absolute;
+    top: 50%;
+    left: 50%;
+    background-color: var(--darkgray);
+    transition: opacity 0.25s ease, background-color 0.25s ease;
+
+    &:where([data-theme="dark"] *) {
+      background-color: var(--lightgray);
+    }
+
+    &--h {
+      width: 12px;
+      height: 1.5px;
+      transform: translate(-50%, -50%);
+    }
+
+    &--v {
+      width: 1.5px;
+      height: 12px;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &__answer {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    padding-bottom: 0;
+
+    &-content {
+      .p-n {
+        @apply text-[var(--mediumgray)];
+        @apply text-[15px] leading-[1.6];
+        margin: 0;
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--gray)];
+        }
+
+        @include desktop {
+          @apply text-[16px];
+        }
+
+        & + .p-n {
+          margin-top: 12px;
+        }
+      }
+    }
+  }
+}
+
+// Consecutive faq-items sit as siblings in the article body, so the run needs
+// its own top border and outer spacing to read as one list.
+.faq-item:first-child,
+:not(.faq-item) + .faq-item {
+  border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+  margin-top: 32px;
+
+  &:where([data-theme="dark"] *) {
+    border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+  }
+}
+
+.faq-item:not(:has(+ .faq-item)) {
+  margin-bottom: 32px;
+}

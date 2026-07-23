@@ -9,6 +9,7 @@ import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
 import Quote from '../quote'
 import FullBleedMedia from '../full-media'
 import Signup from '../signup'
+import FaqItem from '../faq-item'
 import { useStoryblokContext } from '@/libs/storyblok/context'
 
 const ShareButton = () => {
@@ -73,6 +74,9 @@ export function ArticleBody() {
 
             case "newsletter-signup":
               return <Signup key={i}/>
+
+            case "faq-items":
+              return <FaqItem blok={blok} key={i}/>
           }
         })}
       </div>
