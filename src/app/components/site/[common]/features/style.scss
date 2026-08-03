@@ -32,6 +32,12 @@ main.page-home {
     @apply relative flex flex-col min-w-0 mx-4 p-1 rounded-[8px];
     @apply border-1 border-[var(--lightgray)]/15;
 
+    // The lightgray border is invisible on the light page but reads as a
+    // clear outline on the dark one — keep both themes border-less here.
+    &:where([data-theme="dark"] *) {
+      border-color: transparent;
+    }
+
     @include desktop {
       @apply mx-4;
     }
@@ -110,13 +116,22 @@ main.page-home {
           filter: none;
         }
 
+        // Exception: the Voio asset is full color and its asterisk detail
+        // lives in overlapping tints. Grayscale + luminance flip + boost maps
+        // the logo's main body (wordmark, darkest strokes) to full primary
+        // strength like the other logos, while the lighter overlap details
+        // stay a step grayer — keeping the mark's detail without hue shifts.
+        &[src*="voio"] {
+          filter: grayscale(1) invert(1) brightness(2.4);
+        }
+
         // Breeze and Voio are heavy, filled marks exported with almost no
-        // canvas margin, so they render as the biggest, darkest shapes on the
-        // wall — scale them down and soften them to even out visual weight.
-        &[src*="breeze-logo"],
-        &[src*="voio-logo"] {
+        // canvas margin, so they render as the biggest shapes on the wall —
+        // scale them down inside their boxes to even out visual weight. Their
+        // color matches every other logo (no opacity softening).
+        &[src*="breeze"],
+        &[src*="voio"] {
           transform: scale(0.85);
-          opacity: 0.75;
         }
         width: 104px;
         height: 18px;

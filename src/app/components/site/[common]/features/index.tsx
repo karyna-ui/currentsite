@@ -22,21 +22,21 @@ function splitInHalf<T>(arr: T[]): [T[], T[]] {
 // list is trimmed and reordered to match, delete this and render the list
 // as-is.
 const LOGO_ORDER = [
-  // Top row: OpenRouter, Berkeley, Voio, HeyGen, Modal, Daytona, FlowGPT,
+  // Top row: OpenRouter, Berkeley, DeepGrove, HeyGen, Modal, Daytona, FlowGPT,
   // Stanford, CMU.
   "logo-box-1.png",
   "logo-box.png",
-  "voio-logo.png",
+  "deepgrove-2.png",
   "heygen-logo.png",
   "new-modal-logo.png",
   "daytona.png",
   "flowgpt-logo-2.png",
   "logo-box-3.png",
   "cmu-1.png",
-  // Bottom row: Yale, DeepGrove, Terray, Chai Discovery, RadixArk, Parasail,
+  // Bottom row: Yale, Voio, Terray, Chai Discovery, RadixArk, Parasail,
   // Breeze, LMSYS, MIT.
   "yale-logo-1.png",
-  "deepgrove-2.png",
+  "voio.png",
   "terray-therapeutics-logo-2.png",
   "chai-logo.png",
   "radixark-logo.png",
