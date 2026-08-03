@@ -32,6 +32,12 @@ main.page-home {
     @apply relative flex flex-col min-w-0 mx-4 p-1 rounded-[8px];
     @apply border-1 border-[var(--lightgray)]/15;
 
+    // The lightgray border is invisible on the light page but reads as a
+    // clear outline on the dark one — keep both themes border-less here.
+    &:where([data-theme="dark"] *) {
+      border-color: transparent;
+    }
+
     @include desktop {
       @apply mx-4;
     }
@@ -117,6 +123,13 @@ main.page-home {
         &[src*="voio-logo"] {
           transform: scale(0.85);
           opacity: 0.75;
+
+          // Softening via opacity happens inside the exclusion blend: in dark
+          // mode it mixes the backdrop's hue into the logo, tinting it away
+          // from the other logos — only soften in light mode.
+          &:where([data-theme="dark"] *) {
+            opacity: 1;
+          }
         }
         width: 104px;
         height: 18px;
