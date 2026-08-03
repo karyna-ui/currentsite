@@ -33,7 +33,7 @@ main.page-home {
     @apply border-1 border-[var(--lightgray)]/15;
 
     @include desktop {
-      @apply mx-6;
+      @apply mx-4;
     }
 
     &--marquee {
@@ -118,11 +118,11 @@ main.page-home {
           transform: scale(0.85);
           opacity: 0.75;
         }
-        width: 98px;
+        width: 104px;
         height: 18px;
 
         @include desktop {
-          width: clamp(74px, 6.35vw, 124px);
+          width: clamp(78px, 6.65vw, 132px);
           height: clamp(16px, calc(2.2vw - 8px), 34px);
         }
       }
