@@ -16,6 +16,36 @@ function splitInHalf<T>(arr: T[]): [T[], T[]] {
   return [arr.slice(0, mid), arr.slice(mid)];
 }
 
+// Interim measure: only these logos from the Storyblok `logos` list render,
+// in exactly this display order (first 9 = top row, last 9 = bottom row —
+// headline names hold the center slots, CMU sits at a row edge). Once the CMS
+// list is trimmed and reordered to match, delete this and render the list
+// as-is.
+const LOGO_ORDER = [
+  // Top row: OpenRouter, Berkeley, Voio, HeyGen, Modal, Daytona, FlowGPT,
+  // Stanford, CMU.
+  "logo-box-1.png",
+  "logo-box.png",
+  "voio-logo.png",
+  "heygen-logo.png",
+  "new-modal-logo.png",
+  "daytona.png",
+  "flowgpt-logo-2.png",
+  "logo-box-3.png",
+  "cmu-1.png",
+  // Bottom row: Yale, DeepGrove, Terray, Chai Discovery, RadixArk, Parasail,
+  // Breeze, LMSYS, MIT.
+  "yale-logo-1.png",
+  "deepgrove-2.png",
+  "terray-therapeutics-logo-2.png",
+  "chai-logo.png",
+  "radixark-logo.png",
+  "parasail-logo.png",
+  "breeze-logo-2.png",
+  "logo-box-13.png",
+  "mit-logo.png",
+];
+
 export function Features() {
 
   const context = useStoryblokContext();
@@ -23,43 +53,62 @@ export function Features() {
 
   if (!blok) return null
 
-  const [topLogos, bottomLogos] = splitInHalf(blok.logos)
+  const logoFile = (logo: StoryblokAsset) => logo.filename.split("/").pop() ?? "";
+  const logos = ((blok.logos ?? []) as StoryblokAsset[])
+    .filter((logo) => LOGO_ORDER.includes(logoFile(logo)))
+    .sort((a, b) => LOGO_ORDER.indexOf(logoFile(a)) - LOGO_ORDER.indexOf(logoFile(b)));
+  const [topLogos, bottomLogos] = splitInHalf(logos);
 
   return (
     <section className="home-features" {...storyblokEditable(blok)}>
       <div className="home-features__background" />
-      <div className="home-features__marquee">
-        {blok?.logos && <>
-          <Marquee  repeat={4}>
-              {(topLogos as StoryblokAsset[])?.map((logo, index) => (
-                <span key={index} className="home-features__marquee--item">
-                  <Image
-                    loader={storyblokLoader}
-                    src={logo.filename}
-                    alt={logo.alt ?? "logo"}
-                    width={200}
-                    height={100}
-                    priority
-                  />
-                </span>
-              ))}
-            </Marquee>
-          <Marquee repeat={4} reverse>
-              {(bottomLogos as StoryblokAsset[])?.map((logo, index) => (
-                <span key={index} className="home-features__marquee--item">
-                  <Image
-                    loader={storyblokLoader}
-                    src={logo.filename}
-                    alt={logo.alt ?? "logo"}
-                    width={200}
-                    height={100}
-                    priority
-                  />
-                </span>
-              ))}
-            </Marquee>
-        </>}
-      </div>
+      {logos.length > 0 && (
+        <div className="home-features__logos">
+          {/* Interim fallback copy: move to a `logos_label` text field on the
+              home-features block in Storyblok, then drop the literal here. */}
+          <p className="home-features__logos--label">
+            {blok?.logos_label ?? "Trusted by leading AI teams"}
+          </p>
+          {/* Mobile: the original auto-scrolling marquee. Desktop: static
+              rows. Both render; CSS shows one per breakpoint. */}
+          <div className="home-features__logos--marquee">
+            {[topLogos, bottomLogos].map((row, rowIndex) => (
+              <Marquee key={rowIndex} repeat={4} reverse={rowIndex === 1}>
+                {(row as StoryblokAsset[])?.map((logo, index) => (
+                  <span key={index} className="home-features__logos--item">
+                    <Image
+                      loader={storyblokLoader}
+                      src={logo.filename}
+                      alt={logo.alt ?? "logo"}
+                      width={200}
+                      height={100}
+                      priority
+                    />
+                  </span>
+                ))}
+              </Marquee>
+            ))}
+          </div>
+          <div className="home-features__logos--panel">
+            {[topLogos, bottomLogos].map((row, rowIndex) => (
+              <div key={rowIndex} className="home-features__logos--row">
+                {(row as StoryblokAsset[])?.map((logo, index) => (
+                  <span key={index} className="home-features__logos--item">
+                    <Image
+                      loader={storyblokLoader}
+                      src={logo.filename}
+                      alt={logo.alt ?? "logo"}
+                      width={200}
+                      height={100}
+                      priority
+                    />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="home-features__content">
         <div className="layout-grid">
           <LetterReveal trigger>

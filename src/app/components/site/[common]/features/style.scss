@@ -28,37 +28,113 @@ main.page-home {
     //padding: 100px 0 300px;
   }
 
-  &__marquee {
-    @apply relative flex flex-col gap-2;
+  &__logos {
+    @apply relative flex flex-col min-w-0 mx-4 p-1 rounded-[8px];
+    @apply border-1 border-[var(--lightgray)]/15;
+
+    @include desktop {
+      @apply mx-6;
+    }
+
+    &--marquee {
+      // Mobile + tablet (< 1200px): the original auto-scrolling logo marquee —
+      // always exactly two lines. The static rows only fit one line each from
+      // ~1200px up.
+      @apply flex flex-col gap-2 py-5;
+
+      .marquee {
+        // Blend at the container level, NOT on the imgs: the scrolling .inner
+        // strips carry a JS transform, which creates a stacking context that
+        // would isolate an img-level blend from the page background.
+        @apply gap-2 mix-blend-exclusion;
+
+        .inner {
+          @apply gap-2;
+        }
+      }
+
+      .home-features__logos--item img {
+        @apply max-w-[none];
+      }
+
+      @include xlarge {
+        @apply hidden;
+      }
+    }
+
+    &--panel {
+      // Desktop (≥ 1200px) only: the static full-width rows.
+      @apply hidden;
+
+      @include xlarge {
+        @apply flex flex-col px-5 py-6;
+        row-gap: 12px;
+      }
+    }
+
+    &--label {
+      @include p-s;
+      letter-spacing: 0.06em;
+      @apply text-center uppercase text-[var(--color-primary)];
+      padding-top: 20px;
+
+      @include desktop {
+        padding-top: 28px;
+      }
+    }
 
     &--item {
-      @apply relative h-[82px];
-      @apply flex justify-center items-center;
+      @apply relative flex flex-shrink-0 justify-center items-center h-[56px] px-3;
       @apply border-1 border-[var(--lightgray)]/15 rounded-[8px];
 
       @include desktop {
-        @apply h-[120px];
+        height: clamp(48px, 4.7vw, 84px);
+        padding-inline: clamp(10px, 0.9vw, 18px);
       }
 
       img {
-        @apply mx-4 w-auto max-h-[18px] flex-shrink-0 max-w-[none];
+        // Every logo gets the same fixed box and is letterboxed inside it, so
+        // all logos (and therefore all cards) render at a uniform size.
+        @apply object-contain flex-shrink-0 max-w-[none];
+        // Normalize every asset to a pure-white silhouette so all logos come
+        // out the identical shade after the exclusion blend, regardless of how
+        // each file was exported (off-white, gray, gradient, colored). Flat
+        // marks lose nothing; the one logo with real internal shading (Modal)
+        // is exempted below. The shared opacity softens the whole wall to the
+        // same tone.
+        filter: brightness(0) invert(1);
+        opacity: 0.75;
+
+        // Exception: the Modal logo is the dimensional version whose cube
+        // detail lives in gray shading — flattening it loses the mark, so it
+        // keeps its native tones (and renders slightly darker than the rest).
+        &[src*="new-modal-logo"] {
+          filter: none;
+        }
+
+        // Breeze and Voio are heavy, filled marks exported with almost no
+        // canvas margin, so they render as the biggest shapes on the wall —
+        // scale them down inside their boxes to even out visual weight.
+        &[src*="breeze-logo"],
+        &[src*="voio-logo"] {
+          transform: scale(0.85);
+        }
+        width: 98px;
+        height: 18px;
 
         @include desktop {
-          @apply max-h-[32px];
-
-          &:not(:last-child) {
-            @apply mx-8;
-          }
+          width: clamp(74px, 6.35vw, 124px);
+          height: clamp(16px, calc(2.2vw - 8px), 34px);
         }
       }
     }
 
-    .marquee {
-      @apply gap-2 mix-blend-exclusion;
-      mask-image: linear-gradient(to right, transparent, black, transparent);
+    &--row {
+      display: contents;
 
-      .inner {
-        @apply gap-2;
+      @include xlarge {
+        @apply flex flex-wrap justify-center items-center gap-2 mix-blend-exclusion;
+        column-gap: 12px;
       }
     }
   }
