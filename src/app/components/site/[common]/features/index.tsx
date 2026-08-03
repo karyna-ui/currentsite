@@ -26,7 +26,7 @@ const LOGO_ORDER = [
   // Stanford, CMU.
   "logo-box-1.png",
   "logo-box.png",
-  "voio-logo.png",
+  "voio-final.png",
   "heygen-logo.png",
   "new-modal-logo.png",
   "daytona.png",
