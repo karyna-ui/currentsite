@@ -36,50 +36,42 @@ export function Testimonials() {
         </div>
       </div>
       <div className="layout-grid">
-        <div className="home-testimonials__hidden-image">
-          <div></div>
-        </div>
         <div className="home-testimonials__list">
-          <div className="testimonial-item layout-grid-inner">
-            <div className="home-testimonials__list--media" key={current}>
-              <img
-                src={storyblokLoader({
-                  src: blok?.testimonials[current - 1].headshot.filename,
-                  width: 800,
-                })}
-                alt={blok?.testimonials[current - 1].name}
-              />
-
-            </div>
-
-            <div className="home-testimonials__list--content">
-              <p className="p-l" key={current}>
-                <LetterReveal>
-                  <span>{blok?.testimonials[current - 1].quote}</span>
-                </LetterReveal>
-              </p>
-              <div className="testimonial-byline" key={`byline-${current}`}>
-                <p className="p-m">
-                  <LetterReveal>
-                    <span>{blok?.testimonials[current - 1].name}</span>
-                  </LetterReveal>
-                </p>
-                <p className="p-s">
-                  <LetterReveal>
-                    <span>{blok?.testimonials[current - 1].role}</span>
-                  </LetterReveal>
-                </p>
+          <div className="testimonial-card" key={current}>
+            {blok?.testimonials[current - 1].logo?.filename && (
+              <div className="testimonial-card__logo">
+                <img
+                  src={blok?.testimonials[current - 1].logo?.filename}
+                  alt=""
+                />
               </div>
-              <div className="logo-wrapper">
-                {blok?.testimonials[current - 1].logo?.filename && (
-                  <img src={blok?.testimonials[current - 1].logo?.filename} />
-                )}
+            )}
+            <p className="testimonial-card__quote p-l">
+              <LetterReveal>
+                <span>{blok?.testimonials[current - 1].quote}</span>
+              </LetterReveal>
+            </p>
+            <div className="testimonial-card__byline">
+              {blok?.testimonials[current - 1].headshot?.filename && (
+                <img
+                  className="testimonial-card__avatar"
+                  src={storyblokLoader({
+                    src: blok?.testimonials[current - 1].headshot.filename,
+                    width: 96,
+                  })}
+                  alt={blok?.testimonials[current - 1].name}
+                />
+              )}
+              <div>
+                <p className="testimonial-card__name">
+                  {blok?.testimonials[current - 1].name}
+                </p>
+                <p className="testimonial-card__role">
+                  {blok?.testimonials[current - 1].role}
+                </p>
               </div>
             </div>
           </div>
-        </div>
-        <div className="home-testimonials__hidden-image right">
-          <div></div>
         </div>
       </div>
       <div className="home-testimonials__footer__wrapper layout-block">

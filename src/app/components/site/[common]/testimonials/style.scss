@@ -1,4 +1,5 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 .home-testimonials {
@@ -24,149 +25,77 @@
     }
   }
 
-  &__hidden-image {
-    @apply hidden;
+  &__list {
+    @apply relative col-span-full mt-[var(--spacer-min)];
 
     @include large {
-      @apply relative w-full flex justify-end col-span-3;
-    }
-
-    > div {
-      @apply absolute left-0 bottom-0 w-full h-full;
-      @apply bg-gradient-to-b from-[#242424]/0 to-[#242424] opacity-5;
-      @apply rounded-[12px] overflow-hidden;
-
-      left: calc(var(--layout-margin) * -1);
-      width: calc(100% + var(--layout-columns-gap) * 2.5);
-      height: calc(100% - var(--spacer-small) * 1);
-
-      &:where([data-theme="dark"] *) {
-        @apply bg-gradient-to-b from-[var(--lightgray)]/0 to-[var(--lightgray)];
-      }
-    }
-
-    &.right {
-      // Pinned to the far edge so the gutters flanking the narrowed
-      // central card stay symmetric.
-      @include large {
-        grid-column: 14 / span 3;
-      }
-
-      > div {
-        left: calc(var(--layout-margin) * 0);
-      }
+      // Centered card, two columns narrower than the old media+copy spread.
+      @apply col-start-5 col-span-8 mt-[var(--spacer-small)];
     }
   }
 
-  &__list {
-    @apply relative rounded-t-[12px] col-span-full mt-[var(--spacer-min)];
-    @apply p-[12px] pb-0 bg-[var(--lightgray)];
-    background: none !important;
-
-    > .layout-grid-inner {
-      @apply grid-cols-8;
-
-      @include large {
-        @apply grid-cols-16;
-      }
-    }
-    
-    &:where([data-theme="dark"] *) {
-      @apply bg-[var(--darkgray)];
-    }
+  .testimonial-card {
+    @apply flex flex-col items-start rounded-[8px] p-[32px];
+    @apply border-1 border-[var(--darkgray)]/15;
 
     @include large {
-      // Two columns narrower than the original col-start-4/span-10 to keep
-      // the whole block compact; one-column gutters separate it from the
-      // side teasers.
-      @apply col-start-5 col-span-8 mt-[var(--spacer-small)];
+      @apply p-[48px];
     }
 
-    &--media {
-      @apply relative flex items-end order-2 col-span-3 w-full aspect-[3/4] rounded-[12px] mt-2;
-      @apply border-1 border-[var(--darkgray)]/15 p-[8px];
-      @apply bg-[var(--lightgray)];
+    &:where([data-theme="dark"] *) {
+      @apply border-[var(--lightgray)]/15;
+    }
 
-      background: none !important;
+    &__logo {
+      img {
+        @apply w-auto max-w-[180px] h-[32px] object-contain object-left;
 
-      img,
-      .gl-image {
-        @apply absolute top-0 left-0 w-full h-full object-cover object-center rounded-[12px];
-        width: 100% !important;
-        height: 100% !important;
+        &:where([data-theme="light"] *) {
+          filter: brightness(0);
+        }
 
-        @include large {
-          @apply relative;
+        &:where([data-theme="dark"] *) {
+          filter: brightness(0) invert(1);
         }
       }
+    }
 
-      @include large {
-        // One column narrower than the original 6 so the portrait (and the
-        // card's 3/4 aspect height with it) sits comfortably inside the
-        // gray band instead of running flush with its edges.
-        @apply order-[inherit] col-span-5 mt-0;
+    &__quote {
+      @apply mt-[32px];
+
+      // Typographic quote marks around the CMS quote text.
+      &::before {
+        content: "\201C";
       }
+
+      &::after {
+        content: "\201D";
+      }
+    }
+
+    &__byline {
+      @apply flex items-center gap-[16px] mt-[32px];
+    }
+
+    &__avatar {
+      @apply w-[48px] h-[48px] rounded-full object-cover;
+      filter: grayscale(1);
+    }
+
+    &__name,
+    &__role {
+      @include mono;
+      @apply uppercase;
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+    }
+
+    &__role {
+      @apply text-[var(--darkgray-65)];
 
       &:where([data-theme="dark"] *) {
-        @apply border-[var(--lightgray)]/15;
-        @apply bg-[var(--darkgray)];
-      }
-    }
-
-    &--content {
-      @apply col-span-full;
-
-      @include large {
-        // Follows the narrowed media column, with the copy running wide.
-        @apply col-start-6 col-span-10;
-        @apply pl-[32px];
-      }
-
-      @media (min-width: 960px) and (max-width: 1719px) {
-        .p-l {
-          // Sized down alongside the wider copy margins — at the old 1.75vw
-          // the narrower measure wrapped tall and grew the whole block.
-          font-size: 1.45vw;
-        }
-      }
-
-      // Attribution directly under the quote.
-      .testimonial-byline {
-        margin-top: 24px;
-
-        .p-s {
-          @apply text-[var(--darkgray-65)];
-
-          &:where([data-theme="dark"] *) {
-            @apply text-[var(--color-gray)];
-          }
-        }
-      }
-
-      .logo-wrapper {
-        @apply flex justify-end w-auto my-[40px];
-
-        img {
-          position: relative;
-          height: 100% !important;
-          // Roughly double the previous clamp(48px, 20%, 96px) — the logos
-          // are the focal point of the block, per the design direction.
-          width: clamp(96px, 36%, 190px) !important;
-
-          &:where([data-theme="light"] *) {
-            filter: brightness(0) invert(0);
-          }
-
-          &:where([data-theme="dark"] *) {
-            filter: brightness(0) invert(1);
-          }
-        }
-      }
-
-      .p-l {
-        @include large {
-          //@apply -translate-x-4;
-        }
+        @apply text-[var(--gray)];
       }
     }
   }
