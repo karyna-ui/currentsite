@@ -100,10 +100,8 @@ main.page-home {
         // out the identical shade after the exclusion blend, regardless of how
         // each file was exported (off-white, gray, gradient, colored). Flat
         // marks lose nothing; the one logo with real internal shading (Modal)
-        // is exempted below. The shared opacity softens the whole wall to the
-        // same tone.
+        // is exempted below.
         filter: brightness(0) invert(1);
-        opacity: 0.75;
 
         // Exception: the Modal logo is the dimensional version whose cube
         // detail lives in gray shading — flattening it loses the mark, so it
