@@ -116,6 +116,15 @@ main.page-home {
           filter: none;
         }
 
+        // Exception: the Voio asset is full color and its asterisk detail
+        // lives in overlapping tints. Grayscale + luminance flip + boost maps
+        // the logo's main body (wordmark, darkest strokes) to full primary
+        // strength like the other logos, while the lighter overlap details
+        // stay a step grayer — keeping the mark's detail without hue shifts.
+        &[src*="voio"] {
+          filter: grayscale(1) invert(1) brightness(2.4);
+        }
+
         // Breeze and Voio are heavy, filled marks exported with almost no
         // canvas margin, so they render as the biggest shapes on the wall —
         // scale them down inside their boxes to even out visual weight. Their
