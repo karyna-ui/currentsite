@@ -26,6 +26,16 @@ const PricingTable = dynamic(
 const Comparison = dynamic(
   () => import("@/app/components/site/marketplace/comparison")
 );
+const MarketplaceCapacity = dynamic(() =>
+  import("@/app/components/site/marketplace/capacity").then(
+    (mod) => mod.MarketplaceCapacity
+  )
+);
+const MarketplaceWorkloads = dynamic(() =>
+  import("@/app/components/site/marketplace/workloads").then(
+    (mod) => mod.MarketplaceWorkloads
+  )
+);
 const TabList = dynamic(
   () => import("@/app/components/site/marketplace/tab-list")
 );
@@ -119,7 +129,9 @@ const COMPONENT_MAP: Record<string, StoryblokComponentType> = {
   "tab-list": TabList as StoryblokComponentType,
   "use-cases": UseCases as StoryblokComponentType,
   values: Values as StoryblokComponentType,
+  "marketplace-capacity": MarketplaceCapacity as StoryblokComponentType,
   "marketplace-comparison": Comparison as StoryblokComponentType,
+  "marketplace-workloads": MarketplaceWorkloads as StoryblokComponentType,
   "pricing-models": PricingModels as StoryblokComponentType,
   availability: Availability as StoryblokComponentType,
   "pricing-table": PricingTable as StoryblokComponentType,

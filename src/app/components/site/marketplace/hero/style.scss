@@ -7,7 +7,6 @@
 
   @include desktop {
     @apply pb-[var(--spacer-small)];
-    margin-bottom: 300px;
   }
 
   > .layout-grid {
@@ -24,6 +23,8 @@
     white-space: nowrap;
     margin-bottom: 16px;
     grid-column: 1 / -1;
+    // A step down from t-h3 so the descriptive kicker reads smaller.
+    @include size-font(15px, 18px, 18px, false);
     @apply text-[var(--darkgray-65)];
 
     &:where([data-theme="dark"] *) {
@@ -38,6 +39,7 @@
   &__title {
     @apply col-span-full;
     grid-column: 1 / -1;
+    word-spacing: -0.08em;
 
     @include desktop {
       grid-column: 2 / -1;
