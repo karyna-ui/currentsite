@@ -1,4 +1,3 @@
-import { GTM_ID } from '@/libs/analytics'
 import Script from 'next/script'
 
 export function ThirdPartyScripts() {
@@ -6,21 +5,9 @@ export function ThirdPartyScripts() {
 
   return (
     <>
-      <Script
-        async
-        // strategy="worker"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GTM_ID}`}
-      />
-      <Script
-        id="gtm-base"
-        // strategy="worker"
-        dangerouslySetInnerHTML={{
-          __html: `window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${GTM_ID}');`,
-        }}
-      />
+      {/* NOTE: the GTM container itself is loaded once in layout.tsx via
+          <GoogleTagManager/>. Loading gtag.js with the GTM id here as well
+          double-loaded ~330KB of tag scripts and risked double-counting. */}
       <Script
         id="twitter-conversion"
         dangerouslySetInnerHTML={{
@@ -61,7 +48,7 @@ window._hsq.push(["setTargetedDomains", ["hyperbolic.xyz", "app.hyperbolic.xyz",
         id="intercom-script"
         dangerouslySetInnerHTML={{
           __html: `
-            (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/YOUR_WORKSPACE_ID';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+            (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/vlpbg6pd';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
           `,
         }}
       />

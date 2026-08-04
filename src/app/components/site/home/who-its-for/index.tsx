@@ -33,7 +33,7 @@ export function WhoItsFor() {
         </div>
 
         <div className="whoItsFor__media" aria-hidden>
-          <img src="/textures/planes-light-bg.png" alt="" />
+          <img src="/textures/planes-light-bg.png" alt="" loading="lazy" decoding="async" />
         </div>
 
         <ul className="whoItsFor__list">

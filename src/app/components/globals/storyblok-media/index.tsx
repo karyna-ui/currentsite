@@ -1,7 +1,8 @@
+"use client";
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface StoryblokMediaProps {
   blok: Blok
@@ -15,18 +16,64 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({
   const hasVideo = !!blok?.video?.filename;
   const hasImage = !!blok?.image?.filename;
 
+  // Videos are multi-MB downloads; don't fetch them until the block is close
+  // to the viewport. The poster (a lightweight transformed image) shows first.
+  const videoWrapRef = useRef<HTMLVideoElement>(null);
+  const [videoNear, setVideoNear] = useState(false);
+
+  useEffect(() => {
+    if (!hasVideo || videoNear) return;
+    const el = videoWrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVideoNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVideoNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "50% 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasVideo, videoNear]);
+
+  // A <source> added after mount isn't picked up automatically — reload and
+  // (re)start playback once the real source is in place.
+  useEffect(() => {
+    if (!videoNear) return;
+    const el = videoWrapRef.current;
+    if (!el) return;
+    const start = () => el.play().catch(() => {});
+    el.addEventListener("canplay", start, { once: true });
+    el.load();
+    start();
+    return () => el.removeEventListener("canplay", start);
+  }, [videoNear]);
+
   if (hasVideo) {
+    const poster = hasImage
+      ? `${blok?.image?.filename}/m/1200x0/filters:quality(80)`
+      : undefined;
+
     return (
       <video
+        ref={videoWrapRef}
         autoPlay
         muted
         playsInline
         loop
-        poster={hasImage ? blok?.image?.filename : undefined}
+        preload="none"
+        poster={poster}
         style={{ maxWidth: "100%", height: "auto" }}
         className="media"
       >
-        <source src={blok?.video?.filename} type="video/mp4" />
+        {videoNear && (
+          <source src={blok?.video?.filename} type="video/mp4" />
+        )}
         Your browser does not support the video tag.
       </video>
     );
