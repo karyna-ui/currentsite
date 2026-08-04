@@ -25,7 +25,9 @@ export function HomeStats() {
             <div
               className="home-stats__media__image"
               style={{
-                backgroundImage: `url(${blok.image[0].image.filename})`,
+                // Route through the Storyblok image service — the raw asset
+                // is a multi-MB PNG; this serves a right-sized webp instead.
+                backgroundImage: `url("${blok.image[0].image.filename}/m/1000x0/filters:quality(80)")`,
               }}
             />
           </Parallax>

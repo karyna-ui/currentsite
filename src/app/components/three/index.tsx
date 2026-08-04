@@ -153,7 +153,9 @@ export function Three() {
     threeStore.renderer = renderer;
 
     // renderer.setClearColor(0x000000);
-    renderer.setPixelRatio(2);
+    // Cap at the device's actual pixel ratio — a fixed 2 renders 4x the
+    // pixels on 1x displays and dominates GPU time on low-end mobiles.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     // renderer.setSize(window.innerWidth, window.innerHeight);
 
     threeStore.emitter.emit("ready");

@@ -43,7 +43,7 @@ export function UseCases() {
       <Squares top bottom />
       <div className="layout-grid">
         <div className="useCases__media" aria-hidden>
-          <img src="/textures/flower-light-bg-02.png" alt="" />
+          <img src="/textures/flower-light-bg-02.png" alt="" loading="lazy" decoding="async" />
         </div>
 
         <div className="useCases__inner">
