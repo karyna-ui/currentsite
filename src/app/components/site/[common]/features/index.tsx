@@ -36,7 +36,11 @@ const LOGO_ORDER = [
   // Bottom row: Yale, Voio, Terray, Chai Discovery, RadixArk, Parasail,
   // Breeze, LMSYS, MIT.
   "yale-logo-1.png",
+  // The Voio asset has existed under both filenames in Storyblok (it was
+  // re-uploaded at some point) — accept either so a CMS-side swap doesn't
+  // silently drop the logo.
   "voio.png",
+  "voio-logo.png",
   "terray-therapeutics-logo-2.png",
   "chai-logo.png",
   "radixark-logo.png",
