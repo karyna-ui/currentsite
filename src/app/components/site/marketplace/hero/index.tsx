@@ -70,7 +70,14 @@ export function MarketplaceHero() {
         </h1>
         <div className="marketplace-hero__content">
           <div>
-            <p className="p-m">{blok?.text}</p>
+            {String(blok?.text ?? "")
+              .split(/\n{2,}/)
+              .filter(Boolean)
+              .map((para: string, i: number) => (
+                <p className="p-m" key={i}>
+                  {para}
+                </p>
+              ))}
             <div className="flex gap-4 items-center">
               <ButtonRender buttons={blok.buttons} />
             </div>

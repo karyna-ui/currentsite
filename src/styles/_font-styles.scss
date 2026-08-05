@@ -62,7 +62,7 @@
 @mixin h1 {
   font-family: var(--font-kh);
   line-height: 0.9;
-  letter-spacing: 1%;
+  letter-spacing: 0.01em;
   font-weight: 400;
   @include size-font(32px, 56px, 56px, true);
 
@@ -74,9 +74,9 @@
 @mixin h2 {
   font-family: var(--font-kh);
   line-height: 1;
-  letter-spacing: 1%;
-  font-weight: 400px;
-  @include size-font(28px, 40px 40px, false);
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  @include size-font(28px, 40px, 40px, false);
 
   strong {
     font-weight: 400;

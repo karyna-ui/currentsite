@@ -1,0 +1,224 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+// The site footer carries its own top margin. When a page ends on an imaged
+// capacity block, drop it so the artwork runs straight into the footer.
+// Scoped to that case only — every other page keeps the standard spacing.
+.root:has(> main > .marketplace-capacity--imaged:last-child) + .footer {
+  @apply mt-0;
+}
+
+// Marketplace (GPUs) pages: extra breathing room above the "Why AI teams
+// choose Hyperbolic" values section (the default section gap is 88px;
+// --spacer resolves to 0 here, so use explicit values).
+.page-marketplace .about-values {
+  margin-top: 112px;
+
+  @include desktop {
+    margin-top: 160px;
+  }
+
+  // Match the section heading to the rest of the page's typography — the
+  // clean sans at this page's section-heading size (30/36px, same as the
+  // capacity headings) instead of the blocky kh display face.
+  p.title {
+    @include tH2;
+    font-size: 30px;
+
+    @include desktop {
+      font-size: 36px;
+    }
+  }
+}
+
+.marketplace-capacity {
+  @apply py-[var(--spacer)];
+
+  // Image variant: copy sits above a full-bleed image that runs flush into
+  // whatever follows (the footer), so drop the block's bottom padding/margin.
+  &--imaged {
+    @apply pb-0 mb-0 overflow-hidden;
+  }
+
+  &__image {
+    @apply mt-[var(--spacer-min)] w-full overflow-hidden;
+    // Artwork is 2848x962; show only the top ~58% to keep the block short.
+    aspect-ratio: 2848 / 560;
+
+    img {
+      @apply block w-full h-full;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  // Match the site's one-column side inset on desktop.
+  .layout-block {
+    @include desktop {
+      padding-inline: calc(
+        var(--layout-column-width) + var(--layout-columns-gap)
+      );
+    }
+  }
+
+  // Header is the centered h2 alone. The shared centered variant leaves the
+  // heading text left-aligned, so center it explicitly here too.
+  .title-blok {
+    // Wide enough for the h2 to stay on a single line on desktop.
+    @apply mx-auto mb-[var(--spacer-min)] max-w-[1100px];
+    @apply items-center text-center;
+
+    @include desktop {
+      @apply mb-[var(--spacer-small)];
+    }
+
+    // Between t-h3 (too small) and the full t-h2 (too big) for this header.
+    .t-h2 {
+      font-size: 30px;
+
+      @include desktop {
+        font-size: 36px;
+      }
+    }
+
+    // Heading accent: the bold mark in the title renders as <strong>;
+    // color it purple at normal weight.
+    .t-h2 strong,
+    .t-h3 strong {
+      font-weight: inherit;
+      color: var(--purple);
+
+      &:where([data-theme="dark"] *) {
+        color: var(--purplebright);
+      }
+    }
+  }
+
+  // Three across: one column per capacity model — number label, heading,
+  // body, specs, arrow CTA — each with the rounded bracket line on its left.
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 32px;
+    }
+  }
+
+  .capacity-card {
+    --capacity-bracket: color-mix(in srgb, var(--darkgray) 25%, transparent);
+
+    &:where([data-theme="dark"] *) {
+      --capacity-bracket: color-mix(in srgb, var(--lightgray) 25%, transparent);
+    }
+
+    @apply relative flex h-full flex-col gap-2;
+    padding-inline: 28px;
+
+    // Rounded bracket lines on both sides — thin rules hugging the content,
+    // curving toward it at the top and bottom: [ content ]
+    &::before,
+    &::after {
+      content: "";
+      @apply absolute top-0 bottom-0;
+      width: 20px;
+      border: 1px solid var(--capacity-bracket);
+    }
+
+    &::before {
+      left: 0;
+      border-right: 0;
+      border-radius: 16px 0 0 16px;
+    }
+
+    &::after {
+      right: 0;
+      border-left: 0;
+      border-radius: 0 16px 16px 0;
+    }
+
+    &__head {
+      @apply flex flex-col gap-1;
+
+      .t-h3 {
+        @apply mt-2;
+      }
+
+      .color-gray {
+        @apply text-[var(--darkgray)]/65;
+
+        &:where([data-theme="dark"] *) {
+          @apply text-[var(--gray)];
+        }
+      }
+    }
+
+    &__specs {
+      @apply flex flex-col mt-auto;
+    }
+
+    &__spec {
+      @apply flex items-baseline justify-between gap-2 py-1;
+      @apply border-t-1 border-t-[var(--darkgray)]/15;
+
+      &:where([data-theme="dark"] *) {
+        @apply border-t-[var(--lightgray)]/15;
+      }
+
+      .label {
+        @apply shrink-0;
+      }
+
+      .p-s {
+        @apply text-right;
+      }
+    }
+
+    &__cta {
+      @apply pt-1 self-start;
+
+      // Arrow text-link CTA (reference style): strip the button chrome and
+      // append an arrow that nudges right on hover.
+      .a-div,
+      .button {
+        @apply inline-flex w-auto;
+      }
+
+      .button {
+        @apply border-0 bg-transparent p-0 rounded-none;
+        @apply items-center gap-1;
+        // The base .button stacks children in a column; the arrow must sit
+        // to the right of the text.
+        flex-direction: row;
+        // The base overflow:hidden (for the fill animation we hide) clips
+        // the arrow, especially on its hover nudge.
+        overflow: visible;
+
+        .fill-a {
+          display: none;
+        }
+
+        &::after {
+          content: "→";
+          // The base .button::after is an absolute inset-0 hover overlay
+          // (transparent at rest); reset it fully so the arrow renders as
+          // plain inline text to the right of the label.
+          position: static;
+          inset: auto;
+          width: auto;
+          height: auto;
+          opacity: 1;
+          background: none;
+          transition: transform 0.25s ease;
+        }
+
+        &:hover::after {
+          transform: translateX(4px);
+        }
+      }
+    }
+  }
+}

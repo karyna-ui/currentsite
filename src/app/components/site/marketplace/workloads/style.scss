@@ -1,0 +1,44 @@
+@use "@/styles/_functions.scss" as *;
+@reference "tailwindcss";
+
+.marketplace-workloads {
+  @apply py-[var(--spacer)];
+
+  // Match the site's one-column side inset on desktop.
+  .layout-block {
+    @include desktop {
+      padding-inline: calc(
+        var(--layout-column-width) + var(--layout-columns-gap)
+      );
+    }
+  }
+
+  &__head {
+    @apply mb-[var(--spacer-min)] max-w-[640px];
+
+    @include desktop {
+      @apply mb-[var(--spacer-small)];
+    }
+  }
+
+  &__list {
+    @apply grid grid-cols-1 gap-x-[var(--layout-columns-gap)];
+
+    @include desktop {
+      @apply grid-cols-2;
+    }
+  }
+
+  .workload-item {
+    @apply flex items-center gap-2 py-2 border-t-1;
+    border-color: color-mix(in srgb, var(--darkgray) 14%, transparent);
+
+    &:where([data-theme="dark"] *) {
+      border-color: color-mix(in srgb, var(--lightgray) 14%, transparent);
+    }
+
+    .label {
+      @apply shrink-0;
+    }
+  }
+}
