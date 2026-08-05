@@ -3,18 +3,14 @@ import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import type { Blok } from "@/libs/types/const";
 
 /**
- * GPUs (marketplace) page. All copy for the blocks that exist in Storyblok
- * (hero, values, comparison, FAQ, ...) comes from the `marketplace` story —
- * edit it there, not here.
+ * GPUs (marketplace) page. All copy comes from the `marketplace` story in
+ * Storyblok — edit it there, not here.
  *
- * INTERIM — code-side only until the CMS gains these blocks:
- *   - the capacity section inserted under the hero,
- *   - the workloads section inserted under How it Works (tab-list),
- *   - the final CTA block at the bottom,
- *   - removal of the retired "smbs" block.
- * Once `marketplace-capacity` / `marketplace-workloads` exist as blocks on
- * the story (and "smbs" is deleted there), remove these constants and render
- * the story body as-is.
+ * TRANSITION: the capacity / workloads / final-CTA blocks now exist on the
+ * story as a draft. Until that draft is published, the published story has no
+ * such blocks, so this page falls back to injecting them code-side (identical
+ * copy). Once the draft is published everywhere, delete the fallback
+ * constants below and render the story body as-is.
  */
 
 const btn = (text: string, type = "SECONDARY", url = "#") => ({
@@ -31,7 +27,7 @@ const btn = (text: string, type = "SECONDARY", url = "#") => ({
   ],
 });
 
-// The capacity section inserted directly under the hero.
+// Fallback: the capacity section inserted directly under the hero.
 const NEW_BLOCKS: Blok[] = [
   {
     _uid: "gpu-capacity-intro",
@@ -98,7 +94,7 @@ const NEW_BLOCKS: Blok[] = [
   },
 ];
 
-// Built for Real AI Workloads — inserted under the "How it Works" (tab-list) block.
+// Fallback: workloads — inserted under the "How it Works" (tab-list) block.
 const WORKLOADS_BLOCK: Blok = {
   _uid: "gpu-workloads",
   component: "marketplace-workloads",
@@ -120,8 +116,7 @@ const WORKLOADS_BLOCK: Blok = {
   ],
 };
 
-// Final CTA block at the bottom of the page — the same imaged capacity-CTA
-// pattern used on the other GPU pages.
+// Fallback: final CTA block at the bottom of the page.
 const CTA_BLOCK: Blok = {
   _uid: "gpu-final-cta",
   component: "marketplace-capacity",
@@ -147,19 +142,23 @@ export default async function Marketplace() {
   const story = await getStoryblokStory({ slug: "marketplace" });
   const original: Blok[] = story?.content?.body ?? [];
 
-  // Render the story as authored in Storyblok; only insert the new (not yet
-  // CMS-backed) sections in place and drop the retired "smbs" block.
+  // When the story already carries the new blocks (draft now, published once
+  // released), render it as authored and skip every code-side injection.
+  const cmsHasNewBlocks = original.some(
+    (blok) => blok.component === "marketplace-capacity"
+  );
+
   const body: Blok[] = [];
   original.forEach((blok) => {
-    if (blok.component === "smbs") return;
+    if (!cmsHasNewBlocks && blok.component === "smbs") return;
 
     body.push(blok);
-    if (blok.component === "marketplace-hero") body.push(...NEW_BLOCKS);
-    if (blok.component === "tab-list") body.push(WORKLOADS_BLOCK);
+    if (!cmsHasNewBlocks) {
+      if (blok.component === "marketplace-hero") body.push(...NEW_BLOCKS);
+      if (blok.component === "tab-list") body.push(WORKLOADS_BLOCK);
+    }
   });
-
-  // Final CTA closes the page, after the FAQ.
-  body.push(CTA_BLOCK);
+  if (!cmsHasNewBlocks) body.push(CTA_BLOCK);
 
   return (
     <main className="page-marketplace">
