@@ -5,7 +5,6 @@ import { Recirc } from "@/app/components/site/blog/recirc";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { initStoryblok } from "@/utils/initStoryblok";
 import { getBaseUrl } from "@/utils/metadataBase";
-import { extractNodeText } from "@/utils/toc";
 import { getStoryblokApi } from "@storyblok/react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
@@ -24,26 +23,14 @@ const getArticleSeo = (story: any, slug: string) => {
   const content = story?.content ?? {};
   const seoBlok = content.seo?.[0];
 
-  // Description: subtitle → SEO block → first paragraph of the body
-  let description = content.subtitle || seoBlok?.description;
-  if (!description) {
-    const firstContentBlock = (content.body || []).find(
-      (b: any) => b.component === "content-block"
-    );
-    const firstParagraph = firstContentBlock?.content?.content?.find(
-      (node: any) => node.type === "paragraph"
-    );
-    const excerpt = firstParagraph ? extractNodeText(firstParagraph).trim() : "";
-    if (excerpt) {
-      description =
-        excerpt.length > 160 ? `${excerpt.slice(0, 157).trimEnd()}...` : excerpt;
-    }
-  }
+  // Description comes only from explicit Storyblok fields (subtitle or the
+  // SEO block); posts without one emit no meta description.
+  const description = content.subtitle || seoBlok?.description || undefined;
 
   return {
     url: `${SITE_URL}/blog/${slug}`,
     title: content.title || "Blog Post",
-    description: description || content.title || "Blog Post",
+    description,
     imageUrl:
       seoBlok?.og_image?.filename ||
       content.thumbnail?.[0]?.image?.filename ||
