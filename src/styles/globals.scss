@@ -14,7 +14,8 @@ html {
 }
 
 body {
-  @apply w-full overflow-x-hidden;
+  /* overflow-x: clip (not hidden) — hidden makes body a scroll container, which breaks position: sticky */
+  @apply w-full overflow-x-clip;
   margin: 0;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;

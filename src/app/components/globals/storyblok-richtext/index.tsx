@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Media } from "@/app/components/globals/media";
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
+import { extractNodeText, slugifyHeading } from "@/utils/toc";
 import Image from "next/image";
 import React, { type JSX } from "react";
 
@@ -10,14 +11,34 @@ interface Props {
   className?: string;
 }
 
+// Math-symbol paragraphs (outside tables) get a display-formula treatment.
+const isFormulaText = (text: string): boolean =>
+  text.length < 300 && (/[≈÷⌈]/.test(text) || (/×/.test(text) && /=/.test(text)));
+
+// Rendering is synchronous, so a depth counter is enough to know
+// whether the current node sits inside a table.
+let tableDepth = 0;
+
 const renderNode = (node: any, index: number): React.ReactNode => {
   switch (node.type) {
     case "paragraph":
+      if (tableDepth === 0 && isFormulaText(extractNodeText(node))) {
+        return (
+          <div className="formula" key={index}>
+            {node.content?.map(renderNode)}
+          </div>
+        );
+      }
       return <p key={index}>{node.content?.map(renderNode)}</p>;
 
     case "heading":
       const Tag = `h${node.attrs.level}` as keyof JSX.IntrinsicElements;
-      return <Tag key={index}>{node.content?.map(renderNode)}</Tag>;
+      const headingId = slugifyHeading(extractNodeText(node));
+      return (
+        <Tag key={index} id={headingId || undefined}>
+          {node.content?.map(renderNode)}
+        </Tag>
+      );
 
     case "bullet_list":
       return <ul key={index}>{node.content?.map(renderNode)}</ul>;
@@ -77,12 +98,26 @@ const renderNode = (node: any, index: number): React.ReactNode => {
         />
       );
 
-    case "table":
+    case "table": {
+      const children = node.content || [];
+      // Bare rows must be wrapped in <tbody> — browsers insert one themselves,
+      // which makes the server HTML mismatch the DOM and fail hydration.
+      const hasSections = children.some(
+        (child: any) => child.type === "tableBody" || child.type === "tableHead"
+      );
+      tableDepth++;
+      const rows = hasSections ? (
+        children.map(renderNode)
+      ) : (
+        <tbody>{children.map(renderNode)}</tbody>
+      );
+      tableDepth--;
       return (
         <div key={index} className="table-wrapper">
-          <table>{node.content?.map(renderNode)}</table>
+          <table>{rows}</table>
         </div>
       );
+    }
 
     case "tableHeader":
       return <th key={index}>{node.content?.map(renderNode)}</th>;
