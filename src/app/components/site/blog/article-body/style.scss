@@ -24,6 +24,22 @@
     }
 
     .toc {
+      // The list's faint left border is the progress track; the fill sits on
+      // top of it and grows with reading progress.
+      &__track {
+        position: relative;
+      }
+
+      &__progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        background-color: var(--color-contrast);
+        transition: height 0.15s ease-out;
+        pointer-events: none;
+      }
+
       &__list {
         list-style: none;
         margin: 0;
@@ -177,7 +193,7 @@
     h4,
     h5,
     h6,
-    .faq-anchor {
+    .faq-item {
       scroll-margin-top: 110px;
     }
 
