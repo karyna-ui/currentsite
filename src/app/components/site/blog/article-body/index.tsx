@@ -1,7 +1,7 @@
 'use client'
 
 import cn from 'clsx'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Blok } from '@/libs/types/const'
 import './style.scss'
 import StoryblokRichText from '@/app/components/globals/storyblok-richtext'
@@ -72,6 +72,8 @@ const ShareLinks = ({ title }: { title: string }) => {
 
 const TableOfContents = ({ entries }: { entries: TocEntry[] }) => {
   const [activeId, setActiveId] = useState<string | null>(null)
+  const [progress, setProgress] = useState(0)
+  const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const headings = entries
@@ -94,6 +96,15 @@ const TableOfContents = ({ entries }: { entries: TocEntry[] }) => {
         }
       }
       setActiveId(current ?? headings[0].id)
+
+      // Reading progress: 0 when the article top hits the viewport top,
+      // 1 when the article bottom reaches the viewport bottom.
+      const articleEl = navRef.current?.closest('.article-body')
+      if (articleEl) {
+        const rect = articleEl.getBoundingClientRect()
+        const scrollable = rect.height - window.innerHeight
+        setProgress(scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 1)
+      }
     }
 
     const onScroll = () => {
@@ -113,22 +124,29 @@ const TableOfContents = ({ entries }: { entries: TocEntry[] }) => {
   if (!entries.length) return null
 
   return (
-    <nav className="toc" aria-label="Table of contents">
+    <nav className="toc" aria-label="Table of contents" ref={navRef}>
       <p className="sidebar-title">Table of contents</p>
-      <ul className="toc__list">
-        {entries.map((entry) => (
-          <li
-            key={entry.id}
-            className={cn(
-              'toc__item',
-              `toc__item--h${entry.level}`,
-              activeId === entry.id && 'is-active'
-            )}
-          >
-            <a href={`#${entry.id}`}>{entry.text}</a>
-          </li>
-        ))}
-      </ul>
+      <div className="toc__track">
+        <span
+          className="toc__progress"
+          aria-hidden
+          style={{ height: `${progress * 100}%` }}
+        />
+        <ul className="toc__list">
+          {entries.map((entry) => (
+            <li
+              key={entry.id}
+              className={cn(
+                'toc__item',
+                `toc__item--h${entry.level}`,
+                activeId === entry.id && 'is-active'
+              )}
+            >
+              <a href={`#${entry.id}`}>{entry.text}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   )
 }
@@ -176,14 +194,9 @@ export function ArticleBody() {
               return <Signup key={i}/>
 
             case "faq-items":
-              if (i === firstFaqIndex) {
-                return (
-                  <div id={FAQ_ANCHOR_ID} className="faq-anchor" key={i}>
-                    <FaqItem blok={blok}/>
-                  </div>
-                )
-              }
-              return <FaqItem blok={blok} key={i}/>
+              // The anchor id goes on the item itself — wrapping it in a div
+              // breaks the sibling chain the faq-item list styles rely on.
+              return <FaqItem blok={blok} key={i} id={i === firstFaqIndex ? FAQ_ANCHOR_ID : undefined}/>
           }
         })}
       </div>

@@ -8,9 +8,10 @@ import './style.scss'
 
 type FaqItemProps = {
   blok: Blok
+  id?: string
 }
 
-export default function FaqItem({ blok }: FaqItemProps) {
+export default function FaqItem({ blok, id }: FaqItemProps) {
   const [isOpen, setOpen] = useState(false)
 
   if (!blok?.question) return null
@@ -22,6 +23,7 @@ export default function FaqItem({ blok }: FaqItemProps) {
 
   return (
     <div
+      id={id}
       className={cn('faq-item', isOpen && 'is-open')}
       {...storyblokEditable(blok)}
     >
