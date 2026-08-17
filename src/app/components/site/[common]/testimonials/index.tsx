@@ -75,34 +75,37 @@ export function Testimonials() {
     [readMetrics]
   );
 
-  // Re-measure on resize and pull the current page back in range if the
-  // breakpoint change reduced the number of pages.
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const remeasure = () => {
-      setPage((current) => {
-        const next = offsetForPage(current);
-        setPageCount(next.pageCount);
-        setOffset(next.offset);
-        return next.page;
-      });
-    };
-    remeasure();
-    const observer = new ResizeObserver(remeasure);
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, [offsetForPage, testimonials.length]);
+  // Mirrors `page` so the resize handler can read the current page without
+  // depending on it — the observer is set up once and must not be torn down
+  // and rebuilt on every page change.
+  const pageRef = useRef(0);
 
-  const goToPage = useCallback(
+  const applyPage = useCallback(
     (target: number) => {
       const next = offsetForPage(target);
+      pageRef.current = next.page;
       setPageCount(next.pageCount);
       setPage(next.page);
       setOffset(next.offset);
     },
     [offsetForPage]
   );
+
+  // Re-measure on resize: the number of cards per page changes with the
+  // breakpoint, so both the page count and the offset of the current page
+  // move. Re-applying the current page also pulls it back into range when a
+  // narrower layout leaves fewer pages than before.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const remeasure = () => applyPage(pageRef.current);
+    remeasure();
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [applyPage, testimonials.length]);
+
+  const goToPage = applyPage;
 
   // The cards are memoised so that changing the page re-renders only the
   // footer and the track's transform, never the card contents — re-running
