@@ -21,33 +21,38 @@ function splitInHalf<T>(arr: T[]): [T[], T[]] {
 // headline names hold the center slots, CMU sits at a row edge). Once the CMS
 // list is trimmed and reordered to match, delete this and render the list
 // as-is.
+//
+// Entries are filename *stems* — no extension. Assets get re-uploaded in the
+// CMS under a different format (a .png swapped for an .svg), and matching on
+// the full filename made that silently drop the logo from the wall rather
+// than fail loudly. Stems survive a format change.
 const LOGO_ORDER = [
   // Top row: OpenRouter, Berkeley, Pika, HeyGen, Modal, Daytona, Bespoke,
   // Stanford, CMU.
-  "logo-box-1.png",
-  "logo-box.png",
-  "pika.png",
-  "heygen-logo.png",
-  "new-modal-logo.png",
-  "daytona.png",
-  "bespoke-logo.png",
-  "logo-box-3.png",
-  "cmu-1.png",
+  "logo-box-1",
+  "logo-box",
+  "pika",
+  "heygen-logo",
+  "new-modal-logo",
+  "daytona",
+  "bespoke-logo",
+  "logo-box-3",
+  "cmu-1",
   // Bottom row: Yale, Voio, Terray, Chai Discovery, RadixArk, Parasail,
   // Prism ML, LMSYS, MIT.
-  "yale-logo-1.png",
-  // The Voio asset has existed under both filenames in Storyblok (it was
+  "yale-logo-1",
+  // The Voio asset has existed under both names in Storyblok (it was
   // re-uploaded at some point) — accept either so a CMS-side swap doesn't
   // silently drop the logo.
-  "voio.png",
-  "voio-logo.png",
-  "terray-therapeutics-logo-2.png",
-  "chai-logo.png",
-  "radixark-logo.png",
-  "parasail-logo.png",
-  "prism-ml.png",
-  "logo-box-13.png",
-  "mit-logo.png",
+  "voio",
+  "voio-logo",
+  "terray-therapeutics-logo-2",
+  "chai-logo",
+  "radixark-logo",
+  "parasail-logo",
+  "prism-ml",
+  "logo-box-13",
+  "mit-logo",
 ];
 
 export function Features() {
@@ -57,10 +62,13 @@ export function Features() {
 
   if (!blok) return null
 
-  const logoFile = (logo: StoryblokAsset) => logo.filename.split("/").pop() ?? "";
+  // Strip the directory and the extension, so `.../f/123/x/prism-ml.svg` and
+  // `.../prism-ml.png` both match the `prism-ml` entry above.
+  const logoStem = (logo: StoryblokAsset) =>
+    (logo.filename.split("/").pop() ?? "").replace(/\.[^.]+$/, "").toLowerCase();
   const logos = ((blok.logos ?? []) as StoryblokAsset[])
-    .filter((logo) => LOGO_ORDER.includes(logoFile(logo)))
-    .sort((a, b) => LOGO_ORDER.indexOf(logoFile(a)) - LOGO_ORDER.indexOf(logoFile(b)));
+    .filter((logo) => LOGO_ORDER.includes(logoStem(logo)))
+    .sort((a, b) => LOGO_ORDER.indexOf(logoStem(a)) - LOGO_ORDER.indexOf(logoStem(b)));
   const [topLogos, bottomLogos] = splitInHalf(logos);
 
   return (
