@@ -22,19 +22,19 @@ function splitInHalf<T>(arr: T[]): [T[], T[]] {
 // list is trimmed and reordered to match, delete this and render the list
 // as-is.
 const LOGO_ORDER = [
-  // Top row: OpenRouter, Berkeley, DeepGrove, HeyGen, Modal, Daytona, FlowGPT,
+  // Top row: OpenRouter, Berkeley, Pika, HeyGen, Modal, Daytona, Bespoke,
   // Stanford, CMU.
   "logo-box-1.png",
   "logo-box.png",
-  "deepgrove-2.png",
+  "pika.png",
   "heygen-logo.png",
   "new-modal-logo.png",
   "daytona.png",
-  "flowgpt-logo-2.png",
+  "bespoke-logo.png",
   "logo-box-3.png",
   "cmu-1.png",
   // Bottom row: Yale, Voio, Terray, Chai Discovery, RadixArk, Parasail,
-  // Breeze, LMSYS, MIT.
+  // Prism ML, LMSYS, MIT.
   "yale-logo-1.png",
   // The Voio asset has existed under both filenames in Storyblok (it was
   // re-uploaded at some point) — accept either so a CMS-side swap doesn't
@@ -45,7 +45,7 @@ const LOGO_ORDER = [
   "chai-logo.png",
   "radixark-logo.png",
   "parasail-logo.png",
-  "breeze-logo-2.png",
+  "prism-ml.png",
   "logo-box-13.png",
   "mit-logo.png",
 ];

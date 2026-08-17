@@ -125,11 +125,10 @@ main.page-home {
           filter: grayscale(1) invert(1) brightness(2.4);
         }
 
-        // Breeze and Voio are heavy, filled marks exported with almost no
-        // canvas margin, so they render as the biggest shapes on the wall —
-        // scale them down inside their boxes to even out visual weight. Their
-        // color matches every other logo (no opacity softening).
-        &[src*="breeze"],
+        // Voio is a heavy, filled mark exported with almost no canvas margin,
+        // so it renders as the biggest shape on the wall — scale it down
+        // inside its box to even out visual weight. Its color matches every
+        // other logo (no opacity softening).
         &[src*="voio"] {
           transform: scale(0.85);
         }
