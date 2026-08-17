@@ -132,6 +132,31 @@ main.page-home {
         &[src*="voio"] {
           transform: scale(0.85);
         }
+
+        // Pika is now a tightly-cropped 1446x383 asset (it used to be a 512x512
+        // square that was ~69% empty padding and needed scaling *up*). Cropped,
+        // it lands at 20.2px of ink against the wall's 18px median — slightly
+        // bigger than its neighbours rather than smaller.
+        //
+        // Unlike the Voio and Bespoke rules this is not an asset workaround,
+        // it's a deliberate design choice: 0.75 lands Pika at ~15.2px, a little
+        // under the median and level with Bespoke. Delete the rule to let it
+        // sit at its natural 20.2px; retune the number only to change how far
+        // below the median it should sit.
+        &[src*="pika"] {
+          transform: scale(0.75);
+        }
+
+        // Bespoke Labs is a wide, tightly-cropped wordmark (320x48, ~6.7:1),
+        // so object-contain fits it by *width* and it lands short of the box
+        // height — reading smaller than its neighbours. Scaling up evens it
+        // out. Unlike Pika this is real ink, not canvas, so the growth is
+        // bounded by the cell's own padding (~14px a side); at 1.08 it
+        // overflows only ~3.8px a side, well inside that. Much past 1.2 and it
+        // starts crowding the 12px gap.
+        &[src*="bespoke"] {
+          transform: scale(1.08);
+        }
         width: 104px;
         height: 18px;
 
