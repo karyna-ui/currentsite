@@ -2,7 +2,34 @@
 @use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+// Each testimonial logo is a separate export carrying its own amount of built
+// in transparent padding, so dropped into a common 32px box they range from
+// 15px of actual ink (UCSD) to 32px (Berkeley, Databricks) — which is why the
+// row reads as wildly different sizes. These factors normalise every mark to
+// ~28px of ink. 28 rather than the full 32 leaves width headroom so none of
+// them hits the 180px cap, which would refit the image and undo the scaling.
+//
+// Measured from the assets themselves. If one is re-uploaded, re-measure it
+// (alpha bounding box, fitted to 180x32) rather than eyeballing a new number.
+$testimonial-logo-scales: (
+  "ucsd": 1.867,
+  "image-1": 1.233,
+  "huggingfacelogo": 1.148,
+  "xai_logo": 1.081,
+  "voio": 0.93,
+  "eigen": 0.909,
+  // Deliberately over the shared target, by request: at equal ink height the
+  // Databricks lockup still reads smaller than Berkeley because it is only
+  // ~70px wide against Berkeley's ~149px. 1.0 fills the full 32px box height.
+  "databricks": 1,
+  "ucberkeley": 0.875,
+);
+
 .home-testimonials {
+  // Gap between cards. Also feeds the card width maths, so the row always
+  // divides into whole cards with nothing left partially visible.
+  --testimonial-gap: 24px;
+
   @include desktop {
     margin-top: var(--spacer-small);
   }
@@ -29,17 +56,48 @@
     @apply relative col-span-full mt-[var(--spacer-min)];
 
     @include large {
-      // Centered card, two columns narrower than the old media+copy spread.
-      @apply col-start-5 col-span-8 mt-[var(--spacer-small)];
+      // Inset a column each side so the row doesn't run to the page edges.
+      @apply col-start-2 col-span-14 mt-[var(--spacer-small)];
+    }
+  }
+
+  // Window onto the track. Cards are sized so a whole number of them fits
+  // this width at every breakpoint, and the track only ever stops on a page
+  // boundary — so a card is never shown cut off at either edge.
+  &__viewport {
+    @apply relative overflow-hidden;
+  }
+
+  // Moved by transform, not by scrolling — see the note in index.tsx.
+  &__track {
+    @apply flex items-stretch;
+    gap: var(--testimonial-gap);
+    will-change: transform;
+    transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
   .testimonial-card {
-    @apply flex flex-col items-start rounded-[8px] p-[32px];
+    @apply flex flex-col items-start rounded-[8px] p-[24px];
     @apply border-1 border-[var(--darkgray)]/15;
+    @apply shrink-0 w-full;
+
+    // 2 up from the desktop breakpoint, 3 up from xlarge. Subtracting the
+    // gaps before dividing is what keeps the row exact rather than
+    // overflowing into a partial fourth card.
+    @include desktop {
+      width: calc((100% - var(--testimonial-gap)) / 2);
+    }
+
+    @include xlarge {
+      width: calc((100% - (2 * var(--testimonial-gap))) / 3);
+    }
 
     @include large {
-      @apply p-[48px];
+      @apply p-[32px];
     }
 
     &:where([data-theme="dark"] *) {
@@ -49,6 +107,15 @@
     &__logo {
       img {
         @apply w-auto max-w-[180px] h-[32px] object-contain object-left;
+        // Scale about the left edge so the marks stay flush with the quote
+        // below rather than drifting toward the middle of the card.
+        transform-origin: left center;
+
+        @each $logo, $scale in $testimonial-logo-scales {
+          &[src*="#{$logo}"] {
+            transform: scale($scale);
+          }
+        }
 
         &:where([data-theme="light"] *) {
           filter: brightness(0);
@@ -61,7 +128,9 @@
     }
 
     &__quote {
-      @apply mt-[32px];
+      // Grows to fill the tallest card in the row so every byline in a page
+      // sits on the same baseline despite the quotes differing in length.
+      @apply mt-[24px] flex-1;
 
       // Typographic quote marks around the CMS quote text.
       &::before {
@@ -74,11 +143,11 @@
     }
 
     &__byline {
-      @apply flex items-center gap-[16px] mt-[32px];
+      @apply flex items-center gap-[12px] mt-[24px];
     }
 
     &__avatar {
-      @apply w-[48px] h-[48px] rounded-full object-cover;
+      @apply w-[40px] h-[40px] rounded-full object-cover;
       filter: grayscale(1);
     }
 
@@ -120,19 +189,26 @@
         @apply flex items-center justify-between col-span-full;
 
         @include large {
-          // Tracks the narrowed card above.
-          @apply col-start-5 col-span-8 px-[12px];
+          // Tracks the inset track above so the arrows line up with the cards.
+          @apply col-start-2 col-span-14;
         }
       }
 
+      // One marker per page rather than per quote, and large enough to read
+      // as a control — this is the only cue that more quotes exist.
       &__counter {
-        @apply flex items-center gap-[5px];
+        @apply flex items-center gap-[8px];
 
-        span {
-          @apply relative w-[5px] h-[7px] bg-[var(--darkgray)] opacity-30;
+        button {
+          @apply relative w-[8px] h-[11px] bg-[var(--darkgray)] opacity-30;
+          @apply cursor-pointer transition-opacity duration-200;
 
           &:where([data-theme="dark"] *) {
             @apply bg-[var(--lightgray)];
+          }
+
+          &:hover {
+            @apply opacity-60;
           }
 
           &.active {
