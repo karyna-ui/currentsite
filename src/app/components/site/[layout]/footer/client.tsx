@@ -17,6 +17,19 @@ const withoutInference = (items?: Blok[]): Blok[] =>
     (item) => !JSON.stringify(item).toLowerCase().includes("inference")
   );
 
+// Trust Center is appended to the footer's legal links code-side until the CMS
+// config lists it.
+const TRUST_CENTER_LINK: Blok = {
+  _uid: "footer-trust-center",
+  component: "link-blok",
+  text: "Trust Center",
+  url: {
+    url: "https://trust.hyperbolic.ai",
+    cached_url: "https://trust.hyperbolic.ai",
+    linktype: "url",
+  },
+};
+
 export function FooterClient({ story }: { story: Blok }) {
   const [mounted, setMounted] = useState(false);
   const items = useRef<HTMLElement[]>([]);
@@ -99,7 +112,7 @@ export function FooterClient({ story }: { story: Blok }) {
       </div>
       <div className="layout-grid my-4">
         <div className="footer--links">
-          {story.legal?.map((item: Blok, i: number) => (
+          {[...(story.legal ?? []), TRUST_CENTER_LINK].map((item: Blok, i: number) => (
             <A
               ref={(el) => {
                 if (el) items.current.push(el);
