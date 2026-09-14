@@ -1,5 +1,7 @@
 import Script from 'next/script'
 
+const PYLON_APP_ID = process.env.NEXT_PUBLIC_PYLON_APP_ID
+
 export function ThirdPartyScripts() {
   if (process.env.NODE_ENV === 'development') return null
 
@@ -32,26 +34,24 @@ window._hsq.push(["setTargetedDomains", ["hyperbolic.xyz", "app.hyperbolic.xyz",
         defer
         src="//js.hs-scripts.com/44996104.js"
       />
-      {/* Intercom */}
-      <Script
-        id="intercom-settings"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.intercomSettings = {
-              api_base: "https://api-iam.intercom.io",
-              app_id: "vlpbg6pd" // Replace with your Intercom workspace ID
-            };
-          `,
-        }}
-      />
-      <Script
-        id="intercom-script"
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/vlpbg6pd';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
-          `,
-        }}
-      />
+      {/* Pylon support chat. Hidden when NEXT_PUBLIC_PYLON_APP_ID is unset. */}
+      {PYLON_APP_ID && (
+        <>
+          <Script
+            id="pylon-settings"
+            dangerouslySetInnerHTML={{
+              __html: `window.pylon = { chat_settings: { app_id: ${JSON.stringify(
+                PYLON_APP_ID,
+              )} } };`,
+            }}
+          />
+          <Script
+            id="pylon-widget"
+            async
+            src={`https://widget.usepylon.com/widget/${PYLON_APP_ID}`}
+          />
+        </>
+      )}
     </>
   )
 }

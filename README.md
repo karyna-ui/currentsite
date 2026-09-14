@@ -41,6 +41,7 @@ SPEECHIFY_API_KEY=
 NEXT_PUBLIC_FAQ_SERVER_URL=
 NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID=
 NEXT_PUBLIC_GOOGLE_ANALYTICS=
+NEXT_PUBLIC_PYLON_APP_ID= # Optional. Pylon support chat stays hidden when unset.
 ```
 
 ## Generate founder story speech marks by running
