@@ -1,4 +1,5 @@
 import Script from 'next/script'
+import { PylonChat } from './pylon-chat'
 
 const PYLON_APP_ID = process.env.NEXT_PUBLIC_PYLON_APP_ID
 
@@ -35,23 +36,7 @@ window._hsq.push(["setTargetedDomains", ["hyperbolic.xyz", "app.hyperbolic.xyz",
         src="//js.hs-scripts.com/44996104.js"
       />
       {/* Pylon support chat. Hidden when NEXT_PUBLIC_PYLON_APP_ID is unset. */}
-      {PYLON_APP_ID && (
-        <>
-          <Script
-            id="pylon-settings"
-            dangerouslySetInnerHTML={{
-              __html: `window.pylon = { chat_settings: { app_id: ${JSON.stringify(
-                PYLON_APP_ID,
-              )} } };`,
-            }}
-          />
-          <Script
-            id="pylon-widget"
-            async
-            src={`https://widget.usepylon.com/widget/${PYLON_APP_ID}`}
-          />
-        </>
-      )}
+      {PYLON_APP_ID && <PylonChat appId={PYLON_APP_ID} />}
     </>
   )
 }
