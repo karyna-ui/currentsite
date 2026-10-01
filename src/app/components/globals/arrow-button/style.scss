@@ -1,0 +1,58 @@
+@reference "tailwindcss";
+
+.arrow-button {
+  @apply relative flex items-center justify-center flex-shrink-0 cursor-pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
+  background: transparent;
+  color: var(--color-primary);
+  transition: opacity 0.2s ease;
+
+  // Hover ring fades in rather than transitioning the border colour, which
+  // would also animate when the theme is applied.
+  &::after {
+    content: "";
+    @apply absolute pointer-events-none opacity-0;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid var(--color-contrast);
+    transition: opacity 0.2s ease;
+  }
+
+  svg {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--color-contrast);
+
+    &::after {
+      @apply opacity-100;
+    }
+
+    svg {
+      transform: translateX(-2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-contrast);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    @apply cursor-default;
+    opacity: 0.3;
+  }
+
+  // The icon points left; "next" mirrors it.
+  &--next svg {
+    transform: scaleX(-1);
+  }
+
+  &--next:hover:not(:disabled) svg {
+    transform: scaleX(-1) translateX(-2px);
+  }
+}

@@ -35,6 +35,11 @@
 
   &--logo {
     @apply flex items-center justify-center py-[var(--spacer-mid)];
+
+    // The footer is black in both themes, so the mark stays white.
+    .svg-logo-simple {
+      color: var(--white);
+    }
   }
 
   &--item {
@@ -78,7 +83,7 @@
 
       a,
       .a-div {
-        font-family: var(--font-kh);
+        font-family: var(--font-geist);
         @apply relative  flex items-center gap-[4px] text-[16px] whitespace-nowrap;
 
         &::after {
@@ -189,7 +194,7 @@
   }
 
   &--copyright {
-    font-family: var(--font-kh);
+    font-family: var(--font-geist);
     font-size: 30vw;
     line-height: 0.7;
     mask-image: linear-gradient(

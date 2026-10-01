@@ -1,4 +1,5 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 .useCases {
@@ -6,15 +7,10 @@
   padding-top: var(--spacer-min);
   padding-bottom: var(--spacer-small);
 
+  // Plain page background in light mode; dark keeps its gradient.
   &__background {
     @apply absolute inset-0 pointer-events-none;
     z-index: -1;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in srgb, var(--gray) 22%, transparent),
-      transparent
-    );
 
     &:where([data-theme="dark"] *) {
       background: linear-gradient(
@@ -30,26 +26,28 @@
   // mobile, where the content stacks to full width instead.
   &__media {
     @apply hidden;
-    // Decorative only — the bloom is pulled up over the previous section's
-    // edge, and its transparent pixels must not swallow clicks on the
-    // testimonial carousel's controls beneath.
+    // Decorative only.
     pointer-events: none;
 
     @include desktop {
-      @apply block relative self-start;
+      // Stretches to the height of the copy beside it: top edge on the
+      // eyebrow, bottom edge on the end of the use-case grid.
+      @apply block relative self-stretch;
       grid-column: 1 / 7;
       // Bleeds past the grid's left edge, as in the design.
       margin-left: -8%;
-      // The bloom hugs the section's top edge, starting well above the
-      // eyebrow rather than aligning with the content column.
-      margin-top: -160px;
     }
 
     img {
-      @apply h-auto select-none;
+      @apply select-none;
       // Slightly inside the media column so the right edge falls where the
       // design has it (~510px at a 1440 frame).
       width: 95%;
+      height: 100%;
+      // Fill the taller box by trimming the sides, anchored on the sculpture
+      // (left of centre in the artwork) so it stays whole.
+      object-fit: cover;
+      object-position: 35% center;
     }
   }
 
@@ -71,21 +69,27 @@
       margin-bottom: 56px;
     }
 
-    .label {
-      margin-bottom: 8px;
-    }
-
     .t-h2 {
       @apply text-balance text-left;
     }
   }
 
-  &__title {
-    color: var(--darkgray);
+  // Eyebrow and item numbers: mono caps with a purple square, like the
+  // sections above.
+  .label {
+    @include eyebrow;
 
-    &:where([data-theme="dark"] *) {
-      color: var(--lightgray);
+    &::before {
+      @include eyebrow-marker;
+      transform: none;
+      animation: none;
+      // The shared label forces its marker grey in dark mode with !important.
+      background-color: var(--color-contrast) !important;
     }
+  }
+
+  &__title {
+    color: var(--color-primary);
   }
 
   &__accent {
@@ -103,43 +107,38 @@
     }
   }
 
-  // Rows are separated by a hairline rule above each item rather than being
-  // enclosed in cards.
+  // Ruled columns, matching the tier and stat rows: top rule, number, title,
+  // short description.
   &__item {
     @apply flex flex-col items-start text-left;
     padding: 20px 0 40px;
-    border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 
-    &:where([data-theme="dark"] *) {
-      border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+    // Last row (two columns on desktop) drops its bottom padding, so the
+    // artwork beside the grid ends level with the final description.
+    &:nth-last-child(-n + 2) {
+      @include desktop {
+        padding-bottom: 0;
+      }
     }
   }
 
-  &__itemNumber {
-    margin-bottom: 28px;
+  & &__itemNumber {
+    letter-spacing: 0;
   }
 
   &__itemTitle {
-    margin-bottom: 10px;
-    font-weight: 400;
-    color: var(--darkgray);
+    @include geist;
     font-size: 20px;
-    line-height: 1.3;
-
-    @include desktop {
-      font-size: 24px;
-    }
-
-    &:where([data-theme="dark"] *) {
-      color: var(--lightgray);
-    }
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-primary);
+    margin-top: 24px;
   }
 
   &__itemDesc {
-    @apply text-[var(--darkgray)];
-
-    &:where([data-theme="dark"] *) {
-      @apply text-[var(--gray)];
-    }
+    @include p-s;
+    color: var(--color-muted);
+    margin-top: 8px;
   }
 }

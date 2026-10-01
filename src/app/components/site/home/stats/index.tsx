@@ -1,61 +1,62 @@
 "use client";
-import { ContentReveal } from "@/app/components/common/animations/content-reveal";
-import { Parallax } from "@/app/components/common/animations/parallax";
 import Squares from "@/app/components/common/utils/squares";
 import { Button } from "@/app/components/globals/button";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok, ButtonType } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
+import Image from "next/image";
 import "./style.scss";
+
+// New banner artwork from the design. The block's Storyblok `image` still holds
+// the previous photo, so the design file is used directly until it's replaced
+// there.
+const BANNER = { src: "/images/home/infrastructure-banner.png", width: 1424, height: 431 };
 
 export function HomeStats() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
   if (!blok) return null;
+
+  const button = blok.button?.[0];
+  const link = button?.link?.[0];
+  const cmsType = ButtonType[button?.type?.toUpperCase() as keyof typeof ButtonType];
+  // "white" was chosen to sit on the old dark photo; on this light banner it
+  // needs the primary CTA colour instead.
+  const buttonType = !cmsType || cmsType === ButtonType.WHITE ? ButtonType.PURPLE : cmsType;
+  const cards: Blok[] = blok.cards ?? [];
+
   return (
     <section className="home-stats" {...storyblokEditable(blok)}>
-      <div className="layout-grid-large">
+      <div className="layout-grid">
         <Squares bottom />
 
-        <div
-          data-gsap={JSON.stringify({ x: 0, y: "10%" })}
-          className="home-stats__media"
-        >
-          <Parallax>
-            <div
-              className="home-stats__media__image"
-              style={{
-                // Route through the Storyblok image service — the raw asset
-                // is a multi-MB PNG; this serves a right-sized webp instead.
-                backgroundImage: `url("${blok.image[0].image.filename}/m/1000x0/filters:quality(80)")`,
-              }}
-            />
-          </Parallax>
-          <div className="home-stats__media__content">
-            <p className="h1">{blok.title}</p>
-            <Button
-              label={blok.button[0].link[0].text}
-              href={blok.button[0].link[0].url.url}
-              type={ButtonType[blok.button[0].type as keyof typeof ButtonType]}
-            />
+        <div className="home-stats__banner">
+          <Image
+            src={BANNER.src}
+            alt=""
+            width={BANNER.width}
+            height={BANNER.height}
+            sizes="(min-width: 800px) 1216px, 100vw"
+          />
+          <div className="home-stats__header">
+            <h2 className="home-stats__title t-h2">{blok.title}</h2>
+            {link?.text && (
+              <Button label={link.text} href={link.url?.url} type={buttonType} small />
+            )}
           </div>
         </div>
 
-        <div className="home-stats__list">
-          {blok.cards.map((card: Blok, i: number) => (
-            <ContentReveal trigger key={i}>
-              <div
-                data-gsap={JSON.stringify({ x: 0, y: "30%" })}
-                className="home-stats__list--item layout-grid-inner border-gray"
-              >
-                <div className="home-stats__list--item--content">
-                  <p className="t-h3">{card.title}</p>
-                  <p className="p-n">{card.text}</p>
-                </div>
-              </div>
-            </ContentReveal>
+        <ul className="home-stats__list">
+          {cards.map((card, i) => (
+            <li key={card._uid ?? i} className="home-stats__item" {...storyblokEditable(card)}>
+              <span className="home-stats__item__index" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="home-stats__item__title">{card.title}</p>
+              <p className="home-stats__item__text">{card.text}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

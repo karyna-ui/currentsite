@@ -43,7 +43,7 @@ export function UseCases() {
       <Squares top bottom />
       <div className="layout-grid">
         <div className="useCases__media" aria-hidden>
-          <img src="/textures/flower-light-bg-02.png" alt="" loading="lazy" decoding="async" />
+          <img src="/images/home/use-cases-art.png" alt="" width={837} height={831} loading="lazy" decoding="async" />
         </div>
 
         <div className="useCases__inner">
@@ -72,8 +72,8 @@ export function UseCases() {
                 <Label readonly className="useCases__itemNumber">
                   {String(i + 1).padStart(2, "0")}
                 </Label>
-                <h3 className="useCases__itemTitle p-m">{item.title}</h3>
-                <p className="useCases__itemDesc p-s">{item.description}</p>
+                <h3 className="useCases__itemTitle">{item.title}</h3>
+                <p className="useCases__itemDesc">{item.description}</p>
               </div>
             ))}
           </div>

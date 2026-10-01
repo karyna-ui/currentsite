@@ -14,7 +14,7 @@
   p.quote {
     margin: 0;
     font-size: 20px;
-    font-family: var(--font-geist-sans);
+    font-family: var(--font-geist);
   }
 
   .row {
@@ -28,7 +28,7 @@
     }
 
     span {
-      font-family: var(--font-kh);
+      font-family: var(--font-geist);
       font-size: 12px;
 
       &:first-of-type {

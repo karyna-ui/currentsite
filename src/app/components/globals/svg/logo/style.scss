@@ -1,16 +1,18 @@
 @use "@/styles/_functions.scss" as *;
 @reference "tailwindcss";
 
-[data-theme="light"] {
-  .svg-logo {
-    path {
-      @apply fill-black;
-    }
-  }
+// Paths fill with currentColor, so the logo follows the theme's text colour.
+.svg-logo,
+.svg-logo-simple {
+  color: var(--color-primary);
+}
+
+.svg-logo {
+  @apply h-auto;
 }
 
 .svg-logo-simple {
-  @apply h-[32px];
+  @apply h-[32px] w-auto;
 
   @include desktop {
     @apply h-[40px];

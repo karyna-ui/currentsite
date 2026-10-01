@@ -1,123 +1,121 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
+
+$rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 
 .whoItsFor {
   @apply relative;
   padding-top: var(--spacer-min);
   padding-bottom: var(--spacer-small);
 
+  // Eyebrow + row labels: mono caps with a purple square.
+  .label {
+    @include eyebrow;
+
+    &::before {
+      @include eyebrow-marker;
+      transform: none;
+      animation: none;
+      // The shared label forces its marker grey in dark mode with !important.
+      background-color: var(--color-contrast) !important;
+    }
+  }
+
   &__header {
-    @apply flex flex-col items-start;
-    grid-column: 1 / -1;
+    @apply flex flex-col items-start col-span-full;
     gap: 16px;
-    max-width: 600px;
-
-    .label {
-      margin-bottom: 8px;
-    }
-
-    .t-h2 {
-      @apply text-balance;
-    }
 
     @include desktop {
-      grid-column: 2 / 9;
+      @apply col-start-2 col-end-[-2];
       grid-row: 1;
     }
   }
 
+  // Two balanced lines on desktop.
   &__title {
-    color: var(--darkgray);
-
-    &:where([data-theme="dark"] *) {
-      color: var(--lightgray);
-    }
+    @apply text-balance;
+    color: var(--color-primary);
+    max-width: 820px;
   }
 
   &__accent {
     color: var(--color-contrast);
   }
 
-  // Decorative planes artwork under the heading, bleeding slightly past the
-  // grid's left edge. Purely visual — hidden on mobile, never interactive.
-  &__media {
-    @apply hidden;
-    pointer-events: none;
+  // One artwork (columns 2–6) beside the audience list (columns 9–15); kept
+  // narrower than the list so the copy leads. Sticky, so it stays in view
+  // while the list scrolls past.
+  &__art {
+    @apply col-span-full;
+    margin-top: 32px;
 
     @include desktop {
-      @apply block relative self-start;
-      grid-column: 1 / 8;
-      // Spans both rows (like the list) so the image's own height never
-      // forces the grid to redistribute row space and push it downward —
-      // the offset below the heading is set by the margin alone.
-      grid-row: 1 / 3;
-      margin-left: -2vw;
-      margin-top: 258px;
+      @apply col-start-2 self-start sticky;
+      grid-column-end: span 5;
+      grid-row: 2;
+      margin-top: 56px;
+      top: 100px;
     }
 
+    // Full-bleed artwork card: fills the column, rounded and outlined like the
+    // other image cards on the page.
     img {
-      @apply h-auto select-none;
-      width: 85%;
+      @apply block w-full h-auto rounded-[12px];
+      border: $rule;
     }
   }
 
   &__list {
-    @apply flex flex-col;
-    grid-column: 1 / -1;
+    @apply col-span-full flex flex-col;
+    margin-top: 32px;
+    border-bottom: $rule;
 
     @include desktop {
-      grid-column: 9 / 15;
-      // Spans both rows so the audience entries run alongside the heading
-      // and the artwork.
-      grid-row: 1 / 3;
-      // The first rule sits well below the heading's top line, per the
-      // design (~170px at the 1440 frame).
-      margin-top: 170px;
+      @apply col-start-9 col-end-[-2];
+      grid-row: 2;
+      margin-top: 56px;
     }
   }
 
+  // Ruled rows: label, subtitle, description, link.
   &__row {
     @apply flex flex-col items-start;
-    padding: 24px 0 48px;
-    border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
+    padding: 24px 0 32px;
+    border-top: $rule;
 
-    &:where([data-theme="dark"] *) {
-      border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
+    @include desktop {
+      padding: 28px 0 36px;
     }
-  }
-
-  &__rowLabel {
-    margin-bottom: 28px;
   }
 
   &__rowSubtitle {
-    font-family: var(--font-geist);
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 1.3;
-    color: var(--darkgray);
-    margin-bottom: 12px;
+    @include geist;
     @apply text-balance;
-
-    @include desktop {
-      font-size: 27px;
-    }
-
-    &:where([data-theme="dark"] *) {
-      color: var(--lightgray);
-    }
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--color-primary);
+    margin-top: 20px;
   }
 
   &__rowDesc {
-    @apply text-[var(--darkgray)];
-    max-width: 420px;
-
-    &:where([data-theme="dark"] *) {
-      @apply text-[var(--gray)];
-    }
+    @include p-s;
+    line-height: 1.43;
+    color: var(--color-muted);
+    margin-top: 8px;
+    max-width: 480px;
   }
 
   &__cta {
     margin-top: 24px;
+
+    .link {
+      color: var(--color-primary);
+
+      &::before {
+        background-color: var(--color-contrast);
+      }
+    }
   }
 }

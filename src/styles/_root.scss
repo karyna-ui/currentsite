@@ -74,12 +74,18 @@
 
 [data-theme="light"] {
   --color-primary: var(--color-black);
-  --color-secondary: var(--color-lightgray);
+  --color-secondary: var(--color-white);
   --color-contrast: var(--color-purple);
+  --color-muted: var(--darkgray-65);
+  --color-hero-dot: rgba(26, 26, 26, 0.06);
+  --color-hero-dot-glow: rgba(26, 26, 26, 0.16);
 }
 
 [data-theme="dark"] {
   --color-primary: var(--color-white);
   --color-secondary: var(--color-darkgray);
   --color-contrast: var(--purplebright);
+  --color-muted: var(--gray);
+  --color-hero-dot: rgba(255, 255, 255, 0.07);
+  --color-hero-dot-glow: rgba(255, 255, 255, 0.28);
 }

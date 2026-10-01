@@ -28,27 +28,40 @@ $testimonial-logo-scales: (
 .home-testimonials {
   // Gap between cards. Also feeds the card width maths, so the row always
   // divides into whole cards with nothing left partially visible.
-  --testimonial-gap: 24px;
+  // Same 32px column gap as the other ruled rows on the page.
+  --testimonial-gap: 32px;
 
   @include desktop {
     margin-top: var(--spacer-small);
   }
 
+  // Left-aligned on column 2, like the section headings above.
   &__title {
     @apply col-span-full;
-    @apply flex items-center justify-center;
 
     @include desktop {
-      @apply col-start-6 col-span-6;
+      @apply col-start-2 col-end-[-2];
     }
 
     .title-blok {
-      @apply w-full text-center;
-      max-width: 370px;
+      max-width: 500px;
+    }
 
-      > * {
-        @apply w-full text-center;
+    .title-blok label {
+      @include eyebrow;
+
+      &::before {
+        @include eyebrow-marker;
+        transform: none;
+        animation: none;
+        // The shared label forces its marker grey in dark mode with !important.
+        background-color: var(--color-contrast) !important;
       }
+    }
+
+    .title-blok .t-h2 {
+      color: var(--color-primary);
+      text-wrap: wrap;
     }
   }
 
@@ -80,10 +93,16 @@ $testimonial-logo-scales: (
     }
   }
 
+  // Outlined box in the page's rule colour, radius matching the art cards.
   .testimonial-card {
-    @apply flex flex-col items-start rounded-[8px] p-[24px];
-    @apply border-1 border-[var(--darkgray)]/15;
+    @apply flex flex-col items-start rounded-[12px];
     @apply shrink-0 w-full;
+    padding: 24px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+    @include large {
+      padding: 32px;
+    }
 
     // 2 up from the desktop breakpoint, 3 up from xlarge. Subtracting the
     // gaps before dividing is what keeps the row exact rather than
@@ -94,14 +113,6 @@ $testimonial-logo-scales: (
 
     @include xlarge {
       width: calc((100% - (2 * var(--testimonial-gap))) / 3);
-    }
-
-    @include large {
-      @apply p-[32px];
-    }
-
-    &:where([data-theme="dark"] *) {
-      @apply border-[var(--lightgray)]/15;
     }
 
     &__logo {
@@ -131,6 +142,11 @@ $testimonial-logo-scales: (
       // Grows to fill the tallest card in the row so every byline in a page
       // sits on the same baseline despite the quotes differing in length.
       @apply mt-[24px] flex-1;
+      @include geist;
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
 
       // Typographic quote marks around the CMS quote text.
       &::before {
@@ -153,19 +169,16 @@ $testimonial-logo-scales: (
 
     &__name,
     &__role {
-      @include mono;
-      @apply uppercase;
-      font-size: 13px;
-      line-height: 1.5;
-      letter-spacing: 0.04em;
+      @include p-s;
+      line-height: 1.43;
+    }
+
+    &__name {
+      color: var(--color-primary);
     }
 
     &__role {
-      @apply text-[var(--darkgray-65)];
-
-      &:where([data-theme="dark"] *) {
-        @apply text-[var(--gray)];
-      }
+      color: var(--color-muted);
     }
   }
 
@@ -194,18 +207,20 @@ $testimonial-logo-scales: (
         }
       }
 
+      &__arrows {
+        @apply flex items-center gap-[8px];
+      }
+
       // One marker per page rather than per quote, and large enough to read
       // as a control — this is the only cue that more quotes exist.
       &__counter {
         @apply flex items-center gap-[8px];
 
+        // Square markers like the eyebrows; the current page is purple.
         button {
-          @apply relative w-[8px] h-[11px] bg-[var(--darkgray)] opacity-30;
+          @apply relative w-[8px] h-[8px] opacity-25;
           @apply cursor-pointer transition-opacity duration-200;
-
-          &:where([data-theme="dark"] *) {
-            @apply bg-[var(--lightgray)];
-          }
+          background-color: var(--color-primary);
 
           &:hover {
             @apply opacity-60;
@@ -213,6 +228,7 @@ $testimonial-logo-scales: (
 
           &.active {
             @apply opacity-100;
+            background-color: var(--color-contrast);
           }
         }
       }

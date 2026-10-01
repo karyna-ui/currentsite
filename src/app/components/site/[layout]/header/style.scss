@@ -18,7 +18,7 @@
   &::before {
     content: "";
     @apply absolute w-full h-[54px] top-0 left-0;
-    @apply bg-gradient-to-b from-[var(--lightgray)] to-[var(--lightgray)]/5;
+    @apply bg-gradient-to-b from-[var(--color-secondary)] to-[var(--color-secondary)]/5;
   }
 
   &:where([data-theme="dark"] *) {
@@ -43,7 +43,7 @@
   }
 
   .overlay {
-    @apply fixed top-0 left-0 w-full h-full bg-[#eeeeee]/98 opacity-0 pointer-events-none;
+    @apply fixed top-0 left-0 w-full h-full bg-[var(--white)]/98 opacity-0 pointer-events-none;
     @apply transition-all duration-300 ease-out;
 
     &:where([data-theme="dark"] *) {
@@ -105,6 +105,9 @@
           @apply relative flex h-auto pointer-events-none;
           text-decoration: none !important;
           transition: all 0.25s;
+          // Menu links are all caps, per the header design.
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
 
           padding: 0 24px;
           height: 100%;
@@ -157,11 +160,12 @@
     }
   }
 
+  // 24px tall on desktop, as in the header design.
   .svg-logo {
-    @apply w-[116px];
+    @apply w-[110px];
 
     @include desktop {
-      @apply w-[160px];
+      @apply w-[136px];
     }
   }
 

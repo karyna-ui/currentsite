@@ -1,17 +1,36 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+// Shared by the section intro and the card rows.
+
+@mixin section-title {
+  font-family: var(--font-geist);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+
+  @include desktop {
+    font-size: 36px;
+  }
+}
+
+@mixin section-body {
+  @apply text-pretty;
+  font-family: var(--font-geist);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
 main.page-home {
+  // Plain page background in light mode; dark keeps its gradient.
   .home-cards-section__background {
-    @apply bg-gradient-to-b from-[#bbbbbb] via-[#bbbbbb] to-[#bbbbbb]/0 opacity-25;
-
-    &::before {
-      content: "";
-      @apply absolute left-0  w-full h-[var(--spacer-small)] bg-[#bbbbbb] opacity-25;
-    }
-
     &:where([data-theme="dark"] *) {
-      @apply bg-gradient-to-b from-[var(--black)] via-[var(--black)] to-[var(--darkgray)];
+      @apply bg-gradient-to-b from-[var(--black)] via-[var(--black)] to-[var(--darkgray)] opacity-25;
 
       &::before {
         content: "";
@@ -25,11 +44,13 @@ main.page-home {
   margin-top: 0;
   padding-top: var(--spacer-small);
 
+  // No bottom padding: the section margin plus the next block's own top
+  // padding already give the standard gap between sections.
   > .layout-block {
-    @apply py-[var(--spacer-min)];
+    @apply pt-[var(--spacer-min)] pb-0;
 
     @include desktop {
-      @apply pt-0 pb-[var(--spacer-small)];
+      @apply pt-0;
     }
   }
 
@@ -56,11 +77,18 @@ main.page-home {
     @apply mb-[var(--spacer-small)];
   }
 
-  &__live {
-    @apply col-span-full mb-8;
+  &__art {
+    @apply col-span-full flex justify-center mt-10;
 
     @include desktop {
-      @apply col-start-9 col-span-7 mb-0;
+      @apply col-start-9 col-span-7 self-start justify-start;
+      margin-top: -12px;
+      padding-left: 2.5vw;
+    }
+
+    img {
+      @apply w-full h-auto;
+      max-width: 455px;
     }
   }
 
@@ -72,36 +100,118 @@ main.page-home {
     }
 
     .title-blok {
-      @apply col-span-full;
+      @apply col-span-full max-w-[430px];
+    }
+
+    .title-blok label {
+      @include eyebrow;
+
+      &::before {
+        @include eyebrow-marker;
+        transform: none;
+        animation: none;
+        // The shared label forces its marker grey in dark mode with !important.
+        background-color: var(--color-contrast) !important;
+      }
+    }
+
+    .title-blok .t-h2 {
+      @include section-title;
+    }
+
+    // Blank lines in the CMS text become paragraph breaks.
+    .title-blok .p-n {
+      @include section-body;
+      margin-top: 8px;
+      white-space: pre-line;
+
+      &:where([data-theme="dark"] *) {
+        color: var(--color-muted);
+      }
     }
   }
 }
 
+// Card rows: artwork on the left (columns 2–9), copy on the right (11–15).
 .home-cards {
-  &__content {
-    @apply relative col-span-full;
+  @apply flex flex-col;
+  gap: var(--spacer-small);
 
-    .counter {
-      @apply absolute top-0 left-0;
-      @apply col-start-2 z-10 p-2;
+  @include desktop {
+    gap: var(--spacer-medium);
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+
+    &::before {
+      @include eyebrow-marker;
+      background-color: var(--color-contrast);
     }
+  }
 
-    &__wrapper {
-      @apply col-span-full;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+  &__item {
+    @apply items-start;
+
+    &__media {
+      @apply col-span-full flex items-center justify-center order-2 mt-10;
 
       @include desktop {
-        @apply col-span-14 col-start-2;
+        @apply col-start-2 col-span-8 order-none mt-0;
+        aspect-ratio: 1.535;
+      }
+
+      img,
+      video {
+        @apply h-auto;
+        width: 90%;
+
+        @include desktop {
+          width: 62.8%;
+        }
       }
     }
 
-    .card {
-      @apply relative col-span-full translate-y-0;
+    &__text {
+      @apply col-span-full flex flex-col;
 
       @include desktop {
-        @apply my-0;
+        @apply col-start-11 col-span-5;
+        padding-top: 40px;
+      }
+    }
+
+    &__title {
+      margin-top: 16px;
+
+      h2,
+      h3,
+      p {
+        @include section-title;
+        margin: 0;
+      }
+    }
+
+    &__body {
+      @include section-body;
+      margin-top: 24px;
+    }
+
+    &__stats {
+      @apply flex flex-wrap m-0;
+      margin-top: 24px;
+      gap: 12px 32px;
+
+      dt {
+        @include section-body;
+        color: var(--color-primary);
+      }
+
+      dd {
+        @apply m-0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--color-muted);
       }
     }
   }

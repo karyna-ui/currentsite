@@ -1,5 +1,8 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
+
+$rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 
 .faq-traditional {
   @apply relative;
@@ -30,34 +33,42 @@
         @apply text-left;
       }
     }
+
+    // Eyebrow: mono caps with a purple square, like the sections above.
+    .title-blok label {
+      @include eyebrow;
+
+      &::before {
+        @include eyebrow-marker;
+        transform: none;
+        animation: none;
+        // The shared label forces its marker grey in dark mode with !important.
+        background-color: var(--color-contrast) !important;
+      }
+    }
+
+    .title-blok .t-h2 {
+      color: var(--color-primary);
+    }
   }
 
+  // Ruled list in the page's rule colour.
   &__list {
     @apply flex flex-col flex-1 w-full;
-    border-top: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
-
-    &:where([data-theme="dark"] *) {
-      border-top-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
-    }
+    border-top: $rule;
   }
 
   &__item {
     @apply relative;
-    border-bottom: 1px solid color-mix(in srgb, var(--darkgray) 15%, transparent);
-    transition: all 0.3s ease;
-
-    &:where([data-theme="dark"] *) {
-      border-bottom-color: color-mix(in srgb, var(--lightgray) 15%, transparent);
-    }
+    border-bottom: $rule;
 
     &.is-open {
       .faq-traditional__icon {
-        background-color: var(--color-contrast);
-        border-color: var(--color-contrast);
-      }
+        color: var(--color-contrast);
 
-      .faq-traditional__icon-bar {
-        background-color: var(--white);
+        &::after {
+          opacity: 1;
+        }
       }
 
       .faq-traditional__icon-bar--v {
@@ -68,10 +79,10 @@
         max-height: 1400px;
         opacity: 1;
         padding-top: 0;
-        padding-bottom: 16px;
+        padding-bottom: 20px;
 
         @include desktop {
-          padding-bottom: 18px;
+          padding-bottom: 24px;
         }
       }
     }
@@ -79,40 +90,60 @@
 
   &__question {
     @apply w-full flex items-center justify-between gap-6;
-    @apply py-[14px] cursor-pointer;
+    @apply py-[16px] cursor-pointer;
     @apply bg-transparent border-none outline-none;
     @apply text-left;
 
     @include desktop {
-      @apply py-[18px];
+      @apply py-[20px];
+    }
+
+    &:focus-visible .faq-traditional__icon {
+      outline: 2px solid var(--color-contrast);
+      outline-offset: 2px;
+    }
+
+    &:hover .faq-traditional__icon {
+      color: var(--color-contrast);
+
+      &::after {
+        opacity: 1;
+      }
     }
 
     &-text {
+      @include geist;
       @apply flex-1;
-      @apply text-[16px] leading-[1.4];
-      @apply text-[var(--darkgray)];
-      font-weight: 500;
-
-      &:where([data-theme="dark"] *) {
-        @apply text-[var(--lightgray)];
-      }
+      font-size: 16px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
 
       @include desktop {
-        @apply text-[18px];
+        font-size: 18px;
       }
     }
   }
 
+  // Outlined square toggle, matching the carousel arrow buttons.
   &__icon {
     @apply relative flex-shrink-0;
-    width: 34px;
-    height: 34px;
-    border-radius: 9999px;
-    border: 1px solid color-mix(in srgb, var(--darkgray) 20%, transparent);
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 15%, transparent);
+    color: var(--color-primary);
 
-    &:where([data-theme="dark"] *) {
-      border-color: color-mix(in srgb, var(--lightgray) 20%, transparent);
+    // Ring fades in rather than transitioning the border colour, which would
+    // also animate when the theme is applied.
+    &::after {
+      content: "";
+      @apply absolute pointer-events-none;
+      inset: -1px;
+      border-radius: inherit;
+      border: 1px solid var(--color-contrast);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
   }
 
@@ -120,12 +151,8 @@
     @apply absolute;
     top: 50%;
     left: 50%;
-    background-color: var(--darkgray);
-    transition: opacity 0.25s ease, background-color 0.25s ease;
-
-    &:where([data-theme="dark"] *) {
-      background-color: var(--lightgray);
-    }
+    background-color: currentColor;
+    transition: opacity 0.25s ease;
 
     &--h {
       width: 12px;
@@ -144,22 +171,20 @@
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
     padding-top: 0;
     padding-bottom: 0;
 
     &-content {
       .p-n {
-        @apply text-[var(--mediumgray)];
-        @apply text-[15px] leading-[1.6];
+        @include geist;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--color-muted);
         max-width: 620px;
 
-        &:where([data-theme="dark"] *) {
-          @apply text-[var(--gray)];
-        }
-
         @include desktop {
-          @apply text-[16px];
+          font-size: 16px;
         }
 
         & + .p-n {

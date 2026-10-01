@@ -5,12 +5,9 @@
 main.page-home {
   .home-features {
     @apply mt-0;
-    &__background {
-      @apply bg-gradient-to-b from-[#bbbbbb]/0 to-[#bbbbbb] opacity-25;
-
-      &:where([data-theme="dark"] *) {
-        @apply from-[var(--darkgray)] to-[var(--black)];
-      }
+    // Plain page background in light mode; dark keeps its gradient.
+    &__background:where([data-theme="dark"] *) {
+      @apply bg-gradient-to-b from-[var(--darkgray)] to-[var(--black)] opacity-25;
     }
   }
 }
@@ -178,10 +175,11 @@ main.page-home {
   }
 
   &__content {
-    @apply relative pt-[var(--spacer-small)] pb-[var(--spacer-min)];
+    // Smaller top padding: the logo block above already ends with its own.
+    @apply relative pt-[var(--spacer-min)] pb-[var(--spacer-mid)];
 
     @include desktop {
-      @apply pt-[var(--spacer-medium)] pb-[var(--spacer-min)];
+      @apply pt-[var(--spacer-mid)] pb-[var(--spacer-medium)];
     }
 
     // The heading copy carries an inline `color:#111111` mark straight from
@@ -195,17 +193,20 @@ main.page-home {
       }
     }
 
+    // Left-aligned on column 2, lined up with the hero copy and tier columns.
     div {
-      @apply col-span-full text-center;
+      @apply col-span-full text-left;
+    }
+
+    > .layout-grid > * {
+      @include desktop {
+        @apply col-start-2 col-end-[-2];
+      }
     }
 
     h2 {
-      @apply max-w-[700px] mx-auto;
+      @apply max-w-[700px];
       @include tH2;
-
-      @include desktop {
-        @apply col-span-8 col-start-5;
-      }
     }
   }
 

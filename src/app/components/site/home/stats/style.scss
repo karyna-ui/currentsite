@@ -1,5 +1,8 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
+
+$rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 
 main.page-home {
   .home-stats {
@@ -19,92 +22,130 @@ main.page-home {
   }
 }
 
+// Full-width banner with the heading + CTA, then the stats as ruled columns —
+// the same grid (columns 2–15) and type as the sections above.
 .home-stats {
-  @apply col-span-full mx-auto;
+  @apply relative col-span-full;
+  padding-bottom: var(--spacer-small);
 
-  .layout-grid-large {
-    @apply pb-[var(--spacer-min)];
+  &__banner,
+  &__list {
+    @apply col-span-full;
 
-    @include large {
-      @apply pb-[var(--spacer-small)];
+    @include desktop {
+      @apply col-start-2 col-end-[-2];
     }
   }
 
-  &__media {
-    @apply relative col-span-full rounded-[12px];
-    @apply flex items-end p-3;
-    height: 100%;
+  // Banner with the heading + CTA overlaid. The artwork is light in both
+  // themes, so the copy stays dark rather than following --color-primary.
+  &__banner {
+    @apply relative overflow-hidden rounded-[12px];
+    border: $rule;
 
-    @include mobile {
-      @apply aspect-[7/8];
-      height: auto;
-    }
+    // Soft fade in the artwork's own background colour behind the copy, so
+    // the title reads over the line work.
+    &::after {
+      content: "";
+      @apply absolute inset-0 pointer-events-none;
+      background: linear-gradient(
+        180deg,
+        rgb(243 243 243 / 0.9) 0%,
+        rgb(243 243 243 / 0.6) 40%,
+        rgb(243 243 243 / 0) 65%
+      );
 
-    @include large {
-      // Extended two columns to the right; the stat cards shed their icon
-      // column so they need less width.
-      @apply col-span-10 p-4;
-    }
-
-    &__image {
-      @apply absolute top-0 left-0 w-full h-full bg-cover rounded-[12px];
-      @apply will-change-transform;
-      background-position: top center;
-      transform: translateY(-10%);
-    }
-
-    &__content {
-      @apply relative flex flex-col gap-[24px];
-
-      .h1 {
-        @apply text-[var(--white)];
-        max-width: 90%;
-      }
-
-      .a-div {
-        @apply flex;
+      @include desktop {
+        background: linear-gradient(
+          90deg,
+          rgb(243 243 243 / 0.92) 0%,
+          rgb(243 243 243 / 0.7) 30%,
+          rgb(243 243 243 / 0) 55%
+        );
       }
     }
+
+    // Taller crop on small screens, anchored right to keep "AI Cloud" in frame.
+    img {
+      @apply block w-full h-auto object-cover;
+      aspect-ratio: 4 / 5;
+      object-position: right center;
+
+      @media (min-width: 520px) {
+        aspect-ratio: 16 / 9;
+      }
+
+      @include desktop {
+        // The artwork's own ratio; stated explicitly so the space is reserved
+        // before the lazy image loads.
+        aspect-ratio: 1424 / 431;
+      }
+    }
+  }
+
+  // Top-left on mobile (clear of "AI Cloud" at the bottom), bottom-left on
+  // desktop.
+  &__header {
+    @apply absolute left-0 top-0 flex flex-col items-start;
+    z-index: 1;
+    gap: 20px;
+    padding: 24px;
+
+    @include desktop {
+      @apply top-auto bottom-0;
+      gap: 24px;
+      padding: 40px;
+    }
+  }
+
+  &__title {
+    color: var(--darkgray);
+    max-width: 500px;
   }
 
   &__list {
-    @apply flex flex-col gap-1 col-span-full;
+    @apply grid grid-cols-1 m-0 p-0;
+    margin-top: 40px;
+    gap: 32px;
 
-    @include large {
-      @apply col-span-6 gap-2;
+    @media (min-width: 520px) {
+      @apply grid-cols-2;
     }
 
-    &--item {
-      @apply relative grid-cols-8 w-full h-auto rounded-[12px] py-1;
-      @apply border-1 will-change-transform bg-white;
-      // The removed icon boxes used to prop the card height up (their image
-      // enforced ~150px + padding). Restate that height explicitly so the
-      // cards — and the media image, whose height tracks this stack — stay
-      // the same size as before the icons were removed.
-      min-height: 133px;
+    @include desktop {
+      @apply grid-cols-4;
+      margin-top: 56px;
+    }
+  }
 
-      @include large {
-        @apply h-1/4;
-        min-height: 158px;
+  // Matches the tier columns: top rule, index marker, title, short text.
+  &__item {
+    @apply flex flex-col items-start;
+    padding-top: 20px;
+    border-top: $rule;
+
+    &__index {
+      @include eyebrow;
+      letter-spacing: 0;
+
+      &::before {
+        @include eyebrow-marker;
       }
+    }
 
-      &:where([data-theme="dark"] *) {
-        @apply bg-[var(--lightgray)]/5;
-      }
+    &__title {
+      @include geist;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
+      margin-top: 24px;
+    }
 
-      &--content {
-        // Icons removed — the copy now owns the full card width.
-        @apply flex flex-col justify-center ml-2 gap-1 col-span-7;
-        grid-row: 1;
-
-        @include large {
-          @apply col-start-2 col-span-6 ml-0;
-        }
-
-        .t-h3 {
-          @apply text-[var(--color-contrast)];
-        }
-      }
+    &__text {
+      @include p-s;
+      color: var(--color-muted);
+      margin-top: 8px;
     }
   }
 }

@@ -1,10 +1,9 @@
 "use client";
 
 import ArticleBlock from "@/app/components/globals/article-block";
-import { BtnIcon } from "@/app/components/globals/btn-icon";
+import { ArrowButton } from "@/app/components/globals/arrow-button";
 import { Label } from "@/app/components/globals/label";
 import { Slider, useSlider } from "@/app/components/globals/slider";
-import { Arrow } from "@/app/components/globals/svg/arrow";
 import { Blok } from "@/libs/types/const";
 import "./style.scss";
 
@@ -19,19 +18,18 @@ function SliderControls() {
 
   return (
     <div className="latestUpdates__controls">
-      <BtnIcon
-        className={scrollProgress > 0.01 ? "active" : ""}
+      <ArrowButton
+        direction="prev"
         onClick={scrollPrev}
-      >
-        <Arrow />
-      </BtnIcon>
-      <BtnIcon
-        className={scrollProgress < 0.99 ? "active" : ""}
+        disabled={scrollProgress <= 0.01}
+        aria-label="Previous updates"
+      />
+      <ArrowButton
+        direction="next"
         onClick={scrollNext}
-        flip
-      >
-        <Arrow />
-      </BtnIcon>
+        disabled={scrollProgress >= 0.99}
+        aria-label="Next updates"
+      />
     </div>
   );
 }

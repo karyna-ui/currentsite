@@ -1,8 +1,7 @@
 "use client";
 import { TitleBlok } from "@/app/components/common/title-blok";
 import Squares from "@/app/components/common/utils/squares";
-import { BtnIcon } from "@/app/components/globals/btn-icon";
-import { Arrow } from "@/app/components/globals/svg/arrow";
+import { ArrowButton } from "@/app/components/globals/arrow-button";
 import "./style.scss";
 
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
@@ -152,12 +151,7 @@ export function Testimonials() {
       <div className="layout-grid">
         <Squares top />
         <div className="home-testimonials__title">
-          <TitleBlok
-            centered
-            eyebrow={blok?.eyebrow}
-            title={blok?.title}
-            small
-          />
+          <TitleBlok eyebrow={blok?.eyebrow} title={blok?.title} />
         </div>
       </div>
       <div className="layout-grid">
@@ -177,9 +171,6 @@ export function Testimonials() {
         <div className="home-testimonials__footer layout-grid-inner">
           {pageCount > 1 && (
             <div className="footer-item current">
-              <BtnIcon onClick={() => goToPage(page - 1)} disabled={page === 0}>
-                <Arrow />
-              </BtnIcon>
               <div className="footer-item__counter">
                 {Array.from({ length: pageCount }).map((_, index) => (
                   <button
@@ -192,13 +183,20 @@ export function Testimonials() {
                   />
                 ))}
               </div>
-              <BtnIcon
-                onClick={() => goToPage(page + 1)}
-                flip
-                disabled={page === pageCount - 1}
-              >
-                <Arrow />
-              </BtnIcon>
+              <div className="footer-item__arrows">
+                <ArrowButton
+                  direction="prev"
+                  onClick={() => goToPage(page - 1)}
+                  disabled={page === 0}
+                  aria-label="Previous testimonials"
+                />
+                <ArrowButton
+                  direction="next"
+                  onClick={() => goToPage(page + 1)}
+                  disabled={page === pageCount - 1}
+                  aria-label="Next testimonials"
+                />
+              </div>
             </div>
           )}
         </div>

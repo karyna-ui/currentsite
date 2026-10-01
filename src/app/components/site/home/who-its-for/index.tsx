@@ -1,21 +1,29 @@
 "use client";
 
 import Squares from "@/app/components/common/utils/squares";
-import { Button } from "@/app/components/globals/button";
 import { Label } from "@/app/components/globals/label";
+import { Link } from "@/app/components/globals/link";
+import { useTracking } from "@/libs/analytics/useTracking";
 import { useStoryblokContext } from "@/libs/storyblok/context";
-import { ButtonType } from "@/libs/types/const";
-import type { Blok } from "@/libs/types/const";
+import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
+import type { Blok, StoryblokAsset } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
+import Image from "next/image";
 import "./style.scss";
 
+// One artwork for the whole section, used until the block has an `image`
+// asset in Storyblok.
+const ART = { src: "/images/home/who-its-for-art-5.png", width: 833, height: 812 };
+
 export function WhoItsFor() {
+  const { trackEvent } = useTracking();
   const context = useStoryblokContext();
   const blok = context?.blok as Blok | undefined;
 
   if (!blok) return null;
 
   const audiences = (blok.audiences ?? []) as Blok[];
+  const image = blok.image as StoryblokAsset | undefined;
 
   return (
     <section className="whoItsFor" {...storyblokEditable(blok)}>
@@ -32,26 +40,51 @@ export function WhoItsFor() {
           </h2>
         </div>
 
-        <div className="whoItsFor__media" aria-hidden>
-          <img src="/textures/planes-light-bg.png" alt="" loading="lazy" decoding="async" />
+        {/* Single artwork on the left, staying in view while the audience
+            list scrolls past on the right. */}
+        <div className="whoItsFor__art">
+          {image?.filename ? (
+            <Image
+              loader={storyblokLoader}
+              src={image.filename}
+              alt={image.alt ?? ""}
+              width={ART.width}
+              height={ART.height}
+              sizes="(min-width: 800px) 424px, 100vw"
+            />
+          ) : (
+            <Image
+              src={ART.src}
+              alt=""
+              width={ART.width}
+              height={ART.height}
+              sizes="(min-width: 800px) 424px, 100vw"
+            />
+          )}
         </div>
 
         <ul className="whoItsFor__list">
           {audiences.map((a) => (
-            <li className="whoItsFor__row" key={a._uid}>
+            <li className="whoItsFor__row" key={a._uid} {...storyblokEditable(a)}>
               <Label readonly className="whoItsFor__rowLabel">
                 {a.title}
               </Label>
               <h3 className="whoItsFor__rowSubtitle">{a.subtitle}</h3>
-              <p className="whoItsFor__rowDesc p-s">{a.description}</p>
+              <p className="whoItsFor__rowDesc">{a.description}</p>
               {a.cta_label && a.cta_url && (
                 <div className="whoItsFor__cta">
-                  <Button
-                    label={a.cta_label}
+                  <Link
                     href={a.cta_url}
-                    type={ButtonType.SECONDARY}
-                    small
-                  />
+                    onClick={() =>
+                      trackEvent("ctaClick", {
+                        cta_text: a.cta_label,
+                        destination_url: a.cta_url,
+                        cta_location: "text_link",
+                      })
+                    }
+                  >
+                    {a.cta_label}
+                  </Link>
                 </div>
               )}
             </li>

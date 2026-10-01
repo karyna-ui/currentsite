@@ -49,7 +49,7 @@ export default function InstanceStatus() {
         }`}
       >
         <div className="h-full flex flex-col items-center justify-center text-center">
-          <h2 className="text-2xl font-semibold">
+          <h2 className="text-2xl font-normal">
             {isLive ? "You're Live!" : "Creating Your Instance"}
           </h2>
 

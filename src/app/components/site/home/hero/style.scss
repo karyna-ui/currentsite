@@ -1,171 +1,220 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 .home-hero {
-  @apply relative mt-0 mb-0;
+  @apply relative overflow-hidden mb-0;
+  // Sit under the fixed header so the graphic can fade out beneath it.
+  margin-top: calc(var(--header-height) * -1);
+  min-height: 100vh;
+  min-height: 100dvh;
 
-  @include desktop {
-    min-height: 720px;
+  @media (min-width: 821px) {
+    height: 100vh;
+    height: 100dvh;
   }
 
-  > .layout-grid {
-    @apply relative pt-[var(--spacer-small)];
+  // Dot grid, fading out towards the bottom.
+  &__dots,
+  &__dots-glow {
+    @apply absolute inset-0 pointer-events-none;
+    background-size: 5px 5px;
   }
 
-  &__wrapper {
-    @apply relative -mt-[20vw];
+  &__dots {
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  }
 
-    @include desktop {
-      @apply mt-0;
+  // Same grid, brighter, revealed in a soft radius around the cursor.
+  &__dots-glow {
+    background-image: radial-gradient(var(--color-hero-dot-glow) 1.4px, transparent 1.4px);
+    mask-image: radial-gradient(
+      circle 280px at var(--mx, 50%) var(--my, 40%),
+      black 0%,
+      rgba(0, 0, 0, 0.5) 45%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  &__stage {
+    @apply absolute pointer-events-none;
+    top: -8%;
+    left: -4%;
+    width: 150%;
+    aspect-ratio: 2174 / 1422;
+    z-index: 5;
+
+    canvas {
+      @apply absolute inset-0 w-full h-full block;
+    }
+
+    @media (max-width: 980px) {
+      opacity: 0.55;
+    }
+
+    // The desktop sizing is only a few hundred px tall at phone widths;
+    // fill the hero so the graphic can sit around/below the copy.
+    @media (max-width: 820px) {
+      inset: 0;
+      width: auto;
+      aspect-ratio: auto;
+    }
+  }
+
+  // Fades the graphic out under the header.
+  &__fade {
+    @apply absolute top-0 left-0 right-0 pointer-events-none;
+    height: 100vh;
+    z-index: 6;
+    background: linear-gradient(
+      180deg,
+      var(--color-secondary) 0%,
+      var(--color-secondary) 8%,
+      transparent 38%
+    );
+  }
+
+  // Fades the graphic into the page background at the bottom, so the hero
+  // runs into the next section instead of ending on a hard edge. Sits under
+  // the copy (z-index 10), so text and buttons stay crisp.
+  &::after {
+    content: "";
+    @apply absolute left-0 right-0 bottom-0 pointer-events-none;
+    height: 30%;
+    z-index: 7;
+    background: linear-gradient(180deg, transparent 0%, var(--color-secondary) 100%);
+  }
+
+  // Copy sits on the site's layout grid, as in the previous hero: column 2
+  // on desktop, full width on mobile.
+  &__content {
+    @apply relative;
+    z-index: 10;
+    // Mock's nav height (86px) + its clamp(56px, 11vh, 118px) top padding.
+    padding-top: calc(86px + clamp(56px, 11vh, 118px));
+
+    @media (max-width: 820px) {
+      padding-top: clamp(90px, 20vh, 140px);
     }
   }
 
   &__title {
+    @include geist;
     @apply col-span-full;
+    font-size: clamp(38px, 5.6vw, 78px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    margin: 0;
+    // The per-letter spans disable kerning; turn it off for the whole
+    // headline so nothing shifts once the letters land.
+    font-kerning: none;
+    font-variant-ligatures: none;
 
-    span {
-      @apply w-full whitespace-nowrap col-span-full;
-      line-height: 1cap;
+    @include desktop {
+      @apply col-start-2 col-end-[-1];
+    }
+  }
 
+  // One CMS title line per row; staggered left / centre / right on mobile.
+  &__line {
+    @apply block;
+
+    @include desktop {
+      @apply whitespace-nowrap;
+    }
+
+    &:nth-child(2) {
+      @apply text-center;
+    }
+
+    &:nth-child(3) {
+      @apply text-right;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3) {
       @include desktop {
-        @apply col-start-2;
-      }
-
-      &:nth-child(1) {
-        z-index: 20;
-      }
-
-      &:nth-child(2) {
-        @apply text-center;
-        z-index: 20;
-
-        @include desktop {
-          @apply text-left;
-        }
-      }
-
-      &:nth-child(3) {
-        @apply text-right;
-
-        @include desktop {
-          @apply text-left;
-          // mask-image: linear-gradient(to right, black, transparent 100%);
-        }
+        @apply text-left;
       }
     }
   }
 
-  &__content {
-    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+  &__word {
+    @apply inline-block whitespace-nowrap;
+  }
+
+  // Each letter's mask only clips the bottom edge, so letters overlapping
+  // under negative tracking aren't sliced by their neighbour's box.
+  &__char-mask {
+    display: inline-block;
+    vertical-align: top;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+    clip-path: inset(-0.6em -0.6em 0 -0.6em);
+  }
+
+  &__char {
+    display: inline-block;
+    transform: translateY(115%);
+    opacity: 0;
+    animation: home-hero-char 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--char-delay, 0s);
+  }
+
+  &__body {
+    @apply col-span-full flex flex-col gap-[24px] mt-[24px];
 
     @include desktop {
-      @apply col-span-6 max-w-[420px] col-start-2;
-    }
-
-    > div {
-      @apply flex flex-col gap-[24px];
-
-      > div {
-        flex-wrap: wrap;
-      }
-
-      p {
-        @apply text-[var(--darkgray-65)];
-
-        &:where([data-theme="dark"] *) {
-          @apply text-[var(--color-gray)];
-        }
-      }
+      @apply col-span-6 col-start-2 max-w-[420px];
     }
   }
 
-  &__arrows {
-    @apply hidden;
-
-    @include desktop {
-      font-family: var(--font-kh);
-      @apply col-start-16 block col-span-1;
-      @apply text-[63px];
-
-      span {
-        @apply relative block scale-y-[-1];
-      }
-    }
+  &__text {
+    @include geist;
+    font-size: clamp(15px, 1vw + 6.6px, 18px);
+    line-height: 1.35;
+    color: var(--color-muted);
+    margin: 0;
   }
 
-  .gl-image {
-    @apply relative w-[70vw] aspect-[1];
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
+  &__actions {
+    @apply flex flex-wrap items-center gap-4;
+  }
 
-    @include desktop {
-      @apply absolute mt-0;
-      // Pin to bottom, position relative to layout
-      bottom: 0;
-      left: calc(50% + 80px);
-      width: clamp(500px, 40vw, 720px);
+  &__fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: home-hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--fade-delay, 0.7s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__char,
+    &__fade-up {
+      animation: none;
+      opacity: 1;
       transform: none;
     }
   }
+}
 
-  .svg-surge {
-    @apply relative w-[70vw] aspect-[1];
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-
-    @include desktop {
-      @apply absolute mt-0;
-      // Pin to bottom, position relative to layout
-      bottom: 0;
-      left: calc(50% + 80px);
-      width: clamp(500px, 40vw, 720px);
-      transform: none;
-    }
+@keyframes home-hero-char {
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
+}
 
-  .glitchy-labels {
-    label {
-      &:nth-child(1) {
-        @apply top-[20vw] left-[4vw];
-
-        @include desktop {
-          @apply top-[10%] left-[40%];
-        }
-      }
-
-      &:nth-child(2) {
-        @apply top-[10vw] right-[4vw];
-
-        @include desktop {
-          @apply top-[20%] right-[5%];
-        }
-      }
-
-      &:nth-child(3) {
-        @apply top-[40vw] left-[17vw];
-
-        @include desktop {
-          @apply top-[70%] left-[80%];
-        }
-      }
-
-      &:nth-child(4) {
-        @apply top-[5vw] left-[30vw];
-
-        @include desktop {
-          @apply top-[82%] left-[30%];
-        }
-      }
-
-      &:nth-child(5) {
-        @apply top-[75vw] right-[5vw];
-
-        @include desktop {
-          @apply top-[90%] right-[25%];
-        }
-      }
-    }
+@keyframes home-hero-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
