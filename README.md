@@ -41,6 +41,8 @@ SPEECHIFY_API_KEY=
 NEXT_PUBLIC_FAQ_SERVER_URL=
 NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID=
 NEXT_PUBLIC_GOOGLE_ANALYTICS=
+NEXT_PUBLIC_PYLON_APP_ID= # Optional. Pylon support chat stays hidden when unset.
+PYLON_IDENTITY_SECRET= # Optional. Hex "Identity Verification Secret" from the Pylon chat widget settings; signs the email_hash. Required once identity verification is enabled in Pylon.
 ```
 
 ## Generate founder story speech marks by running
