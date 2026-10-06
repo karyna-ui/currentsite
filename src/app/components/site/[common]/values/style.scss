@@ -1,9 +1,40 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 .about-values {
+  @apply relative;
+
   @include desktop {
     padding-bottom: 100px;
+  }
+
+  // GPUs-page artwork (temporary preview, see index.tsx): columns 2–6 beside
+  // the list, top edge level with the heading. Above the list on mobile.
+  &__art {
+    margin: 0 var(--layout-margin) var(--spacer-min);
+
+    @include desktop {
+      @apply absolute top-0 m-0;
+      left: calc(var(--layout-margin) + var(--layout-column-width) + var(--layout-columns-gap));
+      width: calc(5 * var(--layout-column-width) + 4 * var(--layout-columns-gap));
+      z-index: 1;
+    }
+
+    img {
+      @apply block w-full h-auto;
+    }
+  }
+
+  // Desktop: the art is absolutely positioned, so make the block at least as
+  // tall as it (art width × its height/width ratio) so it never overlaps the
+  // next section.
+  &--art {
+    @include desktop {
+      min-height: calc(
+        (5 * var(--layout-column-width) + 4 * var(--layout-columns-gap)) * var(--values-art-ratio)
+      );
+    }
   }
 
   &__wrapper {
@@ -65,50 +96,50 @@
         }
       }
 
+      // Ruled columns, homepage style: number eyebrow (mono caps, purple
+      // square), 20px title, muted body on a hairline.
       .value-item {
-        @apply relative py-2;
-        @apply border-t-1 border-t-[var(--darkgray)]/15;
-        @apply flex flex-col gap-2;
+        @apply relative flex flex-col gap-0;
+        padding: 20px 0 0;
+        border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
         grid-column: span 1;
 
-        &::before {
-          content: "";
-          @apply absolute left-0 -top-[1px] w-[5px] h-[1px];
-          @apply bg-[var(--orange)];
-        }
+        .label {
+          @include eyebrow;
 
-        &:where([data-theme="dark"] *) {
-          @apply border-t-[var(--lightgray)]/15;
-
-          &::before {
-            @apply bg-[var(--purplebright)];
+          // The shared label forces grey/orange markers with !important.
+          &::before,
+          &.contrast::before {
+            @include eyebrow-marker;
+            transform: none;
+            animation: none;
+            background-color: var(--color-contrast) !important;
           }
         }
 
+        // Same size as before the redesign (20px mobile, 28px desktop).
         .t-h3 {
-          @apply mt-2;
-
-          @include desktop {
-            @apply mt-4;
-          }
+          @include tH3;
+          color: var(--color-primary);
+          margin-top: 24px;
         }
 
         .p-s {
-          @apply text-[var(--darkgray)]/65;
-
-          &:where([data-theme="dark"] *) {
-            @apply text-[var(--gray)];
-          }
+          @include p-s;
+          line-height: 1.43;
+          color: var(--color-muted);
+          margin-top: 8px;
         }
       }
     }
 
     p.title {
+      @include tH2;
+      color: var(--color-primary);
       @apply my-[var(--spacer-min)];
 
       @include desktop {
         @apply mt-0 mb-[var(--spacer-small)];
-        font-size: 40px;
       }
     }
   }

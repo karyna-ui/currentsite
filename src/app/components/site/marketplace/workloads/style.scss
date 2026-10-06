@@ -1,44 +1,63 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
-.marketplace-workloads {
-  @apply py-[var(--spacer)];
+$rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
 
-  // Match the site's one-column side inset on desktop.
-  .layout-block {
+// Heading (columns 2–7) beside the list (columns 9–15); stacked on mobile.
+// Eyebrow/heading type comes from the GPUs page stylesheet
+// (app/marketplace/style.scss).
+.marketplace-workloads {
+  @apply relative;
+
+  &__head {
+    @apply col-span-full;
+
     @include desktop {
-      padding-inline: calc(
-        var(--layout-column-width) + var(--layout-columns-gap)
-      );
+      @apply col-start-2 col-end-[8] self-start sticky;
+      top: 120px;
     }
   }
 
-  &__head {
-    @apply mb-[var(--spacer-min)] max-w-[640px];
+  &__body {
+    @apply col-span-full;
+    margin-top: 40px;
 
     @include desktop {
-      @apply mb-[var(--spacer-small)];
+      @apply col-start-[9] col-end-[-2] mt-0;
     }
   }
 
   &__list {
-    @apply grid grid-cols-1 gap-x-[var(--layout-columns-gap)];
-
-    @include desktop {
-      @apply grid-cols-2;
-    }
+    @apply m-0 p-0 list-none;
+    border-bottom: $rule;
   }
 
   .workload-item {
-    @apply flex items-center gap-2 py-2 border-t-1;
-    border-color: color-mix(in srgb, var(--darkgray) 14%, transparent);
+    @apply flex items-baseline;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: $rule;
 
-    &:where([data-theme="dark"] *) {
-      border-color: color-mix(in srgb, var(--lightgray) 14%, transparent);
+    &__num {
+      @include eyebrow;
+      @apply shrink-0;
+      color: var(--color-muted);
+      letter-spacing: 0.06em;
+      min-width: 24px;
     }
 
-    .label {
-      @apply shrink-0;
+    &__text {
+      @include geist;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
+      text-wrap: pretty;
+
+      @include desktop {
+        font-size: 20px;
+      }
     }
   }
 }

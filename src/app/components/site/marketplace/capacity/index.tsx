@@ -11,16 +11,50 @@ import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import Image from "next/image";
 import clsx from "clsx";
+import { usePathname } from "next/navigation";
+import { LensGraphic } from "./lens-graphic";
 import "./style.scss";
 
 export function MarketplaceCapacity() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
+  const pathname = usePathname();
 
   if (!blok) return null;
 
   // Optional full-bleed image anchored to the bottom of the block.
-  const imageSrc: string = blok.image?.filename || "";
+  const cmsImage: string = blok.image?.filename || "";
+  // On the GPUs page the closing CTA uses the animated line artwork instead
+  // of its Storyblok image.
+  const previewArt = Boolean(cmsImage) && Boolean(pathname?.startsWith("/marketplace"));
+  const imageSrc: string = cmsImage;
+
+  // GPUs page closing CTA: centred copy, framed by the animated arms, with the
+  // lens below it running into the footer.
+  if (previewArt) {
+    return (
+      <section
+        className="marketplace-capacity marketplace-capacity--imaged marketplace-capacity--art"
+        {...storyblokEditable(blok)}
+      >
+        <div className="marketplace-capacity__stage">
+          <LensGraphic
+            className="marketplace-capacity__stage-art"
+            lensBottom={{ mobile: 110, desktop: 190 }}
+          />
+          <div className="marketplace-capacity__stage-copy layout-block">
+            <TitleBlok
+              centered
+              eyebrow={blok.eyebrow}
+              title={blok.title}
+              text={blok.text}
+              buttons={blok.buttons}
+            />
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -32,7 +66,6 @@ export function MarketplaceCapacity() {
       <div className="layout-block">
         <Squares top />
         <TitleBlok
-          centered
           eyebrow={blok.eyebrow}
           title={blok.title}
           text={blok.text}

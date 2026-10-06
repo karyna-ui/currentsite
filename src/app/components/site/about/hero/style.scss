@@ -1,155 +1,213 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+// About hero: full-height line artwork with a cursor-lit dot grid; the copy is
+// absolutely positioned against the artwork (tops set in graphic.tsx).
 .about-hero {
-  @apply relative mt-0;
-  @apply pb-[var(--spacer-small)];
+  @apply relative overflow-hidden mb-0;
+  // Sit under the fixed header so the graphic can fade out beneath it.
+  margin-top: calc(var(--header-height) * -1);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
 
-  > .layout-grid {
-    @apply relative pt-[var(--spacing-16)];
+  // Dot grid, fading out towards the bottom.
+  &__dots,
+  &__dots-glow {
+    @apply absolute inset-0 pointer-events-none;
+    background-size: 5px 5px;
   }
 
-  &__wrapper {
-    @apply relative -mt-[30vw];
+  &__dots {
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  }
 
-    @include desktop {
-      @apply mt-0;
+  // Same grid, brighter, revealed in a soft radius around the cursor.
+  &__dots-glow {
+    background-image: radial-gradient(var(--color-hero-dot-glow) 1.4px, transparent 1.4px);
+    mask-image: radial-gradient(
+      circle 280px at var(--mx, 50%) var(--my, 40%),
+      black 0%,
+      rgba(0, 0, 0, 0.5) 45%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+
+    &.is-active {
+      opacity: 1;
     }
   }
 
-  &__title {
-    margin-top: calc(var(--spacer-small) * -2);
-    grid-column: 1 / -1;
-    row-gap: 0;
+  &__stage {
+    @apply absolute inset-0 pointer-events-none;
+    z-index: 5;
 
-    text-shadow: 0 0 40px rgba(0, 0, 0, 0.19);
-
-    &:where([data-theme="dark"] *) {
-      text-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    canvas {
+      @apply absolute inset-0 w-full h-full block;
     }
 
-    @include desktop {
-      margin-top: var(--spacer-small);
-      grid-column: 2 / span 14;
+    @media (max-width: 980px) {
+      opacity: 0.55;
     }
+  }
 
-    span {
-      @apply w-full whitespace-nowrap col-span-full;
+  // Fades the graphic out under the header.
+  &__fade {
+    @apply absolute top-0 left-0 right-0 pointer-events-none;
+    height: 100%;
+    z-index: 6;
+    background: linear-gradient(
+      180deg,
+      var(--color-secondary) 0%,
+      var(--color-secondary) 8%,
+      transparent 38%
+    );
+  }
 
-      &:last-child {
-        @apply text-right mt-[var(--spacer-min)];
+  // Fades the graphic into the page background at the bottom.
+  &::after {
+    content: "";
+    @apply absolute left-0 right-0 bottom-0 pointer-events-none;
+    height: 14%;
+    z-index: 7;
+    background: linear-gradient(180deg, transparent 0%, var(--color-secondary) 100%);
+  }
 
-        @include desktop {
-          @apply col-start-1 mt-0;
-        }
-      }
+  &__content,
+  &__sub {
+    @apply absolute left-0 right-0 mx-auto pointer-events-none;
+    z-index: 10;
+    max-width: 1600px;
+    padding: 0 var(--layout-margin);
 
-      &:nth-child(1) {
-        z-index: 20;
-      }
-
-      &:nth-child(2) {
-        // @apply text-center;
-        z-index: 20;
-
-        @include desktop {
-          @apply text-left;
-        }
-      }
-
-      &:nth-child(3) {
-        //@apply text-right;
-
-        @include desktop {
-          @apply text-left;
-        }
-      }
+    > * {
+      @apply pointer-events-auto;
     }
   }
 
   &__content {
-    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
+    top: 33%;
+    --h1-size: clamp(38px, 5.6vw, 78px);
+  }
 
-    @include desktop {
-      @apply max-w-[420px] -mt-[var(--spacer-small)];
-      grid-column: 2 / span 6;
-    }
+  &__headline {
+    @apply relative m-0;
+    @include geist;
+    font-size: var(--h1-size);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-primary);
+    // The per-letter spans disable kerning; turn it off for the whole
+    // headline so nothing shifts once the letters land.
+    font-kerning: none;
+    font-variant-ligatures: none;
+  }
 
-    > div {
-      @apply flex flex-col gap-[24px];
+  &__title {
+    @apply block;
+    max-width: 11.5em;
+    text-wrap: balance;
 
-      p {
-        @apply text-center;
-
-        @include desktop {
-          @apply text-left;
-        }
-      }
+    @media (max-width: 820px) {
+      max-width: min(11.5em, 84%);
     }
   }
 
-  &__arrows {
-    font-family: var(--font-kh);
-    @apply absolute top-0 w-full block col-span-1;
-    @apply text-[63px] translate-y-full text-right mt-[15vw];
-    @apply pr-[var(--spacer-small)];
+  // Last title line: past the vertical line, level with the headline's
+  // second row (moved or stacked by graphic.tsx to stay clear of the art).
+  &__tail {
+    @apply absolute whitespace-nowrap;
+    left: 75.5%;
+    top: var(--h1-size);
 
-    @include desktop {
-      @apply col-start-13;
-      @apply relative mt-0 translate-y-0 text-left pr-0;
+    &.is-stacked {
+      @apply static block;
     }
 
-    span {
-      @apply relative block scale-y-[-1];
-    }
-  }
-
-  .gl-image {
-    @apply relative w-[160vw] -left-[50vw] aspect-[1];
-    top: calc(-1 * var(--header-height));
-
-    @include desktop {
-      @apply absolute left-1/2 -translate-x-1/2 w-[805px] h-auto aspect-[1/1];
-    }
-
-    img {
-      @apply w-full h-full object-contain object-bottom;
+    @media (max-width: 820px) {
+      @apply static block;
     }
   }
 
-  .glitchy-labels {
-    label {
-      &:nth-child(1) {
-        @apply top-[30vw] left-[5vw];
+  &__word {
+    @apply inline-block whitespace-nowrap;
+  }
 
-        @include desktop {
-          @apply top-[5%] left-[20%];
-        }
-      }
+  // Each letter's mask only clips the bottom edge, so letters overlapping
+  // under negative tracking aren't sliced by their neighbour's box.
+  &__char-mask {
+    display: inline-block;
+    vertical-align: top;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+    clip-path: inset(-0.6em -0.6em 0 -0.6em);
+  }
 
-      &:nth-child(2) {
-        @apply top-[70vw] right-[4vw];
+  &__char {
+    display: inline-block;
+    transform: translateY(115%);
+    opacity: 0;
+    animation: about-hero-char 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--char-delay, 0s);
+  }
 
-        @include desktop {
-          @apply top-[8%] right-[6%];
-        }
-      }
+  &__sub {
+    top: 65%;
 
-      &:nth-child(3) {
-        @apply top-[90vw] left-[13vw];
+    p {
+      @include geist;
+      font-size: clamp(15px, 1vw + 6.6px, 18px);
+      line-height: 1.3;
+      color: var(--color-muted);
+      max-width: 460px;
+      margin: 0;
 
-        @include desktop {
-          @apply top-[38%] left-[85%];
-        }
-      }
-
-      &:nth-child(4) {
-        @apply top-[170vw] left-[10vw];
-
-        @include desktop {
-          @apply top-[78%] left-[30%];
-        }
+      @media (max-width: 820px) {
+        max-width: min(460px, 84%);
       }
     }
+
+    strong {
+      font-weight: 500;
+      color: var(--color-primary);
+    }
+  }
+
+  &__actions {
+    @apply flex flex-wrap items-center gap-3;
+    margin-top: clamp(16px, 3vh, 32px);
+  }
+
+  &__fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: about-hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--fade-delay, 0.7s);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__char,
+    &__fade-up {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@keyframes about-hero-char {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes about-hero-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

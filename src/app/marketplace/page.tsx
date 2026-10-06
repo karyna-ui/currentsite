@@ -1,6 +1,7 @@
 import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-map";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import type { Blok } from "@/libs/types/const";
+import "./style.scss";
 
 /**
  * GPUs (marketplace) page. The page renders the `marketplace` story exactly

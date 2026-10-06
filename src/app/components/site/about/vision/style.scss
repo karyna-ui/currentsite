@@ -2,9 +2,8 @@
 @reference "tailwindcss";
 
 .about-vision {
-  @include desktop {
-    margin-top: 15vw;
-  }
+  // Sits directly under the hero (the wrapper's padding gives the spacing).
+  margin-top: 0;
 
   &__wrapper {
     @apply py-[var(--spacer-min)];

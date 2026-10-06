@@ -30,24 +30,14 @@
     pointer-events: none;
 
     @include desktop {
-      // Stretches to the height of the copy beside it: top edge on the
-      // eyebrow, bottom edge on the end of the use-case grid.
-      @apply block relative self-stretch;
-      grid-column: 1 / 7;
-      // Bleeds past the grid's left edge, as in the design.
-      margin-left: -8%;
+      // Columns 2–6, top edge level with the eyebrow. The artwork has its own
+      // thin rounded frame, so it's shown whole rather than cropped.
+      @apply block relative self-start;
+      grid-column: 2 / 7;
     }
 
     img {
-      @apply select-none;
-      // Slightly inside the media column so the right edge falls where the
-      // design has it (~510px at a 1440 frame).
-      width: 95%;
-      height: 100%;
-      // Fill the taller box by trimming the sides, anchored on the sculpture
-      // (left of centre in the artwork) so it stays whole.
-      object-fit: cover;
-      object-position: 35% center;
+      @apply select-none block w-full h-auto;
     }
   }
 

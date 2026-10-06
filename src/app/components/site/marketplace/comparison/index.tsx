@@ -1,100 +1,73 @@
 "use client";
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { TitleBlok } from "@/app/components/common/title-blok";
-import { Label } from "@/app/components/globals/label";
-import { useStoryblokContext } from '@/libs/storyblok/context';
-import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
+import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
-import { storyblokEditable } from '@storyblok/js';
-import Image from "next/image";
+import { storyblokEditable } from "@storyblok/js";
 import "./style.scss";
+
+type Cell = { value: string };
+
+// Price comparison: heading on the left, then one table across the content
+// width. Empty cells show a muted dash. The block's Storyblok `image` isn't
+// shown in this design.
+// Hidden for now; set to false to show it again (or remove the block from the
+// page in Storyblok).
+const HIDDEN = true;
 
 export default function Comparison() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  if (!blok) return null
+  if (!blok || HIDDEN) return null;
+
+  const head: Cell[] = blok.table?.thead ?? [];
+  const rows: Cell[][] = (blok.table?.tbody ?? []).map((row: Blok) => row.body as Cell[]);
+
   return (
     <section className="marketplace-comparison" {...storyblokEditable(blok)}>
-      <div className="marketplace-comparison--background" />
-
-      {blok.image?.filename && (
-        <div className="gl-image">
-          <Image
-            loader={storyblokLoader}
-            src={blok.image.filename.replace("https://a", "https://a2")}
-            alt="Hero image"
-            width={1024}
-            height={1024}
-          />
-        </div>
-      )}
-
       <div className="layout-grid">
-        {/* <Squares top /> */}
-        <div className="marketplace-comparison__wrapper layout-grid-inner">
-          <TitleBlok
-            centered
-            eyebrow={blok.eyebrow}
-            title={blok.title}
-            text={blok.text}
-          />
+        <div className="marketplace-comparison__head">
+          <TitleBlok eyebrow={blok.eyebrow} title={blok.title} text={blok.text} />
+        </div>
 
-          <div className="grid-container layout-grid-inner">
-            <div className="marketplace-comparison__wrapper__list ">
-              <ContentReveal trigger>
-                <div className="item item__header layout-grid-inner border-gray">
-                  <div>
-                    <Label>{blok.table.thead[0].value}</Label>
-                  </div>
-                </div>
-              </ContentReveal>
-              {blok.table.tbody.map((row: Blok, i: number) => (
-                <ContentReveal trigger key={i}>
-                  <div className="item item__header layout-grid-inner border-gray">
-                    <div>
-                      <p className="p-s">{row.body[0].value}</p>
-                    </div>
-                  </div>
-                </ContentReveal>
-              ))}
-            </div>
-
-            <div className="list-container">
-              <div className="marketplace-comparison__wrapper__grid ">
-                <ContentReveal trigger>
-                  <div className="item item__header layout-grid-inner border-gray">
-                    {blok.table.thead
-                      .slice(1)
-                      .map((item: Blok, index: number) => (
-                        <div key={index}>
-                          <Label>{item.value}</Label>
-                        </div>
-                      ))}
-                  </div>
-                </ContentReveal>
-                {blok.table.tbody.map((row: Blok, row_i: number) => (
-                  <ContentReveal trigger key={row_i}>
-                    <div className="item layout-grid-inner border-gray">
-                      {row.body.slice(1)?.map((item: Blok, index: number) => {
-                        const className = !item.value.length
-                          ? "na text-gray"
-                          : "";
-                        const content = !item.value.length
-                          ? "Not Available"
-                          : item.value;
-
-                        return (
-                          <div key={index}>
-                            <label className={className}>{content}</label>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </ContentReveal>
+        <div className="marketplace-comparison__table-area">
+        <ContentReveal trigger>
+          <div className="marketplace-comparison__table-wrap">
+            <table className="marketplace-comparison__table">
+              <thead>
+                <tr>
+                  {head.map((cell, i) => (
+                    <th key={i} scope="col">
+                      {cell.value}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row, r) => (
+                  <tr key={r}>
+                    {row.map((cell, c) =>
+                      c === 0 ? (
+                        <th key={c} scope="row">
+                          {cell.value}
+                        </th>
+                      ) : cell.value?.trim() ? (
+                        <td key={c} className="is-value">
+                          {cell.value}
+                        </td>
+                      ) : (
+                        <td key={c} className="is-empty">
+                          <span aria-hidden>—</span>
+                          <span className="sr-only">Not available</span>
+                        </td>
+                      )
+                    )}
+                  </tr>
                 ))}
-              </div>
-            </div>
+              </tbody>
+            </table>
           </div>
+        </ContentReveal>
         </div>
       </div>
     </section>

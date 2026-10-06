@@ -1,0 +1,257 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+// Item titles and body copy shared by the ruled columns.
+@mixin item-title {
+  @include geist;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+}
+
+@mixin item-body {
+  @include p-s;
+  line-height: 1.43;
+  color: var(--color-muted);
+}
+
+// GPUs (marketplace) page: the homepage design system applied to the blocks
+// under the hero — mono-caps eyebrows with a purple square, 48px left-aligned
+// section headings, 20px item titles, muted body copy and hairline rules.
+.page-marketplace {
+  --gpus-rule: color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+  // Eyebrows and numbered labels.
+  .label {
+    @include eyebrow;
+    @apply relative;
+
+    // The contrast/available variants force their own marker colours with
+    // !important; match their specificity so the purple square wins.
+    &::before,
+    &.contrast::before,
+    &.available::before {
+      @include eyebrow-marker;
+      transform: none;
+      animation: none;
+      // The shared label forces its marker grey in dark mode with !important.
+      background-color: var(--color-contrast) !important;
+    }
+  }
+
+  // Table headers and spec labels: same type, no marker, muted.
+  .capacity-card__spec .label {
+    color: var(--color-muted);
+    letter-spacing: 0.06em;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  // Section headings (shared title block).
+  .title-blok {
+    @apply items-start text-left;
+    gap: 16px;
+
+    > * {
+      @apply text-left;
+    }
+
+    label {
+      margin-bottom: 0;
+    }
+
+    .t-h2 {
+      color: var(--color-primary);
+      text-wrap: balance;
+    }
+
+    .p-n {
+      @include geist;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--color-muted);
+      max-width: 560px;
+
+      &:where([data-theme="dark"] *) {
+        color: var(--color-muted);
+      }
+    }
+
+    // Accent words (bold in the CMS) in the contrast colour, normal weight.
+    strong {
+      font-weight: inherit;
+      color: var(--color-contrast);
+    }
+  }
+
+  // ---------- Capacity (On-Demand / Reserved / Private Cloud) ----------
+  .marketplace-capacity {
+    .title-blok {
+      @apply mx-0 max-w-[700px];
+    }
+
+    // Thin-outline cards (the content rows stay level across the three, see
+    // the capacity component's subgrid).
+    .capacity-card {
+      @apply gap-0;
+      padding: 28px 28px 24px;
+      border: 1px solid var(--gpus-rule);
+      border-radius: 12px;
+      transition: border-color 0.2s ease;
+
+      &:hover {
+        border-color: color-mix(in srgb, var(--color-contrast) 45%, transparent);
+      }
+
+      // No bracket lines — the outline replaces them.
+      &::before,
+      &::after {
+        display: none;
+      }
+
+      &__head {
+        @apply gap-0;
+
+        .t-h3 {
+          @include item-title;
+          margin-top: 24px;
+        }
+
+        .color-gray,
+        .p-s {
+          @include item-body;
+          margin-top: 8px;
+        }
+      }
+
+      &__specs {
+        margin-top: 24px;
+      }
+
+      &__spec {
+        @apply py-[12px];
+        border-top: 1px solid var(--gpus-rule);
+
+        dd {
+          @include p-s;
+          color: var(--color-primary);
+        }
+      }
+
+      &__cta {
+        padding-top: 20px;
+
+        .button {
+          color: var(--color-primary);
+
+          &:hover {
+            color: var(--color-contrast);
+          }
+        }
+      }
+    }
+  }
+
+  // (Why AI teams choose Hyperbolic: styled in the values component itself.)
+
+  // ---------- Use cases (selectable list + quote) ----------
+  .marketplace-use-cases {
+    // Outlined list items, like the homepage's arrow buttons: rule-coloured
+    // outline, purple outline and text when selected or hovered.
+    .icon-card {
+      @apply rounded-[12px];
+      background: transparent;
+      border: 1px solid var(--gpus-rule);
+
+      &::after {
+        content: "";
+        @apply absolute pointer-events-none opacity-0;
+        inset: -1px;
+        border-radius: inherit;
+        border: 1px solid var(--color-contrast);
+        transition: opacity 0.2s ease;
+      }
+
+      &.active,
+      &:hover {
+        background: transparent;
+
+        &::after {
+          opacity: 1;
+        }
+
+        p {
+          color: var(--color-contrast);
+        }
+
+        .icon-card-icon {
+          background: transparent;
+        }
+
+        .vector-graphic {
+          background: var(--color-contrast) !important;
+        }
+      }
+
+      p {
+        @include geist;
+        font-size: 16px;
+        color: var(--color-primary);
+      }
+
+      .icon-card-icon {
+        @apply rounded-[8px];
+        background: transparent;
+        border: 1px solid var(--gpus-rule);
+
+        &:where([data-theme="light"] *) {
+          background: transparent;
+        }
+
+        .vector-graphic {
+          background: var(--color-primary);
+        }
+      }
+    }
+
+    .quote {
+      p.display {
+        color: var(--color-contrast);
+        opacity: 0.4;
+      }
+
+      .p-l {
+        @include geist;
+        font-size: 20px;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        color: var(--color-primary);
+
+        @include desktop {
+          font-size: 24px;
+        }
+      }
+
+      &__author {
+        &--image {
+          @apply rounded-[12px];
+          border: 1px solid var(--gpus-rule);
+        }
+
+        .p-m {
+          @include p-s;
+          color: var(--color-primary);
+        }
+
+        .p-s {
+          @include p-s;
+          color: var(--color-muted);
+        }
+      }
+    }
+  }
+}

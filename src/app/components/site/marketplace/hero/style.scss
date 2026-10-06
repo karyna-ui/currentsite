@@ -2,164 +2,211 @@
 @use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+// GPUs hero: centred copy over the line artwork, cursor-lit dot grid, and a
+// fade into the next section — same system as the homepage hero.
 .marketplace-hero {
-  @apply relative mt-0;
+  @apply relative overflow-hidden mb-0;
+  // Sit under the fixed header so the graphic can fade out beneath it.
+  margin-top: calc(var(--header-height) * -1);
+  min-height: 100vh;
+  min-height: 100dvh;
 
-  @include desktop {
-    @apply pb-[var(--spacer-small)];
+  @media (min-width: 821px) {
+    height: 100vh;
+    height: 100dvh;
   }
 
-  > .layout-grid {
-    @apply relative pt-[var(--spacer-small)] z-10;
+  // Dot grid, fading out towards the bottom.
+  &__dots,
+  &__dots-glow {
+    @apply absolute inset-0 pointer-events-none;
+    background-size: 5px 5px;
   }
 
-  &__wrapper {
-    @include desktop {
-      @apply mt-0;
+  &__dots {
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  }
+
+  // Same grid, brighter, revealed in a soft radius around the cursor.
+  &__dots-glow {
+    background-image: radial-gradient(var(--color-hero-dot-glow) 1.4px, transparent 1.4px);
+    mask-image: radial-gradient(
+      circle 280px at var(--mx, 50%) var(--my, 40%),
+      black 0%,
+      rgba(0, 0, 0, 0.5) 45%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+
+    &.is-active {
+      opacity: 1;
     }
   }
 
-  .eyebrow {
-    white-space: nowrap;
-    margin-bottom: 16px;
-    grid-column: 1 / -1;
-    // A step down from t-h3 so the descriptive kicker reads smaller.
-    @include size-font(15px, 18px, 18px, false);
-    @apply text-[var(--darkgray-65)];
+  // The artwork is authored edge to edge, so the stage simply fills the hero.
+  &__stage {
+    @apply absolute inset-0 pointer-events-none;
+    z-index: 5;
 
-    &:where([data-theme="dark"] *) {
-      @apply text-[var(--gray)];
+    canvas {
+      @apply absolute inset-0 w-full h-full block;
     }
 
-    @include desktop {
-      grid-column: 2 / span 2;
+    @media (max-width: 980px) {
+      opacity: 0.55;
+    }
+  }
+
+  // Fades the graphic out under the header.
+  &__fade {
+    @apply absolute top-0 left-0 right-0 pointer-events-none;
+    height: 100vh;
+    z-index: 6;
+    background: linear-gradient(
+      180deg,
+      var(--color-secondary) 0%,
+      var(--color-secondary) 8%,
+      transparent 38%
+    );
+  }
+
+  // Fades the graphic into the page background at the bottom.
+  &::after {
+    content: "";
+    @apply absolute left-0 right-0 bottom-0 pointer-events-none;
+    height: 18%;
+    z-index: 7;
+    background: linear-gradient(180deg, transparent 0%, var(--color-secondary) 100%);
+  }
+
+  // Soft ellipse behind the copy, so the line work doesn't show through the
+  // gaps between the headline, subcopy and buttons.
+  &__text-fade {
+    @apply absolute pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2;
+    z-index: 8;
+    width: min(900px, 92vw);
+    height: 620px;
+    max-height: 90vh;
+    background: radial-gradient(
+      ellipse at center,
+      var(--color-secondary) 0%,
+      var(--color-secondary) 45%,
+      transparent 75%
+    );
+  }
+
+  &__content {
+    @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center;
+    z-index: 10;
+    width: 100%;
+    max-width: 700px;
+    padding: 0 var(--layout-margin);
+  }
+
+  // Eyebrow: small purple square + mono caps, like the homepage sections.
+  &__eyebrow {
+    @include eyebrow;
+    @apply justify-center flex-wrap;
+    margin: 0 0 clamp(16px, 2.4vh, 24px);
+
+    &::before {
+      @include eyebrow-marker;
     }
   }
 
   &__title {
-    @apply col-span-full;
-    grid-column: 1 / -1;
-    word-spacing: -0.08em;
+    @include geist;
+    font-size: clamp(38px, 5.6vw, 78px);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-primary);
+    max-width: 620px;
+    margin: 0 auto clamp(12px, 2vh, 24px);
+    // The per-letter spans disable kerning; turn it off for the whole
+    // headline so nothing shifts once the letters land.
+    font-kerning: none;
+    font-variant-ligatures: none;
+  }
 
-    @include desktop {
-      grid-column: 2 / -1;
-    }
+  &__word {
+    @apply inline-block whitespace-nowrap;
+  }
 
-    span {
-      @apply w-full whitespace-nowrap col-span-full;
-      line-height: 1cap;
+  // Each letter's mask only clips the bottom edge, so letters overlapping
+  // under negative tracking aren't sliced by their neighbour's box.
+  &__char-mask {
+    display: inline-block;
+    vertical-align: top;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+    clip-path: inset(-0.6em -0.6em 0 -0.6em);
+  }
 
-      @include desktop {
-        &:last-child {
-          // @apply col-start-2;
-        }
-      }
+  &__char {
+    display: inline-block;
+    transform: translateY(115%);
+    opacity: 0;
+    animation: marketplace-hero-char 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--char-delay, 0s);
+  }
 
-      &:nth-child(1) {
-        z-index: 20;
-      }
+  &__text {
+    max-width: 460px;
+    margin: 0 auto clamp(16px, 3vh, 32px);
 
-      &:nth-child(2) {
-        @apply text-left;
-        z-index: 20;
+    p {
+      @include geist;
+      font-size: clamp(15px, 1vw + 6.6px, 18px);
+      line-height: 1.3;
+      color: var(--color-muted);
+      margin: 0;
+
+      & + p {
+        margin-top: 12px;
       }
     }
   }
 
-  &__content {
-    @apply relative col-span-full mt-[24px] pb-[var(--spacer-small)];
-
-    @include desktop {
-      @apply col-span-6 max-w-[420px] col-start-2;
-    }
-
-    > div {
-      @apply flex flex-col gap-[24px];
-
-      > div {
-        flex-wrap: wrap;
-      }
-
-      p {
-        @apply text-[var(--darkgray-65)];
-
-        &:where([data-theme="dark"] *) {
-          @apply text-[var(--color-gray)];
-        }
-      }
-    }
+  &__actions {
+    @apply flex flex-wrap items-center justify-center gap-3;
   }
 
-  /*
-  .gl-image {
-    @apply relative w-[120vw] aspect-[1];
-    z-index: 10;
-    mask-image: linear-gradient(to bottom, black, black 50%, transparent 100%);
-    pointer-events: none !important;
-    position: absolute;
-    top: 400px;
-    width: 650px;
-    left: -30%;
-
-    @include desktop {
-      @apply left-1/2 -translate-x-1/4 aspect-[1/1];
-      width: 1112px;
-      top: -150px;
-    }
-
-    img {
-      @apply w-full h-full object-contain object-bottom;
-    }
-  }
-    */
-
-  .gl-image {
-    @apply relative aspect-square;
-    @apply -mt-[13vh];
-    width: 125vw;
-    left: 50%;
-    transform: translateX(-50%);
-
-    @include desktop {
-      @apply absolute left-[35vw] top-[-5vw] w-[65vw] mt-0 max-w-[1200px];
-      @apply -translate-y-[var(--header-height)] min-w-[720px];
-      transform: unset;
-    }
+  &__fade-up,
+  &__fade-up--early {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: marketplace-hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--fade-delay, 0.7s);
   }
 
-  .glitchy-labels {
-    label {
-      &:nth-child(1) {
-        @apply top-[8vw] left-[60vw];
+  // The eyebrow fades up right away, ahead of the headline.
+  &__fade-up--early {
+    animation-delay: 0.08s;
+  }
 
-        @include desktop {
-          @apply top-[10%] left-[40%];
-        }
-      }
-
-      &:nth-child(2) {
-        @apply top-[85vw] right-[4vw];
-
-        @include desktop {
-          @apply top-[20%] right-[5%];
-        }
-      }
-
-      &:nth-child(3) {
-        @apply top-[100vw] left-[17vw];
-
-        @include desktop {
-          @apply top-[70%] left-[80%];
-        }
-      }
-
-      &:nth-child(4) {
-        @apply top-[120vw] left-[50vw];
-
-        @include desktop {
-          @apply top-[82%] left-[30%];
-        }
-      }
+  @media (prefers-reduced-motion: reduce) {
+    &__char,
+    &__fade-up,
+    &__fade-up--early {
+      animation: none;
+      opacity: 1;
+      transform: none;
     }
+  }
+}
+
+@keyframes marketplace-hero-char {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes marketplace-hero-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

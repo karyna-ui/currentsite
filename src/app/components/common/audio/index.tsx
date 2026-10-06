@@ -122,31 +122,6 @@ export function AudioSection({...props }: AudioProps) {
   }, [update]);
 
   useEffect(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-      },
-    });
-
-    tl.fromTo(
-      sectionRef.current,
-      {
-        backgroundPosition: "50% 0%",
-      },
-      {
-        backgroundPosition: "50% 100%",
-      }
-    );
-
-    return () => {
-      tl.kill();
-    };
-  }, []);
-
-  useEffect(() => {
     if (!speechMarks.chunks.length) return
     const splitText = SplitText.create(captionRef.current, {
       type: "words",
@@ -186,10 +161,7 @@ export function AudioSection({...props }: AudioProps) {
 
   return (
     <section
-      className="audio layout-grid-large"
-      style={{
-        backgroundImage: `url(${blok.background.filename})`,
-      }}
+      className="audio layout-grid"
       ref={sectionRef}
       {...props}
       {...storyblokEditable(blok)}
@@ -237,6 +209,9 @@ export function AudioSection({...props }: AudioProps) {
         
         </div>
         <div className="line" />
+        {/* Lavender card behind the transcript (the transcript itself fades
+            at its edges, so the card sits on a wrapper). */}
+        <div className="audio__wrapper__panel">
         <div className="audio__wrapper__content" ref={captionWrapper}>
           <p
             ref={captionRef}
@@ -254,6 +229,7 @@ export function AudioSection({...props }: AudioProps) {
               </React.Fragment>
             ))}
           </p>
+        </div>
         </div>
       </div>
     </section>

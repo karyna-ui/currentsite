@@ -1,5 +1,11 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
+
+// Globe layout ends the page: let the globe run straight into the footer.
+.root:has(> main > .about-join--globe:last-child) + .footer {
+  @apply mt-0;
+}
 
 .page-about {
   &:where([data-theme="dark"] *) {
@@ -43,6 +49,7 @@
       transform: translateY(-10%);
       object-fit: cover;
     }
+
   }
 
   &__content {
@@ -67,6 +74,181 @@
       .title-blok {
         @apply mt-auto;
       }
+    }
+  }
+}
+
+// ---------- Globe layout (see index.tsx) ----------
+// The spinning globe on a light grey, dotted ground; the copy sits on a
+// translucent white bar along the bottom that blurs the globe's lower half.
+// Heading + button on the left, the paragraph on the right under a
+// brand-gradient hairline. The bar opens when the block scrolls into view.
+$ease: cubic-bezier(0.76, 0, 0.18, 1);
+
+.about-join.about-join--globe {
+  @apply relative pt-0 bg-transparent;
+
+  &::before {
+    content: none;
+  }
+
+  .about-join__scene {
+    @apply relative overflow-hidden;
+    // Room above the bar for the globe.
+    padding-top: 360px;
+    background: color-mix(in srgb, var(--color-primary) 5%, var(--color-secondary));
+
+    @include desktop {
+      padding-top: clamp(420px, 38vw, 560px);
+    }
+  }
+
+  // Dot grid, fading out towards the bottom.
+  .about-join__dots {
+    @apply absolute inset-0 pointer-events-none;
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    background-size: 5px 5px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  }
+
+  .about-join__globe {
+    @apply absolute inset-0 pointer-events-none;
+
+    canvas {
+      @apply absolute inset-0 block w-full h-full;
+    }
+  }
+
+  // Translucent bar: grows down from its top edge once open.
+  .about-join__bar {
+    @apply relative;
+    z-index: 1;
+    background: color-mix(in srgb, var(--color-secondary) 60%, transparent);
+    // Only the standard property: given both, the CSS minifier keeps just the
+    // -webkit- form, which Chrome ignores.
+    backdrop-filter: blur(10px) saturate(1.15);
+    // Closed: only the top 1px (the hairline) shows.
+    clip-path: inset(0 0 calc(100% - 1px) 0);
+    transition: clip-path 1.05s $ease 0.3s;
+  }
+
+  // Hairline that draws across first, where the bar will open.
+  .about-join__bar-line {
+    @apply absolute left-0 right-0 top-0;
+    height: 1px;
+    background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.9s $ease;
+  }
+
+  .about-join__bar-inner {
+    padding-top: 32px;
+    padding-bottom: 32px;
+    row-gap: 40px;
+
+    @include desktop {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+  }
+
+  .about-join__bar-main {
+    @apply col-span-full;
+
+    @include desktop {
+      @apply col-start-2 col-end-[10];
+    }
+  }
+
+  .about-join__bar-aside {
+    @apply relative col-span-full flex flex-col;
+    gap: 16px;
+
+    @include desktop {
+      @apply col-start-[11] col-end-[-2] self-start;
+      padding-top: 8px;
+    }
+
+    p {
+      @include geist;
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      color: var(--color-muted);
+      max-width: 420px;
+
+      @include desktop {
+        font-size: 20px;
+      }
+      margin: 0;
+    }
+  }
+
+  // Brand-gradient hairline above the paragraph.
+  .about-join__bar-rule {
+    @apply block w-full;
+    height: 2px;
+    background: linear-gradient(90deg, #40ffdd 0%, #5b25d4 20%, #ed3234 40%, #e7b044 60%, #fff727 82%, #fff 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1s;
+  }
+
+  &.is-open {
+    .about-join__bar {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .about-join__bar-line,
+    .about-join__bar-rule {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-join__bar {
+      clip-path: none;
+      transition: none;
+    }
+
+    .about-join__bar-line,
+    .about-join__bar-rule {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  // Heading, homepage style: mono eyebrow with purple square, left aligned.
+  .title-blok {
+    @apply items-start text-left;
+    max-width: 720px;
+    gap: 16px;
+
+    .label {
+      @include eyebrow;
+      margin-bottom: 0;
+
+      &::before {
+        @include eyebrow-marker;
+        transform: none;
+        animation: none;
+        background-color: var(--color-contrast) !important;
+      }
+    }
+
+    .t-h2 {
+      color: var(--color-primary);
+      text-wrap: balance;
+    }
+
+    strong {
+      font-weight: inherit;
+      color: var(--color-contrast);
+    }
+
+    .title-blok__actions {
+      margin-top: 16px;
     }
   }
 }

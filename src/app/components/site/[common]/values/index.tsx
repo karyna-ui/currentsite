@@ -2,7 +2,6 @@
 import { ContentReveal } from "@/app/components/common/animations/content-reveal";
 import { LetterReveal } from "@/app/components/common/animations/letter-reveal";
 import { Parallax } from "@/app/components/common/animations/parallax";
-import Squares from "@/app/components/common/utils/squares";
 import { Label } from "@/app/components/globals/label";
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
@@ -11,17 +10,45 @@ import "./style.scss";
 
 import { useStoryblokContext } from '@/libs/storyblok/context';
 import { storyblokEditable } from '@storyblok/js';
+import { usePathname } from "next/navigation";
+
+// TEMPORARY local preview of the new GPUs-page artwork. This block is shared
+// with the About page, so the override only applies on /marketplace; remove it
+// once the image is replaced on the marketplace story in Storyblok.
+const MARKETPLACE_PREVIEW_ART = { src: "/images/gpus/why-ai-teams-wave.png", width: 837, height: 831 };
 
 export function Values() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
+  const pathname = usePathname();
 
   const { values } = blok ?? {};
   if (!blok) return null
 
+  const previewArt = pathname?.startsWith("/marketplace") ? MARKETPLACE_PREVIEW_ART : null;
+
   return (
-    <section className="about-values" {...storyblokEditable(blok)}>
-      {blok.image?.filename && (
+    <section
+      className={previewArt ? "about-values about-values--art" : "about-values"}
+      style={
+        previewArt
+          ? ({ "--values-art-ratio": previewArt.height / previewArt.width } as React.CSSProperties)
+          : undefined
+      }
+      {...storyblokEditable(blok)}
+    >
+      {previewArt && (
+        <div className="about-values__art">
+          <Image
+            src={previewArt.src}
+            alt=""
+            width={previewArt.width}
+            height={previewArt.height}
+            sizes="(min-width: 800px) 580px, 100vw"
+          />
+        </div>
+      )}
+      {!previewArt && blok.image?.filename && (
         <Parallax>
           <div className="gl-image--helper">
             <div className="gl-image">
@@ -38,7 +65,6 @@ export function Values() {
       )}
 
       <div className="about-values__list layout-grid">
-        <Squares top />
         <div className="about-values__list__blok">
           <p className="h2 title">
             <LetterReveal trigger>

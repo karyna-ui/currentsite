@@ -18,18 +18,6 @@
   @include desktop {
     margin-top: 160px;
   }
-
-  // Match the section heading to the rest of the page's typography — the
-  // clean sans at this page's section-heading size (30/36px, same as the
-  // capacity headings) instead of the blocky kh display face.
-  p.title {
-    @include tH2;
-    font-size: 30px;
-
-    @include desktop {
-      font-size: 36px;
-    }
-  }
 }
 
 .marketplace-capacity {
@@ -53,6 +41,63 @@
     }
   }
 
+  // ---------- GPUs page closing CTA (animated artwork) ----------
+  // The animated lens artwork (lens-graphic.tsx) fills the stage behind the
+  // copy: its arms frame the centred copy and the lens sits below it, running
+  // into the footer.
+  &__stage {
+    @apply relative w-full;
+
+    @include desktop {
+      aspect-ratio: 1440 / 892;
+      max-height: 892px;
+    }
+  }
+
+  &__stage-art {
+    @apply absolute inset-0 pointer-events-none;
+    // Fade the arms in from the top edge.
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+
+    canvas {
+      @apply absolute inset-0 block w-full h-full;
+    }
+  }
+
+  &__stage-copy {
+    @apply relative;
+    padding-top: 64px;
+    // Room for the lens below the copy.
+    padding-bottom: 240px;
+
+    // Eyebrow ~127px down at full size.
+    @include desktop {
+      padding-top: min(8.8%, 127px);
+      padding-bottom: 0;
+    }
+  }
+}
+
+// Centre the heading (overrides the GPUs page's left-aligned title blocks).
+.page-marketplace .marketplace-capacity.marketplace-capacity--art .title-blok {
+  @apply mx-auto items-center text-center;
+  max-width: 640px;
+
+  > * {
+    @apply text-center;
+  }
+
+  .p-n {
+    @apply mx-auto;
+  }
+
+  .title-blok__actions {
+    @apply justify-center;
+  }
+}
+
+.marketplace-capacity {
+
   // Match the site's one-column side inset on desktop.
   .layout-block {
     @include desktop {
@@ -62,36 +107,13 @@
     }
   }
 
-  // Header is the centered h2 alone. The shared centered variant leaves the
-  // heading text left-aligned, so center it explicitly here too.
+  // Left-aligned section heading (type and colours come from the GPUs page
+  // stylesheet, app/marketplace/style.scss).
   .title-blok {
-    // Wide enough for the h2 to stay on a single line on desktop.
-    @apply mx-auto mb-[var(--spacer-min)] max-w-[1100px];
-    @apply items-center text-center;
+    @apply mb-[var(--spacer-min)];
 
     @include desktop {
       @apply mb-[var(--spacer-small)];
-    }
-
-    // Between t-h3 (too small) and the full t-h2 (too big) for this header.
-    .t-h2 {
-      font-size: 30px;
-
-      @include desktop {
-        font-size: 36px;
-      }
-    }
-
-    // Heading accent: the bold mark in the title renders as <strong>;
-    // color it purple at normal weight.
-    .t-h2 strong,
-    .t-h3 strong {
-      font-weight: inherit;
-      color: var(--purple);
-
-      &:where([data-theme="dark"] *) {
-        color: var(--purplebright);
-      }
     }
   }
 
@@ -105,6 +127,28 @@
     @include desktop {
       grid-template-columns: repeat(3, 1fr);
       column-gap: 32px;
+      row-gap: 0;
+    }
+
+    // Desktop: the three cards share one set of rows (subgrid) — intro, the
+    // three spec rows and the CTA — so every rule, spec and link sits level
+    // across the columns however long each card's copy runs.
+    @include desktop {
+      // Doubled class: beats the card's own flex rule further down.
+      > .capacity-card.capacity-card {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+
+      .capacity-card__specs {
+        display: contents;
+      }
+
+      .capacity-card__cta {
+        align-self: start;
+      }
     }
   }
 

@@ -26,7 +26,7 @@ export default function UseCases() {
       <div className="layout-grid">
         <Squares top />
         <div className="marketplace-use-cases__title">
-          <TitleBlok small eyebrow={blok.eyebrow} title={blok.title} />
+          <TitleBlok eyebrow={blok.eyebrow} title={blok.title} />
         </div>
         <div className="marketplace-use-cases__wrapper layout-grid-inner">
           <ul className="list">

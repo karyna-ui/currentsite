@@ -1,105 +1,93 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+$rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+// Heading (columns 2–9), then the table across columns 2–15. Eyebrow/heading
+// type comes from the shared title block styles on the GPUs page
+// (app/marketplace/style.scss).
 .marketplace-comparison {
   @apply relative;
 
-  &--background {
-    @apply absolute inset-0 w-full h-full;
-    z-index: -1;
-
-    &:where([data-theme="dark"] *) {
-      @apply bg-gradient-to-b from-transparent via-black to-transparent;
-    }
-  }
-
-  &__wrapper {
+  &__head {
     @apply col-span-full;
 
     @include desktop {
-      @apply col-start-2 col-span-14 grid grid-cols-14;
-    }
-
-    .title-blok {
-      @apply col-span-full mx-auto;
-
-      > * {
-        @apply w-full text-center;
-      }
-    }
-
-    .grid-container {
-      @apply grid grid-cols-14 col-span-full mt-24;
-      @apply overflow-hidden overflow-x-auto;
-
-      @include desktop {
-        @apply mt-8;
-      }
-    }
-
-    .list-container {
-      @apply grid grid-cols-10 col-span-10;
-      @apply overflow-hidden overflow-x-auto;
-    }
-
-    &__list {
-      @apply col-span-4;
-
-      .item {
-        @apply flex items-center col-span-full h-[70px];
-        @apply border-b-1;
-
-        &:not(:first-child) {
-          @apply backdrop-blur-md;
-        }
-
-        @include mobile {
-          &:not(:first-child) {
-            @apply border-r-1;
-          }
-        }
-      }
-    }
-
-    &__grid {
-      @apply col-span-10 min-w-[800px];
-    }
-
-    &__grid {
-      .item {
-        @apply grid grid-cols-10 items-center justify-center h-[70px];
-        @apply border-b-1;
-
-        @include mobile {
-          padding-left: 20px;
-        }
-
-        > div {
-          @apply col-span-2;
-        }
-
-        &:not(.item__header) {
-          label:not(.na) {
-            @apply text-[var(--purple)];
-
-            &:where([data-theme="dark"] *) {
-              @apply text-[var(--purplebright)];
-            }
-          }
-        }
-      }
-    }
-
-    .layout-grid-inner {
-      gap: 0 !important;
+      @apply col-start-2 col-end-[10];
     }
   }
 
-  .gl-image {
-    @apply absolute w-[65vw] left-[-15%] top-[35vw] aspect-square;
+  &__table-area {
+    @apply col-span-full min-w-0;
 
     @include desktop {
-      @apply absolute left-[2%] top-[5%] w-[30vw];
+      @apply col-start-2 col-end-[-2];
+    }
+  }
+
+  // Scrolls sideways on small screens; the provider column stays pinned.
+  &__table-wrap {
+    @apply w-full overflow-x-auto;
+    margin-top: 40px;
+
+    @include desktop {
+      margin-top: 56px;
+    }
+  }
+
+  &__table {
+    @apply w-full;
+    min-width: 720px;
+    border-collapse: collapse;
+    border-bottom: $rule;
+
+    th,
+    td {
+      @apply text-left align-middle;
+      padding: 18px 16px 18px 0;
+      border-top: $rule;
+    }
+
+    // Column headers: mono caps, muted.
+    thead th {
+      @include eyebrow;
+      @apply table-cell;
+      color: var(--color-muted);
+      letter-spacing: 0.06em;
+      padding-top: 0;
+      padding-bottom: 16px;
+      border-top: 0;
+      white-space: nowrap;
+    }
+
+    // Provider names.
+    tbody th {
+      @include geist;
+      font-size: 16px;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+
+    // Pin the provider column while the rest scrolls.
+    tr > :first-child {
+      @apply sticky left-0;
+      z-index: 1;
+      background: var(--color-secondary);
+      min-width: 160px;
+    }
+
+    td {
+      @include p-s;
+      white-space: nowrap;
+    }
+
+    .is-value {
+      color: var(--color-contrast);
+    }
+
+    .is-empty {
+      color: var(--color-muted);
     }
   }
 }

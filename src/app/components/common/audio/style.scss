@@ -1,160 +1,194 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+$rule: color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+// Founding story: heading + audio controls (columns 2–7), a hairline divider,
+// and the narrated transcript (columns 9–15) whose words light up as they're
+// read. Homepage system: mono eyebrow with purple square, Geist type, rules.
 .audio {
-  @apply relative rounded-[12px];
-  background-repeat: no-repeat;
-  background-size: 100% 140%;
-  background-position: 50% 0%;
+  @apply relative;
 
-  @include large {
-    @apply py-[var(--spacer-medium)] w-full aspect-[16/8] max-h-[840px];
-  }
-
+  // The whole block sits in a purple-outlined box on the page background.
   &__wrapper {
-    @apply flex flex-col col-span-full;
-    overflow: clip;
+    @apply col-span-full flex flex-col;
+    gap: 40px;
+    padding: 32px 24px;
+    border: 1px solid color-mix(in srgb, var(--color-contrast) 45%, transparent);
+    border-radius: 12px;
 
+    // Subgrid keeps the columns aligned with the page; only vertical padding
+    // here (the outer columns give the side spacing).
     @include large {
-      @apply relative grid w-full;
-      @apply col-start-2 col-span-14;
-    }
-
-    @include wide {
-      @apply col-start-3 col-span-12;
+      @apply grid items-center;
+      grid-template-columns: subgrid;
+      gap: var(--layout-columns-gap);
+      padding: 56px 0;
     }
 
     &__media {
-      @apply col-span-full flex flex-col gap-2 p-3;
+      @apply flex flex-col items-start;
+      gap: 16px;
 
       @include large {
-        @apply col-start-2 col-span-7 gap-4 p-0;
+        @apply col-start-2 col-end-[8];
+      }
+
+      // Eyebrow: mono caps with the purple square (overrides the shared
+      // label's grey/orange markers).
+      .label {
+        @include eyebrow;
+
+        &::before,
+        &.fixed::before {
+          @include eyebrow-marker;
+          transform: none;
+          animation: none;
+          background-color: var(--color-contrast) !important;
+        }
+      }
+
+      .t-h2 {
+        @include tH2;
+        color: var(--color-primary);
+        text-wrap: balance;
       }
     }
 
+    // Hairline divider between the heading and the transcript.
     .line {
-      height: 100%;
-      width: 1px;
-      opacity: 0.25;
-      background: linear-gradient(
-        to bottom,
-        rgba(238, 238, 238, 0) 0%,
-        #eee 15%,
-        #eee 85%,
-        rgba(238, 238, 238, 0) 100%
-      );
+      @apply hidden;
 
-      @include mobile {
-        display: none;
+      @include large {
+        @apply block col-start-8 justify-self-center self-stretch;
+        width: 1px;
+        background: linear-gradient(to bottom, transparent 0%, $rule 15%, $rule 85%, transparent 100%);
+      }
+    }
+
+    // Transcript column (wraps the fading transcript).
+    &__panel {
+      @include large {
+        @apply col-start-9 col-end-[-2];
       }
     }
 
     &__content {
-      @apply col-span-8 p-3 overflow-hidden h-[425px];
-      mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        black,
-        black,
-        transparent
-      );
-      top: 50%;
-      position: relative;
-      transform: translateY(-50%);
+      @apply relative overflow-hidden;
+      height: 320px;
       overflow-y: scroll;
+      scrollbar-width: none;
+      mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
 
-      @include mobile {
-        top: unset;
-        bottom: 0;
-        transform: unset;
+      &::-webkit-scrollbar {
+        display: none;
       }
 
       @include large {
-        @apply col-start-10 col-span-6 p-0;
+        height: 425px;
       }
 
+      // Transcript: starts mid-box and is moved up as the narration plays.
       p {
+        @include geist;
         @apply relative top-1/2;
+        font-size: 20px;
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+        // Body ink: near-black (white on the dark theme).
+        color: var(--color-primary);
         padding-bottom: 50px;
 
+        @include desktop {
+          font-size: 22px;
+        }
+
+        // Words stay at full strength whether or not they've been read.
         .word {
-          opacity: 0.5
+          opacity: 1 !important;
         }
       }
     }
 
     &__actions {
-      @apply relative w-full flex items-center gap-1;
+      @apply relative w-full flex items-center;
+      gap: 8px;
+      margin-top: 16px;
     }
   }
 
+  // Square outlined buttons, purple when active.
   .icon {
-    @apply relative w-[40px] h-[40px] rounded-[8px] border border-[var(--lightgray)]/15;
-    @apply flex justify-center items-center cursor-pointer backdrop-blur-xs;
-    @apply transition-all duration-[150ms];
-
-    @include large {
-      @apply w-[28px] h-[28px];
-    }
+    @apply relative flex justify-center items-center cursor-pointer shrink-0;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid $rule;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
 
     .vector-graphic {
-      @apply relative bg-[var(--white)];
+      @apply relative;
+      background: var(--color-primary);
     }
 
-    &.play {
-      .vector-graphic {
-        @apply w-[10px] h-[12px];
-      }
+    &.play .vector-graphic {
+      @apply w-[10px] h-[12px];
     }
 
-    &.volume {
-      .vector-graphic {
-        @apply w-[14px] h-[14px];
-      }
-    }
-
-    &.active {
-      @apply bg-[var(--white)];
-
-      .vector-graphic {
-        @apply bg-[var(--purple)];
-      }
+    &.volume .vector-graphic {
+      @apply w-[14px] h-[14px];
     }
 
     &:hover {
-      @apply border-2;
+      border-color: var(--color-contrast);
+    }
 
-      /*
+    &.active {
+      background: var(--color-contrast);
+      border-color: var(--color-contrast);
+
       .vector-graphic {
-        @apply bg-[var(--purple)];
+        background: #fff;
       }
-        */
     }
   }
 
+  // Progress: hairline track, purple fill and head.
   .bar {
-    @apply relative flex-1 w-full h-[18px] rounded-[8px];
-    @apply border border-[var(--lightgray)]/15 px-[5px] mx-1;
-    @apply flex items-center backdrop-blur-xs;
-    max-width: 160px;
+    @apply relative flex flex-1 items-center;
+    max-width: 180px;
+    height: 36px;
+    margin: 0 8px;
+
+    &::before {
+      content: "";
+      @apply absolute left-0 right-0 top-1/2 -translate-y-1/2;
+      height: 1px;
+      background: $rule;
+    }
 
     &__progress {
-      @apply relative w-1/2 h-[5px] bg-[var(--white)] rounded-[8px];
+      @apply relative w-0;
+      height: 2px;
+      background: var(--color-contrast);
 
       &--head {
-        @apply absolute -right-[5px] w-[10px] h-[10px] bg-[var(--orange)] rounded-full;
-        @apply top-1/2 -translate-y-1/2;
+        @apply absolute top-1/2 -translate-y-1/2 rounded-full;
+        right: -4px;
+        width: 8px;
+        height: 8px;
+        background: var(--color-contrast);
       }
     }
   }
 
-  &:where([data-theme="light"] *) {
-    p {
-      color: var(--lightgray);
-    }
-
-    label {
-      color: var(--gray);
-    }
+  .caption {
+    @include eyebrow;
+    color: var(--color-muted);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
   }
 }

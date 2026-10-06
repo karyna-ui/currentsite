@@ -10,7 +10,7 @@ import "./style.scss";
 // New banner artwork from the design. The block's Storyblok `image` still holds
 // the previous photo, so the design file is used directly until it's replaced
 // there.
-const BANNER = { src: "/images/home/infrastructure-banner.png", width: 1424, height: 431 };
+const BANNER = { src: "/images/home/infrastructure-banner-cloud.png", width: 1424, height: 431 };
 
 export function HomeStats() {
   const context = useStoryblokContext();
