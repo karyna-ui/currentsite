@@ -15,7 +15,7 @@ import { usePathname } from "next/navigation";
 // TEMPORARY local preview of the new GPUs-page artwork. This block is shared
 // with the About page, so the override only applies on /marketplace; remove it
 // once the image is replaced on the marketplace story in Storyblok.
-const MARKETPLACE_PREVIEW_ART = { src: "/images/gpus/why-ai-teams-wave.png", width: 837, height: 831 };
+const MARKETPLACE_PREVIEW_ART = { src: "/images/gpus/why-ai-teams-helix.png", width: 431, height: 624 };
 
 export function Values() {
   const context = useStoryblokContext();

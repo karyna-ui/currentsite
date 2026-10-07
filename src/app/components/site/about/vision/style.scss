@@ -44,6 +44,12 @@
     }
   }
 
+  // Framed artwork (temporary local image, see index.tsx), contained in the
+  // original image box so the block keeps its old layout.
+  &__art {
+    @apply block w-full h-full object-contain select-none;
+  }
+
   /*
   .gl-helper {
     @apply relative block;
@@ -62,6 +68,24 @@
     .gl-image {
       @apply absolute left-0 top-0 w-full h-full;
       @apply translate-y-[35%];
+    }
+  }
+
+  // The framed artwork keeps the original image's footprint (so the block
+  // doesn't move), but isn't pushed off the left edge or below the box, which
+  // would cut its frame.
+  .gl-helper:has(.about-vision__art) {
+    @apply left-0;
+
+    @include large {
+      // Columns 2–6 (a gap short of the bar), top level with the eyebrow.
+      left: calc(var(--layout-margin) + var(--layout-column-width) + var(--layout-columns-gap));
+      top: var(--spacer-small);
+      width: calc(5 * var(--layout-column-width) + 3 * var(--layout-columns-gap));
+    }
+
+    .gl-image {
+      @apply translate-y-0;
     }
   }
 }

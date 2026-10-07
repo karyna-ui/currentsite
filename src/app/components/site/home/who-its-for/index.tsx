@@ -13,7 +13,7 @@ import "./style.scss";
 
 // One artwork for the whole section, used until the block has an `image`
 // asset in Storyblok.
-const ART = { src: "/images/home/who-its-for-cubes.png", width: 600, height: 630 };
+const ART = { src: "/images/home/who-its-for-fan-tall.png", width: 848, height: 1034 };
 
 export function WhoItsFor() {
   const { trackEvent } = useTracking();
@@ -50,7 +50,7 @@ export function WhoItsFor() {
               alt={image.alt ?? ""}
               width={ART.width}
               height={ART.height}
-              sizes="(min-width: 800px) 424px, 100vw"
+              sizes="(min-width: 800px) 512px, 100vw"
             />
           ) : (
             <Image
@@ -58,7 +58,7 @@ export function WhoItsFor() {
               alt=""
               width={ART.width}
               height={ART.height}
-              sizes="(min-width: 800px) 424px, 100vw"
+              sizes="(min-width: 800px) 512px, 100vw"
             />
           )}
         </div>

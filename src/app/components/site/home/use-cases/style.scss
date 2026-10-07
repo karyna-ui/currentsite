@@ -30,8 +30,7 @@
     pointer-events: none;
 
     @include desktop {
-      // Columns 2–6, top edge level with the eyebrow. The artwork has its own
-      // thin rounded frame, so it's shown whole rather than cropped.
+      // Columns 2–6, top edge level with the eyebrow.
       @apply block relative self-start;
       grid-column: 2 / 7;
     }

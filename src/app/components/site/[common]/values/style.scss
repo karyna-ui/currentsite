@@ -133,6 +133,22 @@
       }
     }
 
+    // GPUs page (the only one with art): leave a full column between the
+    // art and the copy, and use the homepage's 20px item titles. The About
+    // page keeps its original sizes above.
+    @at-root .about-values--art .about-values__list__blok {
+      @include desktop {
+        @apply col-start-8 col-span-8;
+      }
+
+      .value-item .t-h3 {
+        @include geist;
+        font-size: 20px;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+    }
+
     p.title {
       @include tH2;
       color: var(--color-primary);

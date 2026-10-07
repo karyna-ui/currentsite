@@ -43,26 +43,25 @@ $rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
     color: var(--color-contrast);
   }
 
-  // One artwork (columns 2–6) beside the audience list (columns 9–15); kept
-  // narrower than the list so the copy leads. Sticky, so it stays in view
-  // while the list scrolls past.
+  // The artwork fills the left half (columns 2–7): its left edge lines up with
+  // the heading above, and it ends one grid gap before the audience list
+  // (columns 9–15). Top aligned with the list's first rule; sticky, so it
+  // stays in view while the list scrolls past.
   &__art {
     @apply col-span-full;
     margin-top: 32px;
 
     @include desktop {
       @apply col-start-2 self-start sticky;
-      grid-column-end: span 5;
+      grid-column-end: span 6;
       grid-row: 2;
       margin-top: 56px;
       top: 100px;
     }
 
-    // Full-bleed artwork card: fills the column, rounded and outlined like the
-    // other image cards on the page.
+    // The artwork carries its own frame, so no extra outline here.
     img {
-      @apply block w-full h-auto rounded-[12px];
-      border: $rule;
+      @apply block w-full h-auto;
     }
   }
 
