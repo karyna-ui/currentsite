@@ -9,6 +9,7 @@ import { getStoryblokApi } from "@storyblok/react";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { StoryblokContextProvider } from "@/libs/storyblok/context";
+import "../style.scss";
 
 const SITE_URL = getBaseUrl();
 
@@ -208,7 +209,7 @@ export default async function Article({ params }: PageProps) {
   };
 
   return (
-      <main key={slug}>
+      <main key={slug} className="page-blog-article">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

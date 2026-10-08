@@ -3,6 +3,7 @@ import AllArticles from "@/app/components/site/blog/all-articles";
 import Featured from "@/app/components/site/blog/featured";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { getAllBlogPosts } from "@/utils/getAllBlogPosts";
+import "./style.scss";
 
 export default async function Blog() {
   const story = await getStoryblokStory({

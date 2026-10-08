@@ -23,6 +23,13 @@ $testimonial-logo-scales: (
   // ~70px wide against Berkeley's ~149px. 1.0 fills the full 32px box height.
   "databricks": 1,
   "ucberkeley": 0.875,
+  // Local preview logo: a thin serif wordmark, scaled up so it reads at the
+  // same visual weight as the others (it stays under the 180px width cap).
+  "neural-motion-logo": 1.25,
+  // Local preview logo: a solid pixel mark trimmed to its ink.
+  "xent-labs-logo": 0.875,
+  // Local preview logo: mark + wordmark trimmed to its ink.
+  "daytona-logo": 0.875,
 );
 
 .home-testimonials {
@@ -116,6 +123,9 @@ $testimonial-logo-scales: (
     }
 
     &__logo {
+      // Holds the logo's height even when a quote has no logo yet.
+      min-height: 32px;
+
       img {
         @apply w-auto max-w-[180px] h-[32px] object-contain object-left;
         // Scale about the left edge so the marks stay flush with the quote

@@ -1,0 +1,698 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+// Blog index and article pages: the homepage design system (as on the GPUs
+// and About pages): mono-caps eyebrows with a purple square, Geist headings
+// in the primary colour, muted body copy, hairline rules and thin-outline
+// media. Scoped to the two pages so the shared components elsewhere keep
+// their styles.
+
+$rule: color-mix(in srgb, var(--color-primary) 12%, transparent);
+$rule-hover: color-mix(in srgb, var(--color-contrast) 45%, transparent);
+
+// Columns 2–15 (content width of the other redesigned pages).
+$inset: calc(var(--layout-margin) + var(--layout-column-width) + var(--layout-columns-gap));
+// Same, inside a .layout-grid box (which already sits inside the margin).
+$inset-in-grid: calc(var(--layout-column-width) + var(--layout-columns-gap));
+
+@mixin blog-eyebrow($marker: true) {
+  @include eyebrow;
+
+  @if $marker {
+    // The contrast label forces an orange marker with !important.
+    &::before,
+    &.contrast::before {
+      @include eyebrow-marker;
+      transform: none;
+      animation: none;
+      background-color: var(--color-contrast) !important;
+    }
+  } @else {
+    color: var(--color-muted);
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// Article cards (featured, all articles, "More Articles").
+@mixin blog-cards {
+  .articleBlock {
+    // Thin outline on the image, purple on hover; the title follows.
+    .articleBlock__media {
+      border: 1px solid $rule;
+      transition: border-color 0.2s ease;
+    }
+
+    h6 {
+      @include geist;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--color-primary);
+      transition: color 0.2s ease;
+
+      @include mobile {
+        font-size: 16px;
+      }
+    }
+
+    // Date: mono caps, muted.
+    p {
+      @include eyebrow;
+      opacity: 1;
+      color: var(--color-muted);
+    }
+
+    &:hover {
+      .articleBlock__media {
+        border-color: $rule-hover;
+      }
+
+      .t-h4 {
+        text-decoration: none;
+        color: var(--color-contrast);
+      }
+    }
+  }
+}
+
+// ---------- Index ----------
+.page-blog-index {
+  @include blog-cards;
+
+  // Page title: left-aligned on column 2 at the homepage hero's scale,
+  // rather than the old 128px display size.
+  .blog-featured {
+    h1.display {
+      @include geist;
+      display: block;
+      padding-inline: 0;
+      font-size: 44px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--color-primary);
+
+      @include desktop {
+        padding-inline: $inset-in-grid;
+        font-size: 72px;
+      }
+    }
+
+    .featured {
+      @include desktop {
+        margin-top: 48px;
+
+        > :first-child {
+          grid-column: 2 / span 7;
+        }
+
+        > :not(:first-child) {
+          grid-column: 9 / span 7;
+        }
+      }
+    }
+  }
+
+  .allArticles {
+    // Filters: thin outlines on the page background, on column 2.
+    .filterBar {
+      @include desktop {
+        padding-left: $inset;
+      }
+    }
+
+    .list-dropdown {
+      @apply rounded-[6px];
+      background: var(--color-secondary);
+      border-color: $rule;
+      color: var(--color-primary);
+      transition: border-color 0.2s ease;
+
+      &:hover {
+        border-color: $rule-hover;
+      }
+
+      &--options p:hover {
+        color: var(--color-contrast);
+      }
+    }
+
+    // Columns 2–15: three cards a row, four from the large breakpoint.
+    .grid {
+      @include desktop {
+        padding-inline: $inset-in-grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 56px;
+
+        > * {
+          grid-column: auto;
+        }
+
+        > .noArticles,
+        > :has(> .button),
+        > a:has(.button) {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @include large {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    // "Load more": thin outline, primary text, purple on hover.
+    .button.secondary {
+      background: transparent;
+      color: var(--color-primary);
+      border: 1px solid $rule;
+      transition: border-color 0.2s ease, color 0.2s ease;
+
+      &::after {
+        display: none;
+      }
+
+      &:hover {
+        border-color: var(--color-contrast);
+        color: var(--color-contrast);
+      }
+    }
+  }
+}
+
+// ---------- Article ----------
+.page-blog-article {
+  @include blog-cards;
+
+  .article-header {
+    .topic {
+      @include blog-eyebrow;
+    }
+
+    h1 {
+      @include geist;
+      color: var(--color-primary);
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      @include geist;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--color-muted);
+
+      @include desktop {
+        font-size: 20px;
+      }
+    }
+
+    // Back link, author and date on one hairline-ruled row.
+    .inner .metadata {
+      margin-top: 48px;
+      padding: 16px 0;
+      border-top: 1px solid $rule;
+      border-bottom: 1px solid $rule;
+
+      @include mobile {
+        gap: 10px;
+      }
+
+      .label {
+        @include blog-eyebrow(false);
+      }
+
+      .indexLink:hover .label {
+        color: var(--color-contrast);
+      }
+    }
+
+    .inner img {
+      border: 1px solid $rule;
+    }
+  }
+
+  .article-body {
+    // Sidebar on column 2, level with the page edge of the other pages.
+    .sidebar {
+      @include desktop {
+        grid-column: 2 / span 3;
+      }
+    }
+
+    // "Table of contents" / "Share": mono caps like the eyebrows.
+    .sidebar .sidebar-title {
+      @include eyebrow;
+      color: var(--color-muted);
+      margin-bottom: 16px;
+    }
+
+    .toc__list {
+      border-left-width: 1px;
+      border-left-color: $rule;
+    }
+
+    .toc__progress {
+      width: 1px;
+    }
+
+    // ---------- Article content (Storyblok rich text + body bloks) ----------
+    // Long-form reading in the new type system: 17px Geist at a relaxed
+    // line height, Geist headings ruled off like the site's sections, purple
+    // square bullets (the eyebrow marker), mono for code and table headers,
+    // thin-outline boxes instead of grey borders.
+    .body {
+      --blog-text: color-mix(in srgb, var(--color-primary) 82%, transparent);
+
+      // Paragraphs and list text (the base styles force 16px via p-n).
+      p,
+      li,
+      a,
+      strong,
+      em {
+        @include geist;
+        font-size: 17px;
+        line-height: 1.65;
+        letter-spacing: -0.005em;
+
+        @include mobile {
+          font-size: 16px;
+        }
+      }
+
+      p,
+      li {
+        color: var(--blog-text);
+      }
+
+      p {
+        margin: 0 0 20px;
+      }
+
+      strong {
+        font-size: inherit;
+        line-height: inherit;
+        font-weight: 500;
+        color: var(--color-primary);
+      }
+
+      // Links: purple with a soft underline that firms up on hover.
+      a {
+        font-size: inherit;
+        line-height: inherit;
+        color: var(--color-contrast);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        text-decoration-color: color-mix(in srgb, var(--color-contrast) 35%, transparent);
+        transition: text-decoration-color 0.2s ease;
+
+        &:hover {
+          text-decoration-color: var(--color-contrast);
+        }
+      }
+
+      // Section headings sit on a hairline, like the ruled rows elsewhere.
+      h2,
+      h2 strong,
+      h2 strong a {
+        @include geist;
+        font-size: 32px !important;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        font-weight: 400;
+        color: var(--color-primary);
+        text-decoration: none;
+
+        @include mobile {
+          font-size: 26px !important;
+        }
+      }
+
+      h2 {
+        margin: 56px 0 20px;
+        padding-top: 28px;
+        border-top: 1px solid $rule;
+        text-wrap: balance;
+      }
+
+      > h2:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      h3,
+      h3 strong,
+      h3 strong a {
+        @include geist;
+        font-size: 22px !important;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        font-weight: 400;
+        color: var(--color-primary);
+        text-decoration: none;
+
+        @include mobile {
+          font-size: 20px !important;
+        }
+      }
+
+      h3 {
+        margin: 40px 0 12px;
+      }
+
+      h4,
+      h5,
+      h6 {
+        @include eyebrow;
+        margin: 32px 0 12px;
+        color: var(--color-primary);
+      }
+
+      // Lists: purple square bullets, mono purple numbers.
+      ul,
+      ol {
+        margin: 0 0 20px;
+        padding-left: 0;
+        list-style: none;
+      }
+
+      li {
+        position: relative;
+        margin: 0 0 10px;
+        padding-left: 28px;
+
+        p {
+          margin: 0;
+        }
+
+        ul,
+        ol {
+          margin: 10px 0 0;
+        }
+      }
+
+      ul > li::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 0.72em;
+        width: 5px;
+        height: 5px;
+        background-color: var(--color-contrast);
+      }
+
+      ol {
+        counter-reset: blog-ol;
+
+        > li {
+          counter-increment: blog-ol;
+
+          &::before {
+            content: counter(blog-ol, decimal-leading-zero);
+            position: absolute;
+            left: 0;
+            top: 0.42em;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.6;
+            letter-spacing: 0.04em;
+            color: var(--color-contrast);
+          }
+        }
+      }
+
+      hr {
+        margin: 48px 0;
+        border: 0;
+        border-top: 1px solid $rule;
+      }
+
+      // Rich-text blockquote: same treatment as the Quote blok below.
+      blockquote {
+        margin: 40px 0;
+        padding-left: 24px;
+        border-left: 1px solid var(--color-contrast);
+
+        p {
+          font-size: 22px;
+          line-height: 1.45;
+          letter-spacing: -0.015em;
+          color: var(--color-primary);
+        }
+      }
+
+      // Code: mono on a faint tint inside a thin outline.
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        padding: 0.12em 0.36em;
+        border-radius: 4px;
+        background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+        color: var(--color-primary);
+      }
+
+      pre {
+        margin: 8px 0 28px;
+        padding: 20px 24px;
+        border: 1px solid $rule;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--color-primary) 3%, transparent);
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--color-primary);
+
+        code {
+          padding: 0;
+          background: none;
+          font-size: inherit;
+        }
+      }
+
+      .formula {
+        border: 1px solid $rule;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--color-primary) 3%, transparent);
+      }
+
+      // Tables: outlined box, horizontal hairlines only, mono header row.
+      .table-wrapper {
+        margin: 8px 0 32px;
+        border: 1px solid $rule;
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+
+      table {
+        td,
+        th {
+          border: 0;
+          border-bottom: 1px solid $rule;
+          padding: 14px 18px;
+
+          &,
+          p,
+          strong {
+            font-size: 15px;
+            line-height: 1.5;
+          }
+
+          p {
+            margin: 0;
+          }
+        }
+
+        tr:last-child td {
+          border-bottom: 0;
+        }
+
+        th {
+          background: color-mix(in srgb, var(--color-primary) 3%, transparent);
+
+          &,
+          p,
+          strong {
+            @include eyebrow;
+            display: revert;
+            font-size: 11px;
+            color: var(--color-muted);
+          }
+        }
+
+        td {
+          color: var(--blog-text);
+        }
+      }
+
+      img {
+        border: 1px solid $rule;
+        border-radius: 12px;
+      }
+    }
+
+    // FAQs: ruled rows, square-cornered toggle in the site's outline style.
+    .faq-item {
+      border-color: $rule;
+
+      &__question-text {
+        @include geist;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        color: var(--color-primary);
+      }
+
+      &__icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border-color: $rule;
+      }
+
+      &__icon-bar {
+        background-color: var(--color-primary);
+      }
+
+      &.is-open .faq-item__icon {
+        border-color: var(--color-contrast);
+        background: var(--color-contrast);
+      }
+
+      &.is-open .faq-item__icon-bar {
+        background-color: var(--color-secondary);
+      }
+
+      &__answer-content .p-n {
+        @include geist;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--color-muted);
+      }
+    }
+  }
+
+  // Pull quote blok.
+  .quote-wrapper {
+    margin: 48px 0;
+    padding-left: 24px;
+    border-left: 1px solid var(--color-contrast);
+    gap: 16px;
+
+    p.quote {
+      font-size: 24px;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      color: var(--color-primary);
+
+      @include mobile {
+        font-size: 20px;
+      }
+    }
+
+    // Author • role, as a mono eyebrow.
+    .row {
+      @include eyebrow;
+      color: var(--color-muted);
+
+      span {
+        font-family: inherit;
+        font-size: inherit;
+      }
+    }
+  }
+
+  // Inline / full-bleed images.
+  .fullBleedMedia {
+    .media {
+      border: 1px solid $rule;
+    }
+
+    .caption {
+      @include geist;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--color-muted);
+    }
+  }
+
+  // Newsletter signup inside articles: an outlined card, like the Founding
+  // Story block on About.
+  .article-body .signup {
+    margin: 64px 0 24px;
+    padding: 32px;
+    border: 1px solid color-mix(in srgb, var(--color-contrast) 45%, transparent);
+    border-radius: 12px;
+
+    @include mobile {
+      padding: 24px;
+    }
+
+    .label {
+      @include blog-eyebrow;
+    }
+
+    .t-h3 {
+      @include geist;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--color-primary);
+
+      @include mobile {
+        font-size: 22px;
+      }
+    }
+
+    .newsletter-signup {
+      padding-top: 20px;
+
+      label {
+        @include geist;
+        font-size: 14px !important;
+        color: var(--color-muted);
+      }
+
+      input {
+        height: 44px;
+        border: 1px solid $rule;
+        border-radius: 6px;
+        background: var(--color-secondary);
+        color: var(--color-primary);
+        transition: border-color 0.2s ease;
+
+        &:focus {
+          border-color: var(--color-contrast);
+        }
+      }
+    }
+  }
+
+  // "More Articles": eyebrow + 48px section heading on columns 2–15.
+  .recirc {
+    @include desktop {
+      margin-top: 160px;
+
+      .inner {
+        grid-column: 2 / -2;
+      }
+    }
+
+    .label {
+      @include blog-eyebrow;
+    }
+
+    h5 {
+      @include tH2;
+      margin-top: 16px;
+      color: var(--color-primary);
+    }
+
+    .sliderControls {
+      @include desktop {
+        right: $inset;
+      }
+    }
+  }
+}

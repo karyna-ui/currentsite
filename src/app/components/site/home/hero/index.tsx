@@ -13,8 +13,8 @@ const START_DELAY = 0.08;
 
 // TEMPORARY local preview of the new headline. Overrides the Storyblok
 // `title_lines` until the copy is updated there; set to null (or delete) once
-// Storyblok reads "Access The Global" / "Compute Grid".
-const PREVIEW_TITLE_LINES: string[] | null = ["Access The Global", "Compute Grid"];
+// Storyblok reads "The Unified" / "Compute Grid".
+const PREVIEW_TITLE_LINES: string[] | null = ["The Unified", "Compute Grid"];
 
 // TEMPORARY local preview of the new subcopy. Overrides the Storyblok `text`
 // field; set to null (or delete) once the copy is updated there.

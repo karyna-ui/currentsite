@@ -11,10 +11,76 @@ import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+// TEMPORARY local preview of new quotes, added after the Storyblok ones (or
+// before them, with `first`) until they're entered there (then delete).
+// `headshotSrc` and `logoSrc` are local files, so they skip the Storyblok
+// image loader.
+const PREVIEW_TESTIMONIALS: Blok[] = [
+  {
+    _uid: "preview-ivan-burazin-daytona",
+    component: "testimonial",
+    first: true,
+    quote:
+      "As demand for Daytona’s GPU sandboxes grows, we need compute capacity that can grow with us. Hyperbolic makes it easy to access GPUs, even on short notice. We use their API in our operations, and their responsive team helps us get new capacity up and running so we can scale the compute available to our customers.",
+    name: "Ivan Burazin",
+    role: "Co-Founder & CEO at Daytona",
+    headshotSrc: "/images/testimonials/ivan-burazin-daytona.webp",
+    logoSrc: "/images/testimonials/daytona-logo.png",
+  },
+  {
+    _uid: "preview-xiaohan-fu-gray-swan",
+    component: "testimonial",
+    first: true,
+    quote:
+      "We needed an H200 cluster quickly, and Hyperbolic made the process simple. We spun up the capacity on demand through the platform, without a sales call or quota approval, and our team could start working right away.",
+    name: "Xiaohan Fu",
+    role: "Member of Technical Staff, Gray Swan AI",
+    headshotSrc: "/images/testimonials/xiaohan-fu-gray-swan.webp",
+    logoSrc: "/images/testimonials/gray-swan-logo.png",
+  },
+  {
+    _uid: "preview-aurora-neural-motion",
+    component: "testimonial",
+    quote:
+      "We used Hyperbolic to train NM Gen-ET, our model for generating synthetic robotics training data. We could get GPUs when we needed them, without waiting around for capacity, and the pricing was straightforward and more affordable than the big clouds, which matters for an early-stage team like ours. The training runs were reliable, so we could spend our time improving the model instead of dealing with infrastructure.",
+    name: "Aurora",
+    role: "Founder & CEO, Neural Motion",
+    headshotSrc: "/images/testimonials/aurora-neural-motion.webp",
+    logoSrc: "/images/testimonials/neural-motion-logo.png",
+  },
+  {
+    _uid: "preview-arthur-renard-xent-labs",
+    component: "testimonial",
+    quote:
+      "Hyperbolic has been a valuable compute partner for our research on Cross-Entropy Games and Frost Training, helping us run the experiments behind this work. We’re excited to continue working with them as we scale.",
+    name: "Arthur Renard",
+    role: "Founding Engineer, Xent Labs",
+    headshotSrc: "/images/testimonials/arthur-renard-xent-labs.webp",
+    logoSrc: "/images/testimonials/xent-labs-logo.png",
+  },
+  {
+    _uid: "preview-weixiao-xia-happyrobot",
+    component: "testimonial",
+    quote:
+      "We’ve used Hyperbolic to develop several of our internal models, including our TTS model, that are now being deployed in production. The platform has been straightforward to use, and the pricing has been competitive with other options we evaluated.",
+    name: "Weixiao Xia",
+    role: "AI Research Engineer, HappyRobot",
+    headshotSrc: "/images/testimonials/weixiao-xia-happyrobot.webp",
+    logoSrc: "/images/testimonials/happyrobot-logo.png",
+  },
+];
+
 export function Testimonials() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  const testimonials = (blok?.testimonials ?? []) as Blok[];
+  const testimonials = useMemo(
+    () => [
+      ...PREVIEW_TESTIMONIALS.filter((t) => t.first),
+      ...((blok?.testimonials ?? []) as Blok[]),
+      ...PREVIEW_TESTIMONIALS.filter((t) => !t.first),
+    ],
+    [blok?.testimonials]
+  );
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -113,24 +179,28 @@ export function Testimonials() {
     () =>
       testimonials.map((testimonial, index) => (
         <div className="testimonial-card" key={index}>
-          {testimonial.logo?.filename && (
-            <div className="testimonial-card__logo">
-              <img src={testimonial.logo.filename} alt="" />
-            </div>
-          )}
+          {/* Always present, so a quote without a logo still lines up. */}
+          <div className="testimonial-card__logo">
+            {(testimonial.logoSrc || testimonial.logo?.filename) && (
+              <img src={testimonial.logoSrc ?? testimonial.logo.filename} alt="" />
+            )}
+          </div>
           <p className="testimonial-card__quote p-m">
             <LetterReveal>
               <span>{testimonial.quote}</span>
             </LetterReveal>
           </p>
           <div className="testimonial-card__byline">
-            {testimonial.headshot?.filename && (
+            {(testimonial.headshotSrc || testimonial.headshot?.filename) && (
               <img
                 className="testimonial-card__avatar"
-                src={storyblokLoader({
-                  src: testimonial.headshot.filename,
-                  width: 96,
-                })}
+                src={
+                  testimonial.headshotSrc ??
+                  storyblokLoader({
+                    src: testimonial.headshot.filename,
+                    width: 96,
+                  })
+                }
                 alt={testimonial.name}
               />
             )}
