@@ -178,3 +178,86 @@
     }
   }
 }
+
+// ---------- About page: 2×2 thin-outline value cards ----------
+// Same type sizes as the original layout (28px titles on desktop, 14px body).
+$card-rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+.about-values--cards {
+  // Under Vision: its bottom padding plus this top padding is the gap (the
+  // section's default top margin is dropped).
+  margin-top: 0;
+  @apply py-[var(--spacer-min)];
+
+  @include desktop {
+    @apply py-[var(--spacer-small)];
+  }
+}
+
+.values-cards {
+  &__title {
+    @include tH2;
+    @apply col-span-full;
+    color: var(--color-primary);
+    margin-bottom: 40px;
+
+    @include desktop {
+      @apply col-start-2 col-end-[-2];
+      margin-bottom: 56px;
+    }
+  }
+
+  &__grid {
+    @apply col-span-full grid;
+    gap: 16px;
+
+    @include desktop {
+      @apply col-start-2 col-end-[-2];
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    // Reveal wrappers stretch so both cards in a row share a height.
+    > * {
+      height: 100%;
+    }
+  }
+
+  &__card {
+    @apply flex flex-col h-full;
+    gap: 16px;
+    padding: 28px;
+    border: $card-rule;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--color-contrast) 45%, transparent);
+    }
+
+    @include mobile {
+      padding: 24px;
+    }
+  }
+
+  &__num {
+    @include eyebrow;
+    // Numbered labels are grey site-wide; the square stays purple.
+    color: var(--color-muted);
+
+    &::before {
+      @include eyebrow-marker;
+    }
+  }
+
+  &__name {
+    @include tH3;
+    color: var(--color-primary);
+  }
+
+  &__text {
+    @include p-s;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+}

@@ -127,6 +127,8 @@ main.page-home {
     &__index {
       @include eyebrow;
       letter-spacing: 0;
+      // Numbered labels are grey site-wide; the square stays purple.
+      color: var(--color-muted);
 
       &::before {
         @include eyebrow-marker;

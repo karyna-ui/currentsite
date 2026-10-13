@@ -110,13 +110,18 @@ export default function RootLayout({
     <ThemeProvider>
       <html lang="en" data-theme="dark">
         <head>
-          <script
-            id="Cookiebot"
-            src="https://consent.cookiebot.com/uc.js"
-            data-cbid="f21be3e5-e750-4f45-a7b8-f7ef268c17dd"
-            data-blockingmode="auto"
-            async
-          />
+          {/* Not in local dev: its auto-blocking replays Next's inline
+              bootstrap scripts out of order on slow dev builds ("missing
+              bootstrap script"), which surfaces as "500 Connection closed". */}
+          {process.env.NODE_ENV !== "development" && (
+            <script
+              id="Cookiebot"
+              src="https://consent.cookiebot.com/uc.js"
+              data-cbid="f21be3e5-e750-4f45-a7b8-f7ef268c17dd"
+              data-blockingmode="auto"
+              async
+            />
+          )}
         </head>
         <GoogleTagManager gtmId={GTM_ID} />
         <GSAP scrollTrigger={true} />

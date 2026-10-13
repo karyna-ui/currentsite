@@ -41,6 +41,14 @@
     }
   }
 
+  // Numbered labels (How it works steps, capacity cards, Why AI teams):
+  // grey site-wide; the square stays purple.
+  .marketplace-ds__step .label,
+  .capacity-card__head .label,
+  .about-values .value-item .label {
+    color: var(--color-muted);
+  }
+
   // Table headers and spec labels: same type, no marker, muted.
   .capacity-card__spec .label {
     color: var(--color-muted);

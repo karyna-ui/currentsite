@@ -44,7 +44,8 @@
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1;
-    color: var(--color-primary);
+    // Numbered labels are grey site-wide; the square stays purple.
+    color: var(--color-muted);
 
     &::before {
       content: "";

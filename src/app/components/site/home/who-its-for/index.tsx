@@ -13,7 +13,7 @@ import "./style.scss";
 
 // One artwork for the whole section, used until the block has an `image`
 // asset in Storyblok.
-const ART = { src: "/images/home/who-its-for-fan-tall.png", width: 848, height: 1034 };
+const ART = { src: "/images/home/who-its-for-crown-panel-q95.webp", width: 1280, height: 1345 };
 
 export function WhoItsFor() {
   const { trackEvent } = useTracking();
@@ -59,6 +59,9 @@ export function WhoItsFor() {
               width={ART.width}
               height={ART.height}
               sizes="(min-width: 800px) 512px, 100vw"
+              // Served as exported: the optimizer's AVIF re-encode smeared the
+              // hairline grey lines and paper texture.
+              unoptimized
             />
           )}
         </div>

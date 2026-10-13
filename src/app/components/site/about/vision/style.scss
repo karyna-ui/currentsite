@@ -2,8 +2,10 @@
 @reference "tailwindcss";
 
 .about-vision {
-  // Sits directly under the hero (the wrapper's padding gives the spacing).
+  // Sits directly under the hero and directly above Values (the wrapper's
+  // padding gives the spacing on both sides).
   margin-top: 0;
+  margin-bottom: 0;
 
   &__wrapper {
     @apply py-[var(--spacer-min)];

@@ -11,11 +11,32 @@ import "./style.scss";
 import { useStoryblokContext } from '@/libs/storyblok/context';
 import { storyblokEditable } from '@storyblok/js';
 import { usePathname } from "next/navigation";
+// About page layout: the four values as 2×2 thin-outline cards (number
+// eyebrow, title, copy), matching the GPUs page capacity cards. Cards in a row
+// share a height, so the longer Open Access copy doesn't leave a ragged edge.
+function ValuesCards({ title, values }: { title: string; values: Blok[] }) {
+  return (
+    <div className="values-cards layout-grid">
+      <p className="values-cards__title">{title}</p>
+      <div className="values-cards__grid">
+        {values.map((item, i) => (
+          <ContentReveal trigger key={i}>
+            <div className="values-cards__card">
+              <span className="values-cards__num">{String(i + 1).padStart(2, "0")}</span>
+              <p className="values-cards__name">{item.title}</p>
+              <p className="values-cards__text">{item.text}</p>
+            </div>
+          </ContentReveal>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 // TEMPORARY local preview of the new GPUs-page artwork. This block is shared
 // with the About page, so the override only applies on /marketplace; remove it
 // once the image is replaced on the marketplace story in Storyblok.
-const MARKETPLACE_PREVIEW_ART = { src: "/images/gpus/why-ai-teams-helix.png", width: 431, height: 624 };
+const MARKETPLACE_PREVIEW_ART = { src: "/images/gpus/why-ai-teams-helix-hd.png", width: 861, height: 1247 };
 
 export function Values() {
   const context = useStoryblokContext();
@@ -26,6 +47,14 @@ export function Values() {
   if (!blok) return null
 
   const previewArt = pathname?.startsWith("/marketplace") ? MARKETPLACE_PREVIEW_ART : null;
+
+  if (pathname?.startsWith("/about")) {
+    return (
+      <section className="about-values about-values--cards" {...storyblokEditable(blok)}>
+        <ValuesCards title={blok.title} values={values ?? []} />
+      </section>
+    );
+  }
 
   return (
     <section
@@ -45,6 +74,9 @@ export function Values() {
             width={previewArt.width}
             height={previewArt.height}
             sizes="(min-width: 800px) 580px, 100vw"
+            // Served as exported: the optimizer's AVIF re-encode softens the
+            // hairline strokes.
+            unoptimized
           />
         </div>
       )}
