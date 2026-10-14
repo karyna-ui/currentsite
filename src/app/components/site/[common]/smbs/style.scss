@@ -1,66 +1,144 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
+// Inference page "Custom Model Hosting" (see index.tsx): pitch on the left,
+// features on the right strung on a thin purple line, in the style of the
+// crown hero's axis. Scroll drives it: index.tsx sets --smbs-p (0-1) on the
+// list and .is-lit on each row the pulse has reached.
+$smbs-rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+$smbs-line: 4px; // x of the line inside the list
+
 .smbs {
+  @apply py-[var(--spacer-min)];
+
   @include desktop {
-    padding: 150px 0;
+    @apply py-[var(--spacer-small)];
   }
 
-  .title-blok {
-    @apply mx-auto;
-
-    > * {
-      @apply w-full text-center;
-    }
-  }
-
-  &__wrapper {
-    @apply border-t-1 mt-[48px];
+  &__frame {
+    @apply col-span-full grid;
+    row-gap: 48px;
 
     @include desktop {
-      @apply mt-[96px];
+      @apply col-start-2 col-end-[-2];
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 64px;
+      align-items: start;
+    }
+  }
+
+  // Left-aligned pitch.
+  &__pitch .title-blok {
+    @apply items-start text-left;
+
+    > * {
+      @apply text-left;
+    }
+  }
+
+  // ----- Features on the line -----
+  &__list {
+    @apply relative;
+    padding-left: 32px;
+  }
+
+  // Dashed axis, as in the hero.
+  &__track {
+    @apply absolute top-0 bottom-0 pointer-events-none;
+    left: $smbs-line;
+    width: 1px;
+    background: repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-contrast) 50%, transparent) 0 3px,
+      transparent 3px 10px
+    );
+  }
+
+  // Solid line traced behind the pulse.
+  &__fill {
+    @apply absolute top-0 pointer-events-none;
+    left: $smbs-line;
+    width: 1px;
+    height: calc(var(--smbs-p, 0) * 100%);
+    background: var(--color-contrast);
+  }
+
+  // The moving head: a short bright segment with a soft tail, its lower end
+  // at the current scroll position.
+  &__pulse {
+    @apply absolute pointer-events-none;
+    left: calc(#{$smbs-line} - 0.5px);
+    width: 2px;
+    // The tail never reaches above the top of the line.
+    --smbs-tail: min(64px, calc(var(--smbs-p, 0) * 100%));
+    height: var(--smbs-tail);
+    top: calc(var(--smbs-p, 0) * 100% - var(--smbs-tail));
+    border-radius: 2px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      var(--color-contrast) 55%,
+      var(--color-contrast) 75%,
+      transparent 100%
+    );
+  }
+
+  &__rows {
+    @apply m-0 p-0 list-none;
+  }
+
+  &__row {
+    @apply relative flex items-center;
+    gap: 16px;
+    padding: 24px 0;
+    border-top: $smbs-rule;
+
+    &:last-child {
+      border-bottom: $smbs-rule;
+    }
+  }
+
+  // Square marker on the line; fills purple once the pulse reaches its row.
+  &__node {
+    @apply absolute;
+    left: calc(#{$smbs-line} - 32px - 4px);
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    background: var(--color-secondary);
+    border: 1px solid color-mix(in srgb, var(--color-contrast) 55%, transparent);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  &__row.is-lit &__node {
+    background: var(--color-contrast);
+    border-color: var(--color-contrast);
+  }
+
+  &__text {
+    @include geist;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: var(--color-primary);
+    text-wrap: pretty;
+
+    @include desktop {
+      font-size: 18px;
+    }
+  }
+
+  // Reduced motion: no moving head; the line and markers still fill on scroll.
+  @media (prefers-reduced-motion: reduce) {
+    &__pulse {
+      display: none;
     }
 
-    > div {
-      @apply flex items-start justify-start col-span-full gap-2;
-      @apply border-b-1 pt-2 pb-2;
-
-      @include desktop {
-        @apply flex-col col-span-4 pr-2 pb-0;
-        @apply border-b-0;
-
-        &:not(:last-child) {
-          @apply border-r-1;
-        }
-      }
-    }
-
-    .media {
-      @apply w-[96px] h-[96px] rounded-[8px] overflow-hidden;
-      @apply bg-[var(--darkgray)]/5;
-      flex: 0 0 96px;
-
-      &:where([data-theme="dark"] *) {
-        @apply bg-[var(--lightgray)]/5;
-      }
-
-      @include desktop {
-        @apply w-[144px] h-[144px];
-        flex: 0 0 144px;
-      }
-
-      img, svg {
-        @apply w-full h-full object-cover object-center;
-        filter: brightness(0) grayscale(100%);
-
-        &:where([data-theme="dark"] *) {
-          filter: brightness(100) grayscale(100%);
-        }
-      }
-    }
-
-    p {
-      @apply text-balance;
+    &__node {
+      transition: none;
     }
   }
 }

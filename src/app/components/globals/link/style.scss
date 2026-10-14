@@ -7,7 +7,8 @@
 
   &::before {
     content: "";
-    @apply relative w-[5px] h-[7px] -translate-y-[6px] bg-[var(--orange)];
+    // Brand purple (was orange, which isn't part of the new brand).
+    @apply relative w-[5px] h-[7px] -translate-y-[6px] bg-[var(--color-contrast)];
   }
 
   &:hover {

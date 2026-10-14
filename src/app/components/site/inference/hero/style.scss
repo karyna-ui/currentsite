@@ -1,4 +1,5 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 .inference-hero {
@@ -138,6 +139,172 @@
           @apply top-[85%] right-[25%];
         }
       }
+    }
+  }
+}
+
+// ---------- Crown hero (see index.tsx) ----------
+// Full-screen: headline centred at the top, the spinning wire crown filling
+// the space below it, and a frosted panel along the bottom with the intro
+// line and buttons, on a soft grey-to-white ground with a dot grid.
+$crown-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+.inference-hero-crown {
+  @apply relative overflow-hidden flex flex-col;
+  isolation: isolate;
+  // Exactly one screen: tucked up under the fixed header (and without the
+  // default section margin) so the panel and buttons sit above the fold.
+  margin-top: calc(-1 * var(--header-height, 62px));
+  height: 100svh;
+  min-height: 680px;
+  padding-top: calc(var(--header-height, 62px) + clamp(40px, 8vh, 88px));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary) 5%, var(--color-secondary)) 0%,
+    color-mix(in srgb, var(--color-primary) 3%, var(--color-secondary)) 45%,
+    var(--color-secondary) 100%
+  );
+
+  // Dot grid, fading out towards the bottom.
+  &__dots {
+    @apply absolute inset-0 pointer-events-none;
+    z-index: -1;
+    background-image: radial-gradient(var(--color-hero-dot) 1px, transparent 1px);
+    background-size: 5px 5px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  }
+
+  &__title {
+    @include geist;
+    @apply relative text-center self-center;
+    z-index: 2;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 var(--layout-margin);
+    font-size: clamp(32px, 9vw, 64px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    color: var(--color-primary);
+    text-wrap: balance;
+
+    @include desktop {
+      width: auto;
+      max-width: 18ch;
+      font-size: clamp(38px, 5.4vw, 78px);
+    }
+  }
+
+  &__word {
+    white-space: nowrap;
+  }
+
+  // The crown fills whatever height is left between headline and panel.
+  &__stage {
+    @apply relative flex-1;
+    min-height: 220px;
+    margin: clamp(16px, 4vh, 40px) 0 clamp(12px, 3vh, 32px);
+  }
+
+  &__crown {
+    @apply absolute inset-0 select-none;
+    cursor: grab;
+    // Horizontal drags spin it; vertical swipes still scroll the page.
+    touch-action: pan-y;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+
+    &.is-in {
+      opacity: 1;
+    }
+
+    &.is-dragging {
+      cursor: grabbing;
+    }
+
+    canvas {
+      @apply absolute inset-0 block w-full h-full;
+    }
+  }
+
+  // Frosted panel: opens upwards from the bottom edge.
+  &__panel {
+    @apply relative flex flex-col items-center text-center;
+    z-index: 2;
+    gap: clamp(14px, 2.4vh, 24px);
+    padding: clamp(22px, 4.5vh, 42px) var(--layout-margin) clamp(22px, 3.5vh, 34px);
+    background: color-mix(in srgb, var(--color-secondary) 35%, transparent);
+    // Only the standard property: given both, the CSS minifier keeps just the
+    // -webkit- form, which Chrome ignores.
+    backdrop-filter: blur(4px) saturate(1.1);
+    border-top: 1px solid color-mix(in srgb, var(--color-primary) 4%, transparent);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.76, 0, 0.18, 1) 0.6s;
+
+    p {
+      @include geist;
+      margin: 0;
+      max-width: 520px;
+      font-size: clamp(15px, 1vw + 6.6px, 17px);
+      line-height: 1.35;
+      color: var(--color-muted);
+    }
+  }
+
+  &__actions {
+    @apply flex flex-wrap items-center justify-center;
+    gap: 12px;
+  }
+
+  // Headline rises, then the panel copy fades up once it has opened.
+  &__title,
+  &__panel p,
+  &__actions {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.85s $crown-ease, transform 0.85s $crown-ease;
+  }
+
+  &__title {
+    transition-delay: 0.2s;
+  }
+
+  &__panel p {
+    transition-delay: 1.3s;
+  }
+
+  &__actions {
+    transition-delay: 1.42s;
+  }
+
+  &.is-open {
+    .inference-hero-crown__panel {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .inference-hero-crown__title,
+    .inference-hero-crown__panel p,
+    .inference-hero-crown__actions {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__panel {
+      clip-path: none;
+      transition: none;
+    }
+
+    &__crown {
+      opacity: 1;
+    }
+
+    &__title,
+    &__panel p,
+    &__actions {
+      opacity: 1;
+      transform: none;
+      transition: none;
     }
   }
 }

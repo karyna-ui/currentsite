@@ -65,13 +65,16 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: title, template },
     description,
     keywords,
+    // The purple mark reads on light and dark browser chrome alike, so one
+    // set replaces the old light/dark pair. New filenames bust browser
+    // favicon caches; /favicon.ico (requested by default) is the same icon.
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "any" },
-        { url: "/favicon-light.ico", media: "(prefers-color-scheme: light)" },
-        { url: "/favicon-dark.ico", media: "(prefers-color-scheme: dark)" },
+        { url: "/favicon-2026.ico", sizes: "16x16 32x32 48x48" },
+        { url: "/icon-2026.png", type: "image/png", sizes: "192x192" },
       ],
-      shortcut: "/favicon.ico",
+      shortcut: "/favicon-2026.ico",
+      apple: { url: "/apple-touch-icon-2026.png", sizes: "180x180" },
     },
     openGraph: {
       type: "website",

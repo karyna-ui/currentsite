@@ -188,6 +188,8 @@ main.page-home {
       h3,
       p {
         @include section-title;
+        // Even line lengths (no single word left on the last line).
+        text-wrap: balance;
         margin: 0;
       }
     }
@@ -195,6 +197,13 @@ main.page-home {
     &__body {
       @include section-body;
       margin-top: 24px;
+    }
+
+    // Card buttons (primary + text link), as in the section intro above.
+    &__actions {
+      @apply flex flex-wrap items-center;
+      gap: 20px;
+      margin-top: 28px;
     }
 
     &__stats {

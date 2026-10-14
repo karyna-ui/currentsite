@@ -1,0 +1,511 @@
+@use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
+
+// Inference page: the homepage design system applied to the blocks under the
+// hero, as on the GPUs page — mono-caps eyebrows with a purple square, Geist
+// headings in the primary colour, muted body copy, hairline rules and
+// thin-outline cards. No orange. Scoped to the page so the shared components
+// keep their styles elsewhere.
+
+@mixin item-title {
+  @include geist;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+}
+
+@mixin item-body {
+  @include p-s;
+  line-height: 1.43;
+  color: var(--color-muted);
+}
+
+.page-inference {
+  --inf-rule: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --inf-hover: color-mix(in srgb, var(--color-contrast) 45%, transparent);
+  // Tint for the highlighted pricing tier.
+  --inf-tint: color-mix(in srgb, var(--color-contrast) 5%, transparent);
+
+  // Grey utility borders inside the blocks become hairlines.
+  .border-gray {
+    border-color: var(--inf-rule) !important;
+  }
+
+  // ---------- Eyebrows and labels ----------
+  .label {
+    @include eyebrow;
+    @apply relative;
+
+    // The contrast/readonly variants force grey or orange markers with
+    // !important; match their specificity so the purple square wins.
+    &::before,
+    &.contrast::before,
+    &.available::before {
+      @include eyebrow-marker;
+      transform: none;
+      animation: none;
+      background-color: var(--color-contrast) !important;
+    }
+  }
+
+  // Numbered labels are grey site-wide; the square stays purple.
+  .about-values .value-item .label {
+    color: var(--color-muted);
+  }
+
+  // Section headings (shared title block).
+  .title-blok {
+    gap: 16px;
+
+    label {
+      margin-bottom: 0;
+    }
+
+    .t-h2 {
+      color: var(--color-primary);
+      text-wrap: balance;
+    }
+
+    .p-n {
+      @include geist;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--color-muted);
+      max-width: 560px;
+    }
+
+    strong {
+      font-weight: inherit;
+      color: var(--color-contrast);
+    }
+  }
+
+  // ---------- Pricing tabs ----------
+  .inference__pricing-tab__wrapper {
+    background: transparent;
+    border-color: var(--inf-rule);
+
+    &:where([data-theme="dark"] *) {
+      background: transparent;
+    }
+  }
+
+  // Tabs: outlined; the selected one keeps the purple fill.
+  .inference__pricing-tab .tabs .button {
+    @apply rounded-[6px];
+
+    &.tiny-black {
+      background: transparent;
+      color: var(--color-primary);
+      border: 1px solid var(--inf-rule);
+      transition: border-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        border-color: var(--color-contrast);
+        color: var(--color-contrast);
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &.tiny-purple {
+      background: var(--color-contrast);
+      color: var(--color-white);
+      border: 1px solid var(--color-contrast);
+    }
+  }
+
+  // Model-type column: thin-outline icon, Geist title, muted copy.
+  .inference__pricing-tab .icon-link {
+    .icon {
+      background: transparent !important;
+      border: 1px solid var(--inf-rule) !important;
+      @apply rounded-[8px];
+    }
+
+    .hl.t-h3 {
+      @include item-title;
+      font-size: 24px;
+    }
+
+    .p-s {
+      @include item-body;
+    }
+  }
+
+  .inference__pricing-tab {
+    // Price table + calculator column headers: mono, muted.
+    .pricing__header,
+    .calculator__header {
+      color: var(--color-muted);
+
+      p {
+        color: var(--color-muted) !important;
+      }
+    }
+
+    .pricing__body .grid-item {
+      p {
+        @include geist;
+        font-size: 15px;
+        color: var(--color-primary);
+      }
+
+      label {
+        @include geist;
+        letter-spacing: 0;
+        text-transform: none;
+        font-size: 15px;
+        color: var(--color-muted);
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    // Calculator inputs: thin outlines on the page background.
+    .form-input {
+      label {
+        color: var(--color-muted);
+      }
+
+      input {
+        background: transparent;
+        border: 1px solid var(--inf-rule);
+        @apply rounded-[6px];
+        color: var(--color-primary);
+        transition: border-color 0.2s ease;
+
+        &:focus {
+          outline: none;
+          border-color: var(--color-contrast);
+        }
+      }
+    }
+
+    .form-price {
+      background: transparent;
+      border-color: var(--inf-rule);
+      @apply rounded-b-[12px];
+
+      .h4 {
+        @include geist;
+        color: var(--color-primary);
+      }
+
+      .p-n {
+        color: var(--color-muted);
+      }
+    }
+
+    .disclaimer {
+      @include p-s;
+      color: var(--color-muted) !important;
+    }
+  }
+
+  // (Custom Model Hosting: styled in the smbs component itself.)
+
+  // ---------- Plan comparison table ----------
+  .pricing-table {
+    table tr {
+      border-top-color: var(--inf-rule);
+
+      &:where([data-theme="light"] *) {
+        border-top-color: var(--inf-rule);
+      }
+
+      &:first-of-type th {
+        @include item-title;
+        font-size: 22px !important;
+
+        // Highlighted tier: a soft purple tab instead of a white/grey one.
+        &:nth-of-type(3)::before {
+          background-color: var(--inf-tint) !important;
+          border-color: color-mix(in srgb, var(--color-contrast) 30%, transparent);
+        }
+      }
+
+      &:nth-of-type(2) td:nth-child(3)::before {
+        background-color: var(--inf-tint) !important;
+        border-color: color-mix(in srgb, var(--color-contrast) 30%, transparent);
+      }
+    }
+
+    td {
+      color: var(--color-primary);
+
+      &:nth-child(3) {
+        background-color: var(--inf-tint) !important;
+        border-left-color: color-mix(in srgb, var(--color-contrast) 30%, transparent);
+        border-right-color: color-mix(in srgb, var(--color-contrast) 30%, transparent);
+      }
+
+      // "Not included" marks are an orange icon: show them as muted grey
+      // (the purple checks stay as they are).
+      img[src*="x.svg"] {
+        filter: grayscale(1) opacity(0.45);
+      }
+
+      // Row labels: mono caps, muted, no marker.
+      &:first-child .label {
+        color: var(--color-muted);
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    // Mobile variant.
+    .tier-title {
+      @include item-title;
+    }
+
+    .tier-wrapper .tier {
+      border-color: var(--inf-rule);
+    }
+
+    .tier-wrapper:nth-child(2) .tier {
+      background-color: var(--inf-tint) !important;
+      border-color: color-mix(in srgb, var(--color-contrast) 30%, transparent) !important;
+    }
+
+    .tier-list li {
+      color: var(--color-primary);
+
+      img[src*="x.svg"] {
+        filter: grayscale(1) opacity(0.45);
+      }
+
+      .label {
+        color: var(--color-muted);
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  // ---------- Use cases (selectable list + quote), as on the GPUs page ----------
+  .marketplace-use-cases {
+    .icon-card {
+      @apply rounded-[12px];
+      background: transparent;
+      border: 1px solid var(--inf-rule);
+
+      &::after {
+        content: "";
+        @apply absolute pointer-events-none opacity-0;
+        inset: -1px;
+        border-radius: inherit;
+        border: 1px solid var(--color-contrast);
+        transition: opacity 0.2s ease;
+      }
+
+      &.active,
+      &:hover {
+        background: transparent;
+
+        &::after {
+          opacity: 1;
+        }
+
+        p {
+          color: var(--color-contrast);
+        }
+
+        .icon-card-icon {
+          background: transparent;
+        }
+
+        .vector-graphic {
+          background: var(--color-contrast) !important;
+        }
+      }
+
+      p {
+        @include geist;
+        font-size: 16px;
+        color: var(--color-primary);
+      }
+
+      .icon-card-icon {
+        @apply rounded-[8px];
+        background: transparent;
+        border: 1px solid var(--inf-rule);
+
+        &:where([data-theme="light"] *) {
+          background: transparent;
+        }
+
+        .vector-graphic {
+          background: var(--color-primary);
+        }
+      }
+    }
+
+    .quote {
+      p.display {
+        color: var(--color-contrast);
+        opacity: 0.4;
+      }
+
+      .p-l {
+        @include geist;
+        font-size: 20px;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+        color: var(--color-primary);
+
+        @include desktop {
+          font-size: 24px;
+        }
+      }
+
+      &__author {
+        &--image {
+          @apply rounded-[12px];
+          border: 1px solid var(--inf-rule);
+        }
+
+        .p-m {
+          @include p-s;
+          color: var(--color-primary);
+        }
+
+        .p-s {
+          @include p-s;
+          color: var(--color-muted);
+        }
+      }
+    }
+  }
+}
+
+// ---------- Pricing: cleaner pass (same structure: box, tabs, centred
+// heading, model type left, price table right) ----------
+.page-inference .inference__pricing-tab {
+  $pad: 48px;
+
+  // Tabs sit on the box's top edge as a solid pill row (the box line no
+  // longer shows through them).
+  .tabs {
+    gap: 6px;
+  }
+
+  .tabs .button {
+    height: 34px;
+    padding: 0 14px;
+    @include geist;
+    font-size: 13px;
+    font-weight: 400;
+
+    &.tiny-black {
+      background: var(--color-secondary);
+    }
+  }
+
+  // Heading: less padding, narrower intro.
+  .title {
+    padding-top: 72px;
+    padding-bottom: 56px;
+
+    .p-n {
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  // Model type: pinned while the table scrolls past.
+  .inference__pricing-tab__columns .type {
+    @include large {
+      @apply self-start sticky;
+      top: 120px;
+      padding: $pad;
+    }
+  }
+
+  // Table: model | price, price right-aligned in tabular figures.
+  .pricing__header,
+  .pricing__body__grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+
+    > * {
+      grid-column: auto !important;
+    }
+
+    > :last-child {
+      justify-self: end;
+      text-align: right;
+    }
+  }
+
+  .pricing__header {
+    padding: 28px $pad 14px;
+
+    // Column headings: mono, muted, no marker.
+    .label {
+      color: var(--color-muted);
+
+      &::before {
+        display: none !important;
+      }
+    }
+  }
+
+  .pricing__body {
+    padding: 0 $pad;
+  }
+
+  .pricing__body__grid {
+    height: auto;
+    min-height: 52px;
+
+    .grid-item label {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // CTA + disclaimer, aligned with the table.
+  .inference__pricing-tab__columns .inner {
+    padding-bottom: 40px;
+
+    .row {
+      padding: 32px $pad 0;
+
+      > div {
+        @apply items-start;
+        gap: 16px;
+      }
+
+      p {
+        @apply text-left px-0;
+        max-width: 360px;
+      }
+    }
+  }
+
+  .disclaimer {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  @include mobile {
+    .pricing__header,
+    .pricing__body,
+    .inference__pricing-tab__columns .inner .row {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+}

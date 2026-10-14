@@ -11,15 +11,23 @@ import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-// TEMPORARY local preview of new quotes, added after the Storyblok ones (or
-// before them, with `first`) until they're entered there (then delete).
-// `headshotSrc` and `logoSrc` are local files, so they skip the Storyblok
-// image loader.
+// TEMPORARY local preview of new quotes, shown with the Storyblok ones until
+// they're entered there (then delete). `headshotSrc` and `logoSrc` are local
+// files, so they skip the Storyblok image loader.
 const PREVIEW_TESTIMONIALS: Blok[] = [
+  {
+    _uid: "preview-sanjar-junisbai-higgsfield",
+    component: "testimonial",
+    quote:
+      "After adding additional models to the platform, we needed H100 capacity quickly for production inference. Hyperbolic was able to get us the capacity fast, on demand, gradually building up to the total volume we needed. Once things stabilized, they converted us to a reserved contract at a rate that was 35% cheaper than on-demand and 20% cheaper than anything else we were seeing in the market.",
+    name: "Sanjar Junisbai",
+    role: "Business Development Manager at Higgsfield",
+    headshotSrc: "/images/testimonials/sanjar-junisbai-higgsfield.webp",
+    logoSrc: "/images/testimonials/higgsfield-logo.png",
+  },
   {
     _uid: "preview-ivan-burazin-daytona",
     component: "testimonial",
-    first: true,
     quote:
       "As demand for Daytona’s GPU sandboxes grows, we need compute capacity that can grow with us. Hyperbolic makes it easy to access GPUs, even on short notice. We use their API in our operations, and their responsive team helps us get new capacity up and running so we can scale the compute available to our customers.",
     name: "Ivan Burazin",
@@ -30,7 +38,6 @@ const PREVIEW_TESTIMONIALS: Blok[] = [
   {
     _uid: "preview-xiaohan-fu-gray-swan",
     component: "testimonial",
-    first: true,
     quote:
       "We needed an H200 cluster quickly, and Hyperbolic made the process simple. We spun up the capacity on demand through the platform, without a sales call or quota approval, and our team could start working right away.",
     name: "Xiaohan Fu",
@@ -70,15 +77,41 @@ const PREVIEW_TESTIMONIALS: Blok[] = [
   },
 ];
 
+// TEMPORARY display order (Higgsfield, then the largest companies, then
+// university research), by person, until the order is set in Storyblok.
+// Quotes not listed here keep their place after these.
+const PREVIEW_ORDER = [
+  "Sanjar Junisbai", // Higgsfield (first by request)
+  "Reynold Xin", // Databricks
+  "Clém Delangue", // Hugging Face
+  "Lianmin Zheng", // xAI
+  "Weixiao Xia", // HappyRobot
+  "Ivan Burazin", // Daytona
+  "Taesung Park", // Reve AI
+  "Xiaohan Fu", // Gray Swan AI
+  "Ryan Hanrui Wang", // Eigen AI
+  "Adam Yala", // Voio
+  "Aurora", // Neural Motion
+  "Arthur Renard", // Xent Labs
+  "Prof. Yi Ma", // HKU / UC Berkeley
+  "Xiaolong Wang", // UCSD
+];
+
+const orderRank = (t: Blok) => {
+  const i = PREVIEW_ORDER.indexOf(String(t.name ?? "").trim());
+  return i === -1 ? PREVIEW_ORDER.length : i;
+};
+
 export function Testimonials() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
   const testimonials = useMemo(
-    () => [
-      ...PREVIEW_TESTIMONIALS.filter((t) => t.first),
-      ...((blok?.testimonials ?? []) as Blok[]),
-      ...PREVIEW_TESTIMONIALS.filter((t) => !t.first),
-    ],
+    () =>
+      [...((blok?.testimonials ?? []) as Blok[]), ...PREVIEW_TESTIMONIALS]
+        // Stable sort: unlisted quotes keep their relative order at the end.
+        .map((t, i) => ({ t, i }))
+        .sort((a, b) => orderRank(a.t) - orderRank(b.t) || a.i - b.i)
+        .map(({ t }) => t),
     [blok?.testimonials]
   );
 

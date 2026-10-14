@@ -110,3 +110,19 @@ strong {
 #CookiebotWidget {
   display: none !important;
 }
+
+// Light/dark artwork pairs (ThemedImage): show the one matching the theme.
+// !important because components set their art images to display: block.
+.themed-img--dark {
+  display: none !important;
+}
+
+[data-theme="dark"] {
+  .themed-img--dark {
+    display: block !important;
+  }
+
+  .themed-img--light {
+    display: none !important;
+  }
+}

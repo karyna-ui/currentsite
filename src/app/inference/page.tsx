@@ -2,6 +2,7 @@
 import StoryBlokComponentMap from "@/app/components/globals/storyblok-component-map";
 import { getStoryblokStory } from "@/utils/getStoryblokStory";
 import { notFound } from "next/navigation";
+import "./style.scss";
 
 export default async function Inference() {
   // The inference story can be missing in Storyblok (it has been

@@ -15,12 +15,25 @@ import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "../theme-toggle";
 import "./style.scss";
 
-// Inference is hidden from all menus (per request) — filter out any nav item
-// that references it, wherever the CMS nav lists it.
-const withoutInference = (items?: Blok[]): Blok[] =>
-  (items ?? []).filter(
-    (item) => !JSON.stringify(item).toLowerCase().includes("inference")
-  );
+// TEMPORARY until the CMS header nav lists Inference: insert it right after
+// GPUs (marketplace), unless the CMS already has it.
+const INFERENCE_LINK: Blok = {
+  _uid: "nav-inference",
+  component: "link-blok",
+  text: "Inference",
+  url: { url: "/inference", cached_url: "/inference", linktype: "url" },
+};
+
+const withInference = (items?: Blok[]): Blok[] => {
+  const list = items ?? [];
+  if (list.some((item) => JSON.stringify(item).toLowerCase().includes("inference"))) {
+    return list;
+  }
+  const gpus = list.findIndex((item) => JSON.stringify(item.url ?? "").includes("marketplace"));
+  return gpus === -1
+    ? [...list, INFERENCE_LINK]
+    : [...list.slice(0, gpus + 1), INFERENCE_LINK, ...list.slice(gpus + 1)];
+};
 
 // Blog is appended to the header menus code-side until the CMS nav lists it.
 const BLOG_LINK: Blok = {
@@ -120,7 +133,7 @@ export function HeaderClient({ story }: { story: Blok }) {
                 hide: scrollValue > 80,
               })}
             >
-              {[...withoutInference(story.nav_pages), BLOG_LINK].map((item: Blok, i: number) => (
+              {[...withInference(story.nav_pages), BLOG_LINK].map((item: Blok, i: number) => (
                 <span key={i}>
                   <A
                     ref={(el) => {
@@ -186,7 +199,7 @@ export function HeaderClient({ story }: { story: Blok }) {
           <nav className={clsx("header__nav", { active: isMenuOpen })}>
             <div className="header__nav__overlay" onClick={onMenuClick} />
             <div className="menu">
-              {[...withoutInference(story.menu_links), BLOG_LINK].map((item: Blok, i: number) => (
+              {[...(story.menu_links ?? []), BLOG_LINK].map((item: Blok, i: number) => (
                 <Button
                   key={i}
                   ref={(el) => {
@@ -208,7 +221,7 @@ export function HeaderClient({ story }: { story: Blok }) {
               ))}
             </div>
             <div className="extra">
-              {withoutInference(story.large_links).map((item: Blok, i: number) => {
+              {(story.large_links ?? []).map((item: Blok, i: number) => {
                 return (
                   <Button
                     key={i}

@@ -6,10 +6,13 @@ import { Blok } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import "./style.scss";
 
+// Hidden from the Inference page (per request). Set to false to show it again.
+const HIDDEN = true;
+
 export default function InferenceAvailability() {
   const context = useStoryblokContext();
   const blok: Blok = context?.blok as Blok;
-  if (!blok) return null;
+  if (!blok || HIDDEN) return null;
 
   return (
     <section

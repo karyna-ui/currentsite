@@ -30,6 +30,11 @@ const ScrambleTextContext = createContext<{
 });
 
 const DEFAULT_SYMBOLS = " %&_#{}- 0192837465 ";
+
+// Off site-wide: the scramble is scrubbed by scroll, so labels caught
+// mid-animation showed strings like "}-7%}48" while scrolling. Labels now
+// render their text as-is. Set to true to bring the effect back.
+const SCRAMBLE_ENABLED = false;
 //const DEFAULT_SYMBOLS = " ABC DEF GHI JKLM NOPQ RSTU VW XYZ ";
 
 export function ScrambleText({
@@ -48,7 +53,7 @@ export function ScrambleText({
   const elementRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (readonly) return;
+    if (readonly || !SCRAMBLE_ENABLED) return;
 
     const t = gsap.to(elementRef.current, {
       duration: 1,

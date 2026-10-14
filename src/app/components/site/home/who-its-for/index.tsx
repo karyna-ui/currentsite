@@ -9,11 +9,13 @@ import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import type { Blok, StoryblokAsset } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
 import Image from "next/image";
+import { ThemedImage } from "@/app/components/common/themed-image";
 import "./style.scss";
 
 // One artwork for the whole section, used until the block has an `image`
 // asset in Storyblok.
 const ART = { src: "/images/home/who-its-for-crown-panel-q95.webp", width: 1280, height: 1345 };
+const ART_DARK = { src: "/images/home/who-its-for-crown-panel-dark.webp", width: 1280, height: 1345 };
 
 export function WhoItsFor() {
   const { trackEvent } = useTracking();
@@ -53,11 +55,9 @@ export function WhoItsFor() {
               sizes="(min-width: 800px) 512px, 100vw"
             />
           ) : (
-            <Image
-              src={ART.src}
-              alt=""
-              width={ART.width}
-              height={ART.height}
+            <ThemedImage
+              light={ART}
+              dark={ART_DARK}
               sizes="(min-width: 800px) 512px, 100vw"
               // Served as exported: the optimizer's AVIF re-encode smeared the
               // hairline grey lines and paper texture.

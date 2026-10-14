@@ -9,14 +9,6 @@ import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "../theme-toggle";
 import "./style.scss";
 
-// Inference is hidden from all menus (per request) — filter out any footer
-// link that references it, wherever the CMS lists it. Remove once the CMS
-// nav no longer lists Inference.
-const withoutInference = (items?: Blok[]): Blok[] =>
-  (items ?? []).filter(
-    (item) => !JSON.stringify(item).toLowerCase().includes("inference")
-  );
-
 // Trust Center is appended to the footer's legal links code-side until the CMS
 // config lists it.
 const TRUST_CENTER_LINK: Blok = {
@@ -70,7 +62,7 @@ export function FooterClient({ story }: { story: Blok }) {
             pages
           </Label>
           <ul className="footer--item__list">
-            {withoutInference(story.pages).map((item: Blok, i: number) => (
+            {(story.pages ?? []).map((item: Blok, i: number) => (
               <li key={i}>
                 <A
                   ref={(el) => {
@@ -89,7 +81,7 @@ export function FooterClient({ story }: { story: Blok }) {
             resources
           </Label>
           <ul className="footer--item__list">
-            {withoutInference(story.resources).map((resource: Blok, i: number) => (
+            {(story.resources ?? []).map((resource: Blok, i: number) => (
               <li key={i}>
                 <A
                   ref={(el) => {

@@ -42,14 +42,17 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     setTheme(newTheme);
   };
 
-  const updateFavicon = (theme: Theme) => {
+  // The purple favicon works on light and dark tabs, so it no longer swaps
+  // with the theme; this just makes sure the icon link points at it.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const updateFavicon = (_theme: Theme) => {
     const link =
       document.querySelector<HTMLLinkElement>("link[rel='icon']") ||
       document.createElement("link");
 
     link.rel = "icon";
     link.type = "image/x-icon";
-    link.href = theme === "dark" ? "/favicon-dark.ico" : "/favicon-light.ico";
+    link.href = "/favicon-2026.ico";
 
     if (!link.parentElement) document.head.appendChild(link);
   };

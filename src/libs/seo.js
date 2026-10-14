@@ -27,10 +27,7 @@ export function createSEO(field, configField) {
       images: [image],
     },
     icons: {
-      icon: [
-        { url: "/favicon.ico" },
-        { url: "/favicon-dark.ico", media: "(prefers-color-scheme: dark)" },
-      ],
+      icon: [{ url: "/favicon-2026.ico" }, { url: "/icon-2026.png", type: "image/png" }],
     },
   };
 }

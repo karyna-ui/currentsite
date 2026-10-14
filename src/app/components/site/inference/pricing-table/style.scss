@@ -1,5 +1,6 @@
 @use "@/styles/_functions.scss" as *;
 @use "@/styles/_font-styles.scss" as *;
+@reference "tailwindcss";
 
 @keyframes gradient {
   0% {
@@ -174,6 +175,168 @@
       }
 
       @include p-n;
+    }
+  }
+}
+
+// ---------- Card layout (see index.tsx CARD_LAYOUT) ----------
+// Heading on the left, then one thin-outline card per tier; the featured
+// (middle) tier gets a purple outline and a faint tint.
+$card-rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+
+.pricing-table.pricing-cards {
+  // Undo the table layout's centred flex column.
+  display: grid;
+  align-items: start;
+  gap: 0;
+  // The table layout caps the width at 1440px; the grid keeps its own page
+  // margins instead.
+  max-width: calc(100% - 2 * var(--layout-margin));
+  margin-top: 0;
+  margin-bottom: 0;
+  @apply py-[var(--spacer-min)];
+
+  @include desktop {
+    @apply py-[var(--spacer-small)];
+  }
+
+  .pricing-cards__head {
+    @apply col-span-full;
+    margin-bottom: 40px;
+
+    @include desktop {
+      @apply col-start-2 col-end-[-2];
+      margin-bottom: 56px;
+    }
+
+    .title-blok {
+      @apply items-start text-left mx-0;
+      max-width: 720px;
+
+      > * {
+        @apply text-left;
+      }
+    }
+  }
+
+  .pricing-cards__grid {
+    @apply col-span-full grid;
+    gap: 16px;
+
+    @include desktop {
+      @apply col-start-2 col-end-[-2];
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+  }
+}
+
+.pricing-card {
+  @apply flex flex-col;
+  padding: 28px;
+  border: $card-rule;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-contrast) 45%, transparent);
+  }
+
+  &.is-featured {
+    border-color: color-mix(in srgb, var(--color-contrast) 55%, transparent);
+    background: color-mix(in srgb, var(--color-contrast) 4%, transparent);
+  }
+
+  &__head {
+    @apply flex flex-col;
+    gap: 10px;
+    padding-bottom: 24px;
+  }
+
+  &__title {
+    @include geist;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    color: var(--color-primary);
+  }
+
+  // Pricing model, as a mono label.
+  &__model {
+    @include eyebrow;
+    color: var(--color-muted);
+  }
+
+  // Limits: mono label over the value, on hairlines.
+  &__specs {
+    @apply m-0;
+
+    > div {
+      @apply flex flex-col;
+      gap: 6px;
+      padding: 14px 0;
+      border-top: $card-rule;
+    }
+
+    dt {
+      @include eyebrow;
+      font-size: 11px;
+      color: var(--color-muted);
+    }
+
+    dd {
+      @include geist;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--color-primary);
+    }
+  }
+
+  // Included features: purple tick or a muted dash.
+  &__features {
+    @apply m-0 p-0 list-none;
+    border-top: $card-rule;
+    padding-top: 16px;
+
+    li {
+      @apply flex items-baseline;
+      gap: 10px;
+      padding: 6px 0;
+      @include geist;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--color-primary);
+
+      &.is-excluded {
+        color: var(--color-muted);
+      }
+    }
+  }
+
+  &__mark {
+    @apply shrink-0 text-center;
+    width: 14px;
+
+    .is-included & {
+      color: var(--color-contrast);
+    }
+  }
+
+  &__detail {
+    color: var(--color-muted);
+  }
+
+  // Button pinned to the bottom so the three line up.
+  &__cta {
+    margin-top: auto;
+    padding-top: 28px;
+
+    .button {
+      width: 100%;
     }
   }
 }

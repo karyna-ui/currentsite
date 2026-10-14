@@ -4,13 +4,14 @@ import { Button } from "@/app/components/globals/button";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok, ButtonType } from "@/libs/types/const";
 import { storyblokEditable } from "@storyblok/js";
-import Image from "next/image";
+import { ThemedImage } from "@/app/components/common/themed-image";
 import "./style.scss";
 
 // New banner artwork from the design. The block's Storyblok `image` still holds
 // the previous photo, so the design file is used directly until it's replaced
 // there.
 const BANNER = { src: "/images/home/infrastructure-banner-lines.webp", width: 2432, height: 736 };
+const BANNER_DARK = { src: "/images/home/infrastructure-banner-lines-dark.webp", width: 2432, height: 736 };
 
 export function HomeStats() {
   const context = useStoryblokContext();
@@ -31,13 +32,7 @@ export function HomeStats() {
         <Squares bottom />
 
         <div className="home-stats__banner">
-          <Image
-            src={BANNER.src}
-            alt=""
-            width={BANNER.width}
-            height={BANNER.height}
-            sizes="(min-width: 800px) 1216px, 100vw"
-          />
+          <ThemedImage light={BANNER} dark={BANNER_DARK} sizes="(min-width: 800px) 1216px, 100vw" />
           <div className="home-stats__header">
             <h2 className="home-stats__title t-h2">{blok.title}</h2>
             {link?.text && (

@@ -6,6 +6,7 @@ import { Label } from "@/app/components/globals/label";
 import { storyblokLoader } from "@/libs/storyblok/storyblokLoader";
 import { Blok } from "@/libs/types/const";
 import Image from "next/image";
+import { ThemedImage, type ThemedArt } from "@/app/components/common/themed-image";
 import "./style.scss";
 
 import { useStoryblokContext } from '@/libs/storyblok/context';
@@ -33,10 +34,21 @@ function ValuesCards({ title, values }: { title: string; values: Blok[] }) {
   );
 }
 
-// TEMPORARY local preview of the new GPUs-page artwork. This block is shared
-// with the About page, so the override only applies on /marketplace; remove it
-// once the image is replaced on the marketplace story in Storyblok.
-const MARKETPLACE_PREVIEW_ART = { src: "/images/gpus/why-ai-teams-helix-hd.png", width: 861, height: 1247 };
+// TEMPORARY local artwork for the image + ruled-grid layout ("Why AI teams" on
+// the GPUs page, "Why Run Inference" on Inference). This block is shared with
+// the About page, so it only applies on these paths; remove an entry once the
+// image is replaced on that story in Storyblok.
+type PreviewArt = ThemedArt & { dark?: ThemedArt };
+
+const PREVIEW_ART_BY_PATH: Record<string, PreviewArt> = {
+  "/marketplace": { src: "/images/gpus/why-ai-teams-helix-hd.png", width: 861, height: 1247 },
+  "/inference": {
+    src: "/images/inference/why-inference-golden-torus.png",
+    width: 617,
+    height: 648,
+    dark: { src: "/images/inference/why-inference-golden-torus-dark.png", width: 617, height: 648 },
+  },
+};
 
 export function Values() {
   const context = useStoryblokContext();
@@ -46,7 +58,8 @@ export function Values() {
   const { values } = blok ?? {};
   if (!blok) return null
 
-  const previewArt = pathname?.startsWith("/marketplace") ? MARKETPLACE_PREVIEW_ART : null;
+  const previewArt =
+    Object.entries(PREVIEW_ART_BY_PATH).find(([path]) => pathname?.startsWith(path))?.[1] ?? null;
 
   if (pathname?.startsWith("/about")) {
     return (
@@ -68,11 +81,9 @@ export function Values() {
     >
       {previewArt && (
         <div className="about-values__art">
-          <Image
-            src={previewArt.src}
-            alt=""
-            width={previewArt.width}
-            height={previewArt.height}
+          <ThemedImage
+            light={previewArt}
+            dark={previewArt.dark}
             sizes="(min-width: 800px) 580px, 100vw"
             // Served as exported: the optimizer's AVIF re-encode softens the
             // hairline strokes.
