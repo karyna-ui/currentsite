@@ -9,10 +9,16 @@ export default async function Inference() {
   // unpublished/removed as Inference is retired from the site). A missing
   // story must render a 404, not throw and fail the whole build at
   // prerender time.
+  //
+  // TEMPORARY: on Vercel preview deployments, read the draft so the redesign
+  // can be reviewed before the story is published. Production still reads
+  // only published content. Remove once the inference story is published.
+  const previewDraft = process.env.VERCEL_ENV === "preview";
   let story = null;
   try {
     story = await getStoryblokStory({
       slug: "inference",
+      ...(previewDraft ? { options: { version: "draft" } } : {}),
     });
   } catch {
     // Handled below — a missing story 404s.
