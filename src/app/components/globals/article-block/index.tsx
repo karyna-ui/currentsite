@@ -5,6 +5,7 @@ import cn from "clsx";
 import { format } from "fecha";
 import { useMemo } from "react";
 import { ContentReveal } from "../../common/animations/content-reveal";
+import { blogThumbnail } from "@/utils/blogThumbnailOverrides";
 import StoryblokMedia from "../storyblok-media";
 import "./style.scss";
 
@@ -38,7 +39,10 @@ export default function ArticleBlock({
         )}
       >
         <div className="articleBlock__media">
-          <StoryblokMedia blok={article.thumbnail[0]} priority={priority} />
+          <StoryblokMedia
+            blok={blogThumbnail(blok.slug, article.thumbnail[0]) as Blok}
+            priority={priority}
+          />
         </div>
 
         <div className="articleBlock__content">

@@ -73,6 +73,11 @@
           margin-right: 16px;
         }
       }
+
+      // Two cards and a peek of the third, instead of one huge card.
+      @include tablet {
+        width: 44%;
+      }
     }
   }
 

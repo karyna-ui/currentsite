@@ -51,6 +51,13 @@ $rule: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
     @apply col-span-full;
     margin-top: 32px;
 
+    // Full width on a tablet made it ~770px tall; keep it right-aligned
+    // like the composition, at about two-thirds of the width.
+    @include tablet {
+      justify-self: end;
+      width: 66%;
+    }
+
     @include desktop {
       @apply col-start-2 self-start sticky;
       grid-column-end: span 6;

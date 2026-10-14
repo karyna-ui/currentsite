@@ -1,4 +1,5 @@
 @use "@/styles/_functions.scss" as *;
+@use "@/styles/_font-styles.scss" as *;
 @reference "tailwindcss";
 
 @keyframes gradient {
@@ -42,13 +43,11 @@
     }
   }
 
+  // Backdrop behind the mobile menu: the page background colour.
   .overlay {
-    @apply fixed top-0 left-0 w-full h-full bg-[var(--white)]/98 opacity-0 pointer-events-none;
+    @apply fixed top-0 left-0 w-full h-full opacity-0 pointer-events-none;
     @apply transition-all duration-300 ease-out;
-
-    &:where([data-theme="dark"] *) {
-      @apply bg-[#242424]/99;
-    }
+    background-color: var(--color-secondary);
 
     &.active {
       @apply opacity-100 pointer-events-auto;
@@ -169,93 +168,154 @@
     }
   }
 
+  // Mobile menu ("Grouped"): a full-screen sheet under the header with the
+  // products as two outlined cards, the company pages as ruled links and the
+  // header buttons at the foot.
   &__nav {
-    @apply fixed flex flex-col items-center gap-[8px] top-0 right-0 w-full h-full pointer-events-none;
-
-    @include desktop {
-      @apply right-0 flex flex-row items-start justify-end pt-[8px] pr-[72px];
-      z-index: 10;
-    }
-
-    &__overlay {
-      @apply fixed top-0 left-0 w-full h-full;
-    }
+    @apply fixed inset-0 overflow-y-auto pointer-events-none;
+    padding: calc(var(--header-height) + 24px) 16px 20px;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+    overscroll-behavior: contain;
 
     &.active {
-      pointer-events: auto;
+      @apply pointer-events-auto;
+      opacity: 1;
     }
 
-    .a-div {
-      width: 100%;
+    &__inner {
+      @apply flex flex-col;
+      gap: 28px;
+      min-height: 100%;
+      max-width: 560px;
+      transform: translateY(8px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
+    &.active &__inner {
+      transform: none;
+    }
+
+    &__eyebrow {
+      @include eyebrow;
+      font-size: 11px;
+
+      &::before {
+        @include eyebrow-marker;
+      }
+    }
+
+    &__tiles {
+      @apply grid grid-cols-2;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    &__tile {
+      @apply flex flex-col justify-between;
+      min-height: 118px;
+      padding: 14px;
+      border: 1px solid color-mix(in srgb, var(--color-primary) 16%, transparent);
+      border-radius: 8px;
+      color: var(--color-primary);
+      text-decoration: none !important;
+      transition: border-color 0.2s;
+
+      &:hover,
+      &.current {
+        border-color: var(--color-contrast);
+      }
+    }
+
+    &__tile-icon {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: var(--purplebright, var(--color-contrast));
+      stroke-width: 1.2;
+    }
+
+    &__tile-title {
+      @include geist;
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    &__tile-text {
+      @include geist;
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--color-muted);
+    }
+
+    &__links {
+      margin-top: 8px;
+    }
+
+    &__link {
+      @include geist;
+      @apply flex items-center justify-between;
+      padding: 13px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+      font-size: 17px;
+      color: var(--color-primary);
+      text-decoration: none !important;
+
+      &.current,
+      &:hover {
+        color: var(--purplebright, var(--color-contrast));
+      }
+    }
+
+    &__arrow {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: var(--color-muted);
+      stroke-width: 1.5;
+    }
+
+    &__foot {
+      @apply flex flex-col;
+      gap: 10px;
+      margin-top: auto;
+
+      .a-div,
       .button {
         width: 100%;
       }
     }
 
-    > div {
-      @apply flex flex-col items-center gap-[8px];
+    &__meta {
+      @apply flex items-center justify-between;
+      margin-top: 6px;
+    }
 
-      &.menu {
-        @apply w-full max-w-[320px] order-2;
+    &__meta-link {
+      @include eyebrow;
+      font-size: 11px;
+      color: var(--color-muted);
+      text-decoration: none !important;
 
-        .a-div .button {
-          opacity: 0;
-
-          @include mobile {
-            @apply w-auto h-[48px];
-            width: 167px !important;
-            margin: 0 auto;
-          }
-        }
-
-        @include desktop {
-          @apply w-auto order-1 mt-[28px];
-        }
-
-        .button {
-          span {
-            @include desktop {
-              font-size: 16px !important;
-            }
-          }
-        }
+      &:hover {
+        color: var(--color-primary);
       }
+    }
 
-      #nav-theme-toggle {
-        opacity: 0;
+    // The toggle positions itself absolutely elsewhere; here it sits in the
+    // meta row.
+    .theme-toggle {
+      position: static;
 
-        @include mobile {
-          .theme-toggle {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-          }
-        }
-      }
+      &:where([data-theme="light"] *) {
+        border-color: rgba(0, 0, 0, 0.2);
 
-      &.extra {
-        @apply order-1 mt-[88px];
-        width: calc(100% - 32px);
-
-        .a-div .button {
-          opacity: 0;
-        }
-
-        @include desktop {
-          @apply w-auto order-2 mt-0;
-          @apply flex items-end;
-        }
-
-        .theme-toggle {
-          &:where([data-theme="light"] *) {
-            border-color: rgba(0, 0, 0, 0.2);
-
-            .vector-graphic {
-              @apply bg-[var(--black)];
-            }
-          }
+        .vector-graphic {
+          @apply bg-[var(--black)];
         }
       }
     }

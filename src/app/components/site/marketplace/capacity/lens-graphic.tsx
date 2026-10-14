@@ -127,7 +127,9 @@ export function LensGraphic({ className, lensBottom }: LensGraphicProps) {
     // the lens at least ~340px wide on phones; centred, near the bottom.
     function resize() {
       const rect = stage!.getBoundingClientRect();
-      DPR = window.devicePixelRatio || 1;
+      // Capped at 1.5x: full-size canvases repainted every frame; 2x on Retina
+      // quadrupled the work for little visible gain on thin lines.
+      DPR = Math.min(window.devicePixelRatio || 1, 1.5);
       W = rect.width;
       H = rect.height;
       cv!.width = Math.round(W * DPR);

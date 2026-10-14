@@ -4,6 +4,12 @@
 .squares {
   @apply absolute inset-0 pointer-events-none;
 
+  // Below desktop the section padding is too tight for the corner marks:
+  // they landed on eyebrows, headings and body copy.
+  @include mobile {
+    @apply hidden;
+  }
+
   > div {
     @apply absolute h-[4.5] left-1/2 -translate-x-1/2;
 

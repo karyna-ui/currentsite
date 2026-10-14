@@ -111,7 +111,9 @@ export function AboutHeroGraphic({
     function resize() {
       const rect = stage!.getBoundingClientRect();
       const heroRect = hero!.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
+      // Capped at 1.5x: full-size canvases repainted every frame; 2x on Retina
+      // quadrupled the work for little visible gain on thin lines.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = rect.width;
       H = rect.height;
       cv!.width = Math.round(W * dpr);

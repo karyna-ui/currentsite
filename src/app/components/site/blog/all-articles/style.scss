@@ -40,6 +40,14 @@
       gap: 4px;
       margin-bottom: 24px;
       padding-left: 16px;
+      // The three fixed-width dropdowns ran ~7px past the right margin on
+      // phones: keep "Filter" at its size and let Topic / Sort share the rest.
+      padding-right: 16px;
+
+      > * + * {
+        flex: 1 1 0;
+        min-width: 0;
+      }
     }
   }
 

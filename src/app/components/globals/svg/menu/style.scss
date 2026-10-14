@@ -9,4 +9,16 @@
   @include desktop {
     @apply w-[48px];
   }
+
+  // Hairline outline; a light wash of the page colour keeps the icon
+  // readable over imagery when the header floats over content.
+  &__frame {
+    fill: color-mix(in srgb, var(--color-secondary) 55%, transparent);
+    stroke: color-mix(in srgb, var(--color-primary) 18%, transparent);
+    stroke-width: 1;
+  }
+}
+
+.svg-menu__x {
+  stroke: var(--color-primary);
 }

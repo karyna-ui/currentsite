@@ -8,11 +8,14 @@ import StoryblokMedia from "@/app/components/globals/storyblok-media";
 import { Arrow } from "@/app/components/globals/svg/arrow";
 import { useStoryblokContext } from "@/libs/storyblok/context";
 import { Blok } from "@/libs/types/const";
+import { blogThumbnail } from "@/utils/blogThumbnailOverrides";
 import cn from "clsx";
 import { format } from "fecha";
+import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 
 export function ArticleHeader() {
+  const pathname = usePathname();
   const context = useStoryblokContext();
   const article: Blok = context?.blok as Blok;
 
@@ -46,7 +49,9 @@ export function ArticleHeader() {
           <Label>{formattedDate}</Label>
         </div>
 
-        <StoryblokMedia blok={article.thumbnail[0]} />
+        <StoryblokMedia
+          blok={blogThumbnail(pathname?.split("/").pop(), article.thumbnail[0]) as Blok}
+        />
       </div>
     </section>
   );

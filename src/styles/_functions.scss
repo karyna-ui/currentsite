@@ -6,6 +6,14 @@
   }
 }
 
+// Tablets in portrait (and large phones in landscape): still the stacked
+// mobile layout, but wide enough that full-width artwork gets oversized.
+@mixin tablet {
+  @media (min-width: 600px) and (max-width: calc(#{variables.$desktop} - 1px)) {
+    @content;
+  }
+}
+
 @mixin desktop {
   @media (min-width: #{variables.$desktop}) {
     @content;

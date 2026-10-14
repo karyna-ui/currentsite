@@ -35,6 +35,12 @@ main.page-home {
       border-color: transparent;
     }
 
+    // Below 1200px the logo strip runs out to the screen edges, through
+    // where this outline sat, so drop it there in light mode too.
+    @media (max-width: 1199px) {
+      border-color: transparent;
+    }
+
     @include desktop {
       @apply mx-4;
     }
@@ -44,12 +50,26 @@ main.page-home {
       // always exactly two lines. The static rows only fit one line each from
       // ~1200px up.
       @apply flex flex-col gap-2 py-5;
+      // Run the strip to the screen edges (out past the panel's margin,
+      // padding and border) so the logos fade in from the edge of the screen.
+      // (mx-4 + p-1 = 5 spacing units, plus the 1px border.)
+      margin-inline: calc(var(--spacing) * -5 - 1px);
 
       .marquee {
         // Blend at the container level, NOT on the imgs: the scrolling .inner
         // strips carry a JS transform, which creates a stacking context that
         // would isolate an img-level blend from the page background.
         @apply gap-2 mix-blend-exclusion;
+        // Fade the logos in and out at the edges: with a hard clip they
+        // seemed to appear from nowhere, cut mid-card.
+        $fade: clamp(40px, 12vw, 120px);
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          #000 $fade,
+          #000 calc(100% - #{$fade}),
+          transparent
+        );
 
         .inner {
           @apply gap-2;

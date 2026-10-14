@@ -166,6 +166,10 @@ main.page-home {
         @apply h-auto;
         width: 90%;
 
+        @include tablet {
+          width: 64%;
+        }
+
         @include desktop {
           width: 62.8%;
         }

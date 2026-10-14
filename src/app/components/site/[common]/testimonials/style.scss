@@ -32,6 +32,9 @@ $testimonial-logo-scales: (
   "daytona-logo": 0.875,
   // Local preview logo: mark + wordmark trimmed to its ink.
   "higgsfield-logo": 0.875,
+  // Local preview logo: a long wordmark trimmed to its ink, kept a little
+  // shorter so it stays under the 180px width cap.
+  "parasail-logo": 0.8,
 );
 
 .home-testimonials {

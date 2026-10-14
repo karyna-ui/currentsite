@@ -51,6 +51,13 @@
   .gl-helper {
     @apply relative w-full aspect-square;
 
+    // A full-width square was 768px+ tall on a tablet. This block switches
+    // to its side-by-side layout at `large`, so cap it up to there.
+    @media (min-width: 600px) and (max-width: 959px) {
+      width: 70%;
+      margin-inline: auto;
+    }
+
     @include large {
       @apply absolute aspect-square;
     }

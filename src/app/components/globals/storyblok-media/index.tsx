@@ -80,9 +80,12 @@ const StoryblokMedia: React.FC<StoryblokMediaProps> = ({
   }
 
   if (hasImage) {
+    // Local files (e.g. /images/blog/...) aren't Storyblok assets, so they
+    // can't take the Storyblok image-service URL; let Next optimise them.
+    const isLocal = blok?.image?.filename?.startsWith("/");
     return (
       <Image
-        loader={storyblokLoader}
+        loader={isLocal ? undefined : storyblokLoader}
         src={blok?.image?.filename || ""}
         alt={blok?.image?.alt || ""}
         width={800}

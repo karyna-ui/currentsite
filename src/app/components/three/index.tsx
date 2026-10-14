@@ -92,8 +92,22 @@ export function Three() {
   };
 
   let lastItemsLength = items.length;
+  // Most redesigned pages register no WebGL images, but this loop still drew
+  // the full-screen canvas every frame. With nothing to show, clear it once
+  // and then skip the per-frame work until an item registers.
+  let idleCleared = false;
   const animate = (t: number, dt: number) => {
     if (sceneRef.current && cameraRef.current) {
+      if (items.length === 0) {
+        if (!idleCleared) {
+          rendererRef.current?.render(sceneRef.current, cameraRef.current);
+          idleCleared = true;
+        }
+        previousScroll = window.scrollY;
+        return;
+      }
+      idleCleared = false;
+
       const scroll = window.scrollY;
       const scrollDelta = previousScroll - scroll;
       scrollOffset.current.y = window.scrollY;

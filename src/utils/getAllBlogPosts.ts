@@ -19,6 +19,10 @@ export async function getAllBlogPosts(page = 1): Promise<Blok[]> {
     page,
     per_page: PER_PAGE,
     version,
+    // Callers (blog listing, homepage Latest updates, sitemap) only use the
+    // title, date, topic, thumbnail and slug. The article bodies were ~1.7MB
+    // of the response and ended up serialized into the page HTML.
+    excluding_fields: "body,seo,faq_items,schema",
   });
 
   const stories = data.stories;

@@ -75,6 +75,16 @@ const PREVIEW_TESTIMONIALS: Blok[] = [
     headshotSrc: "/images/testimonials/weixiao-xia-happyrobot.webp",
     logoSrc: "/images/testimonials/happyrobot-logo.png",
   },
+  {
+    _uid: "preview-kai-huang-parasail",
+    component: "testimonial",
+    quote:
+      "Hyperbolic has helped us quickly scale our GPU fleet to support our customers’ burst workloads. They’ve provided capacity on short notice, and their engineers work closely with our team to bring it online for customer inference workloads.",
+    name: "Kai Huang",
+    role: "Head of Product, Parasail",
+    headshotSrc: "/images/testimonials/kai-huang-parasail.webp",
+    logoSrc: "/images/testimonials/parasail-logo.png",
+  },
 ];
 
 // TEMPORARY display order (Higgsfield, then the largest companies, then
@@ -87,6 +97,7 @@ const PREVIEW_ORDER = [
   "Lianmin Zheng", // xAI
   "Weixiao Xia", // HappyRobot
   "Ivan Burazin", // Daytona
+  "Kai Huang", // Parasail
   "Taesung Park", // Reve AI
   "Xiaohan Fu", // Gray Swan AI
   "Ryan Hanrui Wang", // Eigen AI

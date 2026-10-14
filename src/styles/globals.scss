@@ -126,3 +126,22 @@ strong {
     display: none !important;
   }
 }
+
+// Phones: a pair of buttons that can't sit side by side wrapped into two
+// rows of different widths. Stack them full width instead. Only when both
+// are buttons, so a button + text link ("Learn More") stays inline.
+@media (max-width: 559px) {
+  .home-hero__actions,
+  .title-blok__actions {
+    &:has(> :nth-child(1) .button):has(> :nth-child(2) .button) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+
+      > *,
+      .button {
+        width: 100%;
+      }
+    }
+  }
+}

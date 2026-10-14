@@ -43,14 +43,52 @@ const BLOG_LINK: Blok = {
   url: { url: "/blog", cached_url: "/blog", linktype: "url" },
 };
 
+// TEMPORARY one-line descriptions for the product cards in the mobile menu,
+// until they're fields on the CMS `large_links` items.
+const PRODUCT_BLURBS: Record<string, string> = {
+  gpus: "H100, H200, B200 on demand or reserved",
+  inference: "Leading models through one API",
+};
+
+const productKey = (href: string) =>
+  href.includes("inference") ? "inference" : href.includes("marketplace") ? "gpus" : "";
+
+// The CMS calls the GPUs card "On-Demand"; use the header's own name for the
+// same page ("GPUs") so the two menus agree.
+const productLabel = (item: Blok, navPages?: Blok[]) => {
+  const href = resolveLink(item.url);
+  const match = withInference(navPages).find((page) => resolveLink(page.url) === href);
+  return match?.text ?? item.text;
+};
+
+function ProductIcon({ href }: { href: string }) {
+  return productKey(href) === "inference" ? (
+    <svg className="header__nav__tile-icon" viewBox="0 0 22 22" aria-hidden>
+      <circle cx="11" cy="11" r="8" />
+      <path d="M3 11h16M11 3c3 3 3 13 0 16M11 3c-3 3-3 13 0 16" />
+    </svg>
+  ) : (
+    <svg className="header__nav__tile-icon" viewBox="0 0 22 22" aria-hidden>
+      <rect x="2" y="5" width="18" height="12" rx="1.5" />
+      <path d="M6 9h4v4H6zM13 9h4M13 12h4" />
+    </svg>
+  );
+}
+
+function NavArrow({ external }: { external?: boolean }) {
+  return (
+    <svg className="header__nav__arrow" viewBox="0 0 14 14" aria-hidden>
+      <path d={external ? "M4 10 10 4M5 4h5v5" : "M3 7h8M7.5 3.5 11 7l-3.5 3.5"} />
+    </svg>
+  );
+}
+
 export function HeaderClient({ story }: { story: Blok }) {
   const pathname = usePathname();
   const lenis = useLenis();
   const { trackEvent } = useTracking();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navButtons = useRef<unknown[]>([]);
-  const extraButtons = useRef<unknown[]>([]);
   const linkButtons = useRef<unknown[]>([]);
   const tl = useRef<GSAPTimeline | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -84,9 +122,40 @@ export function HeaderClient({ story }: { story: Blok }) {
     }
   }, [pathname]);
 
+  // Escape closes the menu.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onMenuClick();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
+
+  const isCurrent = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+  // Header buttons from the CMS, reused at the foot of the mobile menu: the
+  // purple one (Get Started) leads, the plain link (Log In) sits under it and
+  // the other button (Schedule a Call) becomes a small text link.
+  const menuButtons = (() => {
+    const items = (story?.button_links ?? []) as Blok[];
+    const pick = (test: (type: string) => boolean) =>
+      items.find((item) => test(String(item.type ?? "").toLowerCase()))?.link?.[0] as
+        | Blok
+        | undefined;
+    return {
+      primary: pick((type) => type === "purple"),
+      login: pick((type) => type === "link"),
+      secondary: pick((type) => type !== "purple" && type !== "link"),
+    };
+  })();
+
   useEffect(() => {
     if (!story) return;
 
+    // The menu itself fades in with CSS; this only hides the header's own
+    // links and buttons while it's open.
     tl.current = gsap.timeline({ paused: true });
 
     tl.current.to(linkButtons.current, {
@@ -94,21 +163,6 @@ export function HeaderClient({ story }: { story: Blok }) {
       duration: 0.5,
       stagger: 0.015,
     });
-
-    tl.current.to(
-      [extraButtons.current, "#nav-theme-toggle"],
-      {
-        opacity: 1,
-        duration: 0.5,
-        stagger: 0.1,
-      },
-      0
-    );
-    tl.current.to(
-      navButtons.current,
-      { opacity: 1, duration: 0.5, stagger: 0.1 },
-      0
-    );
 
     return () => {
       tl.current?.revert();
@@ -196,52 +250,102 @@ export function HeaderClient({ story }: { story: Blok }) {
               <Menu callback={onMenuClick} active={isMenuOpen} />
             </div>
           </div>
-          <nav className={clsx("header__nav", { active: isMenuOpen })}>
-            <div className="header__nav__overlay" onClick={onMenuClick} />
-            <div className="menu">
-              {[...(story.menu_links ?? []), BLOG_LINK].map((item: Blok, i: number) => (
-                <Button
-                  key={i}
-                  ref={(el) => {
-                    navButtons.current[i + 1] = el;
-                  }}
-                  label={item.text}
-                  type={
-                    (
-                      pathname === "/"
-                        ? pathname === resolveLink(item.url)
-                        : resolveLink(item.url).includes(pathname)
-                    )
-                      ? ButtonType.PURPLE
-                      : ButtonType.GRAY
-                  }
-                  small
-                  href={resolveLink(item.url)}
-                />
-              ))}
-            </div>
-            <div className="extra">
-              {(story.large_links ?? []).map((item: Blok, i: number) => {
-                return (
+          {/* Mobile menu (option B, "Grouped"): products as two outlined
+              cards, company pages as ruled links, then the header buttons. */}
+          <nav
+            className={clsx("header__nav", { active: isMenuOpen })}
+            aria-hidden={!isMenuOpen}
+          >
+            <div className="header__nav__inner">
+              <div className="header__nav__group">
+                <p className="header__nav__eyebrow">Products</p>
+                <div className="header__nav__tiles">
+                  {(story.large_links ?? []).map((item: Blok, i: number) => {
+                    const href = resolveLink(item.url);
+                    return (
+                      <A
+                        key={i}
+                        href={href}
+                        className={clsx("header__nav__tile", {
+                          current: isCurrent(href),
+                        })}
+                      >
+                        <ProductIcon href={href} />
+                        <span>
+                          <span className="header__nav__tile-title">
+                            {productLabel(item, story.nav_pages)}
+                          </span>
+                          {PRODUCT_BLURBS[productKey(href)] && (
+                            <span className="header__nav__tile-text">
+                              {PRODUCT_BLURBS[productKey(href)]}
+                            </span>
+                          )}
+                        </span>
+                      </A>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="header__nav__group">
+                <p className="header__nav__eyebrow">Company</p>
+                <div className="header__nav__links">
+                  {[...(story.menu_links ?? []), BLOG_LINK]
+                    // The logo already links home.
+                    .filter((item: Blok) => !/^\/(home[\w-]*)?$/.test(resolveLink(item.url)))
+                    .map((item: Blok, i: number) => {
+                      const href = resolveLink(item.url);
+                      const external = /^https?:/.test(href);
+                      return (
+                        <A
+                          key={i}
+                          href={href}
+                          className={clsx("header__nav__link", {
+                            current: isCurrent(href),
+                          })}
+                        >
+                          {item.text}
+                          <NavArrow external={external} />
+                        </A>
+                      );
+                    })}
+                </div>
+              </div>
+
+              <div className="header__nav__foot">
+                {menuButtons.primary && (
                   <Button
-                    key={i}
-                    ref={(el) => {
-                      extraButtons.current[i] = el;
-                    }}
-                    label={item.text}
-                    type={
-                      pathname === resolveLink(item.url)
-                        ? ButtonType.PURPLE
-                        : ButtonType.GRAY
+                    label={menuButtons.primary.text}
+                    type={ButtonType.PURPLE}
+                    href={resolveLink(menuButtons.primary.url)}
+                    callback={() =>
+                      handleHeaderButtonClick(
+                        menuButtons.primary!.text,
+                        resolveLink(menuButtons.primary!.url)
+                      )
                     }
-                    icon="/images/svgs/gpu.svg"
-                    href={resolveLink(item.url)}
-                    big
                   />
-                );
-              })}
-              <div id="nav-theme-toggle">
-                <ThemeToggle />
+                )}
+                {menuButtons.login && (
+                  <Button
+                    label={menuButtons.login.text}
+                    type={ButtonType.SECONDARY}
+                    href={resolveLink(menuButtons.login.url)}
+                  />
+                )}
+                <div className="header__nav__meta">
+                  {menuButtons.secondary ? (
+                    <A
+                      href={resolveLink(menuButtons.secondary.url)}
+                      className="header__nav__meta-link"
+                    >
+                      {menuButtons.secondary.text} →
+                    </A>
+                  ) : (
+                    <span />
+                  )}
+                  <ThemeToggle />
+                </div>
               </div>
             </div>
           </nav>

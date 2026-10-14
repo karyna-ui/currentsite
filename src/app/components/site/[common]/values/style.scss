@@ -14,6 +14,12 @@
   &__art {
     margin: 0 var(--layout-margin) var(--spacer-min);
 
+    // The tall helix ran ~1060px at full tablet width.
+    @include tablet {
+      width: 52%;
+      margin-inline: auto;
+    }
+
     @include desktop {
       @apply absolute top-0 m-0;
       left: calc(var(--layout-margin) + var(--layout-column-width) + var(--layout-columns-gap));
